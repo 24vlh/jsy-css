@@ -73,6 +73,27 @@ async function indicators(page, enhanced) {
   assert.deepEqual(await visible(), [false, true, true]);
   await page.keyboard.press("Tab");
   assert.deepEqual(await visible(), resting);
+  if (enhanced) {
+    // Navigate before the queued close event runs. Cleanup must respect the new state.
+    await links.evaluateAll(async ([first, second]) => {
+      const dialog = document.querySelector("dialog.jsy-viewer");
+      const closed = () =>
+        new Promise((resolve) => dialog.addEventListener("close", resolve, { once: true }));
+      first.click();
+      const moved = closed();
+      dialog.close();
+      second.focus();
+      await moved;
+      if (document.activeElement !== second) throw new Error("Closing stole focus");
+      second.click();
+      const reopened = closed();
+      dialog.close();
+      first.click();
+      await reopened;
+      if (!dialog.open || !dialog.querySelector("img")) throw new Error("Lost the new image");
+      dialog.close();
+    });
+  }
   await page.setViewportSize({ width: 360, height: 740 });
   await page.mouse.move(0, 0);
   assert.deepEqual(await visible(), resting);

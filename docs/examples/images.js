@@ -11,7 +11,6 @@ for (const group of document.querySelectorAll("[data-images]")) {
   const next = viewer.querySelector("[data-next]");
   const close = viewer.querySelector("[data-close]");
   const zoom = viewer.querySelector("[data-detail]");
-  let opener;
   let index;
   let detail = false;
   let swipe;
@@ -84,7 +83,8 @@ for (const group of document.querySelectorAll("[data-images]")) {
     link.addEventListener("click", (event) => {
       if (event.button || event.altKey || event.ctrlKey || event.shiftKey || event.metaKey) return;
       event.preventDefault();
-      opener = link;
+      // Let the dialog restore focus synchronously, including after a touch activation.
+      link.focus({ preventScroll: true });
       show(i);
       viewer.showModal();
       close.focus();
@@ -92,8 +92,8 @@ for (const group of document.querySelectorAll("[data-images]")) {
   }
   close.addEventListener("click", () => viewer.close());
   viewer.addEventListener("close", () => {
-    stage.replaceChildren();
-    opener.focus();
+    // A queued close event can arrive after another image has already opened.
+    if (!viewer.open) stage.replaceChildren();
   });
   previous.addEventListener("click", () => show(index - 1));
   next.addEventListener("click", () => show(index + 1));
