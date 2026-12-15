@@ -41,6 +41,10 @@ The host chooses when to require a modal, whether to allow multiple open disclos
 | `components/pagination.css`  | Page navigation, current page and page number controls                          |
 | `components/navigation.css`  | Named destinations, labelled rails and breadcrumb trails                        |
 | `components/toolbar.css`     | Wrapping groups of commands and contextual actions                              |
+| `components/meter.css`       | Native capacity meters with optional warning and negative tones                 |
+| `components/trend.css`       | SVG line charts, sparklines, external axis labels and an inspection marker      |
+| `components/timeline.css`    | Ordered events with timestamps and an optional current step                     |
+| `components/log.css`         | Scrollable log entries with time, source and wrapping messages                  |
 | `patterns/shell.css`         | Application header, optional sidebar, content and footer                        |
 | `patterns/workspace.css`     | Responsive record list, properties pane and optional resize handle              |
 | `fonts.css`                  | Optional local font faces, with relative asset URLs and the font licence        |
@@ -62,6 +66,14 @@ For plain HTML, copy the selected files from the installed package into the site
 Use definition lists for single measures and descriptive details. Use a native table when the relationship between column and row headers matters. Place it in a named, keyboard-focusable `.jsy-table-scroll` region to contain horizontal scrolling. Set `--jsy-table-min` on the table to a CSS length when the content needs a minimum width. Its default is `auto`. The [table examples](docs/pages/tables.html) describe how the pinned column and sticky headings respond to available space.
 
 The host provides labels, units and values. It orders and filters records, chooses how selection survives a page change, sets `aria-sort` on the sorted header and marks the current page with `aria-current="page"`. A checked `.jsy-table__select` checkbox highlights its row. A host should keep the selected records identifiable even when they are outside the visible page. The [local table example](docs/examples/records.js) demonstrates this with a small in-memory collection.
+
+### Operational data
+
+Compose a health summary from notices, named status indicators and facts. Keep the service state separate from connection status and the age of the last reading. The host supplies the state, the observation time and any threshold or reserve. For a known range, pair a labelled `meter.jsy-meter` with visible usage and units. Omit the meter for missing or inconsistent data.
+
+The [trend example](scripts/trends.mjs) renders one series as a sparkline, a labelled figure and a numeric table. The host supplies paths and scale labels. Its example uses regular intervals and leaves gaps for missing samples. The optional [inspection script](docs/examples/trends.js) sets `aria-valuetext` on the range input and `aria-current="true"` on the matching table row. Chart drawing, aggregation and time conventions stay with the host.
+
+Use an ordered `.jsy-timeline` for significant events and a named, focusable `.jsy-log` for individual messages. Set `--jsy-log-height` on the log to a CSS length for its maximum height, 18em by default. A `.jsy-log__entry` places the time, source and message on a single row when space permits. The example [filters](docs/examples/history.js) operate on a local snapshot. Applications own collection, retention, access and any live updates.
 
 ### Application layout
 
@@ -115,7 +127,7 @@ Keep raw palette and scale values internal. Components use semantic roles for te
 5. If an interaction requires a handler, register the page in `interactive` and supply an optional `docs/examples/<name>.js`. Link to the generated `example-<name>.js` with `download` in the notes. Leave the native example usable without it. Reveal extra buttons only after registering their handlers. The guide captures the initial markup before these scripts run, so local selections stay out of copies.
 6. Run `pnpm check`. The [guide checks](tests/guide.browser.mjs) compare presentation across the three renderings for every registered page. Add interaction checks for new behaviour. Inspect the result in a full-page composition where neighbouring elements can affect it.
 
-Guide scripts, charts and sample data stay outside the runtime archive. The article, gallery and control panel use native navigation and controls. [The station fixture](scripts/stations.mjs) fills the station rows, comparison and disclosure examples from one fictional snapshot at build time. The generated HTML contains the actual records, so the table remains readable when scripts are disabled.
+Guide scripts, charts and sample data stay outside the runtime archive. [The station fixture](scripts/stations.mjs) supplies the table, comparison, disclosures, station log and latest chart reading from one fictional snapshot. [The environment fixture](scripts/environments.mjs) supplies the desktop disk totals and latest usage reading. Each page contains the original data so the reports remain readable when scripts are disabled.
 
 ## Verification and releases
 

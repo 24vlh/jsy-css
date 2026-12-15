@@ -179,7 +179,10 @@ async function desktop(page, enhanced) {
     assert.equal(await page.locator("[data-power]:visible").count(), 0);
     await storage.click();
     assert.equal(new URL(page.url()).hash, "#storage");
-    assert.equal(await page.locator("#storage tbody tr:visible").count(), 5);
+    assert.equal(
+      await page.locator('table[aria-label="Space in use"] tbody tr:visible').count(),
+      5,
+    );
     return;
   }
   await build.click();
@@ -190,7 +193,7 @@ async function desktop(page, enhanced) {
   assert.equal(await build.locator(".jsy-status").textContent(), "Running");
   await page.locator('#environments [href="#activity"]').click();
   await page.locator("#activity").waitFor();
-  assert.equal(await page.locator("#events li").textContent(), "Started Build runner.");
+  assert.equal(await page.locator("#events li strong").textContent(), "Started Build runner.");
   await storage.click();
   await page.locator("#storage").waitFor();
   await focused(page.locator("#storage"));

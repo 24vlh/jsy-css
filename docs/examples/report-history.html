@@ -1,0 +1,42 @@
+<div class="jsy-grid" style="--jsy-column-min:22em">
+  <section class="jsy-stack">
+    <h3>Morning report</h3>
+    <ol class="jsy-timeline">
+      <!-- delayed timeline -->
+      <li><time>10:30</time><strong>Report published</strong><div>Four stations current. Two readings flagged as stale.</div></li>
+    </ol>
+  </section>
+  <section class="jsy-stack">
+    <h3 id="log-heading">Station log</h3>
+    <form class="jsy-stack" data-history="report-log" data-empty="log-empty" aria-label="Filter station log" hidden>
+      <label class="jsy-field">
+        <span class="jsy-field__label">Search entries</span>
+        <input type="search" class="jsy-text-input" autocomplete="off" placeholder="Station or message">
+      </label>
+      <div class="jsy-cluster">
+        <label class="jsy-field" style="flex:1 1 8em">
+          <span class="jsy-field__label">Source</span>
+          <select class="jsy-select" data-source>
+            <option value="">All sources</option><option>Gauge</option><option>Gateway</option><option>Report</option>
+          </select>
+        </label>
+        <label class="jsy-field" style="flex:1 1 10em">
+          <span class="jsy-field__label">Time window</span>
+          <select class="jsy-select" data-window>
+            <option value="">All times</option><option value="30">Last 30 minutes</option><option value="5">Last 5 minutes</option>
+          </select>
+        </label>
+      </div>
+      <div class="jsy-cluster" style="justify-content:space-between">
+        <output></output>
+        <button type="reset" class="jsy-button">Clear log filters</button>
+      </div>
+    </form>
+    <p id="log-empty" hidden>No entries recorded.</p>
+    <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: Allow keyboard scrolling inside the log. -->
+    <section id="report-log" class="jsy-log" aria-labelledby="log-heading" tabindex="0">
+      <!-- station log -->
+    </section>
+    <small>Snapshot at 10:30 local time · oldest first</small>
+  </section>
+</div>

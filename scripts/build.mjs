@@ -27,6 +27,10 @@ export const stylesheets = [
   "components/pagination.css",
   "components/navigation.css",
   "components/toolbar.css",
+  "components/meter.css",
+  "components/trend.css",
+  "components/timeline.css",
+  "components/log.css",
   "patterns/shell.css",
   "patterns/workspace.css",
 ];

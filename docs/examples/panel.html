@@ -13,7 +13,9 @@
         <summary>Menu</summary>
         <nav class="jsy-navigation jsy-navigation--rail" aria-label="Reports">
           <a class="jsy-navigation__item" href="./panel.html" aria-current="page"><svg aria-hidden="true" class="jsy-icon" viewBox="0 0 24 24"><path d="M3 4h7v7H3zM14 4h7v7h-7zM3 15h7v6H3zM14 15h7v6h-7z"/></svg>Stations</a>
-          <a class="jsy-navigation__item" href="./gallery.html"><svg aria-hidden="true" class="jsy-icon" viewBox="0 0 24 24"><path d="M3 4v16h18M6 15l4-5 4 2 6-7"/></svg>Gallery</a>
+          <a class="jsy-navigation__item" href="#height-trend"><svg aria-hidden="true" class="jsy-icon" viewBox="0 0 24 24"><path d="M3 4v16h18M6 15l4-5 4 2 6-7"/></svg>Trend</a>
+          <a class="jsy-navigation__item" href="#report-history"><svg aria-hidden="true" class="jsy-icon" viewBox="0 0 24 24"><path d="M4 13a8 8 0 1 0 3-7L3 9M3 4v5h5m4-2v6l4 2"/></svg>History</a>
+          <a class="jsy-navigation__item" href="./gallery.html"><svg aria-hidden="true" class="jsy-icon" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Gallery</a>
           <a class="jsy-navigation__item" href="./article.html"><svg aria-hidden="true" class="jsy-icon" viewBox="0 0 24 24"><path d="M5 2h10l4 4v16H5zM14 2v6h5M9 12h6m-6 4h4"/></svg>Article</a>
         </nav>
       </details>
@@ -37,7 +39,11 @@
           </div>
           <footer class="jsy-dialog__footer"><a class="jsy-button jsy-button--primary" href="./gallery.html">Browse charts</a></footer>
         </dialog>
-        <p>Sample readings from six stations at 10:30. Filter the list or expand a station to inspect its last report.</p>
+        <div class="jsy-cluster">
+          <span class="jsy-status jsy-status--positive">Gateway connected</span>
+          <span class="jsy-status jsy-status--warning">Degraded service</span>
+          <small>Sample report at 10:30 local time</small>
+        </div>
         <section class="jsy jsy-stack" data-jsy-density="compact" aria-label="Station reports" style="margin-block:var(--jsy-inset)">
           <div class="jsy-grid" style="--jsy-column-min:12em">
             <dl class="jsy-metric"><dt>Stations</dt><dd>6</dd></dl>
@@ -82,6 +88,14 @@
               <!-- station comparison -->
             </section>
           </div>
+        </section>
+        <section class="jsy jsy-stack" data-jsy-density="compact" aria-label="Station monitoring">
+          <h2 id="height-trend" tabindex="-1">Two-hour trend</h2>
+          <!-- station trend -->
+          <a class="jsy-link jsy-link--action" href="#stations-title">Back to stations</a>
+          <h2 id="report-history" tabindex="-1">Report history</h2>
+          <!-- report history -->
+          <a class="jsy-link jsy-link--action" href="#stations-title">Back to stations</a>
         </section>
       </main>
     </div>

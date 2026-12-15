@@ -40,11 +40,18 @@
       }
       action.textContent = running ? "Stop sample" : "Start sample";
       const entry = document.createElement("li");
-      entry.textContent = `${running ? "Started" : "Stopped"} ${name}.`;
+      const time = document.createElement("time");
+      const now = new Date();
+      time.dateTime = now.toISOString();
+      time.textContent = now.toLocaleTimeString();
+      entry.dataset.source = running ? "Started" : "Stopped";
+      const message = document.createElement("strong");
+      message.textContent = `${entry.dataset.source} ${name}.`;
+      entry.append(time, " ", message);
       events.prepend(entry);
       events.hidden = false;
       document.getElementById("activity-empty").hidden = true;
-      document.getElementById("event").textContent = entry.textContent;
+      document.getElementById("event").textContent = message.textContent;
       summary();
     });
     action.hidden = false;

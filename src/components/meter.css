@@ -1,0 +1,40 @@
+@layer jsy.tokens, jsy.base, jsy.layout, jsy.components, jsy.patterns, jsy.utilities;
+
+@layer jsy.components {
+  :where(.jsy meter.jsy-meter) {
+    display: block;
+    appearance: none;
+    inline-size: 100%;
+    min-inline-size: 0;
+    block-size: 0.875em;
+    border-radius: var(--jsy-radius-default);
+    border: 1px solid var(--jsy-color-border-strong);
+    overflow: hidden;
+    background: var(--jsy-color-surface);
+    color: var(--jsy-color-action);
+  }
+  :where(.jsy .jsy-meter--warning) {
+    color: var(--jsy-color-warning);
+  }
+  :where(.jsy .jsy-meter--negative) {
+    color: var(--jsy-color-negative);
+  }
+  :where(.jsy .jsy-meter)::-webkit-meter-bar {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+  :where(.jsy .jsy-meter)::-webkit-meter-optimum-value,
+  :where(.jsy .jsy-meter)::-webkit-meter-suboptimum-value,
+  :where(.jsy .jsy-meter)::-webkit-meter-even-less-good-value {
+    background: currentColor;
+  }
+  :where(.jsy .jsy-meter)::-moz-meter-bar {
+    background: currentColor;
+  }
+  @media (forced-colors: active) {
+    :where(.jsy meter.jsy-meter) {
+      appearance: auto;
+    }
+  }
+}

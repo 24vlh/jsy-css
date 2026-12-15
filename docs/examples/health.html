@@ -1,0 +1,41 @@
+<div id="sample" class="jsy jsy-stack" data-jsy-appearance="light">
+  <div class="jsy-cluster" style="justify-content:space-between">
+    <h3>Station network</h3>
+    <small>Sample reports · 10:30 local time</small>
+  </div>
+  <div class="jsy-accordion jsy-accordion--contained">
+    <details class="jsy-disclosure" name="health-case" open>
+      <summary><span class="jsy-cluster">Degraded service <span class="jsy-status jsy-status--positive">Connected</span></span></summary>
+      <div class="jsy-disclosure__body jsy-stack">
+        <div class="jsy-notice jsy-notice--warning">
+          <div class="jsy-notice__content">
+            <strong class="jsy-notice__title">Two readings are stale</strong>
+            <p class="jsy-notice__message">The gateway responded at 10:30. Four of six stations reported in the last 15 minutes.</p>
+          </div>
+        </div>
+        <dl class="jsy-facts">
+          <!-- delayed facts -->
+        </dl>
+        <div><a class="jsy-link" href="./panel.html">Review the station reports</a></div>
+      </div>
+    </details>
+    <details class="jsy-disclosure" name="health-case">
+      <summary><span class="jsy-cluster">Connection lost <span class="jsy-status jsy-status--negative">Offline</span></span></summary>
+      <div class="jsy-disclosure__body jsy-stack">
+        <p>The gateway stopped responding at <time>10:12</time>. The last saved report is available. Current station health is unknown.</p>
+        <dl class="jsy-facts">
+          <div><dt>Last saved report</dt><dd><time>10:10</time> · stale</dd></div>
+          <div><dt>North basin</dt><dd>1.4 m at <time>10:10</time></dd></div>
+        </dl>
+      </div>
+    </details>
+    <details class="jsy-disclosure" name="health-case">
+      <summary><span class="jsy-cluster">First check <span class="jsy-status">Unavailable</span></span></summary>
+      <div class="jsy-disclosure__body">No response yet. The gateway has no saved report to display. Check the connection before interpreting station health.</div>
+    </details>
+    <details class="jsy-disclosure" name="health-case">
+      <summary><span class="jsy-cluster">All reports current <span class="jsy-status jsy-status--positive">Connected</span></span></summary>
+      <div class="jsy-disclosure__body">All six stations reported between <time>10:24</time> and <time>10:30</time>. The gateway responded at <time>10:30</time>.</div>
+    </details>
+  </div>
+</div>

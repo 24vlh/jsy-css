@@ -22,6 +22,10 @@ const components = [
   "pagination",
   "navigation",
   "toolbar",
+  "meter",
+  "trend",
+  "timeline",
+  "log",
 ].map((name) => `components/${name}.css`);
 const patterns = ["patterns/shell.css", "patterns/workspace.css"];
 const selective = ["foundation.css", ...components, ...patterns];
@@ -72,6 +76,11 @@ const feedback = `
         <a class="jsy-navigation__item" href="#target" aria-current="page">Reports</a>
       </nav>
       <div class="jsy-shell__content">
+        <meter class="jsy-meter" max="4" value="1" aria-label="Space">1 of 4</meter>
+        <table class="jsy-table"><tbody><tr aria-current="true"><th scope="row">10:00</th><td>12 GB</td></tr></tbody></table>
+        <svg class="jsy-sparkline" aria-hidden="true"><path class="jsy-trend__line" d="M0 5L2 4"/></svg>
+        <ol class="jsy-timeline"><li><time>10:00</time>Opened</li></ol>
+        <div class="jsy-log"><div class="jsy-log__entry"><time>10:00</time><strong>Link</strong><span>Ready</span></div></div>
         <nav class="jsy-breadcrumbs"><ol><li>Reports</li><li aria-current="page">Daily</li></ol></nav>
         <div class="jsy-toolbar">
           <div class="jsy-toolbar__group">
@@ -216,8 +225,13 @@ async function checkStates(page) {
   assert.equal(await styles("[aria-busy]", "animationName", "::before"), "jsy-button-wait");
   assert.equal(await styles("#feedback .jsy-spinner", "animationName"), "jsy-spin");
   assert.equal(await styles("#feedback .jsy-skeleton", "animationName"), "jsy-pulse");
-  assert.equal(await styles("#feedback td", "textAlign"), "end");
-  assert.equal(await styles("#feedback td", "fontVariantNumeric"), "tabular-nums");
+  const number = "#feedback td.jsy-table__number";
+  assert.equal(await styles(number, "textAlign"), "end");
+  assert.equal(await styles(number, "fontVariantNumeric"), "tabular-nums");
+  assert.notEqual(
+    await styles('#feedback tr[aria-current="true"]', "backgroundColor"),
+    await styles("#feedback .jsy-table-scroll tbody tr", "backgroundColor"),
+  );
   assert.equal(await styles("#feedback .jsy-facts > div", "flexDirection"), "column");
   await page.emulateMedia({ reducedMotion: "reduce" });
   assert.equal(await styles("#feedback .jsy-spinner", "animationName"), "none");

@@ -27,6 +27,8 @@ Explore [metrics and details](http://127.0.0.1:4201/metrics.html), [tables](http
 
 Try [application shells](http://127.0.0.1:4201/shells.html), [navigation and tools](http://127.0.0.1:4201/navigation.html) and the [split workspace](http://127.0.0.1:4201/workspace.html). Open the [desktop manager](http://127.0.0.1:4201/desktop.html), pick a stopped environment, select **Start sample** and follow **View activity**. The simulation changes only this page. Reloading restores the fictional records.
 
+Compare [health and connection](http://127.0.0.1:4201/health.html) with the [capacity](http://127.0.0.1:4201/capacity.html) report. Open [trends and sparklines](http://127.0.0.1:4201/trends.html), inspect the missing 09:20 reading and choose **Show peak**. In [activity and logs](http://127.0.0.1:4201/history.html), search for **channel** and choose **Report** as the source. The [control panel history](http://127.0.0.1:4201/panel.html#report-history) shows the same events. In [desktop storage](http://127.0.0.1:4201/desktop.html#storage), compare the five virtual disks with their combined usage.
+
 To reuse a scripted demonstration, save the example script linked below the sample beside the HTML. For these examples, View HTML keeps the original markup with your preview settings. The CSS package contains no scripts.
 
 ## Try it in HTML

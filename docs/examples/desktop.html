@@ -48,17 +48,39 @@
         </section>
         <section class="jsy-stack" id="storage" tabindex="-1">
           <h2>Storage</h2>
-          <p>Space occupied by each virtual disk, including stopped environments.</p>
-          <table class="jsy-table" aria-label="Space in use">
-            <thead><tr><th scope="col">Environment</th><th scope="col" class="jsy-table__number">In use (GB)</th></tr></thead>
-            <tbody><!-- storage rows --></tbody>
-          </table>
+          <p>Space occupied by each virtual disk, including stopped environments. Sample taken at 10:30 local time.</p>
+          <div class="jsy-grid" style="--jsy-column-min:25em">
+            <section class="jsy-stack" aria-label="Disk allocation">
+              <!-- disk usage -->
+              <table class="jsy-table" aria-label="Space in use">
+                <thead><tr><th scope="col">Environment</th><th scope="col" class="jsy-table__number">In use (GB)</th></tr></thead>
+                <tbody><!-- storage rows --></tbody>
+              </table>
+            </section>
+            <!-- disk trend -->
+          </div>
           <div><a class="jsy-link jsy-link--action" href="#environments">Back to environments</a></div>
         </section>
         <section class="jsy-stack" id="activity" tabindex="-1">
           <h2>Activity</h2>
           <p id="activity-empty">No changes in this session.</p>
-          <ol id="events" hidden></ol>
+          <form class="jsy-stack" data-history="events" data-empty="activity-empty" aria-label="Filter activity" hidden>
+            <div class="jsy-cluster" style="align-items:end">
+              <label class="jsy-field" style="flex:1 1 14em">
+                <span class="jsy-field__label">Find an environment</span>
+                <input type="search" class="jsy-text-input" autocomplete="off" placeholder="Environment name">
+              </label>
+              <label class="jsy-field">
+                <span class="jsy-field__label">Action</span>
+                <select class="jsy-select" data-source>
+                  <option value="">All actions</option><option>Started</option><option>Stopped</option>
+                </select>
+              </label>
+              <button type="reset" class="jsy-button">Clear filters</button>
+            </div>
+            <div class="jsy-cluster"><output></output><small>Local time · newest first</small></div>
+          </form>
+          <ol id="events" class="jsy-timeline" hidden></ol>
           <div><a class="jsy-link jsy-link--action" href="#environments">Back to environments</a></div>
         </section>
       </main>

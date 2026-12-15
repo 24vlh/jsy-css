@@ -20,5 +20,9 @@
 @import "./components/pagination.css";
 @import "./components/navigation.css";
 @import "./components/toolbar.css";
+@import "./components/meter.css";
+@import "./components/trend.css";
+@import "./components/timeline.css";
+@import "./components/log.css";
 @import "./patterns/shell.css";
 @import "./patterns/workspace.css";

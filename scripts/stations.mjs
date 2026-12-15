@@ -1,3 +1,5 @@
+import { trend } from "./trends.mjs";
+
 // One fictional 10:30 snapshot for the guide, the standalone examples and the panel.
 const stations = [
   ["North basin", "10:30", 1.6],
@@ -63,8 +65,75 @@ function comparison() {
     </table>`;
 }
 
+const delayed = stations.filter((s) => s.status === "delayed");
+
+function delayedFacts() {
+  return delayed
+    .map(
+      ({ name, height, time, age }) =>
+        `<div><dt>${name}</dt><dd>${height} m at <time>${time}</time> · ${age} minutes old</dd></div>`,
+    )
+    .join("\n          ");
+}
+
+function delayedTimeline() {
+  return delayed
+    .toSorted((a, b) => b.age - a.age)
+    .map(
+      ({ name, height, time }) =>
+        `<li><time>${time}</time><strong>${name} reported</strong><div>Last recorded height of ${height} m.</div></li>`,
+    )
+    .join("\n      ");
+}
+
+function stationTrend() {
+  const basin = stations.find((station) => station.name === "North basin");
+  return trend({
+    name: `${basin.name} · water height (m)`,
+    unit: "m",
+    scale: 3,
+    values: [0.7, 0.9, 1.3, 1.2, 1.5, null, 1.8, 2.1, 2.5, 2.2, 1.4, 1.5, basin.height],
+  });
+}
+
+function stationLog() {
+  const messages = stations.map(({ name, time, height, age }) => ({
+    time,
+    age,
+    source: "Gauge",
+    text: `${name} · ${height} m`,
+  }));
+  messages.push(
+    { time: "10:00", age: 30, source: "Gateway", text: "Station link check completed" },
+    { time: "10:15", age: 15, source: "Report", text: "Waiting for two stations" },
+    { time: "10:30", age: 0, source: "Gateway", text: "Connection confirmed" },
+  );
+  for (const station of delayed) {
+    messages.push({
+      time: "10:30",
+      age: 0,
+      source: "Report",
+      text: `${station.name} · stale reading from ${station.time}`,
+    });
+  }
+  messages.push({ time: "10:30", age: 0, source: "Report", text: "Morning report published" });
+  return messages
+    .sort((a, b) => b.age - a.age)
+    .map(
+      ({ time, age, source, text }) =>
+        `<div class="jsy-log__entry" data-source="${source}" data-age="${age}">
+        <time>${time}</time> <strong>${source}</strong> <span>${text}</span>
+      </div>`,
+    )
+    .join("\n      ");
+}
+
 export function stationExamples(html) {
   return html
+    .replace("<!-- delayed facts -->", delayedFacts)
+    .replace("<!-- delayed timeline -->", delayedTimeline)
+    .replace("<!-- station trend -->", stationTrend)
+    .replace("<!-- station log -->", stationLog)
     .replace("<!-- station details -->", () => stations.map(details).join("\n        "))
     .replace("<!-- station comparison -->", comparison)
     .replace("<!-- station rows -->", () => stations.map((s) => row(s, false)).join("\n        "));

@@ -1,3 +1,5 @@
+import { trend } from "./trends.mjs";
+
 // The guide and desktop composition render one set of fictional local environments.
 const environments = [
   [
@@ -114,8 +116,33 @@ function split(desktop) {
     </div>`;
 }
 
+const used = environments.reduce((total, env) => total + Number(env.disk), 0);
+const capacity = 64;
+const reserve = 4;
+
+function usage() {
+  const percentage = (100 * used) / capacity;
+  return `<dl class="jsy-metric">
+      <dt>Virtual disks</dt>
+      <dd>${used} of ${capacity} GB</dd>
+      <dd><meter class="jsy-meter" min="0" max="${capacity}" value="${used}" aria-label="Virtual disk usage" aria-valuetext="${used} of ${capacity} GB">${percentage}%</meter></dd>
+      <dd>${percentage}% used · ${reserve} GB reserved · ${capacity - used - reserve} GB available</dd>
+    </dl>`;
+}
+
+function diskTrend() {
+  return trend({
+    name: "Virtual disk usage (GB)",
+    unit: "GB",
+    scale: 64,
+    values: [33, 35, 34, 41, 46, 45, 51, 54, 49, 47, 45, 46, used],
+  });
+}
+
 export function environmentExamples(html) {
   return html
+    .replace("<!-- disk usage -->", usage)
+    .replace("<!-- disk trend -->", diskTrend)
     .replace("<!-- split workspace -->", () => split(false))
     .replace("<!-- desktop workspace -->", () => split(true))
     .replace("<!-- storage rows -->", () =>

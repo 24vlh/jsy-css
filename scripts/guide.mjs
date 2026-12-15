@@ -38,6 +38,10 @@ export const pages = {
   shells: "Application shells",
   navigation: "Navigation and tools",
   workspace: "Split workspace",
+  health: "Health and connection",
+  capacity: "Capacity",
+  trends: "Trends and sparklines",
+  history: "Activity and logs",
 };
 export const compositions = {
   desktop: "Desktop manager",
@@ -50,6 +54,8 @@ const read = (file) => readFile(join("docs", file), "utf8");
 const escapeHtml = (text) =>
   text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 const workspace = ["field", "data", "link", "status"];
+const trends = ["trend", "field", "button", "table", "disclosure", "status"];
+const history = ["timeline", "log", "field", "button"];
 const components = {
   start: ["button"],
   buttons: ["button", "icon", "popover"],
@@ -76,26 +82,37 @@ const components = {
   shells: ["navigation", "button", "icon", "link", "status"],
   navigation: ["navigation", "toolbar", "button", "link", "popover", "icon"],
   workspace,
-  desktop: [...workspace, "button", "icon", "toolbar", "navigation", "table", "popover"],
+  health: ["status", "notice", "data", "disclosure", "link"],
+  capacity: ["data", "meter", "status"],
+  trends,
+  history,
+  desktop: [
+    ...workspace,
+    ...trends,
+    "icon",
+    "toolbar",
+    "navigation",
+    "popover",
+    "meter",
+    "timeline",
+  ],
   spacing: ["field", "choice"],
   accessibility: ["choice"],
   article: ["link"],
   gallery: ["link"],
   panel: [
+    ...trends,
+    ...history,
     "icon",
     "navigation",
     "toolbar",
-    "button",
     "choice",
     "link",
-    "status",
     "progress",
     "notice",
-    "disclosure",
     "dialog",
     "popover",
     "data",
-    "table",
   ],
 };
 const patterns = {
@@ -117,10 +134,12 @@ const interactive = new Set([
   "navigation",
   "shells",
   "workspace",
+  "trends",
+  "history",
 ]);
 
 function importsFor(id) {
-  const entries = (components[id] ?? []).map((name) => `components/${name}.css`);
+  const entries = Array.from(new Set(components[id] ?? []), (name) => `components/${name}.css`);
   for (const name of patterns[id] ?? []) entries.push(`patterns/${name}.css`);
   return ["foundation.css", ...entries, "fonts.css"]
     .map((name) => {
@@ -159,8 +178,13 @@ export async function guideFiles(packageDir) {
   }
   for (const name of ["guide.css", "guide.js", "preview.js"]) add(name, await read(name));
   const shell = await read("guide.html");
-  const example = async (id) =>
-    environmentExamples(stationExamples((await read(`examples/${id}.html`)).trim()));
+  const reportHistory = (await read("examples/report-history.html")).trim();
+  const example = async (id) => {
+    const html = (await read(`examples/${id}.html`))
+      .trim()
+      .replace("<!-- report history -->", () => reportHistory);
+    return environmentExamples(stationExamples(html));
+  };
   for (const [id, title] of Object.entries(pages)) {
     const sample = await example(id);
     const style = id === "index" ? `<style>\n${await read("examples/overview.css")}</style>` : "";
@@ -195,12 +219,13 @@ export async function guideFiles(packageDir) {
   }
   for (const [id, title] of Object.entries(compositions)) {
     let head = id === "panel" ? `<style>\n${await read("examples/panel.css")}</style>` : "";
-    if (id === "desktop") {
-      add("example-desktop.js", await read("examples/desktop.js"));
-      head = ["shells", "workspace", "desktop"]
-        .map((name) => `<script defer src="./example-${name}.js"></script>`)
-        .join("\n");
-    }
+    if (id === "desktop") add("example-desktop.js", await read("examples/desktop.js"));
+    const scripts = {
+      desktop: ["shells", "workspace", "desktop", "trends", "history"],
+      panel: ["trends", "history"],
+    };
+    for (const name of scripts[id] ?? [])
+      head += `<script defer src="./example-${name}.js"></script>`;
     add(`${id}.html`, documentPage(id, title, head, await example(id)));
   }
   return files;

@@ -1,0 +1,46 @@
+@layer jsy.tokens, jsy.base, jsy.layout, jsy.components, jsy.patterns, jsy.utilities;
+
+@layer jsy.components {
+  :where(.jsy .jsy-timeline) {
+    list-style-type: "";
+    margin: 0;
+    padding: 0;
+  }
+  :where(.jsy .jsy-timeline > li) {
+    position: relative;
+    margin: 0;
+    padding-inline-start: 1.75em;
+    padding-block-end: var(--jsy-gap);
+  }
+  :where(.jsy .jsy-timeline > li:not(:has(~ li:not([hidden])))) {
+    padding-block-end: 0;
+  }
+  :where(.jsy .jsy-timeline > li)::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0.125em;
+    inset-block-start: 0.4em;
+    inline-size: 0.75em;
+    block-size: 0.75em;
+    border: 0.125em solid var(--jsy-color-action);
+    border-radius: 50%;
+  }
+  :where(.jsy .jsy-timeline > li[aria-current="step"])::before {
+    background: var(--jsy-color-action);
+    outline: 1px solid var(--jsy-color-action);
+    outline-offset: 0.15em;
+  }
+  :where(.jsy .jsy-timeline > li:has(~ li:not([hidden])))::after {
+    content: "";
+    position: absolute;
+    inset-inline-start: calc(0.5em - 1px);
+    inset-block: 1.5em -0.05em;
+    border-inline-start: 2px solid var(--jsy-color-border);
+  }
+  :where(.jsy .jsy-timeline > li > time) {
+    display: block;
+    color: var(--jsy-color-text-muted);
+    font-size: var(--jsy-type-small);
+    font-variant-numeric: tabular-nums;
+  }
+}

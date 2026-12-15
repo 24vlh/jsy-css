@@ -51,7 +51,13 @@
   :where(.jsy .jsy-table > tbody > tr:is(:hover, :focus-within)) {
     background: var(--jsy-color-surface-soft);
   }
-  :where(.jsy .jsy-table > tbody > tr:has(.jsy-table__select:checked)) {
+  :where(.jsy .jsy-table > tbody > tr[aria-current="true"]) {
+    font-weight: 600;
+  }
+  :where(
+    .jsy .jsy-table > tbody > tr[aria-current="true"],
+    .jsy .jsy-table > tbody > tr:has(.jsy-table__select:checked)
+  ) {
     background: var(--jsy-color-action-soft);
   }
   :where(.jsy .jsy-table > :last-child > tr:last-child > :is(th, td)) {

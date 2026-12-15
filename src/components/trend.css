@@ -1,0 +1,82 @@
+@layer jsy.tokens, jsy.base, jsy.layout, jsy.components, jsy.patterns, jsy.utilities;
+
+@layer jsy.components {
+  :where(.jsy .jsy-trend) {
+    margin: 0;
+    min-inline-size: 0;
+    font-variant-numeric: tabular-nums;
+    container: jsy-trend / inline-size;
+  }
+  :where(.jsy .jsy-trend__plot) {
+    display: grid;
+    grid-template-columns: minmax(0, auto) minmax(0, 1fr);
+    gap: var(--jsy-gap-inline);
+    direction: ltr;
+    color: var(--jsy-color-text-muted);
+    font-size: var(--jsy-type-small);
+  }
+  :where(.jsy .jsy-trend__scale, .jsy .jsy-trend__period) {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5em;
+    min-inline-size: 0;
+  }
+  :where(.jsy .jsy-trend__scale) {
+    flex-direction: column;
+    text-align: end;
+    line-height: 1;
+    margin-block: -0.5em;
+  }
+  :where(.jsy .jsy-trend__period) {
+    grid-column: 2;
+    flex-wrap: wrap;
+  }
+  :where(.jsy .jsy-trend__chart, .jsy .jsy-sparkline) {
+    display: block;
+    inline-size: 100%;
+    color: var(--jsy-color-action);
+    overflow: visible;
+  }
+  :where(.jsy .jsy-trend__chart) {
+    block-size: clamp(8em, 32cqi, 15em);
+  }
+  :where(.jsy .jsy-sparkline) {
+    inline-size: min(100%, 6em);
+    block-size: 2.5em;
+  }
+  :where(.jsy .jsy-trend__line, .jsy .jsy-trend__grid, .jsy .jsy-trend__cursor) {
+    vector-effect: non-scaling-stroke;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.5;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+  :where(.jsy .jsy-trend__area) {
+    fill: currentColor;
+    opacity: 0.1;
+  }
+  :where(.jsy .jsy-trend__grid) {
+    stroke: var(--jsy-color-border);
+    stroke-width: 1;
+  }
+  :where(.jsy .jsy-trend__cursor) {
+    stroke: var(--jsy-color-text);
+    stroke-dasharray: 4 4;
+    stroke-width: 1.5;
+  }
+  :where(.jsy .jsy-trend__point) {
+    fill: var(--jsy-color-canvas);
+    stroke: currentColor;
+    stroke-width: 6;
+    vector-effect: non-scaling-stroke;
+  }
+  @media (forced-colors: active) {
+    :where(.jsy .jsy-trend__line, .jsy .jsy-trend__point, .jsy .jsy-trend__cursor) {
+      stroke: CanvasText;
+    }
+    :where(.jsy .jsy-trend__area) {
+      fill: none;
+    }
+  }
+}
