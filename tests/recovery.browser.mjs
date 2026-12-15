@@ -39,6 +39,7 @@ async function live(page, enhanced) {
   const last = await lines.last().innerText();
   await box.press("Home");
   await root.locator("[data-hold-state]").waitFor();
+  await page.waitForFunction(() => document.querySelector("#live-log .jsy-log").scrollTop === 0);
   await add.click();
   assert.equal(await lines.last().innerText(), last);
   assert.match(await root.locator("[data-waiting]").textContent(), /3 new/);
@@ -78,6 +79,30 @@ async function live(page, enhanced) {
   assert.doesNotMatch(await box.innerText(), /Gateway 01/);
   assert.match(await box.innerText(), /Gateway 02/);
   assert.ok(await root.locator("[data-hold-state]").isHidden());
+  // Resume during the first movement of Home, before the native scroll ends.
+  await add.evaluate((button) => {
+    for (let i = 0; i < 19; i++) button.click();
+  });
+  await box.evaluate((node) => {
+    node.style.scrollBehavior = "smooth";
+    node.addEventListener("scroll", function resume() {
+      const live = node.closest("#live-log");
+      if (live.querySelector("[data-hold-state]").hidden) return;
+      node.removeEventListener("scroll", resume);
+      live.querySelector("[data-batch]").click();
+      live.querySelector("[data-hold]").click();
+    });
+  });
+  await box.press("Home");
+  await box.locator('[data-sequence="63"]').waitFor();
+  await page.waitForFunction(() => {
+    const node = document.querySelector("#live-log .jsy-log");
+    return node.scrollHeight - node.clientHeight - node.scrollTop < 2;
+  });
+  await add.click();
+  assert.equal(await lines.last().getAttribute("data-sequence"), "66");
+  assert.ok(await root.locator("[data-hold-state]").isHidden());
+  assert.ok(await box.evaluate((el) => el.scrollHeight - el.clientHeight - el.scrollTop < 2));
   await page.getByRole("button", { name: "Reset", exact: true }).click();
   await page.waitForFunction(() =>
     document.querySelector(".jsy-log").textContent.includes("Gateway 01"),

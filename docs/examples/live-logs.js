@@ -19,6 +19,7 @@ document.querySelectorAll("[data-feed]").forEach((form) => {
   let held;
   let visible;
   let copyId = 0;
+  let settling;
 
   function time(sequence) {
     const value = (10 * 3600 + 30 * 60 + (sequence - 3) * 5) % 86400;
@@ -28,7 +29,22 @@ document.querySelectorAll("[data-feed]").forEach((form) => {
   }
 
   function scroll() {
-    if (!held) box.scrollTop = box.scrollHeight;
+    if (!held) box.scrollTo({ top: box.scrollHeight, behavior: "instant" });
+  }
+
+  // A keyboard scroll can deliver another position after Resume. Keep following
+  // through that animation, but yield immediately to a new gesture or selection.
+  function release() {
+    cancelAnimationFrame(settling);
+    settling = undefined;
+  }
+
+  function settle() {
+    release();
+    scroll();
+    settling = requestAnimationFrame(() => {
+      settling = requestAnimationFrame(release);
+    });
   }
 
   function render() {
@@ -73,6 +89,7 @@ document.querySelectorAll("[data-feed]").forEach((form) => {
   }
 
   function hold() {
+    release();
     held = latest;
     waiting();
   }
@@ -132,6 +149,7 @@ document.querySelectorAll("[data-feed]").forEach((form) => {
   }
 
   function reset() {
+    release();
     clearFilters();
     held = null;
     latest = [];
@@ -178,11 +196,18 @@ document.querySelectorAll("[data-feed]").forEach((form) => {
     held = null;
     waiting();
     render();
+    settle();
   });
   stream.addEventListener("click", () => connect(!timer));
   find("[data-batch]").addEventListener("click", batch);
+  for (const event of ["pointerdown", "wheel", "keydown"])
+    box.addEventListener(event, release, { passive: true });
   box.addEventListener("scroll", () => {
-    if (!held && box.scrollHeight - box.clientHeight - box.scrollTop > 8) hold();
+    if (held) return;
+    const gap = box.scrollHeight - box.clientHeight - box.scrollTop;
+    if (settling !== undefined) {
+      if (gap > 1) settle();
+    } else if (gap > 8) hold();
   });
   document.addEventListener("selectionchange", () => {
     if (!held && selecting()) hold();
