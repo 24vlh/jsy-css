@@ -25,7 +25,6 @@ async function checkRelationships(page) {
 }
 
 async function checkDemos(page, consumer, scripts, count) {
-  await page.mouse.move(0, 0);
   const demos = page.locator(".guide-demo");
   assert.equal(await demos.count(), count);
   for (const demo of await demos.all()) {
@@ -48,12 +47,16 @@ async function checkDemos(page, consumer, scripts, count) {
     }
     await toolbar.locator("summary").press("Enter");
     assert.ok(await code.isVisible());
+    // Compare resting styles. The pointer can still be over a control after
+    // opening the code or submitting the previous copy in the same viewport.
+    await page.mouse.move(0, 0);
     const width = await live.evaluate((el) => getComputedStyle(el).inlineSize);
     const expected = await presentation(page, null, live);
     const full = markup
       .replace("./foundation.css", "./all.css")
       .replaceAll(/<link rel="stylesheet" href="\.\/(?:components|patterns)\/[\w-]+\.css">/g, "");
     for (const html of [markup, full]) {
+      await consumer.mouse.move(0, 0);
       await consumer.setContent(html);
       await consumer.evaluate(() => document.fonts.ready);
       const root = consumer.locator("body > .jsy");
