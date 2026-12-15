@@ -8,6 +8,7 @@ import films from "./films.json" with { type: "json" };
 import fonts from "./fonts.json" with { type: "json" };
 import { videoExamples } from "./lessons.mjs";
 import { assertPublicFile } from "./privacy.mjs";
+import { publicationExamples } from "./publications.mjs";
 import { resourceExamples } from "./resources.mjs";
 import { stationExamples } from "./stations.mjs";
 
@@ -66,10 +67,16 @@ export const pages = {
   masthead: "Site headers",
   breadcrumbs: "Breadcrumbs",
   footer: "Site footers",
+  cover: "Publication covers",
+  featured: "Featured content",
+  articles: "Article lists",
+  related: "Related reading",
 };
 export const compositions = {
   desktop: "Desktop manager",
   site: "Coastal field notes",
+  journal: "Coastal journal",
+  essay: "How big is the bay?",
   article: "Article",
   technical: "Technical guide",
   gallery: "Gallery",
@@ -121,6 +128,7 @@ const identity = ["identity", "link-groups"];
 const masthead = [...identity, "button", "icon"];
 const website = [...masthead, "navigation", "link", "prose"];
 const siteLayout = ["masthead", "footer"];
+const stories = [...reading, "figure", "story", "article-list"];
 const components = {
   start: ["button"],
   buttons: ["button", "icon", "popover"],
@@ -170,6 +178,10 @@ const components = {
   masthead,
   breadcrumbs: [...reading, "navigation"],
   footer: [...identity, "link"],
+  cover: ["prose", "figure", "button"],
+  featured: stories,
+  articles: stories,
+  related: stories,
   desktop: [
     ...directory,
     ...explorer,
@@ -185,9 +197,11 @@ const components = {
   ],
   spacing: ["field", "choice"],
   accessibility: ["choice"],
-  site: [...website, "figure"],
+  site: [...website, ...stories],
+  journal: [...website, ...stories],
+  essay: [...website, ...stories],
   article: [...website, ...navigation, ...carousel, ...images, ...video, "field"],
-  technical: [...website, ...navigation, ...code, ...trends],
+  technical: [...website, ...navigation, ...code, ...trends, ...stories],
   gallery: [...website, ...directory, ...images, ...video, "contents"],
   panel: [
     ...explorer,
@@ -218,7 +232,11 @@ const patterns = {
   document: ["document"],
   masthead: ["masthead"],
   footer: ["footer"],
-  site: siteLayout,
+  cover: ["cover"],
+  featured: ["featured"],
+  site: [...siteLayout, "cover", "featured"],
+  journal: [...siteLayout, "cover"],
+  essay: [...siteLayout, "cover"],
   article: [...siteLayout, "document", "carousel", "gallery"],
   technical: [...siteLayout, "document"],
   gallery: [...siteLayout, "directory", "gallery", "playlist"],
@@ -320,6 +338,7 @@ export async function guideFiles(packageDir) {
   const reportHistory = (await read("examples/report-history.html")).trim();
   const settings = (await read("examples/reading-settings.html")).trim();
   const mark = (await read("examples/site-identity.html")).trim();
+  const selection = (await read("examples/journal-selection.html")).trim();
   const header = (await read("examples/site-header.html"))
     .trim()
     .replace("<!-- site identity -->", () => mark);
@@ -350,13 +369,19 @@ export async function guideFiles(packageDir) {
     const currentPage = (fragment) => fragment.replace(active, `${active} aria-current="page"`);
     const html = (await read(`examples/${id}.html`))
       .trim()
-      .replace("<!-- site header -->", () => currentPage(header))
+      .replace("<!-- site header -->", () =>
+        id === "essay"
+          ? header.replace('href="./journal.html"', 'href="./journal.html" aria-current="true"')
+          : currentPage(header),
+      )
       .replace("<!-- site footer -->", () => currentPage(footer))
+      .replace("<!-- journal selection -->", () => selection)
       .replace("<!-- memory plan -->", () => memory)
       .replace("<!-- schedule plan -->", () => schedule)
       .replace("<!-- reading settings -->", () => settings)
       .replace("<!-- report history -->", () => reportHistory);
-    return lessons(figures(content(resources(environmentExamples(stationExamples(html))))));
+    const publication = publicationExamples(html);
+    return lessons(figures(content(resources(environmentExamples(stationExamples(publication))))));
   };
   for (const [id, title] of Object.entries(pages)) {
     const sample = await example(id);
@@ -408,6 +433,8 @@ export async function guideFiles(packageDir) {
         "directory",
       ],
       site: ["masthead"],
+      journal: ["masthead"],
+      essay: ["masthead"],
       article: ["masthead", "carousel", "images", "video", "document"],
       technical: ["masthead", "trends", "document", "code"],
       gallery: ["masthead", "directory", "images", "video"],

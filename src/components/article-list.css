@@ -1,0 +1,27 @@
+@layer jsy.tokens, jsy.base, jsy.layout, jsy.components, jsy.patterns, jsy.utilities;
+
+@layer jsy.components {
+  :where(.jsy .jsy-article-list) {
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    list-style-type: "";
+  }
+  :where(.jsy .jsy-article-list > li) {
+    min-inline-size: 0;
+    margin: 0;
+  }
+  :where(.jsy .jsy-article-list:not(.jsy-article-list--grid) > li + li) {
+    border-block-start: 1px solid var(--jsy-color-border);
+    margin-block-start: var(--jsy-gap);
+    padding-block-start: var(--jsy-gap);
+  }
+  :where(.jsy .jsy-article-list--grid) {
+    display: grid;
+    gap: var(--jsy-inset);
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(100%, var(--jsy-article-column, 17em)), 1fr)
+      );
+  }
+}

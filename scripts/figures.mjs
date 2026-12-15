@@ -19,6 +19,12 @@ export function printFiles() {
   return prints.map(({ name, path }) => [path, scene(name, true)]);
 }
 
+export function stationPrint(station) {
+  const print = prints.find(({ name }) => name === station);
+  if (!print) throw new Error("Unknown station print");
+  return print;
+}
+
 function entry({ name, alt, focus, path, plate }) {
   return `<li>
       <figure class="jsy-figure">

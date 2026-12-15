@@ -36,6 +36,8 @@
 @import "./components/code.css";
 @import "./components/identity.css";
 @import "./components/link-groups.css";
+@import "./components/story.css";
+@import "./components/article-list.css";
 @import "./patterns/shell.css";
 @import "./patterns/workspace.css";
 @import "./patterns/plan.css";
@@ -46,3 +48,5 @@
 @import "./patterns/document.css";
 @import "./patterns/masthead.css";
 @import "./patterns/footer.css";
+@import "./patterns/cover.css";
+@import "./patterns/featured.css";

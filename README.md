@@ -43,6 +43,8 @@ Try [long-form reading](http://127.0.0.1:4201/reading.html), [document navigatio
 
 Explore [site headers](http://127.0.0.1:4201/masthead.html), [breadcrumbs](http://127.0.0.1:4201/breadcrumbs.html) and [footers](http://127.0.0.1:4201/footer.html). From [Coastal field notes](http://127.0.0.1:4201/site.html), open **Explore** and choose **Find a missing reading**. On a narrow screen, open **Menu** first. Follow the breadcrumb home, then choose a station to jump to its chart. Use the footer to return to the CSS guide.
 
+Browse [publication covers](http://127.0.0.1:4201/cover.html), [featured content](http://127.0.0.1:4201/featured.html), [article lists](http://127.0.0.1:4201/articles.html) and [related reading](http://127.0.0.1:4201/related.html). In the [Coastal journal](http://127.0.0.1:4201/journal.html), choose **In this issue** and open [How big is the bay?](http://127.0.0.1:4201/essay.html). Compare the three illustrations, then follow **Coastal studies** to the full collection. This reading path works with scripts disabled.
+
 To reuse a scripted demonstration, save the example script linked below the sample beside the HTML. For these examples, View HTML keeps the original markup with your preview settings. The CSS package contains no scripts.
 
 ## Try it in HTML

@@ -1,0 +1,70 @@
+@layer jsy.tokens, jsy.base, jsy.layout, jsy.components, jsy.patterns, jsy.utilities;
+
+@layer jsy.patterns {
+  :where(.jsy .jsy-cover) {
+    container: jsy-cover / inline-size;
+    min-inline-size: 0;
+  }
+  :where(.jsy .jsy-cover__layout) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    gap: var(--jsy-inset);
+  }
+  :where(.jsy .jsy-cover__copy) {
+    min-inline-size: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--jsy-gap);
+    justify-items: start;
+  }
+  :where(.jsy .jsy-cover__copy > *) {
+    min-inline-size: 0;
+    margin: 0;
+  }
+  :where(.jsy .jsy-cover__title) {
+    font-size: clamp(2.25em, 6cqi, 4.5em);
+    line-height: 1.03;
+    max-inline-size: var(--jsy-cover-measure, 16ch);
+    text-wrap: balance;
+  }
+  :where(.jsy .jsy-cover__media) {
+    min-inline-size: 0;
+    margin: 0;
+  }
+  :where(.jsy .jsy-cover--panorama .jsy-cover__media) {
+    grid-row: 1;
+  }
+  @container jsy-cover (min-width: 48em) {
+    :where(.jsy .jsy-cover__layout:has(> .jsy-cover__media)) {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      gap: 4cqi;
+    }
+    :where(.jsy .jsy-cover--panorama .jsy-cover__media) {
+      grid-column: 1 / -1;
+      align-self: stretch;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+    }
+    :where(.jsy .jsy-cover--panorama .jsy-cover__media > img) {
+      block-size: 100%;
+      object-fit: cover;
+    }
+    /* Keep the title legible regardless of the pixels beneath it. */
+    :where(.jsy .jsy-cover--panorama .jsy-cover__copy) {
+      grid-area: 1 / 1;
+      z-index: 1;
+      align-self: end;
+      margin-block-start: var(--jsy-inset);
+      padding-block: var(--jsy-inset);
+      padding-inline-end: var(--jsy-inset);
+      background-color: var(--jsy-color-canvas);
+      border-start-end-radius: var(--jsy-radius-panel);
+    }
+  }
+  @media print {
+    :where(.jsy .jsy-cover--panorama .jsy-cover__layout) {
+      display: block;
+    }
+  }
+}

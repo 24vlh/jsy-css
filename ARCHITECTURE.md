@@ -57,6 +57,8 @@ The host chooses when to require a modal, whether to allow multiple open disclos
 | `components/code.css`         | Captioned code with wrapped or horizontally scrollable lines                    |
 | `components/identity.css`     | Site identity link with an optional mark                                        |
 | `components/link-groups.css`  | Responsive columns of named destinations with optional descriptions             |
+| `components/story.css`        | Story title, summary, optional media and publication metadata                   |
+| `components/article-list.css` | Summary lists with separators or responsive columns                             |
 | `patterns/shell.css`          | Application header, optional sidebar, content and footer                        |
 | `patterns/workspace.css`      | Responsive record list, properties pane and optional resize handle              |
 | `patterns/plan.css`           | Proposal, checks and actions arranged by available width                        |
@@ -67,6 +69,8 @@ The host chooses when to require a modal, whether to allow multiple open disclos
 | `patterns/document.css`       | Document header and reading column with a responsive contents panel             |
 | `patterns/masthead.css`       | Site header, primary links, compact disclosure and grouped destinations         |
 | `patterns/footer.css`         | Site introduction, grouped links and utility row                                |
+| `patterns/cover.css`          | Split and panoramic publication covers                                          |
+| `patterns/featured.css`       | Lead feature and supporting stories                                             |
 | `fonts.css`                   | Optional local font faces, with relative asset URLs and the font licence        |
 
 Use either the complete stylesheet or the selective route. Both come from the same sources. For a selective build, load the foundation once and add the components used in the markup. Font files remain optional for both routes. A system font stack keeps text usable without them.
@@ -132,6 +136,14 @@ Keep the skip link first in keyboard order. Combine `.jsy-skip`, `.jsy-sr-only` 
 Place the initially hidden Menu button immediately before the links it controls. Below 52em of available header width the [optional script](docs/examples/masthead.js) reveals the button and lets it collapse the links. At wider sizes the links sit alongside the identity and the Explore panel opens beneath the bar. Escape dismisses the innermost open control and returns focus to its trigger. Without the script, all primary links stay visible and the disclosure opens in the page flow.
 
 Use `.jsy-link-groups` for both a detailed set of destinations and a shorter footer list. Size columns with `--jsy-link-column`. The footer can also contain a single row of utility links. Keep the website structure separate from the application shell so reading pages can scroll naturally and retain ordinary browser navigation.
+
+### Publication covers and content discovery
+
+A cover introduces the page. Put its heading and introduction in `.jsy-cover__copy` and an optional illustration in `.jsy-cover__media`. At 48em of available space the default layout places the two side by side. The [illustrated essay](docs/examples/essay.html) keeps the complete image visible because the reader needs to inspect it. The [journal](docs/examples/journal.html) uses `.jsy-cover--panorama` with a decorative image. A solid surface behind the text keeps it readable across themes. On narrower surfaces the picture sits above the introduction.
+
+Give each `.jsy-story` one heading link, an optional description and the metadata that helps a reader choose. Use a semantic `time` for publication dates. The [issue catalogue](scripts/publications.mjs) supplies the fictional dates, descriptions, media and destinations at build time. The page author chooses which stories to feature or recommend. The package does no ranking, tracking or data fetching.
+
+Use `.jsy-story--row` inside an article list to place a thumbnail beside the summary when both fit. Omit the media wrapper for a text-only entry. The [featured selection](docs/examples/journal-selection.html) pairs one lead with a supporting list from 44em and stacks them below that width. For [related reading](docs/examples/related.html), use the same list with `.jsy-article-list--grid`. Set `--jsy-article-column` to change the preferred minimum column width. Keep related links separate from an ordered reading sequence.
 
 ### Data presentation
 

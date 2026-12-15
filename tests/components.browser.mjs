@@ -38,6 +38,8 @@ const components = [
   "code",
   "identity",
   "link-groups",
+  "story",
+  "article-list",
 ].map((name) => `components/${name}.css`);
 const patterns = [
   "shell",
@@ -50,6 +52,8 @@ const patterns = [
   "document",
   "masthead",
   "footer",
+  "cover",
+  "featured",
 ].map((name) => `patterns/${name}.css`);
 const selective = ["foundation.css", ...components, ...patterns];
 const controls = `
@@ -194,6 +198,27 @@ const feedback = `
             <div class="jsy-footer__base">Overview</div>
           </footer>
         </div>
+        <div class="publication">
+          <div class="jsy-cover jsy-cover--panorama">
+            <div class="jsy-cover__layout">
+              <div class="jsy-cover__copy"><h2 class="jsy-cover__title">Journal</h2></div>
+              <div class="jsy-cover__media jsy-media">Illustration</div>
+            </div>
+          </div>
+          <div class="jsy-featured">
+            <div class="jsy-featured__layout">
+              <article class="jsy-story jsy-story--lead">
+                <div class="jsy-story__copy">
+                  <h3 class="jsy-story__title"><a href="#target">Essay</a></h3>
+                  <ul class="jsy-story__meta"><li>Autumn</li><li>Issue 1</li></ul>
+                </div>
+              </article>
+              <div class="jsy-featured__support">
+                <ul class="jsy-article-list"><li>First</li><li>Second</li></ul>
+              </div>
+            </div>
+          </div>
+        </div>
         <div class="jsy-workspace">
           <div class="jsy-workspace__panes">
             <div class="jsy-workspace__list"><a class="jsy-workspace__item" href="#target">Station</a></div>
@@ -252,8 +277,8 @@ async function checkOrder(browser, files, entries, touch = false) {
   });
   try {
     await page.setContent(fixture);
-    const unscoped =
-      "aside > *, aside :is(.jsy-gallery, .jsy-playlist, .jsy-document, .site), aside :is(.jsy-gallery, .jsy-playlist, .jsy-document, .site) *";
+    const groups = "aside :is(.jsy-gallery, .jsy-playlist, .jsy-document, .site, .publication)";
+    const unscoped = `aside > *, ${groups}, ${groups} *`;
     const outside = await measured(page, unscoped);
     for (const entry of entries) await page.addStyleTag({ path: files.get(`/${entry}`) });
     assert.deepEqual(await measured(page, unscoped), outside);
@@ -323,6 +348,7 @@ async function checkOrder(browser, files, entries, touch = false) {
       playlist: await measured(page, "#feedback .jsy-playlist, #feedback .jsy-playlist *"),
       reading: await measured(page, "#feedback .jsy-document, #feedback .jsy-document *"),
       site: await measured(page, "#feedback .site, #feedback .site *"),
+      publication: await measured(page, "#feedback .publication, #feedback .publication *"),
     };
   } finally {
     await page.close();
@@ -376,7 +402,10 @@ async function checkStates(page) {
   await page.locator("main").evaluate((el) => (el.dataset.jsyScale = "200"));
   assert.equal(await styles("#long", "fontSize"), "32px");
   assert.equal(await styles("aside video", "width"), "192px");
-  assert.equal(await styles("main video", "width"), await styles("main .jsy-media", "width"));
+  assert.equal(
+    await styles("main video", "width"),
+    await styles("main .jsy-media:has(> video)", "width"),
+  );
   assert.ok((await measured(page, "#long"))[0].height > 46);
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320);
 }

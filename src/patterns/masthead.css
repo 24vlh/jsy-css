@@ -54,7 +54,7 @@
     rotate: 180deg;
   }
   :where(
-    .jsy .jsy-masthead__links > a[aria-current="page"],
+    .jsy .jsy-masthead__links > a[aria-current]:not([aria-current="false"]),
     .jsy .jsy-masthead__links details[open] summary
   ) {
     color: var(--jsy-color-action);
