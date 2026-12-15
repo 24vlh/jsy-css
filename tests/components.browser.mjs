@@ -33,10 +33,20 @@ const components = [
   "card",
   "figure",
   "video",
+  "prose",
+  "contents",
+  "code",
 ].map((name) => `components/${name}.css`);
-const patterns = ["shell", "workspace", "plan", "directory", "carousel", "gallery", "playlist"].map(
-  (name) => `patterns/${name}.css`,
-);
+const patterns = [
+  "shell",
+  "workspace",
+  "plan",
+  "directory",
+  "carousel",
+  "gallery",
+  "playlist",
+  "document",
+].map((name) => `patterns/${name}.css`);
 const selective = ["foundation.css", ...components, ...patterns];
 const controls = `
   <button type="button" class="jsy-button jsy-button--primary">Review</button>
@@ -141,6 +151,27 @@ const feedback = `
             <a class="jsy-playlist__entry" href="#target" aria-current="true">Episode</a>
           </div>
         </div>
+        <div class="jsy-document">
+          <div class="jsy-document__layout">
+            <div class="jsy-document__index">
+              <details class="jsy-disclosure jsy-contents" open>
+                <summary>Contents</summary>
+                <ul><li><a href="#target" aria-current="location">Topic</a></li></ul>
+              </details>
+            </div>
+            <div class="jsy-document__body jsy-reading">
+              <section class="jsy-prose">
+                <h2><a class="jsy-permalink" href="#target">Topic</a></h2>
+                <p class="jsy-prose__lead">Introduction</p>
+                <figure class="jsy-code">
+                  <figcaption class="jsy-code__header">Example</figcaption>
+                  <pre class="jsy-code__source"><code>const a = 1;</code></pre>
+                </figure>
+              </section>
+              <nav class="jsy-sequence"><a href="#target" rel="next">Next</a></nav>
+            </div>
+          </div>
+        </div>
         <div class="jsy-workspace">
           <div class="jsy-workspace__panes">
             <div class="jsy-workspace__list"><a class="jsy-workspace__item" href="#target">Station</a></div>
@@ -200,7 +231,7 @@ async function checkOrder(browser, files, entries, touch = false) {
   try {
     await page.setContent(fixture);
     const unscoped =
-      "aside > *, aside :is(.jsy-gallery, .jsy-playlist), aside :is(.jsy-gallery, .jsy-playlist) *";
+      "aside > *, aside :is(.jsy-gallery, .jsy-playlist, .jsy-document), aside :is(.jsy-gallery, .jsy-playlist, .jsy-document) *";
     const outside = await measured(page, unscoped);
     for (const entry of entries) await page.addStyleTag({ path: files.get(`/${entry}`) });
     assert.deepEqual(await measured(page, unscoped), outside);
@@ -268,6 +299,7 @@ async function checkOrder(browser, files, entries, touch = false) {
       feedback: await measured(page, "#feedback > *"),
       media: await measured(page, "#feedback .jsy-gallery, #feedback .jsy-gallery *"),
       playlist: await measured(page, "#feedback .jsy-playlist, #feedback .jsy-playlist *"),
+      reading: await measured(page, "#feedback .jsy-document, #feedback .jsy-document *"),
     };
   } finally {
     await page.close();

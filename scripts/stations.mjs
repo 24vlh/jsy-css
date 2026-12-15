@@ -86,13 +86,15 @@ function delayedTimeline() {
     .join("\n      ");
 }
 
+const basin = stations.find((station) => station.name === "North basin");
+const heights = [0.7, 0.9, 1.3, 1.2, 1.5, null, 1.8, 2.1, 2.5, 2.2, 1.4, 1.5, basin.height];
+
 function stationTrend() {
-  const basin = stations.find((station) => station.name === "North basin");
   return trend({
     name: `${basin.name} · water height (m)`,
     unit: "m",
     scale: 3,
-    values: [0.7, 0.9, 1.3, 1.2, 1.5, null, 1.8, 2.1, 2.5, 2.2, 1.4, 1.5, basin.height],
+    values: heights,
   });
 }
 
@@ -133,6 +135,7 @@ export function stationExamples(html) {
     .replace("<!-- delayed facts -->", delayedFacts)
     .replace("<!-- delayed timeline -->", delayedTimeline)
     .replace("<!-- station trend -->", stationTrend)
+    .replace("<!-- heights -->", () => JSON.stringify(heights).replaceAll(",", ", "))
     .replace("<!-- station log -->", stationLog)
     .replace("<!-- station details -->", () => stations.map(details).join("\n        "))
     .replace("<!-- station comparison -->", comparison)

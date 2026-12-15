@@ -1,0 +1,88 @@
+@layer jsy.tokens, jsy.base, jsy.layout, jsy.components, jsy.patterns, jsy.utilities;
+
+@layer jsy.components {
+  :where(.jsy .jsy-contents) {
+    min-inline-size: 0;
+  }
+  :where(.jsy .jsy-contents ul) {
+    list-style-type: "";
+    padding: 0;
+    margin: 0 0 var(--jsy-gap-inline);
+  }
+  :where(.jsy .jsy-contents li) {
+    margin: 0;
+  }
+  :where(.jsy .jsy-contents a) {
+    display: flex;
+    align-items: center;
+    min-block-size: var(--jsy-control-target);
+    padding: 0.375em var(--jsy-gap-inline);
+    border-inline-start: 0.1875rem solid var(--jsy-color-border);
+    color: var(--jsy-color-text);
+    line-height: 1.4;
+    text-decoration: none;
+  }
+  :where(.jsy .jsy-contents a[aria-current="location"]) {
+    border-inline-start-color: var(--jsy-color-action);
+    background: var(--jsy-color-action-soft);
+    font-weight: 600;
+  }
+  :where(.jsy .jsy-permalink) {
+    color: inherit;
+    text-decoration: none;
+  }
+  :where(.jsy .jsy-permalink > [aria-hidden="true"]) {
+    margin-inline-start: 0.35em;
+    color: var(--jsy-color-action);
+    font-weight: 400;
+    font-size: 0.8em;
+  }
+  :where(.jsy :target > .jsy-permalink, .jsy :target > :is(h2, h3) > .jsy-permalink) {
+    text-decoration: underline;
+    text-decoration-color: var(--jsy-color-action);
+    text-underline-offset: 0.16em;
+  }
+  :where(.jsy .jsy-sequence) {
+    display: flex;
+    flex-wrap: wrap;
+    min-inline-size: 0;
+    gap: var(--jsy-gap);
+    border-block-start: 1px solid var(--jsy-color-border);
+    padding-block-start: var(--jsy-gap);
+  }
+  :where(.jsy .jsy-sequence > a) {
+    flex: 1 1 14em;
+    display: grid;
+    gap: 0.25em;
+    align-content: start;
+    min-inline-size: 0;
+    min-block-size: var(--jsy-control-target);
+    color: var(--jsy-color-text);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  :where(.jsy .jsy-sequence > a[rel~="next"]) {
+    text-align: end;
+    justify-items: end;
+  }
+  :where(.jsy .jsy-sequence__direction) {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    font-weight: 400;
+    color: var(--jsy-color-action);
+    font-size: var(--jsy-type-small);
+  }
+  :where(.jsy .jsy-sequence__direction:dir(rtl) svg) {
+    transform: scaleX(-1);
+  }
+  :where(.jsy .jsy-contents a:hover, .jsy .jsy-sequence a:hover, .jsy .jsy-permalink:hover) {
+    color: var(--jsy-color-action-hover);
+    text-decoration: underline;
+  }
+  @media (forced-colors: active) {
+    :where(.jsy .jsy-contents a[aria-current="location"]) {
+      border-inline-start-color: Highlight;
+    }
+  }
+}

@@ -60,10 +60,14 @@ export const pages = {
   images: "Image galleries",
   video: "Video player",
   playlist: "Video playlist",
+  reading: "Long-form reading",
+  document: "Document navigation",
+  code: "Code excerpts",
 };
 export const compositions = {
   desktop: "Desktop manager",
   article: "Article",
+  technical: "Technical guide",
   gallery: "Gallery",
   panel: "Control panel",
 };
@@ -106,6 +110,9 @@ const directory = [...cards, "icon", "field"];
 const carousel = [...cards, "icon"];
 const images = ["figure", "button", "icon", "dialog"];
 const video = ["figure", "video", "disclosure", "notice", "button"];
+const reading = ["prose", "link"];
+const navigation = [...reading, "contents", "disclosure", "icon"];
+const code = ["code", "button"];
 const components = {
   start: ["button"],
   buttons: ["button", "icon", "popover"],
@@ -149,6 +156,9 @@ const components = {
   images,
   video,
   playlist: video,
+  reading,
+  document: navigation,
+  code,
   desktop: [
     ...directory,
     ...explorer,
@@ -164,8 +174,9 @@ const components = {
   ],
   spacing: ["field", "choice"],
   accessibility: ["choice"],
-  article: [...carousel, ...images, ...video],
-  gallery: [...directory, ...images, ...video],
+  article: [...navigation, ...carousel, ...images, ...video, "field"],
+  technical: [...navigation, ...code, ...trends],
+  gallery: [...directory, ...images, ...video, "contents", "prose"],
   panel: [
     ...explorer,
     ...plan,
@@ -192,7 +203,9 @@ const patterns = {
   carousel: ["carousel"],
   images: ["gallery"],
   playlist: ["playlist"],
-  article: ["carousel", "gallery"],
+  document: ["document"],
+  article: ["document", "carousel", "gallery"],
+  technical: ["document"],
   gallery: ["directory", "gallery", "playlist"],
   panel: ["shell", "plan", "workspace"],
   desktop: ["shell", "workspace", "plan", "directory"],
@@ -218,6 +231,8 @@ const interactive = new Set([
   "carousel",
   "images",
   "video",
+  "document",
+  "code",
 ]);
 
 // Only these fictional settings are editable. Generate the same plan in every view.
@@ -287,6 +302,7 @@ export async function guideFiles(packageDir) {
   );
   const resources = resourceExamples((await read("examples/resources.html")).trim());
   const reportHistory = (await read("examples/report-history.html")).trim();
+  const settings = (await read("examples/reading-settings.html")).trim();
   const template = (await read("examples/operation.html")).trim();
   const memory = operation(template, {
     target: buildRunner.name,
@@ -311,6 +327,7 @@ export async function guideFiles(packageDir) {
       .trim()
       .replace("<!-- memory plan -->", () => memory)
       .replace("<!-- schedule plan -->", () => schedule)
+      .replace("<!-- reading settings -->", () => settings)
       .replace("<!-- report history -->", () => reportHistory);
     return lessons(figures(content(resources(environmentExamples(stationExamples(html))))));
   };
@@ -361,7 +378,8 @@ export async function guideFiles(packageDir) {
         "explorer",
         "directory",
       ],
-      article: ["carousel", "images", "video"],
+      article: ["carousel", "images", "video", "document"],
+      technical: ["trends", "document", "code"],
       gallery: ["directory", "images", "video"],
       panel: ["trends", "history", "plan", "explorer"],
     };

@@ -13,7 +13,7 @@ pnpm install --frozen-lockfile --ignore-scripts
 pnpm dev
 ```
 
-Open [the local guide](http://127.0.0.1:4201/). Choose an appearance, theme, density and text size. **View HTML** shows the stylesheets and current markup. **Open example** loads the same example on its own. The article, gallery, desktop manager and control panel open at full width.
+Open [the local guide](http://127.0.0.1:4201/). Choose an appearance, theme, density and text size. **View HTML** shows the stylesheets and current markup. **Open example** loads the same example on its own. The article, technical guide, gallery, desktop manager and control panel open at full width.
 
 The server watches `src/`, `assets/` and `docs/`. Refresh after a successful rebuild. If a change fails, the server keeps the previous preview and prints the error. Restart after editing the build scripts. Set `PORT` to choose another loopback port.
 
@@ -38,6 +38,8 @@ Compare [cards](http://127.0.0.1:4201/cards.html), the [searchable directory](ht
 Compare the complete print and a crop in [Media figures](http://127.0.0.1:4201/figures.html). Open [Image galleries](http://127.0.0.1:4201/images.html), select a print and use the arrow keys or swipe to browse. Choose **Full detail** to pan, **Fit image** to resume browsing and Escape to return to the original link. Without JavaScript each link opens the image directly.
 
 Play a [captioned video](http://127.0.0.1:4201/video.html) and select a transcript time to jump to a crest. Try **Simulate load failure** and **Retry video**. In the [playlist](http://127.0.0.1:4201/playlist.html), change stations, then go back to resume the first clip. The WebM videos, posters and English captions work locally. The guide makes no video provider requests.
+
+Try [long-form reading](http://127.0.0.1:4201/reading.html), [document navigation](http://127.0.0.1:4201/document.html) and [code excerpts](http://127.0.0.1:4201/code.html). Open **Reading settings** in the [article](http://127.0.0.1:4201/article.html) and change the line length. Follow **Next** to the [technical guide](http://127.0.0.1:4201/technical.html), jump to **Split the line** and copy the code that keeps a missing measurement in its time slot.
 
 To reuse a scripted demonstration, save the example script linked below the sample beside the HTML. For these examples, View HTML keeps the original markup with your preview settings. The CSS package contains no scripts.
 

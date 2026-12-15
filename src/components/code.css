@@ -1,0 +1,51 @@
+@layer jsy.tokens, jsy.base, jsy.layout, jsy.components, jsy.patterns, jsy.utilities;
+
+@layer jsy.components {
+  :where(.jsy .jsy-code) {
+    min-inline-size: 0;
+    margin: 0;
+    background: var(--jsy-color-surface-soft);
+    border: 1px solid var(--jsy-color-border);
+    border-radius: var(--jsy-radius-panel);
+    line-height: var(--jsy-line-height-body);
+  }
+  :where(.jsy .jsy-code__header, .jsy .jsy-code__tools) {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--jsy-gap-inline);
+  }
+  :where(.jsy .jsy-code__header) {
+    justify-content: space-between;
+    padding: var(--jsy-gap-inline);
+    border-block-end: 1px solid var(--jsy-color-border);
+  }
+  :where(.jsy .jsy-code__tools) {
+    min-inline-size: 0;
+    font-size: var(--jsy-type-small);
+  }
+  :where(.jsy .jsy-code__source) {
+    margin: 0;
+    min-inline-size: 0;
+    padding: var(--jsy-gap);
+    overflow: auto;
+    font-size: 0.9em;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    tab-size: 2;
+  }
+  :where(.jsy .jsy-code__source--scroll) {
+    white-space: pre;
+    overflow-wrap: normal;
+    overscroll-behavior-inline: contain;
+  }
+  @media print {
+    :where(.jsy .jsy-code__tools) {
+      display: none;
+    }
+    :where(.jsy .jsy-code__source--scroll) {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+  }
+}

@@ -1,0 +1,64 @@
+@layer jsy.tokens, jsy.base, jsy.layout, jsy.components, jsy.patterns, jsy.utilities;
+
+@layer jsy.components {
+  /* Limit the rhythm to authored paragraphs and lists. Embedded widgets own their layout. */
+  :where(.jsy .jsy-prose) {
+    min-inline-size: 0;
+    line-height: var(--jsy-line-height-reading);
+  }
+  :where(.jsy .jsy-prose > :is(p, ol, ul, blockquote)) {
+    margin: 0;
+    max-inline-size: var(--jsy-reading-measure);
+  }
+  :where(.jsy .jsy-prose > :is(h2, h3, h4)) {
+    margin: 0;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+  }
+  :where(.jsy .jsy-prose > h2) {
+    font-size: 1.625em;
+  }
+  :where(.jsy .jsy-prose > * + :is(p, ol, ul, blockquote, details, aside)),
+  :where(.jsy .jsy-prose > *) + figure {
+    margin-block-start: 1em;
+  }
+  :where(.jsy .jsy-prose > * + :is(h2, h3, h4)) {
+    margin-block-start: 1.5em;
+  }
+  :where(.jsy .jsy-prose__meta) {
+    font-size: var(--jsy-type-small);
+    color: var(--jsy-color-action);
+    font-weight: 600;
+    letter-spacing: 0.045em;
+  }
+  :where(.jsy .jsy-prose__lead) {
+    font-size: 1.1875em;
+    line-height: 1.5;
+    max-inline-size: 58ch;
+  }
+  :where(.jsy .jsy-prose > :is(p, ol, ul) code) {
+    padding: 0.075em 0.25em;
+    border-radius: var(--jsy-radius-default);
+    background-color: var(--jsy-color-surface);
+    font-size: 0.9em;
+  }
+  :where(.jsy .jsy-prose > :is(ul, ol) > li)::marker {
+    color: var(--jsy-color-action);
+    font-weight: 600;
+  }
+  :where(.jsy .jsy-prose > blockquote) {
+    padding-inline-start: var(--jsy-gap);
+    border-inline-start: 0.2em solid var(--jsy-color-action);
+    font-size: 1.1875em;
+    line-height: 1.5;
+  }
+  :where(.jsy .jsy-prose__note) {
+    padding: var(--jsy-gap);
+    border-radius: var(--jsy-radius-default);
+    background: var(--jsy-color-surface-soft);
+    line-height: var(--jsy-line-height-body);
+  }
+  :where(.jsy .jsy-prose > blockquote, .jsy .jsy-prose__note) > :where(:last-child) {
+    margin-block-end: 0;
+  }
+}

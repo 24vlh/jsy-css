@@ -1,0 +1,108 @@
+<body id="sample" class="jsy" data-jsy-appearance="light">
+  <header class="jsy-wrap jsy-cluster" style="padding-block:var(--jsy-gap);border-bottom:1px solid var(--jsy-color-border)">
+    <a class="jsy-link" href="./index.html" style="margin-inline-end:auto">← JSY CSS</a>
+    <nav aria-label="Examples" class="jsy-cluster">
+      <a class="jsy-link" href="./article.html">Article</a>
+      <a class="jsy-link" href="./technical.html" aria-current="page">Technical guide</a>
+      <a class="jsy-link" href="./gallery.html">Gallery</a>
+      <a class="jsy-link" href="./panel.html">Control panel</a>
+    </nav>
+  </header>
+  <main class="jsy-wrap jsy-section jsy-document" style="--jsy-container-max:68rem">
+    <header class="jsy-document__header">
+      <p class="jsy-prose__meta">Coastal field notes · 2 of 3</p>
+      <h1>Show a gap in a chart</h1>
+      <p class="jsy-prose__lead">North basin reports every ten minutes. One reading is missing. Keep its place on the time axis and calculate the mean from the measurements you have.</p>
+    </header>
+    <div class="jsy-document__layout">
+      <div class="jsy-document__index">
+        <details class="jsy-contents jsy-disclosure" data-responsive>
+          <summary id="contents">On this page</summary>
+          <nav aria-label="On this page">
+            <ul>
+              <li><a href="#inspect">Find the gap</a></li>
+              <li><a href="#segments">Split the line</a></li>
+              <li><a href="#average">Calculate the mean</a></li>
+              <li><a href="#check">Check the result</a></li>
+            </ul>
+          </nav>
+        </details>
+        <!-- reading settings -->
+      </div>
+      <article class="jsy jsy-reading jsy-document__body">
+        <section class="jsy-prose">
+          <h2 id="inspect" tabindex="-1"><a class="jsy-permalink" href="#inspect">Find the gap<span aria-hidden="true">#</span></a></h2>
+          <p>Open <strong>All readings</strong> and look up 09:20. The gauge recorded 1.5 m at 09:10 and 1.8 m at 09:30. The line stops at the first point and starts again at the second.</p>
+          <!-- station trend -->
+        </section>
+        <section class="jsy-prose">
+          <h2 id="segments" tabindex="-1"><a class="jsy-permalink" href="#segments">Split the line<span aria-hidden="true">#</span></a></h2>
+          <p>Keep one entry per time slot, starting at 08:30. For each number, store its original index and height. When you reach <code>null</code>, end the current segment. Begin a new one at the next measurement.</p>
+          <figure class="jsy-code">
+            <figcaption class="jsy-code__header">
+              <strong>segments.js</strong>
+              <div class="jsy-code__tools" hidden>
+                <output></output>
+                <button type="button" class="jsy-button" data-wrap aria-pressed="true">Wrap lines</button>
+                <button type="button" class="jsy-button" data-copy>Copy code</button>
+              </div>
+            </figcaption>
+            <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: Keyboard users can scroll unwrapped lines. -->
+            <pre class="jsy-code__source" dir="ltr" tabindex="0"><code>const heights = <!-- heights -->;
+const segments = [];
+let line;
+
+heights.forEach((height, index) =&gt; {
+  if (height === null) {
+    line = null;
+    return;
+  }
+  if (!line) {
+    line = [];
+    segments.push(line);
+  }
+  line.push([index, height]);
+});</code></pre>
+          </figure>
+          <p>Draw each segment as a separate path. Use the first coordinate for horizontal position. The second path starts at index 6, leaving index 5 empty. If you drop that slot, every later point shifts ten minutes to the left.</p>
+        </section>
+        <section class="jsy-prose">
+          <h2 id="average" tabindex="-1"><a class="jsy-permalink" href="#average">Calculate the mean<span aria-hidden="true">#</span></a></h2>
+          <p>Use the same <code>heights</code> array. Count every measured height, including zero. If all the readings are missing, leave the result empty.</p>
+          <figure class="jsy-code">
+            <figcaption class="jsy-code__header">
+              <strong>mean.js</strong>
+              <div class="jsy-code__tools" hidden>
+                <output></output>
+                <button type="button" class="jsy-button" data-wrap aria-pressed="true">Wrap lines</button>
+                <button type="button" class="jsy-button" data-copy>Copy code</button>
+              </div>
+            </figcaption>
+            <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: Keyboard users can scroll unwrapped lines. -->
+            <pre class="jsy-code__source" dir="ltr" tabindex="0"><code>const samples = heights.filter((h) =&gt; h !== null);
+const total = samples.reduce((sum, h) =&gt; sum + h, 0);
+const mean = samples.length ? total / samples.length : null;</code></pre>
+          </figure>
+          <aside class="jsy-prose__note">
+            <p><strong>Why zero matters.</strong> A gauge can record a height of 0 m. Using <code>filter(Boolean)</code> would discard that measurement along with the missing one.</p>
+          </aside>
+        </section>
+        <section class="jsy-prose">
+          <h2 id="check" tabindex="-1"><a class="jsy-permalink" href="#check">Check the result<span aria-hidden="true">#</span></a></h2>
+          <p>Compare your result with the <a href="#inspect" class="jsy-link">chart and table</a>.</p>
+          <ol>
+            <li>Count 13 time slots and 12 measurements.</li>
+            <li>Divide the total of 18.7 m by 12. Rounded to one decimal place, the mean is 1.6 m.</li>
+            <li>Check the peak of 2.5 m at 09:50. It still falls 80 minutes after the first reading.</li>
+          </ol>
+          <p>To compare the shape of two curves over a longer interval, return to <a class="jsy-link" href="./article.html#compare">the two stations</a>.</p>
+        </section>
+        <a class="jsy-link" href="#contents">Back to contents</a>
+        <nav class="jsy-sequence" aria-label="Coastal field notes">
+        <a rel="prev" href="./article.html"><span class="jsy-sequence__direction"><svg aria-hidden="true" class="jsy-icon" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Previous</span>How to read a tide chart</a>
+        <a rel="next" href="./gallery.html"><span class="jsy-sequence__direction">Next<svg aria-hidden="true" class="jsy-icon" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>Station gallery</a>
+      </nav>
+      </article>
+    </div>
+  </main>
+</body>

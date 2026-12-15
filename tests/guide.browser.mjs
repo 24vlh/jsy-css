@@ -10,6 +10,7 @@ import { verifyImages } from "./images.browser.mjs";
 import { verifyNavigation } from "./navigation.browser.mjs";
 import { verifyOperations } from "./operations.browser.mjs";
 import { verifyPlans } from "./plans.browser.mjs";
+import { verifyReading } from "./reading.browser.mjs";
 import { verifyShell } from "./shell.browser.mjs";
 import { verifyVideo } from "./video.browser.mjs";
 
@@ -333,8 +334,9 @@ async function checkCompositions(page, origin) {
   await page.getByRole("link", { name: "View curve" }).click();
   assert.equal(await page.locator(":target").getAttribute("id"), "plot-2");
   await page.getByRole("link", { name: "Article", exact: true }).click();
-  await page.locator("article summary").click();
-  assert.equal(await page.locator("article details p").isVisible(), true);
+  const data = page.locator("article details").filter({ hasText: "About the data" });
+  await data.locator("summary").click();
+  assert.equal(await data.locator("p").isVisible(), true);
 }
 
 export async function verifyGuide(browser, packageDir) {
@@ -392,6 +394,7 @@ export async function verifyGuide(browser, packageDir) {
       await verifyCards(page, origin, javaScriptEnabled);
       await verifyImages(page, origin, javaScriptEnabled);
       await verifyVideo(page, origin, javaScriptEnabled);
+      await verifyReading(page, origin, javaScriptEnabled);
       await checkCompositions(page, origin);
       await page.setViewportSize({ width: 320, height: 740 });
       for (const [id, title] of Object.entries({ ...pages, ...compositions })) {

@@ -31,6 +31,9 @@
 @import "./components/card.css";
 @import "./components/figure.css";
 @import "./components/video.css";
+@import "./components/prose.css";
+@import "./components/contents.css";
+@import "./components/code.css";
 @import "./patterns/shell.css";
 @import "./patterns/workspace.css";
 @import "./patterns/plan.css";
@@ -38,3 +41,4 @@
 @import "./patterns/carousel.css";
 @import "./patterns/gallery.css";
 @import "./patterns/playlist.css";
+@import "./patterns/document.css";

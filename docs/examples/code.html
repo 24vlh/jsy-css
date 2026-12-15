@@ -1,0 +1,19 @@
+<div id="sample" class="jsy" data-jsy-appearance="light">
+  <figure class="jsy-code">
+    <figcaption class="jsy-code__header">
+      <strong>format-height.js</strong>
+      <div class="jsy-code__tools" hidden>
+        <output></output>
+        <button type="button" class="jsy-button" data-wrap aria-pressed="true">Wrap lines</button>
+        <button type="button" class="jsy-button" data-copy>Copy code</button>
+      </div>
+    </figcaption>
+    <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: Keyboard users can scroll unwrapped lines. -->
+    <pre class="jsy-code__source" dir="ltr" tabindex="0"><code>function formatHeight(metres) {
+  return metres === null ? "No reading" : `${metres.toFixed(1)} m`;
+}
+
+const heights = <!-- heights -->;
+const labels = heights.map(formatHeight);</code></pre>
+  </figure>
+</div>

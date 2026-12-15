@@ -52,6 +52,9 @@ The host chooses when to require a modal, whether to allow multiple open disclos
 | `components/card.css`         | Content, media and action cards with optional horizontal layout                 |
 | `components/figure.css`       | Responsive media frames, figures, captions, credits and enlargement links       |
 | `components/video.css`        | Video headings, status, duration and timed transcript rows                      |
+| `components/prose.css`        | Long-form paragraphs, leads, quotes, lists, inline code and notes                |
+| `components/contents.css`     | Section links, heading anchors and previous or next documents                  |
+| `components/code.css`         | Captioned code with wrapped or horizontally scrollable lines                   |
 | `patterns/shell.css`          | Application header, optional sidebar, content and footer                        |
 | `patterns/workspace.css`      | Responsive record list, properties pane and optional resize handle              |
 | `patterns/plan.css`           | Proposal, checks and actions arranged by available width                        |
@@ -59,6 +62,7 @@ The host chooses when to require a modal, whether to allow multiple open disclos
 | `patterns/carousel.css`       | Native horizontal list, snap positions and a header with optional controls      |
 | `patterns/gallery.css`        | Responsive image groups, a featured layout and an optional dialog viewer        |
 | `patterns/playlist.css`       | Responsive player and queue, poster links, duration badges and current item     |
+| `patterns/document.css`       | Document header and reading column with a responsive contents panel            |
 | `fonts.css`                   | Optional local font faces, with relative asset URLs and the font licence        |
 
 Use either the complete stylesheet or the selective route. Both come from the same sources. For a selective build, load the foundation once and add the components used in the markup. Font files remain optional for both routes. A system font stack keeps text usable without them.
@@ -104,6 +108,16 @@ Wrap a native video in `.jsy-media` inside `.jsy-video`. Use the source dimensio
 The [playlist](docs/examples/tide-playlist.html) uses an ordered list of fragment links. Each points to its own video. The queue sits alongside the player at a container width of 52em and below it on narrower surfaces. At 18em or less the label moves below its thumbnail. Use `aria-current="true"` for the selected entry when displaying one video at a time. The example pauses the previous video and preserves its position while the page stays open. It leaves the next selection to the viewer. A product owns any playback policy, persistence and provider integration.
 
 The three local WebM clips use VP9 video and Opus audio. The illustrations and tide curves show fictional stations. A synthesised chime marks each crest. [One cue list](scripts/lessons.mjs) supplies both the readable transcript and the short inline WebVTT track in each example. This lets captions work when opening the exported HTML from disk. Hosts using the inline tracks need to allow data URLs for media. The preview server supports single byte ranges for seeking. The [reviewed media digests](scripts/films.json) cover only the guide’s recordings and posters. The CSS package contains neither the clips nor any player script.
+
+### Reading and document navigation
+
+Start with `.jsy-reading` from the foundation. The column follows the text size up to `--jsy-reading-measure` (66ch by default). Apply `.jsy-prose` to each section for consistent spacing between its direct children. A chart or player inside that section keeps its own internal layout.
+
+Use the [document pattern](docs/examples/document.html) when readers need to move between sections. At 56em of available space the contents panel sits beside the text and stays in view as the reader scrolls. A short viewport lets the panel scroll independently. Set `--jsy-document-offset` on the document to clear a fixed header. The same offset applies to section targets. Give each heading a stable ID and use ordinary fragment links in the contents and the heading itself. Use `rel="prev"` and `rel="next"` for links between documents.
+
+The [article](docs/examples/article.html) and [technical guide](docs/examples/technical.html) use an optional [example script](docs/examples/document.js) to mark the current section and adjust text size and line length locally. It leaves focus and browser history to the links. The examples store no reading history or preferences. The host chooses the order of documents and any persistence policy.
+
+Use a figure with a caption and a preformatted code element for an [excerpt](docs/examples/code.html). Long lines wrap by default. With `.jsy-code__source--scroll` the source scrolls inside its own box and wraps again for print. The [example controls](docs/examples/code.js) copy only the source text or select it for manual copying when clipboard access fails.
 
 ### Data presentation
 

@@ -3,44 +3,76 @@
     <a class="jsy-link" href="./index.html" style="margin-inline-end:auto">← JSY CSS</a>
     <nav aria-label="Examples" class="jsy-cluster">
       <a class="jsy-link" href="./article.html" aria-current="page">Article</a>
+      <a class="jsy-link" href="./technical.html">Technical guide</a>
       <a class="jsy-link" href="./gallery.html">Gallery</a>
       <a class="jsy-link" href="./panel.html">Control panel</a>
     </nav>
   </header>
-  <main class="jsy-wrap jsy-section">
-    <h1>How to read a tide chart</h1>
-    <p>A single high point tells you how far the water rose. The space between two high points tells you how long it took to return.</p>
-    <article class="jsy-reading" style="margin-top:var(--jsy-inset)">
-      <figure class="jsy-figure">
-        <div class="jsy-media" style="padding:var(--jsy-gap)">
-          <!-- basin curve -->
-        </div>
-        <figcaption class="jsy-figure__caption"><strong>North basin</strong>Two peaks of similar height over one day.</figcaption>
-      </figure>
-      <h2 style="margin-top:1em">Read across first</h2>
-      <p>Start at midnight on the left. Trace the curve as the hours pass. Where it climbs, the water level rises. Where it drops, the level falls. A nearly horizontal line marks a pause in the change.</p>
-      <p>The first arch crests in the morning. The curve then descends towards noon and rises again in the afternoon. Both crests reach roughly the same height.</p>
-      <h2>Look at the intervals</h2>
-      <p>Find the highest point of each arch and read the time below it. In this illustration the crests sit about half a day apart. Now compare the time each rise takes with the fall that follows it.</p>
-      <blockquote style="margin-inline:0;padding:var(--jsy-inset);border-inline-start:4px solid var(--jsy-color-action);background:var(--jsy-color-surface-soft)">Two curves can reach the same height and still tell different stories about the hours between peaks.</blockquote>
-      <h2 id="compare">Compare a second station</h2>
-      <p>The harbour entrance shows a sharper ascent followed by a gradual descent. Use the same time range to compare both shapes in the <a class="jsy-link" href="./gallery.html">station gallery</a>.</p>
-      <div data-images style="margin-block:var(--jsy-gap)">
-        <ul class="jsy-gallery" aria-label="Stations to compare" style="--jsy-media-ratio:3 / 2">
-          <!-- paired prints -->
-        </ul>
-        <!-- image viewer -->
+  <main class="jsy-wrap jsy-section jsy-document" style="--jsy-container-max:68rem">
+    <header class="jsy-document__header">
+      <p class="jsy-prose__meta">Coastal field notes · 1 of 3</p>
+      <h1>How to read a tide chart</h1>
+      <p class="jsy-prose__lead">A single high point tells you how far the water rose. The space between two high points tells you how long it took to return.</p>
+    </header>
+    <div class="jsy-document__layout">
+      <div class="jsy-document__index">
+        <details class="jsy-contents jsy-disclosure" data-responsive>
+          <summary id="contents">On this page</summary>
+          <nav aria-label="On this page">
+            <ul>
+              <li><a href="#read">Read the curve</a></li>
+              <li><a href="#intervals">Time between peaks</a></li>
+              <li><a href="#compare">Compare stations</a></li>
+              <li><a href="#watch">Watch the tide</a></li>
+            </ul>
+          </nav>
+        </details>
+        <!-- reading settings -->
       </div>
-      <details>
-        <summary>About the data</summary>
-        <p>These are illustrative curves for comparing reading layouts. Times cover one fictional day. The vertical axis shows relative height.</p>
-      </details>
-    </article>
-    <section id="watch" style="margin-block-start:var(--jsy-section-space);max-inline-size:48rem">
-      <h2>Follow a day in twelve seconds</h2>
-      <!-- north lesson -->
-      <a class="jsy-link jsy-link--action" href="./gallery.html#lessons">Compare all three tide lessons →</a>
-    </section>
+      <article class="jsy jsy-reading jsy-document__body">
+        <section class="jsy-prose">
+          <h2 id="read" tabindex="-1"><a class="jsy-permalink" href="#read">Read across first<span aria-hidden="true">#</span></a></h2>
+          <p>Start at midnight on the left. Trace the curve as the hours pass. Where it climbs, the water level rises. Where it drops, the level falls. A nearly horizontal line marks a pause in the change.</p>
+          <figure class="jsy-figure">
+            <div class="jsy-media" style="padding:var(--jsy-gap)">
+              <!-- basin curve -->
+            </div>
+            <figcaption class="jsy-figure__caption"><strong>North basin</strong>Two peaks of similar height over one day.</figcaption>
+          </figure>
+          <p>The first arch crests in the morning. The curve then descends towards noon and rises again in the afternoon. Both crests reach roughly the same height.</p>
+        </section>
+        <section class="jsy-prose">
+          <h2 id="intervals" tabindex="-1"><a class="jsy-permalink" href="#intervals">Look at the intervals<span aria-hidden="true">#</span></a></h2>
+          <p>Find the highest point of each arch and read the time below it. In this illustration the crests sit about half a day apart. Now compare the time each rise takes with the fall that follows it.</p>
+          <blockquote>Two curves can reach the same height and still tell different stories about the hours between peaks.</blockquote>
+          <p>Follow the line all the way down to the low point. If the line breaks along the way, check for a <a class="jsy-link" href="./technical.html#inspect">missing reading</a> before you measure the slope.</p>
+        </section>
+        <section class="jsy-prose">
+          <h2 id="compare" tabindex="-1"><a class="jsy-permalink" href="#compare">Compare a second station<span aria-hidden="true">#</span></a></h2>
+          <p>The harbour entrance shows a sharper ascent followed by a gradual descent. Use the same time range to compare both shapes in the <a class="jsy-link" href="./gallery.html">station gallery</a>.</p>
+          <div data-images style="margin-block:var(--jsy-gap)">
+            <ul class="jsy-gallery" aria-label="Stations to compare" style="--jsy-media-ratio:3 / 2">
+              <!-- paired prints -->
+            </ul>
+            <!-- image viewer -->
+          </div>
+          <details class="jsy-disclosure">
+            <summary>About the data</summary>
+            <p>These are illustrative curves for comparing reading layouts. Times cover one fictional day. The vertical axis shows relative height.</p>
+          </details>
+        </section>
+        <section id="watch" tabindex="-1" class="jsy-prose">
+          <h2><a class="jsy-permalink" href="#watch">Follow a day in twelve seconds<span aria-hidden="true">#</span></a></h2>
+          <p>Watch the marker cross the two crests. Listen for the chime at each peak and count how many seconds pass between them.</p>
+          <!-- north lesson -->
+          <a class="jsy-link jsy-link--action" href="./gallery.html#lessons">Compare all three tide lessons →</a>
+        </section>
+        <a class="jsy-link" href="#contents">Back to contents</a>
+        <nav class="jsy-sequence" aria-label="Coastal field notes">
+        <a rel="next" href="./technical.html"><span class="jsy-sequence__direction">Next<svg aria-hidden="true" class="jsy-icon" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>Show a gap in a chart</a>
+      </nav>
+      </article>
+    </div>
     <div style="margin-block-start:var(--jsy-section-space)">
       <p>Scroll through the stations to compare their curves over the same 24 hours.</p>
       <!-- station carousel -->
