@@ -20,8 +20,11 @@ const components = [
   "data",
   "table",
   "pagination",
+  "navigation",
+  "toolbar",
 ].map((name) => `components/${name}.css`);
-const selective = ["foundation.css", ...components];
+const patterns = ["patterns/shell.css", "patterns/workspace.css"];
+const selective = ["foundation.css", ...components, ...patterns];
 const controls = `
   <button type="button" class="jsy-button jsy-button--primary">Review</button>
   <a class="jsy-button jsy-button--primary" href="#target">Review</a>
@@ -63,6 +66,27 @@ const feedback = `
     </table>
   </div>
   <nav class="jsy-pagination"><button type="button" class="jsy-pagination__page" aria-current="page">1</button></nav>
+  <div class="jsy-shell">
+    <div class="jsy-shell__body">
+      <nav class="jsy-shell__sidebar jsy-navigation">
+        <a class="jsy-navigation__item" href="#target" aria-current="page">Reports</a>
+      </nav>
+      <div class="jsy-shell__content">
+        <nav class="jsy-breadcrumbs"><ol><li>Reports</li><li aria-current="page">Daily</li></ol></nav>
+        <div class="jsy-toolbar">
+          <div class="jsy-toolbar__group">
+            <button type="button" class="jsy-button jsy-button--primary">Review</button>
+          </div>
+        </div>
+        <div class="jsy-workspace">
+          <div class="jsy-workspace__panes">
+            <div class="jsy-workspace__list"><a class="jsy-workspace__item" href="#target">Station</a></div>
+            <div class="jsy-workspace__detail">Properties</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 `;
 const fixture = `<!doctype html><html lang="en"><title>Control checks</title><body>
   <main class="jsy" data-jsy-appearance="light">
@@ -161,12 +185,18 @@ async function checkOrder(browser, files, entries, touch = false) {
       page,
       "#feedback dd, #feedback th, #feedback td, #feedback .jsy-pagination__page",
     );
+    const toolbar = page.locator("#feedback .jsy-toolbar__group");
+    const command = await measured(page, "#feedback .jsy-toolbar button");
+    await toolbar.evaluate((node) => node.parentElement.classList.remove("jsy-toolbar"));
+    assert.deepEqual(await measured(page, "#feedback .jsy-toolbar__group button"), command);
+    await toolbar.evaluate((node) => node.parentElement.classList.add("jsy-toolbar"));
     return {
       regular,
       compact,
       states,
       open,
       data,
+      shell: await measured(page, "#feedback .jsy-shell *"),
       feedback: await measured(page, "#feedback > *"),
     };
   } finally {

@@ -39,6 +39,10 @@ The host chooses when to require a modal, whether to allow multiple open disclos
 | `components/data.css`        | Metric cards and responsive term and value pairs                                |
 | `components/table.css`       | Native tables, scroll areas, sticky headings, pinned row headers and selection  |
 | `components/pagination.css`  | Page navigation, current page and page number controls                          |
+| `components/navigation.css`  | Named destinations, labelled rails and breadcrumb trails                        |
+| `components/toolbar.css`     | Wrapping groups of commands and contextual actions                              |
+| `patterns/shell.css`         | Application header, optional sidebar, content and footer                        |
+| `patterns/workspace.css`     | Responsive record list, properties pane and optional resize handle              |
 | `fonts.css`                  | Optional local font faces, with relative asset URLs and the font licence        |
 
 Use either the complete stylesheet or the selective route. Both come from the same sources. For a selective build, load the foundation once and add the components used in the markup. Font files remain optional for both routes. A system font stack keeps text usable without them.
@@ -58,6 +62,14 @@ For plain HTML, copy the selected files from the installed package into the site
 Use definition lists for single measures and descriptive details. Use a native table when the relationship between column and row headers matters. Place it in a named, keyboard-focusable `.jsy-table-scroll` region to contain horizontal scrolling. Set `--jsy-table-min` on the table to a CSS length when the content needs a minimum width. Its default is `auto`. The [table examples](docs/pages/tables.html) describe how the pinned column and sticky headings respond to available space.
 
 The host provides labels, units and values. It orders and filters records, chooses how selection survives a page change, sets `aria-sort` on the sorted header and marks the current page with `aria-current="page"`. A checked `.jsy-table__select` checkbox highlights its row. A host should keep the selected records identifiable even when they are outside the visible page. The [local table example](docs/examples/records.js) demonstrates this with a small in-memory collection.
+
+### Application layout
+
+The two pattern stylesheets use the foundation and can be loaded independently. Add only the components that the host places inside them. A shell does not require an account, connectivity state, router or command handler. The [desktop example](docs/examples/desktop.html) uses local page fragments and simulated state. The [control panel](docs/examples/panel.html) uses native links and a collapsible navigation rail. Both keep scrolling on the document.
+
+The shell and the workspace respond to their own available widths. At 44em the sidebar sits beside the content. Set `--jsy-sidebar-size` on the sidebar to a CSS length, 14em by default. Within a workspace, the property pane sits next to the list from 42em. Set `--jsy-workspace-list` on the panes to a percentage, 36% by default. The [example handler](docs/examples/workspace.js) limits its adjustable range to 28–60% and returns focus to the current record if the resizing controls disappear. The host chooses appropriate limits for its content.
+
+Keep selection, keyboard handlers and navigation state in the host. A toolbar can arrange ordinary controls without changing how Tab works. A host adding `role="toolbar"` also supplies a name, a single Tab stop and keyboard movement between commands.
 
 ## Predictable appearance
 
@@ -96,7 +108,7 @@ Keep raw palette and scale values internal. Components use semantic roles for te
 
 ### Add a guide page
 
-1. Add its title to `pages` and any selective imports to `components` in `scripts/guide.mjs`. Add a relative navigation link in `docs/guide.html`.
+1. Add its title to `pages` and any selective imports to `components` and `patterns` in `scripts/guide.mjs`. Add a relative navigation link in `docs/guide.html`.
 2. Write `docs/pages/<name>.html` with a single `<!-- example -->` marker. Explain the contract, the states the page controls and a boundary case to try. Keep the explanation useful without scripts.
 3. Write the runnable fragment in `docs/examples/<name>.html` with `id="sample"` and `class="jsy"` on its root. The generator includes the actual imports and markup in the source disclosure. The preview controls change the outer surface. A nested surface can hold a setting constant for comparison.
 4. Keep navigation and control styling in `docs/guide.css`. Every example must work without that stylesheet. Include any example-specific presentation in the copyable source, as the overview does for its illustration. Shared visual rules belong in `src/`.

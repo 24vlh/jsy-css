@@ -1,0 +1,19 @@
+@layer jsy.tokens, jsy.base, jsy.layout, jsy.components, jsy.patterns, jsy.utilities;
+
+@layer jsy.components {
+  :where(.jsy .jsy-toolbar, .jsy .jsy-toolbar__group) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--jsy-gap-inline);
+    min-inline-size: 0;
+  }
+  :where(.jsy .jsy-toolbar) {
+    gap: var(--jsy-gap-inline) var(--jsy-gap);
+    padding-block: var(--jsy-row-padding);
+    border-block: 1px solid var(--jsy-color-border);
+  }
+  :where(.jsy .jsy-toolbar__end) {
+    margin-inline-start: auto;
+  }
+}

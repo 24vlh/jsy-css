@@ -1,0 +1,71 @@
+<body id="sample" class="jsy" data-jsy-appearance="light">
+  <a class="jsy-sr-only" href="#desktop-content">Skip to workspace</a>
+  <div class="jsy-shell jsy-shell--page">
+    <header class="jsy-shell__header">
+      <div class="jsy-cluster">
+        <strong class="jsy-cluster" style="font-size:var(--jsy-type-heading)"><svg aria-hidden="true" class="jsy-icon" viewBox="0 0 24 24"><path d="M2 4h20v13H2zM12 17v4M7 21h10M6 8l3 2-3 2m6 0h4"/></svg>Workspace manager</strong>
+        <span class="jsy-badge jsy-badge--subtle">Simulation</span>
+      </div>
+      <div class="jsy-cluster">
+        <button hidden type="button" class="jsy-button jsy-button--quiet" aria-pressed="false" data-rail><svg aria-hidden="true" class="jsy-icon" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM9 4v16M6 8v.1M6 12v.1M6 16v.1"/></svg>Compact rail</button>
+        <button type="button" class="jsy-button" popovertarget="demo-info"><svg aria-hidden="true" class="jsy-icon" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 .1 0M12 11v5m0-9v.3"/></svg>About</button>
+      </div>
+      <section id="demo-info" class="jsy-popover" popover aria-label="About this example">
+        <div class="jsy-stack">
+          <h2 style="font-size:var(--jsy-type-heading)">Desktop example</h2>
+          <p>These are fictional environments. Changes last until you reload this page. No commands run on your computer.</p>
+          <div><button class="jsy-button" type="button" popovertarget="demo-info" popovertargetaction="hide">Close</button></div>
+        </div>
+      </section>
+    </header>
+    <div class="jsy-shell__body">
+      <details class="jsy-shell__sidebar" open>
+        <summary>Menu</summary>
+        <nav class="jsy-navigation" aria-label="Workspace views">
+          <a class="jsy-navigation__item" href="#environments"><svg aria-hidden="true" class="jsy-icon" viewBox="0 0 24 24"><path d="M3 4h7v7H3zM14 4h7v7h-7zM3 15h7v6H3zM14 15h7v6h-7z"/></svg>Environments</a>
+          <a class="jsy-navigation__item" href="#storage"><svg aria-hidden="true" class="jsy-icon" viewBox="0 0 24 24"><path d="M3 13 6 4h12l3 9v7H3zM3 13h18M7 16h1m8 0h1"/></svg>Storage</a>
+          <a class="jsy-navigation__item" href="#activity"><svg aria-hidden="true" class="jsy-icon" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 1 3 6M3 5v7h6m3-5v5l4 2"/></svg>Activity</a>
+        </nav>
+      </details>
+      <main class="jsy-shell__content jsy-stack" id="desktop-content" tabindex="-1">
+        <nav class="jsy-breadcrumbs" aria-label="Location">
+          <ol>
+            <li><a class="jsy-link jsy-link--action" href="./index.html">JSY CSS</a></li>
+            <li><a class="jsy-link jsy-link--action" href="./workspace.html">Split workspace</a></li>
+            <li><span aria-current="page">Desktop manager</span></li>
+          </ol>
+        </nav>
+        <section class="jsy-stack" id="environments" tabindex="-1">
+          <div class="jsy-cluster" style="justify-content:space-between">
+            <h1>Environments</h1>
+            <span class="jsy-badge jsy-badge--outlined" id="running" hidden></span>
+          </div>
+          <div class="jsy-toolbar" hidden>
+            <output id="event">Changes affect this sample only.</output>
+            <a class="jsy-link jsy-link--action jsy-toolbar__end" href="#activity">View activity</a>
+          </div>
+          <!-- desktop workspace -->
+        </section>
+        <section class="jsy-stack" id="storage" tabindex="-1">
+          <h2>Storage</h2>
+          <p>Space occupied by each virtual disk, including stopped environments.</p>
+          <table class="jsy-table" aria-label="Space in use">
+            <thead><tr><th scope="col">Environment</th><th scope="col" class="jsy-table__number">In use (GB)</th></tr></thead>
+            <tbody><!-- storage rows --></tbody>
+          </table>
+          <div><a class="jsy-link jsy-link--action" href="#environments">Back to environments</a></div>
+        </section>
+        <section class="jsy-stack" id="activity" tabindex="-1">
+          <h2>Activity</h2>
+          <p id="activity-empty">No changes in this session.</p>
+          <ol id="events" hidden></ol>
+          <div><a class="jsy-link jsy-link--action" href="#environments">Back to environments</a></div>
+        </section>
+      </main>
+    </div>
+    <footer class="jsy-shell__footer">
+      <small>Fictional data · No connection to your device</small>
+      <a class="jsy-link jsy-link--action" href="./panel.html">Control panel</a>
+    </footer>
+  </div>
+</body>

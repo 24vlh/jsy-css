@@ -22,6 +22,7 @@ const code = document.querySelector(".source code");
 const displayedSample = code.querySelector("span");
 const status = document.querySelector(".source output");
 const sample = document.getElementById("sample");
+const initiallyOpen = new Set(sample.querySelectorAll("details[open]"));
 // Capture the original markup before the optional example script runs. User files,
 // generated rows and script-dependent buttons must never enter copied source.
 const original = document.querySelector("script[data-example]") ? sample.cloneNode(true) : null;
@@ -83,7 +84,8 @@ document.addEventListener("change", ({ target }) => {
 form.addEventListener("reset", () => {
   requestAnimationFrame(() => {
     for (const exampleForm of sample.querySelectorAll("form")) exampleForm.reset();
-    for (const details of sample.querySelectorAll("details")) details.open = false;
+    for (const details of sample.querySelectorAll("details"))
+      details.open = initiallyOpen.has(details);
     for (const input of sample.querySelectorAll("input"))
       if (!input.form) input.checked = input.defaultChecked;
     for (const select of sample.querySelectorAll("select"))

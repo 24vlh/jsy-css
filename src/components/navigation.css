@@ -1,0 +1,81 @@
+@layer jsy.tokens, jsy.base, jsy.layout, jsy.components, jsy.patterns, jsy.utilities;
+
+@layer jsy.components {
+  :where(.jsy .jsy-navigation) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+  }
+  :where(.jsy .jsy-navigation__item) {
+    display: flex;
+    flex: 1 1 11em;
+    min-inline-size: 0;
+    align-items: center;
+    gap: var(--jsy-gap-inline);
+    min-block-size: var(--jsy-control-target);
+    padding: 0.4em var(--jsy-gap-inline);
+    color: var(--jsy-color-text);
+    border: 1px solid transparent;
+    border-radius: var(--jsy-radius-default);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  :where(.jsy .jsy-navigation__item:any-link:hover) {
+    background-color: var(--jsy-color-surface);
+    color: var(--jsy-color-action-hover);
+    text-decoration: underline;
+  }
+  :where(.jsy .jsy-navigation__item[aria-current]:not([aria-current="false"])) {
+    background-color: var(--jsy-color-action-soft);
+    color: var(--jsy-color-action);
+    border-inline-start: 0.25em solid currentColor;
+    padding-inline-start: calc(var(--jsy-gap-inline) - 0.25em + 1px);
+  }
+  :where(.jsy .jsy-navigation--rail > .jsy-navigation__item) {
+    flex-basis: 5em;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.25em;
+    text-align: center;
+    padding: 0.625em 0.25em;
+    font-size: var(--jsy-type-small);
+  }
+  :where(.jsy .jsy-breadcrumbs > ol) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 var(--jsy-gap-inline);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  :where(.jsy .jsy-breadcrumbs > ol > li) {
+    display: flex;
+    gap: var(--jsy-gap-inline);
+    align-items: center;
+    margin: 0;
+    min-inline-size: 0;
+    min-block-size: var(--jsy-control-target);
+  }
+  :where(.jsy .jsy-breadcrumbs > ol > li + li)::before {
+    content: "";
+    inline-size: 0.45em;
+    block-size: 0.45em;
+    flex: none;
+    border-block-start: 0.12em solid var(--jsy-color-text-muted);
+    border-inline-end: 0.12em solid var(--jsy-color-text-muted);
+    transform: rotate(45deg);
+  }
+  :where(.jsy .jsy-breadcrumbs > ol > li:dir(rtl))::before {
+    transform: rotate(-45deg);
+  }
+  :where(.jsy .jsy-breadcrumbs [aria-current]:not([aria-current="false"])) {
+    font-weight: 600;
+  }
+  @media (forced-colors: active) {
+    :where(.jsy .jsy-navigation__item[aria-current]:not([aria-current="false"])) {
+      border-inline-start-color: Highlight;
+      text-decoration: underline double;
+    }
+  }
+}

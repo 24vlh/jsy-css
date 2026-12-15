@@ -5,6 +5,7 @@ import { compositions, guideFiles, pages } from "../scripts/guide.mjs";
 import { verifyData } from "./data.browser.mjs";
 import { verifyFeedback } from "./feedback.browser.mjs";
 import { verifyNavigation } from "./navigation.browser.mjs";
+import { verifyShell } from "./shell.browser.mjs";
 
 async function checkPage(page, url, title) {
   const response = await page.goto(url);
@@ -96,8 +97,8 @@ async function checkExamples(page, origin) {
     if (markup.includes("./components/")) {
       const full = markup
         .replace("./foundation.css", "./all.css")
-        .replaceAll(/<link rel="stylesheet" href="\.\/components\/[\w-]+\.css">/g, "");
-      assert.doesNotMatch(full, /\.\/components\//);
+        .replaceAll(/<link rel="stylesheet" href="\.\/(?:components|patterns)\/[\w-]+\.css">/g, "");
+      assert.doesNotMatch(full, /\.\/(?:components|patterns)\//);
       await separate.setContent(
         `<!doctype html><html lang="en"><title>Consumer</title>${full}</html>`,
       );
@@ -378,6 +379,7 @@ export async function verifyGuide(browser, packageDir) {
       await verifyFeedback(page, origin, javaScriptEnabled);
       await verifyNavigation(page, origin, javaScriptEnabled);
       await verifyData(page, origin, javaScriptEnabled);
+      await verifyShell(page, origin, javaScriptEnabled);
       await checkCompositions(page, origin);
       await page.setViewportSize({ width: 320, height: 740 });
       for (const [id, title] of Object.entries({ ...pages, ...compositions })) {

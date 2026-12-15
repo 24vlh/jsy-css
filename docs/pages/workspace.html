@@ -1,0 +1,11 @@
+<div class="notes">
+  <p>Select an environment to inspect its properties. Click the List width slider, drag the divider or focus the divider and press Left or Right. Home and End reach the limits. Enter restores the default width.</p>
+</div>
+<!-- example -->
+<div class="notes">
+  <h2>Keep a selection in context</h2>
+  <p>Place <code>.jsy-workspace__list</code> and <code>.jsy-workspace__detail</code> inside <code>.jsy-workspace__panes</code> within a <code>.jsy-workspace</code> container. Use a named link for each <code>.jsy-workspace__item</code>. Without scripts each link leads to a visible properties section.</p>
+  <p>Save <a href="./example-workspace.js" download>example-workspace.js</a> beside the HTML to filter the list, show one selection and resize the panes. This example keeps the selected item when it matches the filter. Otherwise the first match becomes current. No match hides the old properties.</p>
+  <p>Set <code>--jsy-workspace-list</code> on the panes to a percentage. The default is 36%. The example allows 28% to 60%. Its optional <code>.jsy-workspace__divider</code> becomes a focusable separator with the current percentage. Below 42em of available space the list and details stack. Follow a link to the details and use Back to list to return.</p>
+  <a href="./desktop.html">Open the desktop manager →</a>
+</div>

@@ -1,6 +1,7 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { stylesheets } from "./build.mjs";
+import { environmentExamples } from "./environments.mjs";
 import fonts from "./fonts.json" with { type: "json" };
 import { assertPublicFile } from "./privacy.mjs";
 import { stationExamples } from "./stations.mjs";
@@ -34,8 +35,12 @@ export const pages = {
   tables: "Tables",
   records: "Sorting and paging",
   "data-states": "Data states",
+  shells: "Application shells",
+  navigation: "Navigation and tools",
+  workspace: "Split workspace",
 };
 export const compositions = {
+  desktop: "Desktop manager",
   article: "Article",
   gallery: "Gallery",
   panel: "Control panel",
@@ -44,6 +49,7 @@ export const compositions = {
 const read = (file) => readFile(join("docs", file), "utf8");
 const escapeHtml = (text) =>
   text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+const workspace = ["field", "data", "link", "status"];
 const components = {
   start: ["button"],
   buttons: ["button", "icon", "popover"],
@@ -67,11 +73,18 @@ const components = {
   tables: ["table", "link", "status"],
   records: ["table", "pagination", "field", "choice", "button", "status", "link"],
   "data-states": ["table", "field", "progress", "notice", "button"],
+  shells: ["navigation", "button", "icon", "link", "status"],
+  navigation: ["navigation", "toolbar", "button", "link", "popover", "icon"],
+  workspace,
+  desktop: [...workspace, "button", "icon", "toolbar", "navigation", "table", "popover"],
   spacing: ["field", "choice"],
   accessibility: ["choice"],
   article: ["link"],
   gallery: ["link"],
   panel: [
+    "icon",
+    "navigation",
+    "toolbar",
     "button",
     "choice",
     "link",
@@ -85,6 +98,12 @@ const components = {
     "table",
   ],
 };
+const patterns = {
+  shells: ["shell"],
+  workspace: ["workspace"],
+  panel: ["shell"],
+  desktop: ["shell", "workspace"],
+};
 const interactive = new Set([
   "quantities",
   "files",
@@ -95,10 +114,14 @@ const interactive = new Set([
   "tooltips",
   "records",
   "data-states",
+  "navigation",
+  "shells",
+  "workspace",
 ]);
 
 function importsFor(id) {
   const entries = (components[id] ?? []).map((name) => `components/${name}.css`);
+  for (const name of patterns[id] ?? []) entries.push(`patterns/${name}.css`);
   return ["foundation.css", ...entries, "fonts.css"]
     .map((name) => {
       if (!stylesheets.includes(name)) throw new Error(`Unknown stylesheet: ${name}`);
@@ -136,15 +159,17 @@ export async function guideFiles(packageDir) {
   }
   for (const name of ["guide.css", "guide.js", "preview.js"]) add(name, await read(name));
   const shell = await read("guide.html");
+  const example = async (id) =>
+    environmentExamples(stationExamples((await read(`examples/${id}.html`)).trim()));
   for (const [id, title] of Object.entries(pages)) {
-    const sample = stationExamples((await read(`examples/${id}.html`)).trim());
+    const sample = await example(id);
     const style = id === "index" ? `<style>\n${await read("examples/overview.css")}</style>` : "";
     const script = interactive.has(id) ? `example-${id}.js` : "";
     if (script) add(script, await read(`examples/${id}.js`));
     const behaviour = script ? `<script defer data-example src="./${script}"></script>` : "";
     const source = [importsFor(id), style, behaviour].filter(Boolean).join("\n");
-    const example = `example-${id}.html`;
-    add(example, documentPage(id, title, style + behaviour, `<body>\n${sample}\n</body>`));
+    const standalone = `example-${id}.html`;
+    add(standalone, documentPage(id, title, style + behaviour, `<body>\n${sample}\n</body>`));
     const guide = (await read(`pages/${id}.html`)).split("<!-- example -->");
     if (guide.length !== 2) throw new Error(`Expected one example in ${id}`);
     const body = shell
@@ -152,7 +177,7 @@ export async function guideFiles(packageDir) {
       .replace("{{title}}", title)
       .replace("{{intro}}", guide[0])
       .replace("{{notes}}", guide[1])
-      .replace("{{example}}", example)
+      .replace("{{example}}", standalone)
       .replace("{{source}}", () => `${escapeHtml(source)}\n<span>${escapeHtml(sample)}</span>`)
       .replace("{{sample}}", () => sample);
     add(
@@ -169,11 +194,14 @@ export async function guideFiles(packageDir) {
     );
   }
   for (const [id, title] of Object.entries(compositions)) {
-    const style = id === "panel" ? `<style>\n${await read("examples/panel.css")}</style>` : "";
-    add(
-      `${id}.html`,
-      documentPage(id, title, style, stationExamples(await read(`examples/${id}.html`))),
-    );
+    let head = id === "panel" ? `<style>\n${await read("examples/panel.css")}</style>` : "";
+    if (id === "desktop") {
+      add("example-desktop.js", await read("examples/desktop.js"));
+      head = ["shells", "workspace", "desktop"]
+        .map((name) => `<script defer src="./example-${name}.js"></script>`)
+        .join("\n");
+    }
+    add(`${id}.html`, documentPage(id, title, head, await example(id)));
   }
   return files;
 }

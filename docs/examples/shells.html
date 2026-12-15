@@ -1,0 +1,27 @@
+<div id="sample" class="jsy" data-jsy-appearance="light">
+  <form class="jsy-shell jsy-shell--framed" aria-label="Shell layout">
+    <header class="jsy-shell__header">
+      <strong class="jsy-cluster"><svg aria-hidden="true" class="jsy-icon" viewBox="0 0 24 24"><path d="M2 19h20M6 16v-6h12v6M4 10l8-6 8 6M10 19v-5h4v5"/></svg>Harbour reports</strong>
+      <button hidden type="button" class="jsy-button jsy-button--quiet" aria-pressed="false" data-rail><svg aria-hidden="true" class="jsy-icon" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM9 4v16M6 8v.1M6 12v.1M6 16v.1"/></svg>Compact rail</button>
+    </header>
+    <div class="jsy-shell__body">
+      <details class="jsy-shell__sidebar" open>
+        <summary>Menu</summary>
+        <nav class="jsy-navigation" aria-label="Reports">
+          <a class="jsy-navigation__item" href="#report-summary" aria-current="location"><svg aria-hidden="true" class="jsy-icon" viewBox="0 0 24 24"><path d="M3 4h7v7H3zM14 4h7v7h-7zM3 15h7v6H3zM14 15h7v6h-7z"/></svg>Stations</a>
+          <a class="jsy-navigation__item" href="./gallery.html"><svg aria-hidden="true" class="jsy-icon" viewBox="0 0 24 24"><path d="M3 4v16h18M6 15l4-5 4 2 6-7"/></svg>Gallery</a>
+          <a class="jsy-navigation__item" href="./article.html"><svg aria-hidden="true" class="jsy-icon" viewBox="0 0 24 24"><path d="M5 2h10l4 4v16H5zM14 2v6h5M9 12h6m-6 4h4"/></svg>Article</a>
+        </nav>
+      </details>
+      <section class="jsy-shell__content jsy-stack" id="report-summary" tabindex="-1">
+        <h3>Station summary</h3>
+        <p>Four of six stations sent a reading in the last 15 minutes. Harbour entrance and East channel are delayed.</p>
+        <div><a class="jsy-button jsy-button--primary" href="./panel.html">Inspect stations</a></div>
+      </section>
+    </div>
+    <footer class="jsy-shell__footer">
+      <small>Report time 10:30</small>
+      <span class="jsy-status jsy-status--warning">2 delayed</span>
+    </footer>
+  </form>
+</div>

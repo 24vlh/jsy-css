@@ -13,7 +13,7 @@ pnpm install --frozen-lockfile --ignore-scripts
 pnpm dev
 ```
 
-Open [the local guide](http://127.0.0.1:4201/). Choose an appearance, theme, density and text size. **View HTML** shows the stylesheets and current markup. **Open example** loads the same example on its own. The article, gallery and control panel open at full width.
+Open [the local guide](http://127.0.0.1:4201/). Choose an appearance, theme, density and text size. **View HTML** shows the stylesheets and current markup. **Open example** loads the same example on its own. The article, gallery, desktop manager and control panel open at full width.
 
 The server watches `src/`, `assets/` and `docs/`. Refresh after a successful rebuild. If a change fails, the server keeps the previous preview and prints the error. Restart after editing the build scripts. Set `PORT` to choose another loopback port.
 
@@ -24,6 +24,8 @@ Try [quantities](http://127.0.0.1:4201/quantities.html), [file selection](http:/
 Use the keyboard to explore [tabs](http://127.0.0.1:4201/tabs.html), [dialogs](http://127.0.0.1:4201/dialogs.html) and [tooltips](http://127.0.0.1:4201/tooltips.html). Without the example scripts, tab sections and hints are visible inline. The [control panel](http://127.0.0.1:4201/panel.html) combines disclosures, a drawer and a popover. Its buttons use native dialog commands and the Popover API. In a host without command support, call `showModal()` from the opening button.
 
 Explore [metrics and details](http://127.0.0.1:4201/metrics.html), [tables](http://127.0.0.1:4201/tables.html), [sorting and paging](http://127.0.0.1:4201/records.html) and [data states](http://127.0.0.1:4201/data-states.html). In the control panel, choose **Show delayed stations only** and **Compare in a table**. The list and table share one fictional set of readings. The guide runs all filtering and sorting in the browser.
+
+Try [application shells](http://127.0.0.1:4201/shells.html), [navigation and tools](http://127.0.0.1:4201/navigation.html) and the [split workspace](http://127.0.0.1:4201/workspace.html). Open the [desktop manager](http://127.0.0.1:4201/desktop.html), pick a stopped environment, select **Start sample** and follow **View activity**. The simulation changes only this page. Reloading restores the fictional records.
 
 To reuse a scripted demonstration, save the example script linked below the sample beside the HTML. For these examples, View HTML keeps the original markup with your preview settings. The CSS package contains no scripts.
 
@@ -64,7 +66,7 @@ You can skip the browser download if you set `CHROMIUM_PATH` to a compatible Chr
 
 `pnpm check` checks public files, runs Biome, checks CSS selectors and imports, runs tests and builds the stylesheets. It inspects `dist/jsy-css.tgz`, installs it in a temporary project offline and tests the installed files in Chromium. The browser checks include nested regions, contrast, keyboard focus, touch targets, text enlargement, forced colours and optional font requests.
 
-The controls must keep the same size and appearance with complete, selective and reversed imports. The guide tests load that same installation and compare each embedded example with its standalone view and a page created from the copyable HTML. They also exercise the controls and the three full-page examples with JavaScript enabled and disabled.
+The controls must keep the same size and appearance with complete, selective and reversed imports. The guide tests load that same installation and compare each embedded example with its standalone view and a page created from the copyable HTML. They also exercise the controls and all full-page examples with JavaScript enabled and disabled.
 
 Use `pnpm format` to apply formatting, `pnpm lint` to check it, `pnpm test` for focused tests and `pnpm build` to rebuild the stylesheets. Run `pnpm run verify:package` after a build to repeat the archive and consumer checks.
 

@@ -1,0 +1,24 @@
+<div id="sample" class="jsy jsy-stack" data-jsy-appearance="light">
+  <nav class="jsy-breadcrumbs" aria-label="Station location">
+    <ol>
+      <li><a class="jsy-link jsy-link--action" href="./panel.html">Control panel</a></li>
+      <li><a class="jsy-link jsy-link--action" href="./gallery.html">Station gallery</a></li>
+      <li><span aria-current="page">Harbour entrance</span></li>
+    </ol>
+  </nav>
+  <h3>Harbour entrance</h3>
+  <div class="jsy-toolbar" data-commands="Station actions">
+    <div class="jsy-toolbar__group">
+      <a class="jsy-button jsy-button--primary" href="./gallery.html#plot-2"><svg aria-hidden="true" class="jsy-icon" viewBox="0 0 24 24"><path d="M3 4v16h18M6 15l4-5 4 2 6-7"/></svg>View curve</a>
+      <button class="jsy-button" type="button" popovertarget="report-time"><svg aria-hidden="true" class="jsy-icon" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 .1 0M12 11v5m0-9v.3"/></svg>Report time</button>
+    </div>
+    <a class="jsy-link jsy-link--action jsy-toolbar__end" href="./panel.html">All stations</a>
+  </div>
+  <section class="jsy-popover" popover id="report-time" aria-labelledby="report-label">
+    <div class="jsy-stack">
+      <h3 id="report-label">Last report at 09:50</h3>
+      <p>The station reported a height of 1.2 m, 40 minutes before the morning summary.</p>
+      <div><button type="button" class="jsy-button" popovertarget="report-time" popovertargetaction="hide">Close</button></div>
+    </div>
+  </section>
+</div>

@@ -1,75 +1,89 @@
 <body id="sample" class="jsy" data-jsy-appearance="light">
-  <header class="jsy-wrap jsy-cluster" style="padding-block:var(--jsy-gap);border-bottom:1px solid var(--jsy-color-border)">
-    <a class="jsy-link" href="./index.html" style="margin-inline-end:auto">← JSY CSS</a>
-    <nav aria-label="Examples" class="jsy-cluster">
-      <a class="jsy-link" href="./article.html">Article</a>
-      <a class="jsy-link" href="./gallery.html">Gallery</a>
-      <a class="jsy-link" href="./panel.html" aria-current="page">Control panel</a>
-    </nav>
-  </header>
-  <main class="jsy-wrap jsy-section">
-    <div class="jsy-cluster" style="justify-content:space-between;margin-block-end:var(--jsy-gap)">
-      <h1>Station status</h1>
-      <button class="jsy-button" type="button" commandfor="report-guide" command="show-modal" aria-haspopup="dialog">Reading guide</button>
-    </div>
-    <dialog class="jsy-dialog jsy-dialog--drawer jsy-dialog--compact" id="report-guide" aria-labelledby="guide-title">
-      <header class="jsy-dialog__header">
-        <h2 class="jsy-dialog__title" id="guide-title">Reading guide</h2>
-        <form method="dialog"><button class="jsy-button" type="submit">Close guide</button></form>
-      </header>
-      <div class="jsy-dialog__body jsy-stack">
-        <span class="jsy-status jsy-status--positive">Online</span>
-        <p>The station has a current reading for this report.</p>
-        <span class="jsy-status jsy-status--warning">Delayed</span>
-        <p>The reported height is from an earlier interval. Expand the station to check the time.</p>
-        <h3>Reading a curve</h3>
-        <p>Each chart plots water height in metres over time at one station.</p>
-      </div>
-      <footer class="jsy-dialog__footer"><a class="jsy-button jsy-button--primary" href="./gallery.html">Browse charts</a></footer>
-    </dialog>
-    <p>Sample readings from six stations at 10:30. Filter the list or expand a station to inspect its last report.</p>
-    <section class="jsy jsy-stack" data-jsy-density="compact" aria-label="Station reports" style="margin-block:var(--jsy-inset)">
-      <div class="jsy-grid" style="--jsy-column-min:12em">
-        <dl class="jsy-metric"><dt>Stations</dt><dd>6</dd></dl>
-        <dl class="jsy-metric jsy-metric--positive"><dt>Online</dt><dd>4</dd></dl>
-        <dl class="jsy-metric jsy-metric--warning"><dt>Delayed</dt><dd>2</dd></dl>
-      </div>
-      <label for="received">Current reports received · 4 of 6</label>
-      <progress id="received" class="jsy-progress" value="4" max="6">4 of 6</progress>
-      <div class="jsy-notice jsy-notice--warning">
-        <div class="jsy-notice__content">
-          <strong class="jsy-notice__title">Two readings are late</strong>
-          <p class="jsy-notice__message">Check the last report times at Harbour entrance and East channel before using their readings.</p>
-          <div class="jsy-notice__actions">
-            <button type="button" class="jsy-button" popovertarget="report-times">Check times</button>
-          </div>
-          <section class="jsy-popover" popover id="report-times" aria-labelledby="times-title">
-            <h3 id="times-title">Last reports</h3>
-            <p>Harbour entrance · 09:50<br>East channel · 09:45</p>
-            <button class="jsy-button" type="button" popovertarget="report-times" popovertargetaction="hide">Close times</button>
-          </section>
+  <a class="jsy-sr-only" href="#stations-title">Skip to station status</a>
+  <div class="jsy-shell jsy-shell--page">
+    <header class="jsy-shell__header">
+      <strong class="jsy-cluster"><svg aria-hidden="true" class="jsy-icon" viewBox="0 0 24 24"><path d="M2 19h20M6 16v-6h12v6M4 10l8-6 8 6M10 19v-5h4v5"/></svg>Control panel</strong>
+      <nav class="jsy-cluster" aria-label="Examples">
+        <a class="jsy-link jsy-link--action" href="./desktop.html">Desktop manager</a>
+        <a class="jsy-link jsy-link--action" href="./index.html">JSY CSS</a>
+      </nav>
+    </header>
+    <div class="jsy-shell__body">
+      <details class="jsy-shell__sidebar" style="--jsy-sidebar-size:8em" open>
+        <summary>Menu</summary>
+        <nav class="jsy-navigation jsy-navigation--rail" aria-label="Reports">
+          <a class="jsy-navigation__item" href="./panel.html" aria-current="page"><svg aria-hidden="true" class="jsy-icon" viewBox="0 0 24 24"><path d="M3 4h7v7H3zM14 4h7v7h-7zM3 15h7v6H3zM14 15h7v6h-7z"/></svg>Stations</a>
+          <a class="jsy-navigation__item" href="./gallery.html"><svg aria-hidden="true" class="jsy-icon" viewBox="0 0 24 24"><path d="M3 4v16h18M6 15l4-5 4 2 6-7"/></svg>Gallery</a>
+          <a class="jsy-navigation__item" href="./article.html"><svg aria-hidden="true" class="jsy-icon" viewBox="0 0 24 24"><path d="M5 2h10l4 4v16H5zM14 2v6h5M9 12h6m-6 4h4"/></svg>Article</a>
+        </nav>
+      </details>
+      <main class="jsy-shell__content">
+        <div class="jsy-cluster" style="justify-content:space-between;margin-block-end:var(--jsy-gap)">
+          <h1 id="stations-title" tabindex="-1">Station status</h1>
+          <button class="jsy-button" type="button" commandfor="report-guide" command="show-modal" aria-haspopup="dialog">Reading guide</button>
         </div>
-      </div>
-      <form class="jsy-cluster" aria-label="Filter reports">
-        <label class="jsy-choice">
-          <input class="jsy-checkbox" id="delayed" type="checkbox"> Show delayed stations only
-        </label>
-        <button class="jsy-button" type="reset">Clear filter</button>
-      </form>
-      <label class="jsy-choice">
-        <input class="jsy-checkbox" id="compare" type="checkbox"> Compare in a table
-      </label>
-      <div class="stations jsy-accordion">
-        <!-- station details -->
-      </div>
-      <div class="comparison jsy-stack">
-        <h2 id="comparison-title">Latest readings</h2>
-        <small>Times are local to the stations. On narrow screens, scroll across for report ages and charts.</small>
-        <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: A keyboard stop lets readers scroll the table with the arrow keys. -->
-        <section class="jsy-table-scroll" tabindex="0" aria-labelledby="comparison-title">
-          <!-- station comparison -->
+        <dialog class="jsy-dialog jsy-dialog--drawer jsy-dialog--compact" id="report-guide" aria-labelledby="guide-title">
+          <header class="jsy-dialog__header">
+            <h2 class="jsy-dialog__title" id="guide-title">Reading guide</h2>
+            <form method="dialog"><button class="jsy-button" type="submit">Close guide</button></form>
+          </header>
+          <div class="jsy-dialog__body jsy-stack">
+            <span class="jsy-status jsy-status--positive">Online</span>
+            <p>The station has a current reading for this report.</p>
+            <span class="jsy-status jsy-status--warning">Delayed</span>
+            <p>The reported height is from an earlier interval. Expand the station to check the time.</p>
+            <h3>Reading a curve</h3>
+            <p>Each chart plots water height in metres over time at one station.</p>
+          </div>
+          <footer class="jsy-dialog__footer"><a class="jsy-button jsy-button--primary" href="./gallery.html">Browse charts</a></footer>
+        </dialog>
+        <p>Sample readings from six stations at 10:30. Filter the list or expand a station to inspect its last report.</p>
+        <section class="jsy jsy-stack" data-jsy-density="compact" aria-label="Station reports" style="margin-block:var(--jsy-inset)">
+          <div class="jsy-grid" style="--jsy-column-min:12em">
+            <dl class="jsy-metric"><dt>Stations</dt><dd>6</dd></dl>
+            <dl class="jsy-metric jsy-metric--positive"><dt>Online</dt><dd>4</dd></dl>
+            <dl class="jsy-metric jsy-metric--warning"><dt>Delayed</dt><dd>2</dd></dl>
+          </div>
+          <label for="received">Current reports received · 4 of 6</label>
+          <progress id="received" class="jsy-progress" value="4" max="6">4 of 6</progress>
+          <div class="jsy-notice jsy-notice--warning">
+            <div class="jsy-notice__content">
+              <strong class="jsy-notice__title">Two readings are late</strong>
+              <p class="jsy-notice__message">Check the last report times at Harbour entrance and East channel before using their readings.</p>
+              <div class="jsy-notice__actions">
+                <button type="button" class="jsy-button" popovertarget="report-times">Check times</button>
+              </div>
+              <section class="jsy-popover" popover id="report-times" aria-labelledby="times-title">
+                <h3 id="times-title">Last reports</h3>
+                <p>Harbour entrance · 09:50<br>East channel · 09:45</p>
+                <button class="jsy-button" type="button" popovertarget="report-times" popovertargetaction="hide">Close times</button>
+              </section>
+            </div>
+          </div>
+          <div class="jsy-toolbar">
+            <form class="jsy-cluster" aria-label="Filter reports">
+              <label class="jsy-choice">
+                <input class="jsy-checkbox" id="delayed" type="checkbox"> Show delayed stations only
+              </label>
+              <button class="jsy-button" type="reset">Clear filter</button>
+            </form>
+            <label class="jsy-choice">
+              <input class="jsy-checkbox" id="compare" type="checkbox"> Compare in a table
+            </label>
+          </div>
+          <div class="stations jsy-accordion">
+            <!-- station details -->
+          </div>
+          <div class="comparison jsy-stack">
+            <h2 id="comparison-title">Latest readings</h2>
+            <small>Times are local to the stations. On narrow screens, scroll across for report ages and charts.</small>
+            <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: A keyboard stop lets readers scroll the table with the arrow keys. -->
+            <section class="jsy-table-scroll" tabindex="0" aria-labelledby="comparison-title">
+              <!-- station comparison -->
+            </section>
+          </div>
         </section>
-      </div>
-    </section>
-  </main>
+      </main>
+    </div>
+  </div>
 </body>
