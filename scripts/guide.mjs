@@ -495,7 +495,18 @@ export async function guideFiles(packageDir) {
   for (const name of [...stylesheets, ...Object.keys(fonts)]) {
     add(name, await readFile(join(packageDir, name)));
   }
-  for (const name of ["guide.css", "guide.js", "preview.js"]) add(name, await read(name));
+  for (const name of ["guide.css", "guide.js", "guide-header.js", "preview.js"])
+    add(name, await read(name));
+  const guideHeader = (await read("guide-header.html")).trim();
+  const tools = `<link rel="stylesheet" href="./guide.css">
+      <script defer src="./guide-header.js"></script>
+      <script defer src="./guide-search.js"></script>`;
+  // Keep the skip link first and the copyable example independent of the guide.
+  function withHeader(body) {
+    const skip = body.match(/^<body\b[^>]*>\s*<a\b[^>]*jsy-sr-only[^>]*>[^<]+<\/a>/);
+    if (!skip) throw new Error("Missing skip link before the guide header");
+    return body.replace(skip[0], () => `${skip[0]}\n  ${guideHeader}`);
+  }
   const profileLinks = Object.values(profiles)
     .map(
       ({ slug, name }) =>
@@ -690,11 +701,10 @@ export async function guideFiles(packageDir) {
         id,
         title,
         `${style}
-      <link rel="stylesheet" href="./guide.css">
+      ${tools}
       <script defer src="./guide.js"></script>
-      <script defer src="./guide-search.js"></script>
       ${behaviour}`,
-        body,
+        withHeader(body),
       ),
     );
   }
@@ -755,7 +765,7 @@ export async function guideFiles(packageDir) {
     const body = await example(id);
     const main = body.match(/<main\b[^>]*>(.*?)<\/main>/s)?.[1] ?? "";
     index[`${id}.html`] = searchEntry(title, main, main, true);
-    add(`${id}.html`, documentPage(entry, title, head, body));
+    add(`${id}.html`, documentPage(entry, title, tools + head, withHeader(body)));
   }
   // A classic, relative script also works when opening the export from disk.
   add(

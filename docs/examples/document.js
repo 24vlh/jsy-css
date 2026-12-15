@@ -106,7 +106,9 @@ for (const layout of document.querySelectorAll(".jsy-document__layout")) {
   let sticky;
   let active;
   function markSection() {
-    const line = Math.min(innerHeight / 4, 160);
+    const inset =
+      Number.parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    const line = inset + Math.min((innerHeight - inset) / 4, 160);
     const atEnd = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 1;
     let current = entries[0];
     for (const entry of entries) {

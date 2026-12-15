@@ -13,7 +13,9 @@ pnpm install --frozen-lockfile --ignore-scripts
 pnpm dev
 ```
 
-Open [the local guide](http://127.0.0.1:4201/). Choose an appearance, theme, density and text size. **View HTML** shows the stylesheets and current markup. **Open example** loads the same example on its own. The Examples section opens full pages, including the [Coastal field notes website](http://127.0.0.1:4201/site.html), desktop manager and control panel.
+Open [the local guide](http://127.0.0.1:4201/). The top bar keeps appearance, theme colour, density and example text size available as you scroll. On small screens, **Display** shows the current values and opens the controls. Settings travel in links, including search results and the JSY Design System logo that takes you home. **Reset** restores Light, Rust, Regular and 100% and resets the current component sample. Full examples keep their own form entries and selections.
+
+**View HTML** shows the stylesheets and current markup. **Open example** loads the same example on its own. The Examples section opens full pages, including the [Coastal field notes website](http://127.0.0.1:4201/site.html), desktop manager and control panel.
 
 Open **Search guide** or press **Ctrl+K** or **Cmd+K** outside a text field. Try `answer cards` or `.jsy-answer-card`. Filter by guide pages or examples. Use the arrow keys to move through results, Enter to open a page and Escape to close search. **Clear** resets the query and filter. Search runs locally, including from the exported guide.
 
@@ -47,7 +49,7 @@ Browse [collections](http://127.0.0.1:4201/collection.html) and [version history
 
 Compare [cards](http://127.0.0.1:4201/cards.html), the [searchable directory](http://127.0.0.1:4201/directory.html) and the [card carousel](http://127.0.0.1:4201/carousel.html). Select **Twin peaks** and switch to **List**. Follow a card from the [article](http://127.0.0.1:4201/article.html#related-title) to its plot in the [gallery](http://127.0.0.1:4201/gallery.html). In the [desktop tool directory](http://127.0.0.1:4201/desktop.html#tools), choose **Monitor** to find storage and activity.
 
-Compare the [image enlargement settings](http://127.0.0.1:4201/figures.html#enlargement) with a mouse or keyboard. Touch-first devices show the magnifier on every linked print. Open [Image galleries](http://127.0.0.1:4201/images.html), select a print and use the arrow keys or swipe to browse. Choose **Full detail** to pan, **Fit image** to resume browsing and Escape to return to the original link. Without JavaScript each link opens the image directly.
+Compare the [image enlargement settings](http://127.0.0.1:4201/figures.html#enlargement) with a mouse or keyboard. Click the image when the zoom cursor appears. With a visible icon, use its button. Touch-first devices always show a button with arrows by default or an optional magnifier. Open [Image galleries](http://127.0.0.1:4201/images.html), select a print and use the arrow keys or swipe to browse. Choose **Full detail** to pan, **Fit image** to resume browsing and Escape to return to the original link. Without JavaScript each link opens the image directly.
 
 Play a [captioned video](http://127.0.0.1:4201/video.html) and select a transcript time to jump to a crest. Try **Simulate load failure** and **Retry video**. In the [playlist](http://127.0.0.1:4201/playlist.html), change stations, then go back to resume the first clip. The WebM videos, posters and English captions work locally. The guide makes no video provider requests.
 

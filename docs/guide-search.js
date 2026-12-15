@@ -23,14 +23,26 @@
   let entries;
   function collect() {
     const items = [];
+    const sidebar = document.querySelector(".sidebar nav");
+    const home = document.querySelector(".masthead .brand");
+    // Full examples have their own navigation. Use the same offline index there.
+    const sources =
+      sidebar?.children ??
+      Object.keys(guideIndex).map((file) => {
+        const source = document.createElement("a");
+        source.href = `./${file}`;
+        if (source.pathname === location.pathname) source.setAttribute("aria-current", "page");
+        return source;
+      });
     let section;
-    for (const source of document.querySelector(".sidebar nav").children) {
+    for (const source of sources) {
       if (source.tagName === "H2") {
         section = source.textContent;
         continue;
       }
       const file = new URL(source.href).pathname.split("/").pop();
       const { title, terms, classes, example } = guideIndex[file];
+      if (!sidebar) section = example ? "Examples" : "Guide";
       const row = template.content.firstElementChild.cloneNode(true);
       const link = document.createElement("a");
       link.className = "jsy-page-directory__link";
@@ -47,13 +59,14 @@
       link.setAttribute("aria-labelledby", label.id);
       link.setAttribute("aria-describedby", context.id);
       if (current) link.setAttribute("aria-current", "page");
-      link.prepend(source.querySelector("svg").cloneNode(true));
+      const icon = source.querySelector("svg");
+      if (icon) link.prepend(icon.cloneNode(true));
       const name = normalize(title);
       const slug = normalize(file.slice(0, -5));
       const labels = normalize(`${name} ${source.textContent} ${slug} ${section}`);
       items.push({
         row,
-        source,
+        destination: () => `./${file}${home.search}`,
         link,
         name,
         slug,
@@ -98,7 +111,7 @@
   function open() {
     entries ??= collect();
     // Preview controls can change the destinations while search is closed.
-    for (const entry of entries) entry.link.href = entry.source.href;
+    for (const entry of entries) entry.link.href = entry.destination();
     filter();
     dialog.showModal();
     field.focus();

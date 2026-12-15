@@ -1,13 +1,5 @@
 <body class="jsy" data-jsy-appearance="light">
   <a class="jsy-sr-only" href="#content">Skip to content</a>
-  <header class="masthead">
-    <a class="brand" href="./index.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 7 12 2 22 7 12 12 2 7Zm0 5 10 5 10-5M2 17l10 5 10-5"/></svg>JSY Design System</a>
-    <button class="guide-find" type="button" aria-label="Search guide" aria-haspopup="dialog" aria-controls="guide-search" aria-keyshortcuts="Control+k Meta+k" hidden>
-      <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search guide</span><kbd>Ctrl K</kbd>
-    </button>
-    <a href="https://github.com/24vlh/jsy-css" class="repo" target="_blank" rel="noopener">GitHub <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-    <button type="reset" form="options" hidden data-enhance><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4v7h7M3.3 11a9 9 0 1 1 2.4 7.5"/></svg>Reset</button>
-  </header>
   <div class="workspace">
     <details class="sidebar" open>
       <summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg> Menu</summary>
@@ -144,37 +136,7 @@
     <main id="content" tabindex="-1">
       <div class="page-title">
         <h1>{{title}}</h1>
-        <fieldset class="choice modes" aria-label="Appearance" hidden data-enhance>
-          <label><input form="options" type="radio" name="appearance" value="light" checked><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.6 4.6 6 6m12 12 1.4 1.4m0-14.8L18 6M6 18l-1.4 1.4M7 12a5 5 0 1 1 10 0 5 5 0 1 1-10 0Z"/></svg>Light</label>
-          <label><input form="options" type="radio" name="appearance" value="dark"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></svg>Dark</label>
-          <label><input form="options" type="radio" name="appearance" value="contrast"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 1 0 20 10 10 0 1 1 0-20Z"/><path fill="currentColor" d="M12 2a10 10 0 1 1 0 20Z"/></svg>Contrast</label>
-          <label><input form="options" type="radio" name="appearance" value="system"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 3h20v14H2zm10 14v4m-5 0h10"/></svg>System</label>
-        </fieldset>
       </div>
-      <form id="options" hidden data-enhance>
-        <fieldset class="choice accents" aria-label="Theme">
-          <span>Theme</span>
-          <label title="Rust" class="jsy" data-jsy-theme="rust"><input type="radio" name="theme" value="rust" aria-label="Rust" checked></label>
-          <label title="Blue" class="jsy" data-jsy-theme="blue"><input type="radio" name="theme" value="blue" aria-label="Blue"></label>
-          <label title="Green" class="jsy" data-jsy-theme="green"><input type="radio" name="theme" value="green" aria-label="Green"></label>
-          <label title="Teal" class="jsy" data-jsy-theme="teal"><input type="radio" name="theme" value="teal" aria-label="Teal"></label>
-          <label title="Indigo" class="jsy" data-jsy-theme="indigo"><input type="radio" name="theme" value="indigo" aria-label="Indigo"></label>
-          <label title="Violet" class="jsy" data-jsy-theme="violet"><input type="radio" name="theme" value="violet" aria-label="Violet"></label>
-        </fieldset>
-        <fieldset class="choice density" aria-label="Density">
-          <span>Density</span>
-          <label><input type="radio" name="density" value="regular" checked>Regular</label>
-          <label><input type="radio" name="density" value="compact">Compact</label>
-        </fieldset>
-        <label class="choice size">Text size
-          <select name="scale" aria-label="Example text size">
-            <option value="100">100%</option>
-            <option value="125">125%</option>
-            <option value="150">150%</option>
-            <option value="200">200%</option>
-          </select>
-        </label>
-      </form>
       <p class="contrast-note">Contrast uses yellow for actions. Switch to Light, Dark or System to see your theme colour.</p>
       {{intro}}
       {{sample}}
@@ -190,38 +152,4 @@
       {{notes}}
     </main>
   </div>
-  <dialog class="jsy-dialog guide-search" id="guide-search" aria-label="Search guide">
-    <div class="search-bar">
-      <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-      <input type="search" autofocus autocomplete="off" spellcheck="false" aria-label="Search guide" placeholder="Find a page or class">
-      <button type="button" aria-label="Close search">
-        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg>
-      </button>
-    </div>
-    <div class="search-options">
-      <select aria-label="Search in">
-        <option value="">All pages</option>
-        <option value="guide">Guide only</option>
-        <option value="examples">Examples only</option>
-      </select>
-      <output aria-live="polite" aria-atomic="true"></output>
-      <button type="button">Clear</button>
-    </div>
-    <nav class="jsy-page-directory search-results" aria-label="Search results">
-      <ul class="jsy-page-directory__list jsy-page-directory__list--single"></ul>
-      <div hidden>
-        <strong>No matching pages</strong>
-        <p>Try a shorter search or clear the filters.</p>
-      </div>
-    </nav>
-    <template>
-      <li>
-        <span>
-          <span class="jsy-page-directory__context"></span>
-          <span class="jsy-page-directory__title"></span>
-        </span>
-        <span class="jsy-page-directory__arrow" aria-hidden="true">→</span>
-      </li>
-    </template>
-  </dialog>
 </body>

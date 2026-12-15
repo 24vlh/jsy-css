@@ -101,7 +101,9 @@ export async function verifySite(page, origin, scripts) {
   }
   await panel.locator('a[href*="#lessons"]').click();
   await location("gallery", "#lessons");
-  assert.ok(Math.abs((await page.locator("#lessons").boundingBox()).y) < 2);
+  const bar = await page.locator(".masthead").boundingBox();
+  const lessons = await page.locator("#lessons").boundingBox();
+  assert.ok(lessons.y >= bar.y + bar.height && lessons.y < bar.y + bar.height + 10);
   assert.equal(await nav.isVisible(), !scripts);
   await footer.getByRole("link", { name: "How to read a tide chart" }).click();
   await location("article");

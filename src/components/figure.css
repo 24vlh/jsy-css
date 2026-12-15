@@ -47,53 +47,70 @@
   :where(.jsy .jsy-media--crop > img, .jsy .jsy-media--crop > picture > img) {
     object-fit: cover;
   }
-  /* The image control owns the hit area. Its indicator never intercepts input. */
+  /* Keep the native action separate from the picture. Touch uses the corner control. */
   :where(.jsy .jsy-media__expand) {
     position: absolute;
     inset-block-end: var(--jsy-gap-inline);
     inset-inline-end: var(--jsy-gap-inline);
-    display: none;
+    display: grid;
     place-items: center;
-    padding: 0.375em;
+    min-inline-size: var(--jsy-control-target);
+    min-block-size: var(--jsy-control-target);
+    padding: 0;
+    border: 0;
     border-radius: var(--jsy-radius-default);
     background-color: var(--jsy-color-canvas);
     color: var(--jsy-color-text);
     box-shadow: var(--jsy-shadow-raised);
-    pointer-events: none;
+    cursor: pointer;
   }
-  @media (any-pointer: fine) {
-    :where(.jsy .jsy-media:is(a[href], button:enabled):has(> .jsy-media__expand)) {
-      cursor: zoom-in;
-    }
-  }
-  :where(
-    .jsy .jsy-media:is(a[href], button:enabled)[data-jsy-expand="always"] > .jsy-media__expand,
-    .jsy
-      .jsy-media:is(a[href], button:enabled)[data-jsy-expand="true"]:is(:hover, :focus-visible)
-      > .jsy-media__expand
-  ) {
-    display: grid;
-  }
-  /* A touch-first device needs a visible cue before the first tap, at any width. */
-  @media (hover: none), (pointer: coarse) {
-    :where(.jsy .jsy-media:is(a[href], button:enabled) > .jsy-media__expand) {
-      display: grid;
-    }
-  }
-  :where(.jsy .jsy-media:is(:hover, :focus-visible) > .jsy-media__expand) {
+  :where(.jsy .jsy-media__expand:is(:hover, :focus-visible)) {
     background-color: var(--jsy-color-action);
     color: var(--jsy-color-on-action);
   }
-  @media print {
-    :where(.jsy .jsy-media__expand) {
-      display: none;
-    }
+  :where(
+    .jsy .jsy-media__expand:not([data-jsy-expand-icon="magnifier"]) [data-magnifier],
+    .jsy .jsy-media__expand[data-jsy-expand-icon="magnifier"] [data-arrows]
+  ) {
+    display: none;
   }
   @media (forced-colors: active) {
     :where(.jsy .jsy-media__expand) {
       background-color: Canvas;
       color: LinkText;
       border: 1px solid CanvasText;
+    }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    /* Only the cursor-only link covers the whole image. */
+    :where(.jsy .jsy-media__expand:not([data-jsy-expand="true"], [data-jsy-expand="always"])) {
+      inset: 0;
+      inline-size: 100%;
+      block-size: 100%;
+      min-inline-size: 0;
+      min-block-size: 0;
+      cursor: zoom-in;
+      color: inherit;
+      background: transparent;
+      box-shadow: none;
+      border: 0;
+    }
+    :where(.jsy)
+      .jsy-media__expand:where(:not([data-jsy-expand="true"], [data-jsy-expand="always"]))
+      > * {
+      display: none;
+    }
+    /* Leave the link in the Tab order even before the pointer enters the frame. */
+    :where(
+      .jsy .jsy-media:not(:hover) > .jsy-media__expand[data-jsy-expand="true"]:not(:focus-visible)
+    ) {
+      opacity: 0;
+      pointer-events: none;
+    }
+  }
+  @media print {
+    :where(.jsy .jsy-media__expand) {
+      display: none;
     }
   }
 }

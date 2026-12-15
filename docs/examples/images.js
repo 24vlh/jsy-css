@@ -2,7 +2,8 @@ for (const group of document.querySelectorAll("[data-images]")) {
   const viewer = group.querySelector("dialog.jsy-viewer");
   if (!viewer?.showModal) continue;
 
-  const links = Array.from(group.querySelectorAll(".jsy-gallery a.jsy-media"));
+  const links = Array.from(group.querySelectorAll(".jsy-gallery a.jsy-media__expand"));
+  const thumbnailFor = (link) => link.closest(".jsy-media").querySelector("img");
   const stage = viewer.querySelector(".jsy-viewer__stage");
   const caption = viewer.querySelector("figcaption");
   const position = viewer.querySelector("output");
@@ -25,7 +26,7 @@ for (const group of document.querySelectorAll("[data-images]")) {
     zoom.querySelector("[data-plus]").toggleAttribute("hidden", detail);
     if (detail) {
       // Start on the subject the thumbnail frames, including in an RTL scroll area.
-      const thumbnail = links[index].querySelector("img");
+      const thumbnail = thumbnailFor(links[index]);
       const position = getComputedStyle(thumbnail).objectPosition.split(" ")[0];
       const centre = position.endsWith("%") ? Number.parseFloat(position) / 100 : 0.5;
       const start = stage.matches(":dir(rtl)") ? stage.scrollWidth - stage.clientWidth : 0;
@@ -50,7 +51,7 @@ for (const group of document.querySelectorAll("[data-images]")) {
     position.replaceChildren(`${index + 1} of ${links.length}`, name);
 
     const image = new Image();
-    image.alt = link.querySelector("img").alt;
+    image.alt = thumbnailFor(link).alt;
     zoom.setAttribute("aria-disabled", "true");
     stage.setAttribute("aria-busy", "true");
     image.onload = () => {

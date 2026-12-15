@@ -27,52 +27,55 @@ async function figures(page, origin) {
   assert.equal(mode, "cover");
 }
 
-async function indicators(page) {
-  const links = page.locator("#sample .jsy-gallery a");
-  const markers = links.locator(".jsy-media__expand");
+async function indicators(page, enhanced) {
+  const frames = page.locator("#sample .jsy-gallery .jsy-media");
+  const links = frames.locator("a");
   const visible = () =>
-    markers.evaluateAll((items) => items.map((el) => !!el.getClientRects().length));
-  const resting = [false, false, true];
-  assert.equal(await links.count(), 3);
-  assert.deepEqual(await visible(), resting);
-  assert.ok(
-    await links.evaluateAll((items) =>
-      items.every(
-        (link) =>
-          getComputedStyle(link.querySelector("img")).cursor === "zoom-in" &&
-          link.querySelector(".jsy-media__expand").getAttribute("aria-hidden") === "true",
+    links.evaluateAll((items) =>
+      items.map(
+        (el) =>
+          getComputedStyle(el).opacity !== "0" && !!el.querySelector("svg").getClientRects().length,
       ),
-    ),
-  );
-  assert.notEqual(
-    await page
-      .locator("#sample .jsy-media img")
-      .first()
-      .evaluate((el) => getComputedStyle(el).cursor),
-    "zoom-in",
-  );
-  await links.first().hover();
+    );
+  const resting = [false, false, true];
   assert.deepEqual(await visible(), resting);
-  const middle = links.nth(1);
-  const before = await middle.boundingBox();
-  await middle.hover();
-  assert.deepEqual(await visible(), [false, true, true]);
-  assert.deepEqual(await middle.boundingBox(), before);
-  await links.last().hover();
+  assert.deepEqual(
+    await links.evaluateAll((items) => items.map((el) => getComputedStyle(el).cursor)),
+    ["zoom-in", "pointer", "pointer"],
+  );
+  assert.ok(await links.last().locator("[data-magnifier]").isVisible());
+  assert.equal(await links.last().locator("[data-arrows]").isVisible(), false);
+  await frames.first().hover();
   assert.deepEqual(await visible(), resting);
+  for (const index of [1, 2]) {
+    const frame = frames.nth(index);
+    const image = frame.locator("img");
+    await image.hover();
+    assert.notEqual(await image.evaluate((el) => getComputedStyle(el).cursor), "zoom-in");
+    if (index === 1) {
+      assert.deepEqual(await visible(), [false, true, true]);
+      assert.ok(await links.nth(1).locator("[data-arrows]").isVisible());
+    }
+    const before = page.url();
+    await image.click();
+    assert.equal(page.url(), before);
+    assert.equal(await page.locator(".jsy-viewer[open]").count(), 0);
+    if (enhanced) {
+      await links.nth(index).click();
+      await page.locator(".jsy-viewer[open] img").waitFor();
+      await page.keyboard.press("Escape");
+      await frame.locator("a:focus").waitFor();
+    }
+  }
   await links.first().focus();
   await page.keyboard.press("Tab");
-  await page.locator(".jsy-gallery a:focus-visible").waitFor();
+  await frames.nth(1).locator("a:focus-visible").waitFor();
   assert.deepEqual(await visible(), [false, true, true]);
   await page.keyboard.press("Tab");
   assert.deepEqual(await visible(), resting);
   await page.setViewportSize({ width: 360, height: 740 });
   await page.mouse.move(0, 0);
-  assert.deepEqual(
-    await visible(),
-    resting,
-    "A narrow mouse window still follows desktop settings",
-  );
+  assert.deepEqual(await visible(), resting);
   await page.setViewportSize({ width: 1380, height: 900 });
 }
 
@@ -85,17 +88,21 @@ async function touchIndicators(browser, origin) {
   try {
     page.setDefaultTimeout(5000);
     await page.goto(`${origin}/figures.html#enlargement`);
-    const markers = page.locator("#sample .jsy-media__expand:visible");
-    assert.equal(await markers.count(), 3);
-    await markers.first().scrollIntoViewIfNeeded();
-    const box = await markers.first().boundingBox();
-    await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
+    const links = page.locator("#sample .jsy-media__expand");
+    assert.equal(await links.locator("[data-arrows]:visible").count(), 2);
+    assert.equal(await links.locator("[data-magnifier]:visible").count(), 1);
+    const frame = page.locator("#sample .jsy-gallery .jsy-media").first();
+    await frame.locator("img").tap();
+    assert.equal(await page.locator(".jsy-viewer[open]").count(), 0);
+    const box = await links.first().boundingBox();
+    assert.ok(box.width >= 44 && box.height >= 44 && box.width < (await frame.boundingBox()).width);
+    await links.first().tap();
     await page.locator(".jsy-viewer[open] img").waitFor();
     await page.locator(".jsy-viewer [data-close]").tap();
     await page.locator(".jsy-gallery a:focus").waitFor();
     await page.setViewportSize({ width: 1180, height: 820 });
     await page.goto(`${origin}/images.html`);
-    assert.equal(await markers.count(), 6, "A large touch screen still needs a cue");
+    assert.equal(await links.locator("[data-arrows]:visible").count(), 6);
   } finally {
     await page.close();
   }
@@ -112,18 +119,18 @@ async function current(viewer, text) {
 export async function verifyImages(page, origin, enhanced) {
   await page.setViewportSize({ width: 1380, height: 900 });
   await figures(page, origin);
-  await indicators(page);
+  await indicators(page, enhanced);
   if (enhanced) await touchIndicators(page.context().browser(), origin);
   await page.goto(`${origin}/images.html`);
   const links = page.locator(".jsy-gallery a");
   const viewer = page.getByRole("dialog", { name: "Coastal studies" });
   const opener = links.nth(1);
   assert.equal(await links.count(), 6);
-  assert.equal(await links.locator(".jsy-media__expand:visible").count(), 0);
+  assert.equal(await links.locator("svg:visible").count(), 0);
   assert.ok(
     await links.evaluateAll((items) =>
       items.every((link) => {
-        const image = link.querySelector("img");
+        const image = link.closest(".jsy-media").querySelector("img");
         return image.naturalWidth && image.alt && link.href === image.src;
       }),
     ),
@@ -137,7 +144,7 @@ export async function verifyImages(page, origin, enhanced) {
   await current(viewer, "2 of 6, Harbour entrance");
   assert.equal(
     await viewer.locator("img").getAttribute("alt"),
-    await opener.locator("img").getAttribute("alt"),
+    await page.locator(".jsy-gallery img").nth(1).getAttribute("alt"),
   );
   assert.ok(await viewer.locator("[data-close]:focus").count());
   await page.keyboard.press("ArrowRight");
@@ -197,7 +204,7 @@ export async function verifyImages(page, origin, enhanced) {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto(`${origin}/article.html#compare`);
   await opener.hover();
-  assert.equal(await links.locator(".jsy-media__expand:visible").count(), 0);
+  assert.equal(await links.locator("svg:visible").count(), 0);
   await opener.click();
   await current(viewer, "2 of 2, Harbour entrance");
   await page.keyboard.press("Escape");

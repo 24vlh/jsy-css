@@ -8,6 +8,7 @@ import { verifyDesk } from "./desk.browser.mjs";
 import { verifyEquipment } from "./equipment.browser.mjs";
 import { verifyExplorer } from "./explorer.browser.mjs";
 import { verifyFeedback } from "./feedback.browser.mjs";
+import { verifyGuideHeader } from "./guide-header.browser.mjs";
 import { verifyImages } from "./images.browser.mjs";
 import { verifyInvitations } from "./invitations.browser.mjs";
 import { verifyJourneys } from "./journeys.browser.mjs";
@@ -267,6 +268,7 @@ async function checkComponentExamples(page, origin, javaScriptEnabled) {
       .evaluateAll((buttons) => buttons.map((el) => el.getBoundingClientRect().height));
   assert.deepEqual(await visibleHeights(), [46, 38]);
   if (javaScriptEnabled) {
+    await page.locator(".guide-display").click();
     await page.getByRole("radio", { name: "Compact", exact: true }).click();
     assert.deepEqual(await visibleHeights(), [38, 38]);
     await page.getByRole("button", { name: "Reset" }).click();
@@ -340,6 +342,7 @@ async function checkComponentExamples(page, origin, javaScriptEnabled) {
 async function checkCompositions(page, origin) {
   for (const [id, title] of Object.entries(compositions)) {
     await checkPage(page, `${origin}/${id}.html`, title);
+    assert.equal(await page.locator(".masthead .brand").getAttribute("href"), "./index.html");
   }
   await page.goto(`${origin}/panel.html`);
   await page.locator("#delayed").check();
@@ -389,6 +392,7 @@ export async function verifyGuide(browser, packageDir) {
       if (javaScriptEnabled) {
         await checkExamples(page, origin);
         await checkAppearance(page, origin);
+        await verifyGuideHeader(page, origin);
         await checkControls(page, origin);
       } else {
         await checkPage(page, origin, pages.index);

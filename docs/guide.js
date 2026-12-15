@@ -50,55 +50,22 @@ function updateSource() {
   displayedSample.textContent = snapshot.outerHTML;
   status.textContent = "";
 }
-function syncForm() {
-  for (const field of new Set(Array.from(form.elements, (el) => el.name).filter(Boolean))) {
-    form.elements.namedItem(field).value = sample.getAttribute(`data-jsy-${field}`);
-  }
-  updateSource();
-}
-function apply() {
-  const params = new URLSearchParams(new FormData(form));
-  const weight = sample.querySelector("[name=weight]:checked");
-  if (weight) params.set("weight", weight.value);
-  renderPreview(params);
-  const url = new URL(location.href);
-  url.search = params.toString();
-  history.replaceState(null, "", url);
-  updateSource();
-}
-// The appearance radios belong to this form but sit beside the page title.
-document.addEventListener("change", ({ target }) => {
-  if (target.form !== form) return;
-  const changeColours = target.name === "appearance" || target.name === "theme";
-  if (
-    changeColours &&
-    document.startViewTransition &&
-    !forced.matches &&
-    !matchMedia("(prefers-reduced-motion: reduce)").matches
-  ) {
-    document.startViewTransition(apply);
-  } else {
-    apply();
-  }
-});
+form.addEventListener("previewchange", updateSource);
 form.addEventListener("reset", () => {
-  requestAnimationFrame(() => {
-    for (const exampleForm of sample.querySelectorAll("form")) exampleForm.reset();
-    for (const details of sample.querySelectorAll("details"))
-      details.open = initiallyOpen.has(details);
-    for (const input of sample.querySelectorAll("input"))
-      if (!input.form) input.checked = input.defaultChecked;
-    for (const select of sample.querySelectorAll("select"))
-      if (!select.form) select.selectedIndex = 0;
-    apply();
-  });
+  for (const exampleForm of sample.querySelectorAll("form")) exampleForm.reset();
+  for (const details of sample.querySelectorAll("details"))
+    details.open = initiallyOpen.has(details);
+  for (const input of sample.querySelectorAll("input"))
+    if (!input.form) input.checked = input.defaultChecked;
+  for (const select of sample.querySelectorAll("select"))
+    if (!select.form) select.selectedIndex = 0;
 });
-if (!original) sample.addEventListener("change", apply);
+if (!original) sample.addEventListener("change", updateSource);
 sample.addEventListener("reset", () => requestAnimationFrame(updateSource));
 sample.addEventListener("toggle", updateSource, true);
 systemDark.addEventListener("change", updateSource);
 forced.addEventListener("change", updateSource);
-window.addEventListener("pageshow", syncForm);
+window.addEventListener("pageshow", updateSource);
 document.querySelector(".copy").addEventListener("click", async () => {
   try {
     await navigator.clipboard.writeText(code.textContent);
@@ -112,5 +79,5 @@ document.querySelector(".copy").addEventListener("click", async () => {
     status.textContent = "HTML selected. Use your device’s copy command.";
   }
 });
-syncForm();
-for (const el of document.querySelectorAll("[data-enhance]")) el.hidden = false;
+updateSource();
+document.querySelector(".copy").hidden = false;

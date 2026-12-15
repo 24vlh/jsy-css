@@ -102,6 +102,7 @@ async function files(page, enhanced) {
   }
   if (!enhanced) return;
   await picker.setInputFiles([nonempty, empty]);
+  await page.locator(".guide-display").click();
   await page.getByRole("radio", { name: "Compact", exact: true }).click();
   assert.doesNotMatch(
     await page.locator(".source code").textContent(),
