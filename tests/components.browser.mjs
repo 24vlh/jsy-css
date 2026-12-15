@@ -313,7 +313,17 @@ const feedback = `
             <div class="jsy-setup__summary">
               <div class="jsy-comparison jsy-comparison--options">
                 <dl class="jsy-comparison__values jsy-comparison__values--pair">
-                  <div><dt>Small</dt><dd>60 g</dd></div><div><dt>Large</dt><dd>120 g</dd></div>
+                  <div><dt>Small</dt><dd>60 g</dd>
+                    <dd><a class="jsy-media" href="#detail" aria-label="Enlarge small model">
+                      <svg aria-hidden="true" width="70" height="48"><rect x="12" y="12" width="40" height="24" rx="4"/></svg>
+                      <span class="jsy-media__expand" aria-hidden="true">+</span>
+                    </a></dd>
+                  </div>
+                  <div><dt>Large</dt><dd>120 g</dd>
+                    <dd><a class="jsy-media" href="#specs" aria-label="View specifications">
+                      <svg aria-hidden="true" width="70" height="48"><rect x="4" y="4" width="60" height="40" rx="4"/></svg>
+                    </a></dd>
+                  </div>
                 </dl>
               </div>
             </div>
@@ -426,6 +436,11 @@ async function checkOrder(browser, files, entries, touch = false) {
     );
     const rowControls = (id) =>
       measured(page, `#${id} > :not(.jsy-quantity), #${id} .jsy-quantity > *`);
+    const models = "#feedback .jsy-comparison--options";
+    const [enlarge, navigate] = await measured(page, `${models} .jsy-media`);
+    if (!touch) assert.equal(enlarge.cursor, "zoom-in");
+    assert.notEqual(navigate.cursor, "zoom-in");
+    assert.equal(await page.locator(`${models} .jsy-media__expand`).isVisible(), touch);
     const regular = await rowControls("form");
     const compact = await rowControls("panel");
     for (const [row, height] of [

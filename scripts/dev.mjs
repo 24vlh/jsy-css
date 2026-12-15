@@ -26,7 +26,8 @@ export function previewServer(getFiles) {
     const name = path === "/" ? "index.html" : path.slice(1);
     const bytes = getFiles().get(name);
     if (!bytes) {
-      response.writeHead(404).end();
+      // Direct navigation to a full-size SVG has no HTML head to opt out of a tab icon.
+      response.writeHead(name === "favicon.ico" ? 204 : 404).end();
       return;
     }
     // Let native players seek without fetching the entire recording again.

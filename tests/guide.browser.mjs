@@ -365,6 +365,7 @@ export async function verifyGuide(browser, packageDir) {
   const errors = [];
   try {
     assert.equal((await fetch(`${origin}/package.json`)).status, 404);
+    assert.equal((await fetch(`${origin}/favicon.ico`)).status, 204);
     assert.equal((await fetch(origin, { method: "POST" })).status, 405);
     for (const javaScriptEnabled of [true, false]) {
       const context = await browser.newContext({

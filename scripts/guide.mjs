@@ -248,7 +248,7 @@ const components = {
   cards: [...cards, "popover"],
   directory,
   carousel,
-  figures: ["figure"],
+  figures: images,
   images,
   video,
   playlist: video,
@@ -343,6 +343,7 @@ const patterns = {
   directory: ["directory"],
   carousel: ["carousel"],
   images: ["gallery"],
+  figures: ["gallery"],
   playlist: ["playlist"],
   document: ["document"],
   masthead: ["masthead"],
@@ -652,6 +653,7 @@ export async function guideFiles(packageDir) {
     const behaviourId =
       {
         playlist: "video",
+        figures: "images",
         "place-collections": "directory",
         "single-choice": "questions",
         "multiple-choice": "questions",

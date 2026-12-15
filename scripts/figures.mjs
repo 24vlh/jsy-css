@@ -25,28 +25,37 @@ export function stationPrint(station) {
   return print;
 }
 
-function entry({ name, alt, focus, path, plate }) {
+function entry({ name, alt, focus, path, plate }, mode) {
+  const setting = mode ? ` data-jsy-expand="${mode.value}"` : "";
+  const caption = mode
+    ? `<strong>${mode.label}</strong><code>data-jsy-expand="${mode.value}"</code>`
+    : `<strong>${name}</strong><span class="jsy-figure__credit">Coastal studies · Plate ${plate}</span>`;
   return `<li>
       <figure class="jsy-figure">
-        <a class="jsy-media jsy-media--crop" href="./${path}" style="--jsy-media-position:${focus} center">
+        <a class="jsy-media jsy-media--crop"${setting} href="./${path}" style="--jsy-media-position:${focus} center">
           <span class="jsy-sr-only">Enlarge ${name}. </span>
           <img src="./${path}" width="1800" height="830" alt="${alt}">
           <span class="jsy-media__expand" aria-hidden="true">
-            <svg class="jsy-icon" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6m0 6 7-7"/></svg>
+            <svg class="jsy-icon" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg>
           </span>
         </a>
-        <figcaption class="jsy-figure__caption">
-          <strong>${name}</strong>
-          <span class="jsy-figure__credit">Coastal studies · Plate ${plate}</span>
-        </figcaption>
+        <figcaption class="jsy-figure__caption">${caption}</figcaption>
       </figure>
     </li>`;
 }
 
 export function figureExamples(viewer) {
-  const items = prints.map(entry);
+  const items = prints.map((print) => entry(print));
+  const modes = [
+    { value: "false", label: "Cursor only · Default" },
+    { value: "true", label: "On hover or keyboard focus" },
+    { value: "always", label: "Always visible" },
+  ];
   return (html) =>
     html
+      .replace("<!-- enlargement modes -->", () =>
+        modes.map((mode, index) => entry(prints[index], mode)).join("\n    "),
+      )
       .replace("<!-- station prints -->", () => items.join("\n    "))
       .replace("<!-- paired prints -->", () => items.slice(0, 2).join("\n    "))
       .replace("<!-- image viewer -->", () => viewer);
