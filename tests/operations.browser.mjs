@@ -80,8 +80,24 @@ async function trends(page, enhanced) {
   await page.emulateMedia({ forcedColors: "none" });
   await page.getByRole("button", { name: "Reset", exact: true }).click();
   await page.locator(".jsy-trend details:not([open])").waitFor();
-  await page.waitForFunction(() => document.querySelector(".jsy-trend input").value === "12");
+  assert.equal(await slider.inputValue(), "12");
   await detail("10:30 · 1.6 m");
+  // Catch a stale cursor, announcement or table row before a second frame can mask it.
+  const snapshot = await slider.evaluate((input) => {
+    input.value = "5";
+    input.dispatchEvent(new Event("input"));
+    input.form.reset();
+    const figure = input.closest("figure");
+    return [
+      input.value,
+      input.getAttribute("aria-valuetext"),
+      input.form.querySelector("output").textContent,
+      figure.querySelector("tr[aria-current] time").textContent,
+      figure.querySelector("[data-cursor] line").getAttribute("x1"),
+      figure.querySelector("[data-cursor] circle").getAttribute("visibility"),
+    ];
+  });
+  assert.deepEqual(snapshot, ["12", "10:30 · 1.6 m", "10:30 · 1.6 m", "10:30", "100%", "visible"]);
 }
 
 async function history(page, enhanced) {

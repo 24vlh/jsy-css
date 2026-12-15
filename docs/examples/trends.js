@@ -32,7 +32,8 @@ for (const figure of document.querySelectorAll(".jsy-trend")) {
   });
   slider.addEventListener("input", () => inspect(slider.valueAsNumber));
   peak.addEventListener("click", () => inspect(Number(peak.dataset.peak)));
-  form.addEventListener("reset", () => requestAnimationFrame(() => inspect(slider.valueAsNumber)));
+  // Reset fires before the browser restores the range. Update all four views together.
+  form.addEventListener("reset", () => inspect(Number(slider.defaultValue)));
   inspect(slider.valueAsNumber);
   form.hidden = false;
 }
