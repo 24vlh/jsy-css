@@ -43,6 +43,7 @@
 @import "./components/actions.css";
 @import "./components/features.css";
 @import "./components/answer-card.css";
+@import "./components/page-directory.css";
 @import "./patterns/shell.css";
 @import "./patterns/workspace.css";
 @import "./patterns/plan.css";

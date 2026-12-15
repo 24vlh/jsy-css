@@ -9,6 +9,7 @@ import films from "./films.json" with { type: "json" };
 import fonts from "./fonts.json" with { type: "json" };
 import { journeyExamples } from "./journeys.mjs";
 import { filmInvitation, videoExamples } from "./lessons.mjs";
+import { pageDirectories } from "./page-directory.mjs";
 import { placeExamples, profiles } from "./places.mjs";
 import { practiceExamples } from "./practice.mjs";
 import { assertPublicFile } from "./privacy.mjs";
@@ -70,6 +71,7 @@ export const pages = {
   code: "Code excerpts",
   masthead: "Site headers",
   breadcrumbs: "Breadcrumbs",
+  "page-directory": "Page directories",
   footer: "Site footers",
   cover: "Publication covers",
   featured: "Featured content",
@@ -96,6 +98,7 @@ export const pages = {
 export const compositions = {
   desktop: "Desktop manager",
   site: "Coastal field notes",
+  contents: "Field guide directory",
   journal: "Coastal journal",
   essay: "How big is the bay?",
   article: "Article",
@@ -215,6 +218,8 @@ const components = {
   masthead,
   breadcrumbs: [...reading, "navigation"],
   footer: [...identity, "link"],
+  "page-directory": ["page-directory"],
+  contents: [...website, "page-directory"],
   cover: ["prose", "figure", "button"],
   featured: stories,
   articles: stories,
@@ -294,6 +299,7 @@ const patterns = {
   document: ["document"],
   masthead: ["masthead"],
   footer: ["footer"],
+  contents: siteLayout,
   cover: ["cover"],
   featured: ["featured"],
   place: ["place"],
@@ -402,6 +408,23 @@ ${body}
 </html>\n`;
 }
 
+// Index the authored guide content and class names. Keep the shared shell and
+// copied source out of the index so common navigation never counts as a hit.
+function searchEntry(title, html, sample, example = false) {
+  const classes = new Set();
+  for (const [, value] of sample.matchAll(/\bclass="([^"]+)"/g)) {
+    for (const name of value.split(/\s+/)) {
+      if (name.startsWith("jsy-")) classes.add(name);
+    }
+  }
+  const text = html
+    .replaceAll(/<(svg|pre)\b[^>]*>.*?<\/\1>/gs, " ")
+    .replaceAll(/<[^>]+>/g, " ")
+    .toLowerCase();
+  const terms = new Set(text.match(/[\p{Letter}\p{Number}\p{Mark}]+/gu));
+  return { title, example, terms: [...terms].join(" "), classes: [...classes] };
+}
+
 // Build from either the local output or a clean consumer's installed package.
 export async function guideFiles(packageDir) {
   const files = new Map();
@@ -414,7 +437,14 @@ export async function guideFiles(packageDir) {
     add(name, await readFile(join(packageDir, name)));
   }
   for (const name of ["guide.css", "guide.js", "preview.js"]) add(name, await read(name));
-  const shell = await read("guide.html");
+  const profileLinks = Object.values(profiles)
+    .map(
+      ({ slug, name }) =>
+        `<a href="./${slug}.html" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 21 9 9h6l2 12M4 21h16M8 9V5l4-3 4 3v4M2 5h3m14 0h3"/></svg>${name}<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>`,
+    )
+    .join("\n        ");
+  const shell = (await read("guide.html")).replace("<!-- station links -->", () => profileLinks);
+  const index = {};
   for (const [name, print] of printFiles()) add(name, print);
   for (const path of Object.keys(films)) add(path, await readFile(join("docs", path)));
   const lessons = videoExamples((await read("examples/tide-playlist.html")).trim());
@@ -422,6 +452,7 @@ export async function guideFiles(packageDir) {
   const layout = (await read("examples/directory-layout.html")).trim();
   const content = cardExamples(layout, (await read("examples/station-carousel.html")).trim());
   const destinations = placeExamples(layout);
+  const directories = pageDirectories(pages, compositions);
   const journeys = journeyExamples(
     (await read("examples/coast-map.html")).trim(),
     (await read("examples/route-card.html")).trim(),
@@ -505,7 +536,7 @@ export async function guideFiles(packageDir) {
       .replace("<!-- schedule plan -->", () => schedule)
       .replace("<!-- reading settings -->", () => settings)
       .replace("<!-- report history -->", () => reportHistory);
-    const guide = equipment(practice(html), id === "equipment");
+    const guide = equipment(practice(directories(html)), id === "equipment");
     const publication = publicationExamples(destinations(journeys(guide, profile), profile));
     return lessons(figures(content(resources(environmentExamples(stationExamples(publication))))));
   };
@@ -527,6 +558,7 @@ export async function guideFiles(packageDir) {
     add(standalone, documentPage(id, title, style + behaviour, `<body>\n${sample}\n</body>`));
     const guide = (await read(`pages/${id}.html`)).split("<!-- example -->");
     if (guide.length !== 2) throw new Error(`Expected one example in ${id}`);
+    index[`${id}.html`] = searchEntry(title, guide.join(" "), sample);
     const body = shell
       .replace(`<a href="./${id}.html"`, `<a href="./${id}.html" aria-current="page"`)
       .replace("{{title}}", title)
@@ -543,6 +575,7 @@ export async function guideFiles(packageDir) {
         `${style}
       <link rel="stylesheet" href="./guide.css">
       <script defer src="./guide.js"></script>
+      <script defer src="./guide-search.js"></script>
       ${behaviour}`,
         body,
       ),
@@ -565,6 +598,7 @@ export async function guideFiles(packageDir) {
         "directory",
       ],
       site: ["masthead"],
+      contents: ["masthead"],
       journal: ["masthead"],
       coast: ["masthead", "directory"],
       route: ["masthead"],
@@ -583,8 +617,16 @@ export async function guideFiles(packageDir) {
     const entry = profiles[id] ? (profiles[id].lesson ? "video-profile" : "profile") : id;
     for (const name of scripts[entry] ?? [])
       head += `<script defer src="./example-${name}.js"></script>`;
-    add(`${id}.html`, documentPage(entry, title, head, await example(id)));
+    const body = await example(id);
+    const main = body.match(/<main\b[^>]*>(.*?)<\/main>/s)?.[1] ?? "";
+    index[`${id}.html`] = searchEntry(title, main, main, true);
+    add(`${id}.html`, documentPage(entry, title, head, body));
   }
+  // A classic, relative script also works when opening the export from disk.
+  add(
+    "guide-search.js",
+    `const guideIndex = ${JSON.stringify(index)};\n${await read("guide-search.js")}`,
+  );
   return files;
 }
 

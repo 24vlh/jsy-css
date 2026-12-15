@@ -61,6 +61,7 @@ const exports = [
   "components/actions.css",
   "components/features.css",
   "components/answer-card.css",
+  "components/page-directory.css",
   "patterns/shell.css",
   "patterns/workspace.css",
   "patterns/plan.css",

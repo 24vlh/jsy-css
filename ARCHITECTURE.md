@@ -16,72 +16,73 @@ The host chooses when to require a modal, whether to allow multiple open disclos
 
 ## One package with two ways to load it
 
-| Export from `@24vlh/jsy-css`  | Purpose                                                                         |
-| ----------------------------- | ------------------------------------------------------------------------------- |
-| `all.css`                     | Foundation and all components                                                   |
-| `foundation.css`              | Layer order, tokens, typography, base elements, layouts and accessibility rules |
-| `components/button.css`       | Buttons and anchors with button styling, including busy and pressed states      |
-| `components/link.css`         | Text, quiet, action and round links                                             |
-| `components/icon.css`         | Inline SVG sizing and paint using the current text colour                       |
-| `components/field.css`        | Labels, hints, errors, text inputs, textareas, selects and ranges               |
-| `components/choice.css`       | Grouped choices, checkboxes, radios and selectable cards                        |
-| `components/switch.css`       | On and off settings with native checkbox state and a moving thumb               |
-| `components/quantity.css`     | Editable quantities and optional step buttons                                   |
-| `components/file.css`         | Native file inputs, selection lists, sizes and per-file errors                  |
-| `components/status.css`       | Status indicators and badges for categories or counts                           |
-| `components/progress.css`     | Native progress bars, spinners and skeleton placeholders                        |
-| `components/notice.css`       | Inline information, success, warning and error messages                         |
-| `components/disclosure.css`   | Native details and summaries, standalone or grouped into accordions             |
-| `components/tabs.css`         | Horizontal and vertical tab lists, selection, disabled states and panels        |
-| `components/dialog.css`       | Native dialogs, backdrops and drawers at either inline edge                     |
-| `components/tooltip.css`      | Inline descriptions and floating text hints                                     |
-| `components/popover.css`      | Native popovers with anchor positioning and a centred fallback                  |
-| `components/data.css`         | Metric cards and responsive term and value pairs                                |
-| `components/table.css`        | Native tables, scroll areas, sticky headings, pinned row headers and selection  |
-| `components/pagination.css`   | Page navigation, current page and page number controls                          |
-| `components/navigation.css`   | Named destinations, labelled rails and breadcrumb trails                        |
-| `components/toolbar.css`      | Wrapping groups of commands and contextual actions                              |
-| `components/meter.css`        | Native capacity meters with optional warning and negative tones                 |
-| `components/trend.css`        | SVG line charts, sparklines, external axis labels and an inspection marker      |
-| `components/timeline.css`     | Ordered events with timestamps and an optional current step                     |
-| `components/log.css`          | Scrollable log entries with time, source and wrapping messages                  |
-| `components/comparison.css`   | Review changes and conflicts or compare two or three alternatives               |
-| `components/dependencies.css` | Providers and dependent items in nested lists                                   |
-| `components/steps.css`        | Ordered stages with a numbered current step                                     |
-| `components/collection.css`   | Nested lists with separate selection and inspection targets                     |
-| `components/card.css`         | Content, media and action cards with optional horizontal layout                 |
-| `components/figure.css`       | Responsive media frames, figures, captions, credits and enlargement links       |
-| `components/video.css`        | Video headings, status, duration and timed transcript rows                      |
-| `components/prose.css`        | Long-form paragraphs, leads, quotes, lists, inline code and notes               |
-| `components/contents.css`     | Section links, heading anchors and previous or next documents                   |
-| `components/code.css`         | Captioned code with wrapped or horizontally scrollable lines                    |
-| `components/identity.css`     | Site identity link with an optional mark                                        |
-| `components/link-groups.css`  | Responsive columns of named destinations with optional descriptions             |
-| `components/story.css`        | Story title, summary, optional media and publication metadata                   |
-| `components/article-list.css` | Summary lists with separators or responsive columns                             |
-| `components/overview.css`     | Linked summaries with optional thumbnails and current page                      |
-| `components/visits.css`       | Responsive list of dated links to individual entries                            |
-| `components/actions.css`      | Primary and secondary links or buttons that wrap and stack in narrow spaces     |
-| `components/features.css`     | Ordered feature descriptions with native numbering and separators               |
-| `components/answer-card.css`  | Expandable tickets, immediate choice feedback and reversible two-sided cards    |
-| `patterns/shell.css`          | Application header, optional sidebar, content and footer                        |
-| `patterns/workspace.css`      | Responsive record list, properties pane and optional resize handle              |
-| `patterns/plan.css`           | Proposal, checks and actions arranged by available width                        |
-| `patterns/directory.css`      | Wrapping filters and a list of results in columns or compact rows               |
-| `patterns/carousel.css`       | Native horizontal list, snap positions and a header with optional controls      |
-| `patterns/gallery.css`        | Responsive image groups, a featured layout and an optional dialog viewer        |
-| `patterns/playlist.css`       | Responsive player and queue, poster links, duration badges and current item     |
-| `patterns/document.css`       | Document header and reading column with a responsive contents panel             |
-| `patterns/masthead.css`       | Site header, primary links, compact disclosure and grouped destinations         |
-| `patterns/footer.css`         | Site introduction, grouped links and utility row                                |
-| `patterns/cover.css`          | Split and panoramic publication covers                                          |
-| `patterns/featured.css`       | Lead feature and supporting stories                                             |
-| `patterns/place.css`          | Place name, introduction, optional media and structured details                 |
-| `patterns/itinerary.css`      | Numbered stops, connecting line, stop details and fragment targets              |
-| `patterns/invitation.css`     | Invitation copy with optional media, duration, image strip or adjacent actions  |
-| `patterns/setup.css`          | Feature or selection area with an optional summary alongside or below it        |
-| `patterns/question.css`       | Responsive prompts, choices, optional context and explicit result labels        |
-| `fonts.css`                   | Optional local font faces, with relative asset URLs and the font licence        |
+| Export from `@24vlh/jsy-css`    | Purpose                                                                         |
+| ------------------------------- | ------------------------------------------------------------------------------- |
+| `all.css`                       | Foundation and all components                                                   |
+| `foundation.css`                | Layer order, tokens, typography, base elements, layouts and accessibility rules |
+| `components/button.css`         | Buttons and anchors with button styling, including busy and pressed states      |
+| `components/link.css`           | Text, quiet, action and round links                                             |
+| `components/icon.css`           | Inline SVG sizing and paint using the current text colour                       |
+| `components/field.css`          | Labels, hints, errors, text inputs, textareas, selects and ranges               |
+| `components/choice.css`         | Grouped choices, checkboxes, radios and selectable cards                        |
+| `components/switch.css`         | On and off settings with native checkbox state and a moving thumb               |
+| `components/quantity.css`       | Editable quantities and optional step buttons                                   |
+| `components/file.css`           | Native file inputs, selection lists, sizes and per-file errors                  |
+| `components/status.css`         | Status indicators and badges for categories or counts                           |
+| `components/progress.css`       | Native progress bars, spinners and skeleton placeholders                        |
+| `components/notice.css`         | Inline information, success, warning and error messages                         |
+| `components/disclosure.css`     | Native details and summaries, standalone or grouped into accordions             |
+| `components/tabs.css`           | Horizontal and vertical tab lists, selection, disabled states and panels        |
+| `components/dialog.css`         | Native dialogs, backdrops and drawers at either inline edge                     |
+| `components/tooltip.css`        | Inline descriptions and floating text hints                                     |
+| `components/popover.css`        | Native popovers with anchor positioning and a centred fallback                  |
+| `components/data.css`           | Metric cards and responsive term and value pairs                                |
+| `components/table.css`          | Native tables, scroll areas, sticky headings, pinned row headers and selection  |
+| `components/pagination.css`     | Page navigation, current page and page number controls                          |
+| `components/navigation.css`     | Named destinations, labelled rails and breadcrumb trails                        |
+| `components/toolbar.css`        | Wrapping groups of commands and contextual actions                              |
+| `components/meter.css`          | Native capacity meters with optional warning and negative tones                 |
+| `components/trend.css`          | SVG line charts, sparklines, external axis labels and an inspection marker      |
+| `components/timeline.css`       | Ordered events with timestamps and an optional current step                     |
+| `components/log.css`            | Scrollable log entries with time, source and wrapping messages                  |
+| `components/comparison.css`     | Review changes and conflicts or compare two or three alternatives               |
+| `components/dependencies.css`   | Providers and dependent items in nested lists                                   |
+| `components/steps.css`          | Ordered stages with a numbered current step                                     |
+| `components/collection.css`     | Nested lists with separate selection and inspection targets                     |
+| `components/card.css`           | Content, media and action cards with optional horizontal layout                 |
+| `components/figure.css`         | Responsive media frames, figures, captions, credits and enlargement links       |
+| `components/video.css`          | Video headings, status, duration and timed transcript rows                      |
+| `components/prose.css`          | Long-form paragraphs, leads, quotes, lists, inline code and notes               |
+| `components/contents.css`       | Section links, heading anchors and previous or next documents                   |
+| `components/code.css`           | Captioned code with wrapped or horizontally scrollable lines                    |
+| `components/identity.css`       | Site identity link with an optional mark                                        |
+| `components/link-groups.css`    | Responsive columns of named destinations with optional descriptions             |
+| `components/story.css`          | Story title, summary, optional media and publication metadata                   |
+| `components/article-list.css`   | Summary lists with separators or responsive columns                             |
+| `components/overview.css`       | Linked summaries with optional thumbnails and current page                      |
+| `components/visits.css`         | Responsive list of dated links to individual entries                            |
+| `components/actions.css`        | Primary and secondary links or buttons that wrap and stack in narrow spaces     |
+| `components/features.css`       | Ordered feature descriptions with native numbering and separators               |
+| `components/answer-card.css`    | Expandable tickets, immediate choice feedback and reversible two-sided cards    |
+| `components/page-directory.css` | Grouped links with summaries, context and a visible current page                |
+| `patterns/shell.css`            | Application header, optional sidebar, content and footer                        |
+| `patterns/workspace.css`        | Responsive record list, properties pane and optional resize handle              |
+| `patterns/plan.css`             | Proposal, checks and actions arranged by available width                        |
+| `patterns/directory.css`        | Wrapping filters and a list of results in columns or compact rows               |
+| `patterns/carousel.css`         | Native horizontal list, snap positions and a header with optional controls      |
+| `patterns/gallery.css`          | Responsive image groups, a featured layout and an optional dialog viewer        |
+| `patterns/playlist.css`         | Responsive player and queue, poster links, duration badges and current item     |
+| `patterns/document.css`         | Document header and reading column with a responsive contents panel             |
+| `patterns/masthead.css`         | Site header, primary links, compact disclosure and grouped destinations         |
+| `patterns/footer.css`           | Site introduction, grouped links and utility row                                |
+| `patterns/cover.css`            | Split and panoramic publication covers                                          |
+| `patterns/featured.css`         | Lead feature and supporting stories                                             |
+| `patterns/place.css`            | Place name, introduction, optional media and structured details                 |
+| `patterns/itinerary.css`        | Numbered stops, connecting line, stop details and fragment targets              |
+| `patterns/invitation.css`       | Invitation copy with optional media, duration, image strip or adjacent actions  |
+| `patterns/setup.css`            | Feature or selection area with an optional summary alongside or below it        |
+| `patterns/question.css`         | Responsive prompts, choices, optional context and explicit result labels        |
+| `fonts.css`                     | Optional local font faces, with relative asset URLs and the font licence        |
 
 Use either the complete stylesheet or the selective route. Both come from the same sources. For a selective build, load the foundation once and add the components used in the markup. Font files remain optional for both routes. A system font stack keeps text usable without them.
 
@@ -146,6 +147,8 @@ Keep the skip link first in keyboard order. Combine `.jsy-skip`, `.jsy-sr-only` 
 Place the initially hidden Menu button immediately before the links it controls. Below 52em of available header width the [optional script](docs/examples/masthead.js) reveals the button and lets it collapse the links. At wider sizes the links sit alongside the identity and the Explore panel opens beneath the bar. Escape dismisses the innermost open control and returns focus to its trigger. Without the script, all primary links stay visible and the disclosure opens in the page flow.
 
 Use `.jsy-link-groups` for both a detailed set of destinations and a shorter footer list. Size columns with `--jsy-link-column`. The footer can also contain a single row of utility links. Keep the website structure separate from the application shell so reading pages can scroll naturally and retain ordinary browser navigation.
+
+Use a [page directory](docs/examples/page-directory.html) for a curated list of destinations. Place one link per list item inside a named `nav`. Give each group a heading, reference the title with `aria-labelledby` and connect optional context and summary with `aria-describedby`. The host supplies the URLs, order and visible label for `aria-current="page"`. The list gains a second column at a directory width of 44em unless it has `.jsy-page-directory__list--single`. The [field guide directory](docs/examples/contents.html) demonstrates grouped navigation without scripts.
 
 ### Publication covers and content discovery
 
@@ -271,6 +274,8 @@ Keep raw palette and scale values internal. Components use semantic roles for te
 | `scripts/` | Build, local preview and verification commands                                        |
 
 `pnpm dev` serves the guide on loopback port 4201. [The generator](scripts/guide.mjs) combines the page, its example and the shared navigation into plain HTML. It also builds the same example as a standalone page. The static export uses that generator with the built CSS. Browser tests use the package installed from the checked archive.
+
+The generator indexes guide text, example content and CSS class names in a relative script so [search](docs/guide-search.js) also works from disk. Each page and composition needs one sidebar link. Search uses those links for section names and preview settings. It matches all query words and ranks titles and file names first. A CSS selector such as `.jsy-answer-card` restricts results to examples using that class prefix. Queries stay in the open page. Without scripts the sidebar still lists every destination.
 
 ### Add a guide page
 

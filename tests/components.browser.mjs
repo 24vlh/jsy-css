@@ -45,6 +45,7 @@ const components = [
   "actions",
   "features",
   "answer-card",
+  "page-directory",
 ].map((name) => `components/${name}.css`);
 const patterns = [
   "shell",
@@ -275,6 +276,17 @@ const feedback = `
             <div class="jsy-answer-card__body">A high point.</div>
           </details>
         </section>
+        <nav class="jsy-page-directory" aria-label="Resources">
+          <section class="jsy-page-directory__group">
+            <h2 class="jsy-page-directory__heading">Reading</h2>
+            <ul class="jsy-page-directory__list">
+              <li><a class="jsy-page-directory__link" href="#form" aria-current="page">
+                <span class="jsy-page-directory__title">Forms</span>
+                <span class="jsy-page-directory__arrow" aria-hidden="true">→</span>
+              </a></li>
+            </ul>
+          </section>
+        </nav>
         <div class="jsy-setup">
           <div class="jsy-setup__layout">
             <ol class="jsy-features"><li><strong>Channels</strong><p>Stereo</p></li><li>Weight</li></ol>
@@ -355,7 +367,7 @@ async function checkOrder(browser, files, entries, touch = false) {
   try {
     await page.setContent(fixture);
     const groups =
-      "aside :is(.jsy-gallery, .jsy-playlist, .jsy-document, .site, .publication, .places, .journey, .jsy-invitation, .jsy-setup, .jsy-question)";
+      "aside :is(.jsy-gallery, .jsy-playlist, .jsy-document, .site, .publication, .places, .journey, .jsy-invitation, .jsy-setup, .jsy-question, .jsy-page-directory)";
     const unscoped = `aside > *, ${groups}, ${groups} *`;
     const outside = await measured(page, unscoped);
     for (const entry of entries) await page.addStyleTag({ path: files.get(`/${entry}`) });
@@ -463,6 +475,10 @@ async function checkOrder(browser, files, entries, touch = false) {
       invitation: await measured(page, "#feedback .jsy-invitation, #feedback .jsy-invitation *"),
       setup: await measured(page, "#feedback .jsy-setup, #feedback .jsy-setup *"),
       question: await measured(page, "#feedback .jsy-question, #feedback .jsy-question *"),
+      directory: await measured(
+        page,
+        "#feedback .jsy-page-directory, #feedback .jsy-page-directory *",
+      ),
     };
   } finally {
     await page.close();
@@ -495,6 +511,12 @@ async function checkStates(page) {
   assert.equal(await styles("#feedback .jsy-actions", "display"), "flex");
   assert.equal(await styles("#feedback .jsy-features", "listStyleType"), "decimal-leading-zero");
   assert.equal(await styles("#feedback .jsy-answer-card summary", "display"), "grid");
+  assert.equal(await styles("#feedback .jsy-page-directory__list", "display"), "grid");
+  assert.equal(await styles("#feedback .jsy-page-directory__link", "display"), "flex");
+  assert.equal(
+    await styles("#feedback .jsy-page-directory__link", "borderInlineStartWidth"),
+    "3px",
+  );
   await page.emulateMedia({ reducedMotion: "reduce" });
   assert.equal(await styles("#feedback .jsy-spinner", "animationName"), "none");
   assert.equal(await styles("#feedback .jsy-skeleton", "animationName"), "none");

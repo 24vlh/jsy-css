@@ -15,6 +15,10 @@ pnpm dev
 
 Open [the local guide](http://127.0.0.1:4201/). Choose an appearance, theme, density and text size. **View HTML** shows the stylesheets and current markup. **Open example** loads the same example on its own. The Examples section opens full pages, including the [Coastal field notes website](http://127.0.0.1:4201/site.html), desktop manager and control panel.
 
+Open **Search guide** or press **Ctrl+K** or **Cmd+K** outside a text field. Try `answer cards` or `.jsy-answer-card`. Filter by guide pages or examples. Use the arrow keys to move through results, Enter to open a page and Escape to close search. **Clear** resets the query and filter. Search runs locally, including from the exported guide.
+
+Explore [page directories](http://127.0.0.1:4201/page-directory.html) and browse the [field guide directory](http://127.0.0.1:4201/contents.html) by topic. The directories and the guide menu work without scripts.
+
 The server watches `src/`, `assets/` and `docs/`. Refresh after a successful rebuild. If a change fails, the server keeps the previous preview and prints the error. Restart after editing the build scripts. Set `PORT` to choose another loopback port.
 
 Run `pnpm build:docs` for a standalone copy in `dist/docs/`. Keep its files together. Navigation, native controls and source disclosures work without JavaScript. The optional scripts control previews, carry settings between pages in the URL and enable copying.
