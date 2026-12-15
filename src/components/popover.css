@@ -1,0 +1,47 @@
+@layer jsy.tokens, jsy.base, jsy.layout, jsy.components, jsy.patterns, jsy.utilities;
+
+@layer jsy.components {
+  :where(.jsy .jsy-popover[popover]) {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    inline-size: 23rem;
+    max-inline-size: calc(100dvi - 2rem);
+    max-block-size: calc(100dvh - 2rem);
+    padding: var(--jsy-inset);
+    border: 1px solid var(--jsy-color-border-strong);
+    border-radius: var(--jsy-radius-panel);
+    background: var(--jsy-color-canvas);
+    color: var(--jsy-color-text);
+    font: inherit;
+    text-align: start;
+    overflow: auto;
+    overscroll-behavior: contain;
+    box-shadow: var(--jsy-shadow-overlay);
+  }
+  /* A native invoker provides the anchor. Narrow views retain the centred fallback. */
+  @supports (position-area: block-end) and (position-try-fallbacks: flip-block) {
+    @position-try --jsy-popover-centred {
+      position-area: none;
+      inset: 0;
+      margin: auto;
+    }
+    @media (width > 48rem) {
+      :where(.jsy .jsy-popover[popover]) {
+        inset: auto;
+        margin: 0.5rem;
+        position-area: block-end span-inline-end;
+        position-try-fallbacks:
+          flip-inline,
+          flip-block,
+          flip-block flip-inline,
+          --jsy-popover-centred;
+      }
+    }
+  }
+  @media (forced-colors: active) {
+    :where(.jsy .jsy-popover[popover]) {
+      border: 2px solid CanvasText;
+    }
+  }
+}

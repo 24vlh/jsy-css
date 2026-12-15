@@ -2,7 +2,7 @@
 
 JSY CSS gives ordinary HTML a shared visual foundation for websites, control panels and desktop web views. It has no runtime dependencies.
 
-**Preview.** The build includes typography, colour, density, responsive layouts and accessibility rules, plus buttons, links, inline icons and native form controls. It also covers switches, quantities, file selection, status indicators, badges, progress, loading placeholders and notices. The preview archive is for testing and cannot be published.
+**Preview.** The build includes typography, colour, density, responsive layouts and accessibility rules, plus buttons, links, inline icons and native form controls. It covers switches, quantities, file selection, status indicators, badges, progress, loading placeholders and notices. It also includes disclosures, accordions, tabs, dialogs, drawers, tooltips and popovers. The preview archive is for testing and cannot be published.
 
 ## Run the HTML guide
 
@@ -17,9 +17,13 @@ Open [the local guide](http://127.0.0.1:4201/). Choose an appearance, theme, den
 
 The server watches `src/`, `assets/` and `docs/`. Refresh after a successful rebuild. If a change fails, the server keeps the previous preview and prints the error. Restart after editing the build scripts. Set `PORT` to choose another loopback port.
 
-Run `pnpm build:docs` for a standalone copy in `dist/docs/`. Keep its files together. Navigation, examples and source disclosures work without JavaScript. The optional scripts control previews, carry settings between pages in the URL and enable copying.
+Run `pnpm build:docs` for a standalone copy in `dist/docs/`. Keep its files together. Navigation, native controls and source disclosures work without JavaScript. The optional scripts control previews, carry settings between pages in the URL and enable copying.
 
-Try [quantities](http://127.0.0.1:4201/quantities.html), [file selection](http://127.0.0.1:4201/files.html), [progress](http://127.0.0.1:4201/progress.html) and [notices](http://127.0.0.1:4201/notices.html). To reuse their interactive demonstrations, save the example script linked below the sample beside the HTML. For these examples, View HTML keeps the original markup with your preview settings. File names and contents stay local. The CSS package contains no scripts.
+Try [quantities](http://127.0.0.1:4201/quantities.html), [file selection](http://127.0.0.1:4201/files.html), [progress](http://127.0.0.1:4201/progress.html) and [notices](http://127.0.0.1:4201/notices.html). File names and contents stay local.
+
+Use the keyboard to explore [tabs](http://127.0.0.1:4201/tabs.html), [dialogs](http://127.0.0.1:4201/dialogs.html) and [tooltips](http://127.0.0.1:4201/tooltips.html). Without the example scripts, tab sections and hints are visible inline. The [control panel](http://127.0.0.1:4201/panel.html) combines disclosures, a drawer and a popover. Its buttons use native dialog commands and the Popover API. In a host without command support, call `showModal()` from the opening button.
+
+To reuse a scripted demonstration, save the example script linked below the sample beside the HTML. For these examples, View HTML keeps the original markup with your preview settings. The CSS package contains no scripts.
 
 ## Try it in HTML
 

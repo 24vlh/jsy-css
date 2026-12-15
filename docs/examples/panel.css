@@ -1,16 +1,5 @@
 .stations {
-  & details {
-    border-block-start: 1px solid var(--jsy-color-border);
-    padding-block: var(--jsy-row-padding);
-  }
-  & summary {
-    line-height: max(var(--jsy-control-target), 1.55em);
-  }
-  & .jsy-status {
-    margin-inline-start: var(--jsy-gap-inline);
-  }
-  & .jsy-cluster {
-    padding-block: var(--jsy-row-padding);
+  & .jsy-disclosure__body {
     gap: var(--jsy-gap);
   }
   & a {

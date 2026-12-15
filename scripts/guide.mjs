@@ -23,6 +23,12 @@ export const pages = {
   status: "Status and badges",
   progress: "Progress and loading",
   notices: "Notices",
+  disclosures: "Disclosures",
+  tabs: "Tabs",
+  dialogs: "Dialogs",
+  drawers: "Drawers",
+  tooltips: "Tooltips",
+  popovers: "Popovers",
 };
 export const compositions = {
   article: "Article",
@@ -35,7 +41,7 @@ const escapeHtml = (text) =>
   text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 const components = {
   start: ["button"],
-  buttons: ["button", "icon"],
+  buttons: ["button", "icon", "popover"],
   links: ["link", "button", "icon"],
   icons: ["icon"],
   fields: ["field", "button"],
@@ -46,13 +52,37 @@ const components = {
   status: ["status", "link"],
   progress: ["progress", "button"],
   notices: ["notice", "icon", "button", "link"],
+  disclosures: ["disclosure", "link"],
+  tabs: ["tabs", "status", "link"],
+  dialogs: ["dialog", "button", "status"],
+  drawers: ["dialog", "button", "link", "status"],
+  tooltips: ["tooltip", "button", "icon"],
+  popovers: ["popover", "button", "link"],
   spacing: ["field", "choice"],
   accessibility: ["choice"],
   article: ["link"],
   gallery: ["link"],
-  panel: ["button", "choice", "link", "status", "progress", "notice"],
+  panel: [
+    "button",
+    "choice",
+    "link",
+    "status",
+    "progress",
+    "notice",
+    "disclosure",
+    "dialog",
+    "popover",
+  ],
 };
-const interactive = new Set(["quantities", "files", "progress", "notices"]);
+const interactive = new Set([
+  "quantities",
+  "files",
+  "progress",
+  "notices",
+  "tabs",
+  "dialogs",
+  "tooltips",
+]);
 
 function importsFor(id) {
   const entries = (components[id] ?? []).map((name) => `components/${name}.css`);

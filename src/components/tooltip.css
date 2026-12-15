@@ -1,0 +1,36 @@
+@layer jsy.tokens, jsy.base, jsy.layout, jsy.components, jsy.patterns, jsy.utilities;
+
+@layer jsy.components {
+  /* The description remains readable inline until a host enables the floating hint. */
+  :where(.jsy .jsy-tooltip) {
+    font-size: var(--jsy-type-small);
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--jsy-color-text-muted);
+    overflow-wrap: anywhere;
+  }
+  :where(.jsy .jsy-tooltip[popover]) {
+    position: fixed;
+    inset: auto;
+    margin: 0;
+    inline-size: max-content;
+    max-inline-size: min(26em, calc(100dvi - 1.5rem));
+    max-block-size: calc(100dvh - 1.5rem);
+    overflow: auto;
+    padding: 0.5em 0.875em;
+    border: 1px solid var(--jsy-color-text);
+    border-radius: var(--jsy-radius-default);
+    background: var(--jsy-color-text);
+    color: var(--jsy-color-canvas);
+    box-shadow: var(--jsy-shadow-raised);
+  }
+  :where(.jsy .jsy-tooltip[popover])::backdrop {
+    pointer-events: none;
+    background: transparent;
+  }
+  @media (forced-colors: active) {
+    :where(.jsy .jsy-tooltip[popover]) {
+      border-color: CanvasText;
+    }
+  }
+}

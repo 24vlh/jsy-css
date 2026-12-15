@@ -1,0 +1,49 @@
+<div id="sample" class="jsy jsy-stack" data-jsy-appearance="light">
+  <form class="jsy-tabs" aria-label="Station views">
+    <div class="jsy-tabs__list" role="tablist" aria-label="Station views" hidden>
+      <button class="jsy-tabs__tab" type="button" role="tab" id="current-tab" aria-controls="current" aria-selected="true">Overview</button>
+      <button class="jsy-tabs__tab" type="button" role="tab" id="events-tab" aria-controls="events" aria-selected="false">Activity</button>
+      <button class="jsy-tabs__tab" type="button" role="tab" id="history-tab" aria-controls="history" aria-selected="false" disabled>Archive</button>
+      <button class="jsy-tabs__tab" type="button" role="tab" id="notes-tab" aria-controls="notes" aria-selected="false">Notes</button>
+    </div>
+    <section class="jsy-tabs__panel jsy-stack" id="current">
+      <h3>North basin</h3>
+      <div class="jsy-cluster"><span class="jsy-status jsy-status--positive">Online</span><span>Last reading 10:30</span><span>Height 1.6 m</span></div>
+      <div><a class="jsy-link" href="./gallery.html#plot-1">View the latest curve</a></div>
+    </section>
+    <section class="jsy-tabs__panel jsy-stack" id="events">
+      <h3>Recent activity</h3>
+      <p>The station sent readings at 10:00, 10:15 and 10:30.</p>
+    </section>
+    <section class="jsy-tabs__panel jsy-stack" id="history">
+      <h3>Archive</h3>
+      <p>No archived reports are available.</p>
+    </section>
+    <section class="jsy-tabs__panel jsy-stack" id="notes">
+      <h3>Shift notes</h3>
+      <p>The morning inspection found the gauge clear of debris.</p>
+    </section>
+  </form>
+  <section class="jsy jsy-stack" data-jsy-density="compact">
+    <h3>Manual selection</h3>
+    <form class="jsy-tabs" aria-label="Report contents">
+      <div class="jsy-tabs__list" role="tablist" aria-label="Report contents" aria-orientation="vertical" data-activation="manual" hidden>
+        <button class="jsy-tabs__tab" type="button" role="tab" id="summary-tab" aria-controls="summary" aria-selected="true">Summary</button>
+        <button class="jsy-tabs__tab" type="button" role="tab" id="delays-tab" aria-controls="delays" aria-selected="false">Delays</button>
+        <button class="jsy-tabs__tab" type="button" role="tab" id="sources-tab" aria-controls="sources" aria-selected="false">Sources</button>
+      </div>
+      <section class="jsy-tabs__panel jsy-stack" id="summary">
+        <h3>Daily summary</h3>
+        <p>Four of six stations have sent their latest readings.</p>
+      </section>
+      <section class="jsy-tabs__panel jsy-stack" id="delays">
+        <h3>Delayed reports</h3>
+        <p>Harbour entrance and East channel are missing their latest readings.</p>
+      </section>
+      <section class="jsy-tabs__panel jsy-stack" id="sources">
+        <h3>Data sources</h3>
+        <p>The examples use fictional stations and sample readings.</p>
+      </section>
+    </form>
+  </section>
+</div>

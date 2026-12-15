@@ -1,0 +1,38 @@
+<div id="sample" class="jsy jsy-stack" data-jsy-appearance="light">
+  <section class="jsy-stack" style="border:1px solid var(--jsy-color-border);border-radius:var(--jsy-radius-panel);padding:var(--jsy-inset)">
+    <div class="jsy-cluster" style="justify-content:space-between">
+      <h3>Morning report</h3>
+      <span class="jsy-badge jsy-badge--outlined">10:30</span>
+    </div>
+    <p>Four of six stations have current readings. Two reports are late.</p>
+    <div class="jsy-cluster">
+      <button class="jsy-button jsy-button--primary" type="button" commandfor="report-preview" command="show-modal" aria-haspopup="dialog">Preview report</button>
+      <button class="jsy-button" type="button" id="key-button" aria-controls="reading-key" aria-haspopup="dialog" hidden>Open reading key</button>
+    </div>
+  </section>
+  <dialog class="jsy-dialog" id="report-preview" aria-labelledby="preview-title" aria-describedby="preview-copy">
+    <header class="jsy-dialog__header">
+      <h2 class="jsy-dialog__title" id="preview-title">Morning report</h2>
+      <form method="dialog"><button class="jsy-button" type="submit">Close preview</button></form>
+    </header>
+    <div class="jsy-dialog__body jsy-stack">
+      <div><span class="jsy-badge jsy-badge--warning">2 delayed</span></div>
+      <p id="preview-copy">The last readings from two stations are older than the current reporting interval.</p>
+      <div class="jsy-cluster" style="justify-content:space-between"><strong>Harbour entrance</strong><span>09:50 · 1.2 m</span></div>
+      <div class="jsy-cluster" style="justify-content:space-between"><strong>East channel</strong><span>09:45 · 1.4 m</span></div>
+    </div>
+    <footer class="jsy-dialog__footer">
+      <a class="jsy-button jsy-button--primary" href="./panel.html">Review stations</a>
+    </footer>
+  </dialog>
+  <dialog class="jsy-dialog jsy-dialog--compact" id="reading-key" closedby="closerequest" aria-labelledby="key-title" style="inset-inline-start:auto;inset-block-start:auto;margin:1rem">
+    <header class="jsy-dialog__header">
+      <h2 class="jsy-dialog__title" id="key-title">Reading key</h2>
+      <form method="dialog"><button class="jsy-button" type="submit">Close key</button></form>
+    </header>
+    <div class="jsy-dialog__body jsy-stack">
+      <p><strong>Time</strong> is the local time of the last report.</p>
+      <p><strong>Height</strong> is the water level in metres at the station gauge.</p>
+    </div>
+  </dialog>
+</div>

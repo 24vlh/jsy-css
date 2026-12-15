@@ -8,7 +8,25 @@
     </nav>
   </header>
   <main class="jsy-wrap jsy-section">
-    <h1>Station status</h1>
+    <div class="jsy-cluster" style="justify-content:space-between;margin-block-end:var(--jsy-gap)">
+      <h1>Station status</h1>
+      <button class="jsy-button" type="button" commandfor="report-guide" command="show-modal" aria-haspopup="dialog">Reading guide</button>
+    </div>
+    <dialog class="jsy-dialog jsy-dialog--drawer jsy-dialog--compact" id="report-guide" aria-labelledby="guide-title">
+      <header class="jsy-dialog__header">
+        <h2 class="jsy-dialog__title" id="guide-title">Reading guide</h2>
+        <form method="dialog"><button class="jsy-button" type="submit">Close guide</button></form>
+      </header>
+      <div class="jsy-dialog__body jsy-stack">
+        <span class="jsy-status jsy-status--positive">Online</span>
+        <p>The station has a current reading for this report.</p>
+        <span class="jsy-status jsy-status--warning">Delayed</span>
+        <p>The reported height is from an earlier interval. Expand the station to check the time.</p>
+        <h3>Reading a curve</h3>
+        <p>Each chart plots water height in metres over time at one station.</p>
+      </div>
+      <footer class="jsy-dialog__footer"><a class="jsy-button jsy-button--primary" href="./gallery.html">Browse charts</a></footer>
+    </dialog>
     <p>Sample readings from six stations at 10:30. Filter the list or expand a station to inspect its last report.</p>
     <section class="jsy jsy-stack" data-jsy-density="compact" aria-label="Station reports" style="margin-block:var(--jsy-inset)">
       <div class="jsy-grid" style="--jsy-column-min:12rem">
@@ -22,6 +40,14 @@
         <div class="jsy-notice__content">
           <strong class="jsy-notice__title">Two readings are late</strong>
           <p class="jsy-notice__message">Check the last report times at Harbour entrance and East channel before using their readings.</p>
+          <div class="jsy-notice__actions">
+            <button type="button" class="jsy-button" popovertarget="report-times">Check times</button>
+          </div>
+          <section class="jsy-popover" popover id="report-times" aria-labelledby="times-title">
+            <h3 id="times-title">Last reports</h3>
+            <p>Harbour entrance · 09:50<br>East channel · 09:45</p>
+            <button class="jsy-button" type="button" popovertarget="report-times" popovertargetaction="hide">Close times</button>
+          </section>
         </div>
       </div>
       <form class="jsy-cluster" aria-label="Filter reports">
@@ -30,50 +56,50 @@
         </label>
         <button class="jsy-button" type="reset">Clear filter</button>
       </form>
-      <div class="stations">
-        <details data-status="online">
-          <summary>North basin <span class="jsy-status jsy-status--positive">Online</span></summary>
-          <div class="jsy-cluster">
+      <div class="stations jsy-accordion">
+        <details class="jsy-disclosure" data-status="online">
+          <summary><span class="jsy-cluster"><span>North basin</span><span class="jsy-status jsy-status--positive">Online</span></span></summary>
+          <div class="jsy-disclosure__body jsy-cluster">
             <span>Last report 10:30</span>
             <span>Height 1.6 m</span>
             <a class="jsy-link jsy-link--action" href="./gallery.html#plot-1">View curve</a>
           </div>
         </details>
-        <details data-status="delayed">
-          <summary>Harbour entrance <span class="jsy-status jsy-status--warning">Delayed</span></summary>
-          <div class="jsy-cluster">
+        <details class="jsy-disclosure" data-status="delayed">
+          <summary><span class="jsy-cluster"><span>Harbour entrance</span><span class="jsy-status jsy-status--warning">Delayed</span></span></summary>
+          <div class="jsy-disclosure__body jsy-cluster">
             <span>Last report 09:50</span>
             <span>Height 1.2 m</span>
             <a class="jsy-link jsy-link--action" href="./gallery.html#plot-2">View curve</a>
           </div>
         </details>
-        <details data-status="online">
-          <summary>South quay <span class="jsy-status jsy-status--positive">Online</span></summary>
-          <div class="jsy-cluster">
+        <details class="jsy-disclosure" data-status="online">
+          <summary><span class="jsy-cluster"><span>South quay</span><span class="jsy-status jsy-status--positive">Online</span></span></summary>
+          <div class="jsy-disclosure__body jsy-cluster">
             <span>Last report 10:29</span>
             <span>Height 2.1 m</span>
             <a class="jsy-link jsy-link--action" href="./gallery.html#plot-3">View curve</a>
           </div>
         </details>
-        <details data-status="online">
-          <summary>Outer pier <span class="jsy-status jsy-status--positive">Online</span></summary>
-          <div class="jsy-cluster">
+        <details class="jsy-disclosure" data-status="online">
+          <summary><span class="jsy-cluster"><span>Outer pier</span><span class="jsy-status jsy-status--positive">Online</span></span></summary>
+          <div class="jsy-disclosure__body jsy-cluster">
             <span>Last report 10:30</span>
             <span>Height 2.9 m</span>
             <a class="jsy-link jsy-link--action" href="./gallery.html#plot-4">View curve</a>
           </div>
         </details>
-        <details data-status="online">
-          <summary>Western inlet <span class="jsy-status jsy-status--positive">Online</span></summary>
-          <div class="jsy-cluster">
+        <details class="jsy-disclosure" data-status="online">
+          <summary><span class="jsy-cluster"><span>Western inlet</span><span class="jsy-status jsy-status--positive">Online</span></span></summary>
+          <div class="jsy-disclosure__body jsy-cluster">
             <span>Last report 10:28</span>
             <span>Height 1.7 m</span>
             <a class="jsy-link jsy-link--action" href="./gallery.html#plot-5">View curve</a>
           </div>
         </details>
-        <details data-status="delayed">
-          <summary>East channel <span class="jsy-status jsy-status--warning">Delayed</span></summary>
-          <div class="jsy-cluster">
+        <details class="jsy-disclosure" data-status="delayed">
+          <summary><span class="jsy-cluster"><span>East channel</span><span class="jsy-status jsy-status--warning">Delayed</span></span></summary>
+          <div class="jsy-disclosure__body jsy-cluster">
             <span>Last report 09:45</span>
             <span>Height 1.4 m</span>
             <a class="jsy-link jsy-link--action" href="./gallery.html#plot-6">View curve</a>

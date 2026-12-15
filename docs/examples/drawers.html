@@ -1,0 +1,39 @@
+<div id="sample" class="jsy jsy-stack" data-jsy-appearance="light">
+  <section class="jsy-stack" style="background:var(--jsy-color-surface-soft);padding:var(--jsy-inset);border-radius:var(--jsy-radius-panel)">
+    <div class="jsy-cluster" style="justify-content:space-between">
+      <h3>North basin</h3><span class="jsy-status jsy-status--positive">Online</span>
+    </div>
+    <p>Station NB-06 · Last report 10:30</p>
+    <div class="jsy-cluster">
+      <button type="button" class="jsy-button jsy-button--primary" commandfor="station-details" command="show-modal" aria-haspopup="dialog">Station details</button>
+      <button type="button" class="jsy-button" commandfor="navigation" command="show-modal" aria-haspopup="dialog">Browse reports</button>
+    </div>
+  </section>
+  <dialog class="jsy-dialog jsy-dialog--drawer" id="station-details" aria-labelledby="station-title">
+    <header class="jsy-dialog__header">
+      <h2 class="jsy-dialog__title" id="station-title">North basin</h2>
+      <form method="dialog"><button class="jsy-button" type="submit">Close panel</button></form>
+    </header>
+    <div class="jsy-dialog__body jsy-stack">
+      <div class="jsy-cluster"><span class="jsy-status jsy-status--positive">Online</span><span class="jsy-badge jsy-badge--outlined">NB-06</span></div>
+      <h3>Latest reading</h3>
+      <p style="font-size:var(--jsy-type-title);line-height:1.15"><strong>1.6 m</strong></p>
+      <p>The gauge recorded this level at 10:30. Readings arrive every 15 minutes.</p>
+      <h3>Earlier readings</h3>
+      <div class="jsy-cluster" style="justify-content:space-between"><span>10:15</span><strong>1.5 m</strong></div>
+      <div class="jsy-cluster" style="justify-content:space-between"><span>10:00</span><strong>1.4 m</strong></div>
+    </div>
+    <footer class="jsy-dialog__footer"><a class="jsy-button jsy-button--primary" href="./gallery.html#plot-1">View curve</a></footer>
+  </dialog>
+  <dialog class="jsy-dialog jsy-dialog--drawer jsy-dialog--compact jsy-dialog--start" id="navigation" aria-labelledby="navigation-title">
+    <header class="jsy-dialog__header">
+      <h2 class="jsy-dialog__title" id="navigation-title">Reports</h2>
+      <form method="dialog"><button type="submit" class="jsy-button">Close menu</button></form>
+    </header>
+    <nav class="jsy-dialog__body jsy-stack" aria-label="Reports">
+      <a class="jsy-link jsy-link--action" href="./panel.html">Station status</a>
+      <a class="jsy-link jsy-link--action" href="./gallery.html">Water level charts</a>
+      <a class="jsy-link jsy-link--action" href="./article.html">Field report</a>
+    </nav>
+  </dialog>
+</div>

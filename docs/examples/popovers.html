@@ -1,0 +1,24 @@
+<div id="sample" class="jsy jsy-stack" data-jsy-appearance="light">
+  <section class="jsy-stack" style="padding:var(--jsy-inset);background:var(--jsy-color-surface-soft);border-radius:var(--jsy-radius-panel)">
+    <h3>Station readings</h3>
+    <div class="jsy-cluster">
+      <button type="button" class="jsy-button jsy-button--primary" popovertarget="report-links">Open report links</button>
+      <button type="button" class="jsy-button" popovertarget="time-note">What time is shown?</button>
+    </div>
+    <section class="jsy-popover" popover id="report-links" aria-labelledby="links-heading">
+      <div class="jsy-stack">
+        <h3 id="links-heading">Report links</h3>
+        <a class="jsy-link" href="./panel.html">Inspect all stations</a>
+        <a class="jsy-link" href="./gallery.html#plot-1">View the North basin chart</a>
+        <div><button type="button" class="jsy-button" popovertarget="report-links" popovertargetaction="hide">Close links</button></div>
+      </div>
+    </section>
+    <section class="jsy-popover" popover id="time-note" aria-labelledby="time-heading">
+      <div class="jsy-stack">
+        <h3 id="time-heading">Local time</h3>
+        <p>Each timestamp shows when that station sent its last reading.</p>
+        <div><button type="button" class="jsy-button" popovertarget="time-note" popovertargetaction="hide">Close note</button></div>
+      </div>
+    </section>
+  </section>
+</div>

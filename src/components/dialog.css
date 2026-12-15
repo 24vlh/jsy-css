@@ -1,0 +1,94 @@
+@layer jsy.tokens, jsy.base, jsy.layout, jsy.components, jsy.patterns, jsy.utilities;
+
+@layer jsy.components {
+  /* Only an open dialog participates in layout. The host chooses show() or showModal(). */
+  :where(.jsy dialog.jsy-dialog) {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    padding: 0;
+    inline-size: 32.5rem;
+    max-inline-size: calc(100% - 2rem);
+    max-block-size: calc(100dvh - 2rem);
+    border: 1px solid var(--jsy-color-border-strong);
+    border-radius: var(--jsy-radius-panel);
+    background: var(--jsy-color-canvas);
+    color: var(--jsy-color-text);
+    font: inherit;
+    text-align: start;
+    box-shadow: var(--jsy-shadow-overlay);
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  :where(.jsy dialog.jsy-dialog)::backdrop {
+    background: var(--jsy-color-backdrop);
+  }
+  :where(.jsy .jsy-dialog--compact) {
+    inline-size: 25rem;
+  }
+  :where(.jsy .jsy-dialog--wide) {
+    inline-size: 50rem;
+  }
+  :where(.jsy .jsy-dialog__header, .jsy .jsy-dialog__footer) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--jsy-gap-inline);
+    align-items: center;
+    padding: var(--jsy-gap) var(--jsy-inset);
+  }
+  :where(.jsy .jsy-dialog__header) {
+    justify-content: space-between;
+    border-block-end: 1px solid var(--jsy-color-border);
+  }
+  :where(.jsy .jsy-dialog__title) {
+    margin: 0;
+    min-inline-size: 0;
+    font-size: var(--jsy-type-heading);
+  }
+  :where(.jsy .jsy-dialog__body) {
+    padding: var(--jsy-inset);
+  }
+  :where(.jsy .jsy-dialog__footer) {
+    justify-content: flex-end;
+    border-block-start: 1px solid var(--jsy-color-border);
+  }
+  /* Inline start and end follow the language of the panel. */
+  :where(.jsy dialog.jsy-dialog--drawer) {
+    inset-inline-start: auto;
+    inset-inline-end: 0;
+    block-size: 100dvh;
+    max-block-size: 100dvh;
+    max-inline-size: 100%;
+    margin: 0;
+    border-radius: 0;
+    --_jsy-arrival: 1rem;
+  }
+  :where(.jsy dialog.jsy-dialog--drawer.jsy-dialog--start) {
+    inset-inline-start: 0;
+    inset-inline-end: auto;
+  }
+  :where(.jsy .jsy-dialog--drawer:dir(rtl), .jsy .jsy-dialog--drawer.jsy-dialog--start) {
+    --_jsy-arrival: -1rem;
+  }
+  :where(.jsy .jsy-dialog--drawer.jsy-dialog--start:dir(rtl)) {
+    --_jsy-arrival: 1rem;
+  }
+  :where(.jsy .jsy-dialog--drawer[open]) {
+    display: flex;
+    flex-direction: column;
+    animation: jsy-drawer-enter var(--jsy-motion-duration) var(--jsy-motion-easing);
+  }
+  :where(.jsy .jsy-dialog--drawer > .jsy-dialog__body) {
+    flex: 1 0 auto;
+  }
+  @keyframes jsy-drawer-enter {
+    from {
+      transform: translateX(var(--_jsy-arrival));
+    }
+  }
+  @media (forced-colors: active) {
+    :where(.jsy dialog.jsy-dialog) {
+      border: 2px solid CanvasText;
+    }
+  }
+}

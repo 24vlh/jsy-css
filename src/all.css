@@ -10,3 +10,8 @@
 @import "./components/status.css";
 @import "./components/progress.css";
 @import "./components/notice.css";
+@import "./components/disclosure.css";
+@import "./components/tabs.css";
+@import "./components/dialog.css";
+@import "./components/tooltip.css";
+@import "./components/popover.css";

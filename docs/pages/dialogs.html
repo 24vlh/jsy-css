@@ -1,0 +1,12 @@
+<div class="notes">
+  <p>Preview the report and try Tab, Shift + Tab and Escape. The preview blocks interaction outside it. The optional reading key lets you keep using the page while it stays open.</p>
+</div>
+<!-- example -->
+<div class="notes">
+  <h2>Choose how the dialog opens</h2>
+  <p>Use <code>dialog.jsy-dialog</code> and reference a visible title with <code>aria-labelledby</code>. Use <code>.jsy-dialog__header</code>, <code>.jsy-dialog__body</code> and <code>.jsy-dialog__footer</code> for layout. Add <code>.jsy-dialog--compact</code> or <code>.jsy-dialog--wide</code> when the content needs a different width.</p>
+  <p>The preview uses <code>command="show-modal"</code> and <code>commandfor</code> pointing to the dialog ID. A host can also call <code>showModal()</code>. The browser makes the rest of the page inert. Use <code>show()</code> for a non-modal reference.</p>
+  <p>Save <a href="./example-dialogs.js" download>example-dialogs.js</a> beside the HTML for the reading key and a fallback for browsers without command buttons. Open the dialog from a focusable control and keep a visible close action inside it. Submitting a form with <code>method="dialog"</code> closes it without sending data.</p>
+  <p>The host chooses the initial focus, handles any confirmation and restores focus to a sensible destination if the opener disappears. Escape dismisses these examples without committing changes.</p>
+  <a href="./drawers.html">Open a side panel →</a>
+</div>

@@ -28,6 +28,11 @@ const exports = [
   "components/status.css",
   "components/progress.css",
   "components/notice.css",
+  "components/disclosure.css",
+  "components/tabs.css",
+  "components/dialog.css",
+  "components/tooltip.css",
+  "components/popover.css",
 ];
 const expected = ["package.json", ...exports, ...Object.keys(fonts)];
 

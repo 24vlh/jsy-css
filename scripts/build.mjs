@@ -17,6 +17,11 @@ export const stylesheets = [
   "components/status.css",
   "components/progress.css",
   "components/notice.css",
+  "components/disclosure.css",
+  "components/tabs.css",
+  "components/dialog.css",
+  "components/tooltip.css",
+  "components/popover.css",
 ];
 export async function buildPackage() {
   await mkdir(outdir, { recursive: true });

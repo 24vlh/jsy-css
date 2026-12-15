@@ -12,6 +12,11 @@ const components = [
   "status",
   "progress",
   "notice",
+  "disclosure",
+  "tabs",
+  "dialog",
+  "tooltip",
+  "popover",
 ].map((name) => `components/${name}.css`);
 const selective = ["foundation.css", ...components];
 const controls = `
@@ -39,6 +44,13 @@ const feedback = `
   <span class="jsy-spinner" aria-hidden="true"></span>
   <span class="jsy-skeleton jsy-skeleton--pulse" aria-hidden="true"></span>
   <div class="jsy-notice jsy-notice--error"><strong class="jsy-notice__title">Error</strong></div>
+  <details class="jsy-disclosure"><summary>Details</summary>Readings</details>
+  <button type="button" class="jsy-tabs__tab" role="tab" aria-selected="true">Overview</button>
+  <dialog class="jsy-dialog jsy-dialog--drawer" aria-label="Details">
+    <header class="jsy-dialog__header"><button class="jsy-button" type="button">Close</button></header>
+  </dialog>
+  <span class="jsy-tooltip" role="tooltip">Reading time</span>
+  <div class="jsy-popover" popover>Local time</div>
 `;
 const fixture = `<!doctype html><html lang="en"><title>Control checks</title><body>
   <main class="jsy" data-jsy-appearance="light">
@@ -116,13 +128,24 @@ async function checkOrder(browser, files, entries, touch = false) {
         .evaluate((el) => getComputedStyle(el, "::file-selector-button").minBlockSize),
       touch ? "44px" : "38px",
     );
+    const drawer = page.locator("#feedback dialog");
+    assert.ok(await drawer.isHidden());
+    assert.ok(await page.locator("#feedback [popover]").isHidden());
+    await drawer.evaluate((el) => el.showModal());
+    const [summary] = await measured(page, "#feedback summary");
+    assert.ok(summary.height >= (touch ? 44 : 38));
+    for (const item of await measured(page, "#feedback button")) {
+      assert.equal(item.height, touch ? 44 : 38);
+    }
+    const open = await measured(page, "#feedback dialog, #feedback dialog button");
+    await drawer.evaluate((el) => el.close());
     await page.locator("#panel").evaluate((node) => (node.dataset.jsyDensity = "regular"));
     assert.equal((await measured(page, "#panel button"))[0].height, 46);
     assert.deepEqual(await rowControls("form"), regular);
     const states = await measured(page, "#target button");
     assert.equal(states[0].cursor, "progress");
     assert.equal(states[2].cursor, "not-allowed");
-    return { regular, compact, states, feedback: await measured(page, "#feedback > *") };
+    return { regular, compact, states, open, feedback: await measured(page, "#feedback > *") };
   } finally {
     await page.close();
   }

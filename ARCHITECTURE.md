@@ -8,6 +8,12 @@ JSY CSS owns the visual behaviour of ordinary HTML. A page can adopt it in a sin
 
 Use the native element that carries the meaning. A button performs an action and a link has a destination. CSS reflects states such as `:disabled`, `:focus-visible`, `[aria-expanded]` and `[aria-invalid]`. The browser or the page changes those states. Every component must be expressible in HTML without a framework selector, generated attribute or script dependency.
 
+### Interaction and focus
+
+The browser handles named groups of `details`, modal focus containment and native popover dismissal. A drawer shares its dialog’s semantics and styles. Its modifier changes placement and dimensions and follows the reading direction. Keep the title and close action near the start so the first focus target stays visible with large text.
+
+The host chooses when to require a modal, whether to allow multiple open disclosures and how to activate tabs. In the [tabs example](docs/examples/tabs.js), the host keeps one tab in the focus order per list, updates `aria-selected` and hides inactive panels. The [tooltip example](docs/examples/tooltips.js) keeps hints available on hover or focus and dismisses them with Escape. Interactive content belongs in a popover or dialog. These examples remain outside the package.
+
 ## One package with two ways to load it
 
 | Export from `@24vlh/jsy-css` | Purpose                                                                         |
@@ -25,6 +31,11 @@ Use the native element that carries the meaning. A button performs an action and
 | `components/status.css`      | Status indicators and badges for categories or counts                           |
 | `components/progress.css`    | Native progress bars, spinners and skeleton placeholders                        |
 | `components/notice.css`      | Inline information, success, warning and error messages                         |
+| `components/disclosure.css`  | Native details and summaries, standalone or grouped into accordions             |
+| `components/tabs.css`        | Horizontal and vertical tab lists, selection, disabled states and panels        |
+| `components/dialog.css`      | Native dialogs, backdrops and drawers at either inline edge                     |
+| `components/tooltip.css`     | Inline descriptions and floating text hints                                     |
+| `components/popover.css`     | Native popovers with anchor positioning and a centred fallback                  |
 | `fonts.css`                  | Optional local font faces, with relative asset URLs and the font licence        |
 
 Use either the complete stylesheet or the selective route. Both come from the same sources. For a selective build, load the foundation once and add the components used in the markup. Font files remain optional for both routes. A system font stack keeps text usable without them.
