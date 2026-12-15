@@ -6,12 +6,14 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { promisify } from "node:util";
 import { entries } from "tar";
+import { verifyFoundations } from "../tests/foundations.browser.mjs";
 import { checkCss } from "./boundaries.mjs";
+import fonts from "./fonts.json" with { type: "json" };
 import { assertPublicFile } from "./privacy.mjs";
 
 const run = promisify(execFile);
 const packageName = "@24vlh/jsy-css";
-const expected = ["package.json", "all.css", "foundation.css"];
+const expected = ["package.json", "all.css", "foundation.css", "fonts.css", ...Object.keys(fonts)];
 
 function checkManifest(pkg) {
   assert.equal(pkg.name, packageName);
@@ -29,6 +31,7 @@ function checkManifest(pkg) {
   assert.deepEqual(pkg.exports, {
     "./all.css": "./all.css",
     "./foundation.css": "./foundation.css",
+    "./fonts.css": "./fonts.css",
   });
 }
 
@@ -39,7 +42,9 @@ export async function inspectArchive(archive) {
       throw new Error("Unexpected archive entry");
     if (item.uname || item.gname) throw new Error("Archive includes ownership metadata");
     const content = await item.bytes();
-    assertPublicFile(item.path, content);
+    const name = item.path.slice("package/".length);
+    assertPublicFile(name, content);
+    if (Object.hasOwn(fonts, name)) continue;
     if (item.path === "package/package.json")
       checkManifest(JSON.parse(new TextDecoder().decode(content)));
     else {
@@ -47,6 +52,7 @@ export async function inspectArchive(archive) {
       checkCss(css);
       assert.match(css, /@layer jsy\.tokens,/);
       assert.doesNotMatch(css, /@import\b/i);
+      if (name !== "fonts.css") assert.doesNotMatch(css, /@font-face|url\(/i);
     }
   }
   assert.equal(missing.size, 0, "Missing archive entries");
@@ -76,15 +82,7 @@ async function verifyConsumer(archive) {
       ],
       { cwd },
     );
-    await run(
-      process.execPath,
-      [
-        "--input-type=module",
-        "-e",
-        "import {readFileSync} from 'node:fs'; for (const name of ['all','foundation']) readFileSync(new URL(import.meta.resolve('@24vlh/jsy-css/'+name+'.css')));",
-      ],
-      { cwd },
-    );
+    await verifyFoundations(cwd);
   } finally {
     await rm(cwd, { recursive: true, force: true });
   }

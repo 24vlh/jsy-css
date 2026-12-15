@@ -1,1 +1,7 @@
 @layer jsy.tokens, jsy.base, jsy.layout, jsy.components, jsy.patterns, jsy.utilities;
+
+@import "./tokens/colour.css";
+@import "./tokens/metrics.css";
+@import "./base/elements.css";
+@import "./layout/structure.css";
+@import "./base/accessibility.css";

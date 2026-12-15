@@ -1,0 +1,26 @@
+@layer jsy.tokens, jsy.base, jsy.layout, jsy.components, jsy.patterns, jsy.utilities;
+@layer jsy.tokens {
+  @font-face {
+    font-family: "JSY Plex";
+    src: url("../assets/fonts/ibm-plex-sans-400.ttf") format("truetype");
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: "JSY Plex";
+    src: url("../assets/fonts/ibm-plex-sans-600.ttf") format("truetype");
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: "JSY Plex";
+    src: url("../assets/fonts/ibm-plex-sans-700.ttf") format("truetype");
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+  }
+}

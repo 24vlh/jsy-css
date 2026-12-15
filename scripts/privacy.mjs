@@ -1,6 +1,8 @@
 import { execFile } from "node:child_process";
+import { createHash } from "node:crypto";
 import { lstatSync, readFileSync } from "node:fs";
 import { promisify } from "node:util";
+import fonts from "./fonts.json" with { type: "json" };
 
 // Inspect files Git can deliver, including new files before a developer stages them.
 export async function projectFiles() {
@@ -26,6 +28,12 @@ const credential =
 export function assertPublicFile(name, bytes) {
   // Avoid echoing rejected content or potentially identifying filenames in CI.
   if (privatePath.test(name.replaceAll("\\", "/"))) throw new Error("Restricted file path");
+  if (Object.hasOwn(fonts, name)) {
+    if (createHash("sha256").update(bytes).digest("hex") !== fonts[name]) {
+      throw new Error("Unreviewed font or licence content");
+    }
+    return;
+  }
   if (bytes.includes(0) || /\.(?:svg|webp|png|jpe?g|gif|avif|woff2?|ttf|otf)$/i.test(name)) {
     throw new Error("Unreviewed asset or binary");
   }

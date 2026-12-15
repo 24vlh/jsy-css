@@ -1,0 +1,85 @@
+@layer jsy.tokens {
+  :where(.jsy:not(.jsy *)) {
+    --jsy-font-body: "JSY Plex", system-ui, sans-serif;
+    --jsy-font-mono: ui-monospace, "Cascadia Code", monospace;
+    --jsy-line-height-body: 1.55;
+    --jsy-line-height-reading: 1.8;
+    --jsy-reading-measure: 66ch;
+    --jsy-content-measure: 70ch;
+    --jsy-type-display: clamp(2em, 1.625em + 2.5vw, 3.5em);
+    --jsy-type-title: clamp(1.625em, 1.375em + 1.5vw, 2.75em);
+    --jsy-type-heading: 1.3125em;
+    --jsy-type-small: 0.875em;
+    --jsy-radius-default: 0.3125rem;
+    --jsy-radius-panel: 0.625rem;
+    --jsy-focus-width: 3px;
+    --jsy-focus-offset: 3px;
+    --jsy-gutter: clamp(1rem, 4vw, 3rem);
+    --jsy-section-space: clamp(2rem, 6vw, 5.5rem);
+    --jsy-container-max: 82.5rem;
+    --jsy-motion-duration: 160ms;
+    --jsy-motion-easing: ease;
+    --jsy-layer-sticky: 10;
+    --jsy-layer-toast: 100;
+  }
+
+  :where(.jsy:not(.jsy *), .jsy[data-jsy-density="regular"]) {
+    --jsy-gap-inline: 0.75rem;
+    --jsy-gap: 1.375rem;
+    --jsy-inset: 1.75rem;
+    --jsy-row-padding: 0.9375rem;
+    --jsy-control-height: 2.875rem;
+  }
+  :where(.jsy[data-jsy-density="compact"]) {
+    --jsy-gap-inline: 0.5rem;
+    --jsy-gap: 0.875rem;
+    --jsy-inset: 1.125rem;
+    --jsy-row-padding: 0.5625rem;
+    --jsy-control-height: 2.375rem;
+  }
+  :where(.jsy) {
+    --jsy-control-target: max(2.375rem, var(--jsy-control-height));
+  }
+  @media (any-pointer: coarse) {
+    :where(.jsy) {
+      --jsy-control-target: max(44px, var(--jsy-control-height));
+    }
+  }
+
+  :where(.jsy:not(.jsy *), .jsy[data-jsy-scale="100"]) {
+    --jsy-scale: 1;
+  }
+  :where(.jsy[data-jsy-scale="125"]) {
+    --jsy-scale: 1.25;
+  }
+  :where(.jsy[data-jsy-scale="150"]) {
+    --jsy-scale: 1.5;
+  }
+  :where(.jsy[data-jsy-scale="200"]) {
+    --jsy-scale: 2;
+  }
+
+  :where(.jsy:not(.jsy *), .jsy[data-jsy-appearance]) {
+    --jsy-shadow-raised: 0 2px 8px light-dark(#24211f15, #0004);
+    --jsy-shadow-overlay: 0 12px 40px light-dark(#24211f38, #0008);
+  }
+  :where(.jsy[data-jsy-appearance="contrast"]) {
+    --jsy-shadow-raised: none;
+    --jsy-shadow-overlay: none;
+  }
+  @media (forced-colors: active) {
+    :where(.jsy) {
+      --jsy-shadow-raised: none;
+      --jsy-shadow-overlay: none;
+    }
+  }
+
+  :where(.jsy[data-jsy-motion="reduce"]) {
+    --jsy-motion-duration: 0ms;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :where(.jsy) {
+      --jsy-motion-duration: 0ms;
+    }
+  }
+}

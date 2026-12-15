@@ -1,0 +1,113 @@
+@layer jsy.tokens {
+  /* Only the outer surface supplies defaults. A nested surface can change one axis. */
+  :where(.jsy:not(.jsy *), .jsy[data-jsy-theme="rust"]) {
+    --jsy-theme-action: light-dark(#b83d24, #ffab8b);
+    --jsy-theme-on-action: light-dark(#fff, #202523);
+  }
+  :where(.jsy[data-jsy-theme="blue"]) {
+    --jsy-theme-action: light-dark(#205e96, #9dcfff);
+    --jsy-theme-on-action: light-dark(#fff, #11273e);
+  }
+  :where(.jsy[data-jsy-theme="green"]) {
+    --jsy-theme-action: light-dark(#13634d, #7bdfb5);
+    --jsy-theme-on-action: light-dark(#fff, #102920);
+  }
+  :where(.jsy[data-jsy-theme="teal"]) {
+    --jsy-theme-action: light-dark(#076b5b, #79e2ca);
+    --jsy-theme-on-action: light-dark(#fff, #0b302b);
+  }
+  :where(.jsy[data-jsy-theme="indigo"]) {
+    --jsy-theme-action: light-dark(#4940ac, #c1bdff);
+    --jsy-theme-on-action: light-dark(#fff, #1d1938);
+  }
+  :where(.jsy[data-jsy-theme="violet"]) {
+    --jsy-theme-action: light-dark(#5935ce, #b9a5ff);
+    --jsy-theme-on-action: light-dark(#fff, #21183d);
+  }
+
+  :where(.jsy:not(.jsy *), .jsy[data-jsy-appearance]) {
+    color-scheme: light dark;
+    --jsy-color-canvas: light-dark(#fff, #15201f);
+    --jsy-color-surface: light-dark(#eeefe9, #253330);
+    --jsy-color-surface-soft: light-dark(#f8f8f4, #1b2926);
+    --jsy-color-text: light-dark(#252825, #fffdf9);
+    --jsy-color-text-muted: light-dark(#565f59, #cad5ce);
+    --jsy-color-border: light-dark(#d8ddd5, #45605a);
+    --jsy-color-border-strong: light-dark(#737d75, #91a7a1);
+    --jsy-color-focus: light-dark(#244e50, #a4e7e5);
+    --jsy-color-info: light-dark(#245788, #a7d6ff);
+    --jsy-color-info-soft: light-dark(#eaf3ff, #1c3650);
+    --jsy-color-positive: light-dark(#13634d, #88e6b5);
+    --jsy-color-positive-soft: light-dark(#e7f5ec, #163f32);
+    --jsy-color-warning: light-dark(#80510e, #ffda8b);
+    --jsy-color-warning-soft: light-dark(#fbf1d9, #433920);
+    --jsy-color-negative: light-dark(#a22b37, #ffb6bf);
+    --jsy-color-negative-soft: light-dark(#fcedef, #48232d);
+    --jsy-color-backdrop: light-dark(#24211f99, #000a);
+    --_jsy-contrast-action: initial;
+    --_jsy-contrast-label: initial;
+  }
+
+  :where(.jsy[data-jsy-appearance="light"]) {
+    color-scheme: light;
+  }
+
+  :where(.jsy[data-jsy-appearance="dark"]) {
+    color-scheme: dark;
+  }
+
+  :where(.jsy[data-jsy-appearance="contrast"]) {
+    color-scheme: dark;
+    --jsy-color-canvas: black;
+    --jsy-color-surface: black;
+    --jsy-color-surface-soft: black;
+    --jsy-color-text: white;
+    --jsy-color-text-muted: white;
+    --jsy-color-border: white;
+    --jsy-color-border-strong: white;
+    --jsy-color-focus: white;
+    --jsy-color-info: #65e9ff;
+    --jsy-color-positive: #89ffd0;
+    --jsy-color-warning: #ff0;
+    --jsy-color-negative: #ffacba;
+    --jsy-color-info-soft: black;
+    --jsy-color-positive-soft: black;
+    --jsy-color-warning-soft: black;
+    --jsy-color-negative-soft: black;
+    --_jsy-contrast-action: #ff0;
+    --_jsy-contrast-label: black;
+  }
+
+  /* Resolve pairs at the surface that owns them, including theme changes inside contrast. */
+  :where(.jsy:not(.jsy *), .jsy[data-jsy-theme], .jsy[data-jsy-appearance]) {
+    --jsy-color-action: var(--_jsy-contrast-action, var(--jsy-theme-action));
+    --jsy-color-on-action: var(--_jsy-contrast-label, var(--jsy-theme-on-action));
+    --jsy-color-action-hover: color-mix(
+      in srgb,
+      var(--jsy-color-action),
+      light-dark(black, white) 18%
+    );
+    --jsy-color-action-soft: color-mix(
+      in srgb,
+      var(--jsy-color-action) 10%,
+      var(--jsy-color-canvas)
+    );
+  }
+
+  @media (forced-colors: active) {
+    :where(.jsy) {
+      --jsy-color-canvas: Canvas;
+      --jsy-color-surface: Canvas;
+      --jsy-color-surface-soft: Canvas;
+      --jsy-color-text: CanvasText;
+      --jsy-color-text-muted: CanvasText;
+      --jsy-color-border: CanvasText;
+      --jsy-color-border-strong: ButtonText;
+      --jsy-color-focus: Highlight;
+      --jsy-color-action: LinkText;
+      --jsy-color-action-hover: LinkText;
+      --jsy-color-on-action: Canvas;
+      --jsy-color-action-soft: Canvas;
+    }
+  }
+}

@@ -1,6 +1,6 @@
 # JSY CSS architecture
 
-**Proposed contract for review.** The paths and examples below describe the target for the first implementation.
+The [foundation](FOUNDATIONS.md) is available in the preview. Components, patterns and the HTML guide are planned.
 
 ## What belongs here
 
@@ -10,21 +10,19 @@ Use the native element that carries the meaning. A button performs an action and
 
 ## One package with two ways to load it
 
-| Export from `@24vlh/jsy-css` | Purpose                                                                            |
-| ---------------------------- | ---------------------------------------------------------------------------------- |
-| `all.css`                    | Foundation, layouts, components, patterns and utilities in one stylesheet          |
-| `foundation.css`             | Layer order, design tokens, typography defaults, base elements and focus treatment |
-| `components/button.css`      | Button styles and variants, loaded alongside the foundation                        |
-| `patterns/carousel.css`      | Layout of a carousel, with its component requirements listed in the HTML guide     |
-| `fonts.css`                  | Optional local font faces, with relative asset URLs and the font licence           |
+| Export from `@24vlh/jsy-css` | Purpose                                                                         |
+| ---------------------------- | ------------------------------------------------------------------------------- |
+| `all.css`                    | Everything implemented so far, currently equivalent to `foundation.css`         |
+| `foundation.css`             | Layer order, tokens, typography, base elements, layouts and accessibility rules |
+| `fonts.css`                  | Optional local font faces, with relative asset URLs and the font licence        |
 
-Use either the complete stylesheet or the selective route. Both come from the same sources. Load the foundation once for a selective build. Each guide lists the exact additional files its example needs. A pattern can arrange a button without importing every component. Font files remain optional for both routes. A system font stack keeps text usable without them.
+Use either the complete stylesheet or the selective route. Both come from the same sources. Load the foundation once for a selective build. Future component and pattern entries will build on it. Font files remain optional for both routes. A system font stack keeps text usable without them.
 
-For example, a bundler processing a page with only buttons would resolve these two imports.
+For example, a bundler can load the foundation with IBM Plex Sans from the installed preview.
 
 ```css
 @import "@24vlh/jsy-css/foundation.css";
-@import "@24vlh/jsy-css/components/button.css";
+@import "@24vlh/jsy-css/fonts.css";
 ```
 
 For plain HTML, copy the selected files from the installed package into the site's static assets, preserve relative paths and link them in the same order. No runtime package resolver is needed in the browser.
@@ -39,12 +37,14 @@ Declare the same cascade order in each entry so the first loaded file establishe
 
 Layout and pattern rules control placement, wrapping and gaps. Each component owns its internal spacing, size and interaction states. A toolbar must never resize all descendant buttons. Utilities apply only when explicitly selected. Keep selectors low in specificity and avoid global resets.
 
-| Choice     | Public control                          | Effect                                                                                          |
-| ---------- | --------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| Appearance | `data-jsy-appearance`                   | `system` by default, with explicit `light`, `dark` and `contrast` options                       |
-| Density    | `data-jsy-density`                      | `regular` by default or `compact` for closer spacing                                            |
-| Theme      | Documented `--jsy-*` properties         | The host supplies role values such as `--jsy-color-action` and `--jsy-color-on-action` together |
-| Typography | `--jsy-font-body` and `--jsy-font-mono` | The host can select its own font families                                                       |
+| Choice     | Public control                          | Effect                                                                    |
+| ---------- | --------------------------------------- | ------------------------------------------------------------------------- |
+| Appearance | `data-jsy-appearance`                   | `system` by default, with explicit `light`, `dark` and `contrast` options |
+| Density    | `data-jsy-density`                      | `regular` by default or `compact` for closer spacing                      |
+| Theme      | `data-jsy-theme`                        | Six named accent pairs or a custom pair supplied by the host              |
+| Scale      | `data-jsy-scale`                        | Text size relative to the document root                                   |
+| Motion     | `data-jsy-motion`                       | The host can request less motion in addition to the system preference     |
+| Typography | `--jsy-font-body` and `--jsy-font-mono` | The host can select its own font families                                 |
 
 Apply these choices at a surface boundary. Nested regions inherit each choice until they explicitly change it. Changing density must preserve the colour scheme, visible focus and usable pointer targets. Respect reduced motion and forced colours. Product names, logos and preferred settings belong to the host.
 

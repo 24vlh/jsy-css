@@ -1,0 +1,104 @@
+@layer jsy.base {
+  :where(.jsy, .jsy *) {
+    box-sizing: border-box;
+  }
+  :where(.jsy, .jsy *)::before,
+  :where(.jsy, .jsy *)::after {
+    box-sizing: border-box;
+  }
+
+  :where(.jsy) {
+    background-color: var(--jsy-color-canvas);
+    color: var(--jsy-color-text);
+    font-family: var(--jsy-font-body);
+    font-size: calc(1rem * var(--jsy-scale));
+    line-height: var(--jsy-line-height-body);
+    overflow-wrap: anywhere;
+    accent-color: var(--jsy-color-action);
+  }
+  :where(body.jsy) {
+    margin: 0;
+  }
+
+  :where(.jsy :is(h1, h2, h3, h4, h5, h6)) {
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+    margin-block: 0 0.5em;
+  }
+  :where(.jsy h1) {
+    font-size: var(--jsy-type-display);
+  }
+  :where(.jsy h2) {
+    font-size: var(--jsy-type-title);
+  }
+  :where(.jsy h3) {
+    font-size: var(--jsy-type-heading);
+  }
+  :where(.jsy :is(h4, h5, h6)) {
+    font-size: 1em;
+  }
+  :where(.jsy p) {
+    max-inline-size: var(--jsy-content-measure);
+    margin-block: 0 1em;
+  }
+  :where(.jsy small) {
+    font-size: var(--jsy-type-small);
+  }
+  :where(.jsy :is(pre, code, kbd, samp)) {
+    font-family: var(--jsy-font-mono);
+  }
+  :where(.jsy pre) {
+    overflow: auto;
+  }
+  :where(.jsy :is(ul, ol)) {
+    padding-inline-start: 1.35em;
+  }
+  :where(.jsy li + li) {
+    margin-block-start: 0.5em;
+  }
+  :where(.jsy :is(img, video, svg)) {
+    max-inline-size: 100%;
+  }
+  :where(.jsy :is(img, video)) {
+    block-size: auto;
+  }
+
+  :where(.jsy a:any-link) {
+    color: var(--jsy-color-action);
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: max(1px, 0.07em);
+  }
+  :where(.jsy a:any-link:hover) {
+    color: var(--jsy-color-action-hover);
+    text-decoration-thickness: 0.12em;
+  }
+
+  :where(.jsy :is(button, input, select, textarea)) {
+    font: inherit;
+    max-inline-size: 100%;
+  }
+  :where(
+    .jsy button,
+    .jsy select,
+    .jsy
+      input:not([type="checkbox"], [type="radio"], [type="range"], [type="image"], [type="hidden"])
+  ) {
+    min-block-size: var(--jsy-control-target);
+  }
+  :where(.jsy button) {
+    min-inline-size: var(--jsy-control-target);
+    overflow-wrap: anywhere;
+  }
+  :where(.jsy :is(button:enabled, summary)) {
+    cursor: pointer;
+  }
+  :where(.jsy :disabled) {
+    cursor: not-allowed;
+  }
+  :where(.jsy, .jsy *)::selection {
+    background: var(--jsy-color-action);
+    color: var(--jsy-color-on-action);
+  }
+}

@@ -1,0 +1,57 @@
+/* biome-ignore-all lint/complexity/noImportantStyles: Hidden content and reduced motion take precedence over presentation rules. */
+@layer jsy.base {
+  :where(.jsy, .jsy *):focus-visible {
+    outline: var(--jsy-focus-width) solid var(--jsy-color-focus);
+    outline-offset: var(--jsy-focus-offset);
+  }
+
+  /* Keep the browser's reveal behaviour for hidden="until-found". */
+  :where(.jsy, .jsy *)[hidden]:not([hidden="until-found" i]) {
+    display: none !important;
+  }
+
+  :where(.jsy .jsy-sr-only):not(:focus, :focus-within) {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    white-space: nowrap;
+    clip-path: inset(50%);
+    padding: 0;
+    margin: -1px;
+    border: 0;
+  }
+
+  :where(.jsy[data-jsy-motion="reduce"], .jsy[data-jsy-motion="reduce"] *),
+  :where(.jsy[data-jsy-motion="reduce"], .jsy[data-jsy-motion="reduce"] *)::before,
+  :where(.jsy[data-jsy-motion="reduce"], .jsy[data-jsy-motion="reduce"] *)::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :where(.jsy, .jsy *),
+    :where(.jsy, .jsy *)::before,
+    :where(.jsy, .jsy *)::after {
+      animation: none !important;
+      transition: none !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  @media (forced-colors: active) {
+    :where(.jsy :is(button, input, select, textarea)) {
+      border: 1px solid ButtonText;
+    }
+    :where(
+      .jsy
+        :is(
+          [aria-pressed="true"],
+          [aria-selected="true"],
+          [aria-current]:not([aria-current="false"])
+        )
+    ) {
+      text-decoration: underline double;
+    }
+  }
+}

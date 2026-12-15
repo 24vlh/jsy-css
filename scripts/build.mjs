@@ -1,16 +1,19 @@
-import { mkdir, writeFile } from "node:fs/promises";
+import { copyFile, mkdir, writeFile } from "node:fs/promises";
 import { build } from "esbuild";
 
 const outdir = "dist/jsy-css";
-const entries = ["all.css", "foundation.css"];
+const entries = ["all.css", "foundation.css", "fonts.css"];
 await mkdir(outdir, { recursive: true });
 await build({
   entryPoints: entries.map((name) => `src/${name}`),
   bundle: true,
   outdir,
+  loader: { ".ttf": "file" },
+  assetNames: "assets/fonts/[name]",
   legalComments: "none",
   logOverride: { "css-syntax-error": "error" },
 });
+await copyFile("assets/fonts/OFL.txt", `${outdir}/assets/fonts/OFL.txt`);
 const manifest = {
   name: "@24vlh/jsy-css",
   version: "0.0.0",

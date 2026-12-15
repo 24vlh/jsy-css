@@ -1,6 +1,20 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
+import fonts from "../scripts/fonts.json" with { type: "json" };
 import { assertPublicFile } from "../scripts/privacy.mjs";
+
+test("the approved fonts and licence require both the reviewed path and exact bytes", () => {
+  assert.equal(Object.keys(fonts).length, 4);
+  for (const name of Object.keys(fonts)) {
+    const data = readFileSync(name);
+    assertPublicFile(name, data);
+    if (name.endsWith(".ttf"))
+      assert.throws(() => assertPublicFile("other.ttf", data), /Unreviewed/);
+    data[0] ^= 1;
+    assert.throws(() => assertPublicFile(name, data), /Unreviewed/);
+  }
+});
 
 test("ordinary files, package scopes and relative links are allowed", () => {
   assertPublicFile("docs/demo.md", Buffer.from("@example/package ./images/banner"));
