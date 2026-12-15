@@ -44,10 +44,25 @@ function apply() {
   history.replaceState(null, "", url);
   updateSource();
 }
-form.addEventListener("change", apply);
+// The appearance radios belong to this form but sit beside the page title.
+document.addEventListener("change", ({ target }) => {
+  if (target.form !== form) return;
+  const changeColours = target.name === "appearance" || target.name === "theme";
+  if (
+    changeColours &&
+    document.startViewTransition &&
+    !forced.matches &&
+    !matchMedia("(prefers-reduced-motion: reduce)").matches
+  ) {
+    document.startViewTransition(apply);
+  } else {
+    apply();
+  }
+});
 form.addEventListener("reset", () => {
   requestAnimationFrame(() => {
     for (const exampleForm of sample.querySelectorAll("form")) exampleForm.reset();
+    for (const details of sample.querySelectorAll("details")) details.open = false;
     for (const input of sample.querySelectorAll("input"))
       if (!input.form) input.checked = input.defaultChecked;
     for (const select of sample.querySelectorAll("select"))

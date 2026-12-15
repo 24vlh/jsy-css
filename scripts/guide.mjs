@@ -28,6 +28,7 @@ const read = (file) => readFile(join("docs", file), "utf8");
 const escapeHtml = (text) =>
   text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 const components = {
+  start: ["button"],
   buttons: ["button", "icon"],
   links: ["link", "button", "icon"],
   icons: ["icon"],

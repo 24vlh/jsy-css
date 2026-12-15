@@ -1,15 +1,18 @@
 <div class="notes">
-  <p>Run <code>pnpm build</code> in the repository. Copy <code>foundation.css</code> from <code>dist/jsy-css/</code> beside your HTML file. To use IBM Plex Sans, copy <code>fonts.css</code> and the entire <code>assets/fonts/</code> directory too, including the licence.</p>
-  <p>Put <code>class="jsy"</code> on the body or a single region. Here the inner section uses compact spacing even when its parent is regular.</p>
+  <p>Pick a theme colour, then switch between Light and Dark to see both shades on the first button. For a spacing comparison, select Regular and expand the example below.</p>
 </div>
 <!-- example -->
 <div class="notes">
+  <h2>Use the example in your page</h2>
+  <ol>
+    <li>Run <code>pnpm build</code> in the repository. Copy <code>foundation.css</code> and <code>components/button.css</code> from <code>dist/jsy-css/</code> beside your HTML file. Keep the <code>components/</code> directory.</li>
+    <li>Open View HTML and copy the example. Replace the two link destinations with your own. Put <code>class="jsy"</code> on the body or a single region.</li>
+    <li>For system fonts, remove the link to <code>fonts.css</code>. For IBM Plex Sans, copy <code>fonts.css</code> and <code>assets/fonts/</code> including the licence.</li>
+  </ol>
   <h2>Choose what to load</h2>
-  <p>Open the HTML above and copy it into a page. You can omit <code>fonts.css</code> to use the system font. For the foundation and every component together, use <code>all.css</code> in place of <code>foundation.css</code>.</p>
-  <p>To load just the components you use, start with the foundation and copy the files listed in each example, keeping the <code>components/</code> directory. For example, a bundler can load a <a href="./buttons.html">button</a> with an inline icon from the installed preview.</p>
+  <p>For the foundation and all components, replace both the foundation and button stylesheets with <code>all.css</code>. To load just the styles used here with a bundler, import them from the installed preview.</p>
   <pre><code>@import "@24vlh/jsy-css/foundation.css";
-@import "@24vlh/jsy-css/components/button.css";
-@import "@24vlh/jsy-css/components/icon.css";</code></pre>
+@import "@24vlh/jsy-css/components/button.css";</code></pre>
   <h2>Choose a surface</h2>
   <p>The outermost region defaults to the system appearance, rust, regular spacing and 100% text. This guide starts in light mode for comparison. Add a <code>data-jsy-*</code> attribute to a nested <code>.jsy</code> to change one setting. The other choices carry through.</p>
   <p>The page owns its controls and preferences. HTML handles the disclosure above. The CSS has no script dependency.</p>

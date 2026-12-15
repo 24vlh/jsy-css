@@ -102,6 +102,58 @@ async function checkExamples(page, origin) {
   await separate.close();
 }
 
+async function checkAppearance(page, origin) {
+  await checkPage(page, `${origin}/start.html?appearance=dark&theme=blue`, pages.start);
+  const radio = (name) => page.getByRole("radio", { name, exact: true });
+  const body = page.locator("body");
+  const sample = page.locator("#sample");
+  const colour = (locator) => locator.evaluate((el) => getComputedStyle(el).backgroundColor);
+  const action = sample.locator(".jsy-button--primary").first();
+  const swatch = () =>
+    page
+      .locator(".accents label:has(:checked)")
+      .evaluate((el) => getComputedStyle(el, "::before").backgroundColor);
+  // Verify each click before the next control can apply a stale setting.
+  async function expectAppearance(mode, canvas) {
+    await page.waitForFunction((value) => document.body.dataset.jsyAppearance === value, mode);
+    assert.equal(new URL(page.url()).searchParams.get("appearance"), mode);
+    assert.equal(await sample.getAttribute("data-jsy-appearance"), mode);
+    assert.equal(await colour(body), canvas);
+    assert.equal(await colour(sample), canvas);
+    assert.match(
+      await page.locator(".source code").textContent(),
+      new RegExp(`data-jsy-appearance="${mode}"`),
+    );
+    assert.ok(
+      (await page.locator(".source a").getAttribute("href")).includes(`appearance=${mode}`),
+    );
+  }
+  const light = "rgb(255, 255, 255)";
+  const dark = "rgb(21, 32, 31)";
+  await expectAppearance("dark", dark);
+  await radio("Light").click();
+  await expectAppearance("light", light);
+  const blue = await colour(action);
+  assert.equal(blue, await swatch());
+  await radio("Violet").click();
+  await page.waitForFunction(() => document.body.dataset.jsyTheme === "violet");
+  assert.notEqual(await colour(action), blue);
+  assert.equal(await colour(action), await swatch());
+  await radio("Dark").click();
+  await expectAppearance("dark", dark);
+  assert.equal(await colour(action), await swatch());
+  await page.keyboard.press("ArrowRight");
+  await expectAppearance("contrast", "rgb(0, 0, 0)");
+  assert.ok(await page.locator(".contrast-note").isVisible());
+  await page.emulateMedia({ colorScheme: "light", reducedMotion: "reduce" });
+  await radio("System").click();
+  await expectAppearance("system", light);
+  assert.ok(await page.locator(".contrast-note").isHidden());
+  await page.emulateMedia({ colorScheme: "dark" });
+  await expectAppearance("system", dark);
+  await page.emulateMedia({ colorScheme: "light", reducedMotion: "no-preference" });
+}
+
 async function checkControls(page, origin) {
   await checkPage(page, origin, pages.index);
   assert.equal(await page.locator(".swatches small").first().textContent(), "#B83D24");
@@ -169,6 +221,24 @@ async function checkControls(page, origin) {
 }
 
 async function checkComponentExamples(page, origin, javaScriptEnabled) {
+  await checkPage(page, `${origin}/start.html`, pages.start);
+  const comparison = page.locator("#sample details");
+  assert.equal(await comparison.getAttribute("open"), null);
+  await comparison.locator("summary").focus();
+  await page.keyboard.press("Enter");
+  const visibleHeights = () =>
+    page
+      .getByRole("link", { name: "View buttons", exact: true })
+      .evaluateAll((buttons) => buttons.map((el) => el.getBoundingClientRect().height));
+  assert.deepEqual(await visibleHeights(), [46, 38]);
+  if (javaScriptEnabled) {
+    await page.getByRole("radio", { name: "Compact", exact: true }).click();
+    assert.deepEqual(await visibleHeights(), [38, 38]);
+    await page.getByRole("button", { name: "Reset" }).click();
+    await page.waitForFunction(() => !document.querySelector("#sample details").open);
+    assert.deepEqual(await visibleHeights(), [46]);
+  }
+
   await page.goto(`${origin}/buttons.html`);
   const trigger = page.getByRole("button", { name: "Show stations" });
   await trigger.focus();
@@ -281,6 +351,7 @@ export async function verifyGuide(browser, packageDir) {
       const page = await context.newPage();
       if (javaScriptEnabled) {
         await checkExamples(page, origin);
+        await checkAppearance(page, origin);
         await checkControls(page, origin);
       } else {
         await checkPage(page, origin, pages.index);

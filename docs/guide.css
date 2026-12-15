@@ -1,4 +1,13 @@
 /* These rules belong only to the reference interface. Examples keep their own styles. */
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-group(root) {
+  animation-duration: 160ms;
+}
+body:not([data-jsy-appearance="contrast"]) .contrast-note {
+  display: none;
+}
 :where(.masthead, .sidebar, .page-title, #options, .source) {
   & a,
   & button,

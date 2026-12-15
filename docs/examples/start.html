@@ -1,13 +1,14 @@
-<div id="sample" class="jsy jsy-stack" data-jsy-appearance="light">
+<div id="sample" class="jsy jsy-stack" data-jsy-appearance="light" style="border:1px solid var(--jsy-color-border);border-radius:var(--jsy-radius-panel);padding:var(--jsy-inset)">
   <div class="jsy-cluster">
-    <label for="view">Reading view</label>
-    <select id="view"><option>Article</option><option>Summary</option></select>
+    <a class="jsy-button jsy-button--primary" href="./buttons.html">View buttons</a>
+    <a class="jsy-button" href="./fields.html">View fields</a>
   </div>
-  <details class="jsy" data-jsy-density="compact" open>
-    <summary>Compact preferences</summary>
+  <details class="jsy" data-jsy-density="compact">
+    <summary>Compare with compact spacing</summary>
+    <p style="margin-block:var(--jsy-gap)">The first row follows your density setting. This row stays compact, with smaller gaps and a lower minimum button height. Text size stays the same.</p>
     <div class="jsy-cluster">
-      <label for="language">Language</label>
-      <select id="language"><option>English</option><option>Română</option></select>
+      <a class="jsy-button jsy-button--primary" href="./buttons.html">View buttons</a>
+      <a class="jsy-button" href="./fields.html">View fields</a>
     </div>
   </details>
 </div>
