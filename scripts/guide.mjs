@@ -1,0 +1,97 @@
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { dirname, join } from "node:path";
+import fonts from "./fonts.json" with { type: "json" };
+import { assertPublicFile } from "./privacy.mjs";
+
+export const pages = {
+  index: "Foundations",
+  start: "Getting started",
+  colour: "Colour",
+  typography: "Typography",
+  spacing: "Spacing",
+  layout: "Layout",
+  accessibility: "Accessibility",
+};
+export const compositions = {
+  article: "Article",
+  gallery: "Gallery",
+  panel: "Control panel",
+};
+
+const read = (file) => readFile(join("docs", file), "utf8");
+const escapeHtml = (text) =>
+  text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+const imports =
+  '<link rel="stylesheet" href="./foundation.css">\n<link rel="stylesheet" href="./fonts.css">';
+
+function documentPage(title, head, body) {
+  return `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${title} · JSY CSS</title>
+  <link rel="icon" href="data:,">
+  ${imports}
+  <script defer src="./preview.js"></script>
+  ${head}
+</head>
+${body}
+</html>\n`;
+}
+
+// Build from either the local output or a clean consumer's installed package.
+export async function guideFiles(packageDir) {
+  const files = new Map();
+  function add(name, content) {
+    const bytes = Buffer.from(content);
+    assertPublicFile(name, bytes);
+    files.set(name, bytes);
+  }
+  for (const name of ["foundation.css", "fonts.css", ...Object.keys(fonts)]) {
+    add(name, await readFile(join(packageDir, name)));
+  }
+  for (const name of ["guide.css", "guide.js", "preview.js"]) add(name, await read(name));
+  const shell = await read("guide.html");
+  for (const [id, title] of Object.entries(pages)) {
+    const sample = (await read(`examples/${id}.html`)).trim();
+    const style = id === "index" ? `<style>\n${await read("examples/overview.css")}</style>` : "";
+    const source = [imports, style].filter(Boolean).join("\n");
+    const example = `example-${id}.html`;
+    add(example, documentPage(title, style, `<body>\n${sample}\n</body>`));
+    const guide = (await read(`pages/${id}.html`)).split("<!-- example -->");
+    if (guide.length !== 2) throw new Error(`Expected one example in ${id}`);
+    const body = shell
+      .replace(`<a href="./${id}.html"`, `<a href="./${id}.html" aria-current="page"`)
+      .replace("{{title}}", title)
+      .replace("{{intro}}", guide[0])
+      .replace("{{notes}}", guide[1])
+      .replace("{{example}}", example)
+      .replace("{{source}}", () => `${escapeHtml(source)}\n<span>${escapeHtml(sample)}</span>`)
+      .replace("{{sample}}", () => sample);
+    add(
+      `${id}.html`,
+      documentPage(
+        title,
+        `${style}
+      <link rel="stylesheet" href="./guide.css">
+      <script defer src="./guide.js"></script>`,
+        body,
+      ),
+    );
+  }
+  for (const [id, title] of Object.entries(compositions)) {
+    const style = id === "panel" ? `<style>\n${await read("examples/panel.css")}</style>` : "";
+    add(`${id}.html`, documentPage(title, style, await read(`examples/${id}.html`)));
+  }
+  return files;
+}
+
+if (import.meta.main) {
+  for (const [name, bytes] of await guideFiles("dist/jsy-css")) {
+    const path = join("dist/docs", name);
+    await mkdir(dirname(path), { recursive: true });
+    await writeFile(path, bytes);
+  }
+  console.log("Built the static guide in dist/docs");
+}

@@ -1,0 +1,74 @@
+<body class="jsy" data-jsy-appearance="light">
+  <a class="jsy-sr-only" href="#content">Skip to content</a>
+  <header class="masthead">
+    <a class="brand" href="./index.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 7 12 2 22 7 12 12 2 7Zm0 5 10 5 10-5M2 17l10 5 10-5"/></svg>JSY Design System</a>
+    <a href="https://github.com/24vlh/jsy-css" class="repo" target="_blank" rel="noopener">GitHub <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    <button type="reset" form="options" hidden data-enhance><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4v7h7M3.3 11a9 9 0 1 1 2.4 7.5"/></svg>Reset</button>
+  </header>
+  <div class="workspace">
+    <details class="sidebar" open>
+      <summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg> Menu</summary>
+      <nav aria-label="CSS documentation">
+        <h2>Guide</h2>
+        <a href="./index.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Overview</a>
+        <a href="./start.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3l15 9-15 9Z"/></svg>Getting started</a>
+        <a href="./colour.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2C10 6 5 10 5 15a7 7 0 0 0 14 0c0-5-5-9-7-13Z"/></svg>Colour</a>
+        <a href="./typography.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M1 19 6.5 5 12 19M3 14h7m5-4q6-2 6 2v7m0-5q-7-1-7 2.5c0 3 4 3.5 7 .3"/></svg>Typography</a>
+        <a href="./spacing.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 7 12 2 22 7 12 12 2 7Zm0 5 10 5 10-5M2 17l10 5 10-5"/></svg>Spacing</a>
+        <a href="./layout.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 3h20v18H2zM10 3v18"/></svg>Layout</a>
+        <a href="./accessibility.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2a2 2 0 1 1 0 4 2 2 0 1 1 0-4ZM3 8q9 3 18 0m-9 2v4l-4 8m4-8 4 8"/></svg>Accessibility</a>
+        <h2>Examples</h2>
+        <a href="./article.html" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h10l5 5v15H5zM14 2v6h6"/></svg>Article<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a href="./gallery.html" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2ZM2 17l6-6 6 6 3-3 5 5M16 7a1.5 1.5 0 1 1 0 3 1.5 1.5 0 1 1 0-3Z"/></svg>Gallery<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a href="./panel.html" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 6h6m6 0h8M2 18h10m6 0h4M8 6a3 3 0 1 1 6 0 3 3 0 1 1-6 0ZM12 18a3 3 0 1 1 6 0 3 3 0 1 1-6 0Z"/></svg>Control panel<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      </nav>
+    </details>
+    <main id="content" tabindex="-1">
+      <div class="page-title">
+        <h1>{{title}}</h1>
+        <fieldset class="choice modes" aria-label="Appearance" hidden data-enhance>
+          <label><input form="options" type="radio" name="appearance" value="light" checked><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.6 4.6 6 6m12 12 1.4 1.4m0-14.8L18 6M6 18l-1.4 1.4M7 12a5 5 0 1 1 10 0 5 5 0 1 1-10 0Z"/></svg>Light</label>
+          <label><input form="options" type="radio" name="appearance" value="dark"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></svg>Dark</label>
+          <label><input form="options" type="radio" name="appearance" value="contrast"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 1 0 20 10 10 0 1 1 0-20Z"/><path fill="currentColor" d="M12 2a10 10 0 1 1 0 20Z"/></svg>Contrast</label>
+          <label><input form="options" type="radio" name="appearance" value="system"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 3h20v14H2zm10 14v4m-5 0h10"/></svg>System</label>
+        </fieldset>
+      </div>
+      <form id="options" hidden data-enhance>
+        <fieldset class="choice accents" aria-label="Theme">
+          <span>Theme</span>
+          <label title="Rust" class="jsy" data-jsy-theme="rust" data-jsy-appearance="light"><input type="radio" name="theme" value="rust" aria-label="Rust" checked></label>
+          <label title="Blue" class="jsy" data-jsy-theme="blue" data-jsy-appearance="light"><input type="radio" name="theme" value="blue" aria-label="Blue"></label>
+          <label title="Green" class="jsy" data-jsy-theme="green" data-jsy-appearance="light"><input type="radio" name="theme" value="green" aria-label="Green"></label>
+          <label title="Teal" class="jsy" data-jsy-theme="teal" data-jsy-appearance="light"><input type="radio" name="theme" value="teal" aria-label="Teal"></label>
+          <label title="Indigo" class="jsy" data-jsy-theme="indigo" data-jsy-appearance="light"><input type="radio" name="theme" value="indigo" aria-label="Indigo"></label>
+          <label title="Violet" class="jsy" data-jsy-theme="violet" data-jsy-appearance="light"><input type="radio" name="theme" value="violet" aria-label="Violet"></label>
+        </fieldset>
+        <fieldset class="choice density" aria-label="Density">
+          <span>Density</span>
+          <label><input type="radio" name="density" value="regular" checked>Regular</label>
+          <label><input type="radio" name="density" value="compact">Compact</label>
+        </fieldset>
+        <label class="choice size">Text size
+          <select name="scale" aria-label="Example text size">
+            <option value="100">100%</option>
+            <option value="125">125%</option>
+            <option value="150">150%</option>
+            <option value="200">200%</option>
+          </select>
+        </label>
+      </form>
+      {{intro}}
+      {{sample}}
+      <div class="source">
+        <details>
+          <summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 5 1 12l6 7m10-14 6 7-6 7M14 2l-4 20"/></svg>View HTML <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <button type="button" class="copy" hidden data-enhance>Copy HTML</button>
+          <output></output>
+          <pre><code>{{source}}</code></pre>
+        </details>
+        <a href="./{{example}}" target="_blank" rel="noopener">Open example <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      </div>
+      {{notes}}
+    </main>
+  </div>
+</body>

@@ -1,6 +1,6 @@
 # JSY CSS architecture
 
-The [foundation](FOUNDATIONS.md) is available in the preview. Components, patterns and the HTML guide are planned.
+The [foundation](FOUNDATIONS.md) and [HTML guide](README.md#run-the-html-guide) are available in the preview. Components and patterns are planned.
 
 ## What belongs here
 
@@ -60,9 +60,17 @@ Keep raw palette and scale values internal. Components use semantic roles for te
 | `tests/`   | Selector, package, browser, accessibility and visual regression checks                |
 | `scripts/` | Build, local preview and verification commands                                        |
 
-The planned `pnpm dev` command opens a local preview on loopback port 4201. The guide loads built styles. Each page shows native markup, imports, variants, states, accessibility requirements and a meaningful edge case. Where an interaction needs script, isolate it in the example and identify what the page must implement. Keep the reference useful with scripting disabled.
+`pnpm dev` serves the guide on loopback port 4201. [The generator](scripts/guide.mjs) combines the page, its example and the shared navigation into plain HTML. It also builds the same example as a standalone page. The static export uses that generator with the built CSS. Browser tests use the package installed from the checked archive.
 
-Render each example with the same stylesheet imports documented for the reader. A guide may style its own navigation. It must never supply missing component styles. Include a text-heavy article, a media gallery and a compact dashboard to expose spacing and layout problems that isolated controls can hide.
+### Add a guide page
+
+1. Add its title to `pages` in `scripts/guide.mjs` and a relative navigation link in `docs/guide.html`.
+2. Write `docs/pages/<name>.html` with a single `<!-- example -->` marker. Explain the contract, the states the page controls and a boundary case to try. Keep the explanation useful without scripts.
+3. Write the runnable fragment in `docs/examples/<name>.html` with `id="sample"` and `class="jsy"` on its root. The generator includes the actual imports and markup in the source disclosure. The preview controls change the outer surface. A nested surface can hold a setting constant for comparison.
+4. Keep navigation and control styling in `docs/guide.css`. Every example must work without that stylesheet. Include any example-specific presentation in the copyable source, as the overview does for its illustration. Shared visual rules belong in `src/`.
+5. Run `pnpm check`. The [guide checks](tests/guide.browser.mjs) compare presentation across the three renderings for every registered page. Add interaction checks for new behaviour. Inspect the result in a full-page composition where neighbouring elements can affect it.
+
+Guide scripts, charts and sample data stay outside the runtime archive. The article, gallery and control panel use native navigation and controls. The station data is fictional.
 
 ## Verification and releases
 

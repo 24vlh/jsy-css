@@ -1,0 +1,22 @@
+<div class="notes">
+  <p>Use a colour by its job. A warning keeps its meaning when the accent changes. Compare the messages below in light, dark and contrast modes.</p>
+</div>
+<!-- example -->
+<div class="notes">
+  <h2>Pair foregrounds and backgrounds</h2>
+  <p>Use the <code>--jsy-color-</code> prefix for these roles. For instance, <code>var(--jsy-color-border-strong)</code> draws an essential boundary.</p>
+  <dl>
+    <dt>Backgrounds</dt><dd><code>canvas</code>, <code>surface</code> and <code>surface-soft</code> support <code>text</code> and <code>text-muted</code>.</dd>
+    <dt>Boundaries</dt><dd>Use <code>border</code> for decoration, <code>border-strong</code> for required edges and <code>focus</code> for keyboard focus.</dd>
+    <dt>Actions</dt><dd>Links use <code>action</code> and <code>action-hover</code>. Use <code>on-action</code> on solid fills, ordinary text on <code>action-soft</code>.</dd>
+    <dt>Feedback</dt><dd>Pair <code>info</code>, <code>positive</code>, <code>warning</code> and <code>negative</code> with their matching <code>-soft</code> background. Name the state in text.</dd>
+    <dt>Overlays</dt><dd>Place <code>backdrop</code> behind an overlay. Keep the text on an opaque surface.</dd>
+  </dl>
+  <h2>Use your own accent</h2>
+  <p>Set <code>data-jsy-theme="custom"</code> and supply both colours. Test the combination on each surface in both appearances. Contrast mode uses a fixed yellow and black pair.</p>
+  <pre><code>.jsy[data-jsy-theme="custom"] {
+  --jsy-theme-action: light-dark(#4b2576, #ddc2ff);
+  --jsy-theme-on-action: light-dark(white, #21183d);
+}</code></pre>
+  <a href="./typography.html">Explore typography →</a>
+</div>

@@ -1,0 +1,216 @@
+/* Example-specific presentation for the type specimen and the illustrative chart. */
+.overview {
+  container-type: inline-size;
+  & .pair {
+    --jsy-column-min: 22rem;
+  }
+  & .pair > section {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: var(--jsy-inset);
+    gap: var(--jsy-gap-inline);
+    border-radius: var(--jsy-radius-panel);
+    border: 1px solid var(--jsy-color-border);
+  }
+  & .type-specimen {
+    background: var(--jsy-color-surface-soft);
+  }
+  & .specimen-top,
+  & .axis,
+  & dl > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4em;
+    flex-wrap: wrap;
+  }
+  & .specimen-top {
+    font-size: 0.875em;
+  }
+  & .specimen-top strong {
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-size: 0.94em;
+    font-weight: 600;
+  }
+  & .type-specimen .specimen-top {
+    color: var(--jsy-color-text-muted);
+  }
+  & .letters {
+    text-align: center;
+    color: var(--jsy-color-action);
+    font-size: min(14em, 19.5cqi);
+    line-height: 1;
+    letter-spacing: -0.08em;
+    padding-right: 0.08em;
+    background: linear-gradient(
+      transparent 44%,
+      var(--jsy-color-border-strong) 44%,
+      var(--jsy-color-border-strong) calc(44% + 1px),
+      transparent calc(44% + 1px),
+      transparent 84%,
+      var(--jsy-color-border-strong) 84%,
+      var(--jsy-color-border-strong) calc(84% + 1px),
+      transparent calc(84% + 1px)
+    );
+  }
+  & h2 {
+    font-size: 2em;
+    margin: 0;
+  }
+  & .type-specimen p {
+    margin: 0.45rem 0 0;
+    font-size: 1.13em;
+    letter-spacing: 0.015em;
+  }
+  & .weights {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-inline-size: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--jsy-gap-inline);
+  }
+  & .weights label {
+    position: relative;
+    display: grid;
+    place-items: center;
+    flex: 1 0 auto;
+    font-size: 0.94em;
+    min-height: var(--jsy-control-target);
+    max-width: 100%;
+    padding: 0 0.5em;
+    border: 1px solid var(--jsy-color-border-strong);
+    border-radius: var(--jsy-radius-default);
+  }
+  & .weights input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    cursor: pointer;
+    opacity: 0;
+  }
+  & .weights label:has(:checked),
+  & .weights label:hover {
+    color: var(--jsy-color-action);
+    border-color: currentColor;
+  }
+  & .weights label:has(:focus-visible) {
+    outline: var(--jsy-focus-width) solid var(--jsy-color-focus);
+    outline-offset: var(--jsy-focus-offset);
+  }
+  & .weights label:nth-child(2),
+  & .type-specimen:has([value="600"]:checked) :is(.letters, p) {
+    font-weight: 600;
+  }
+  & .weights label:nth-child(3),
+  & .type-specimen:has([value="700"]:checked) :is(.letters, p) {
+    font-weight: 700;
+  }
+  & #network .specimen-top span {
+    color: var(--jsy-color-positive);
+  }
+  & #network .specimen-top span::before {
+    content: "";
+    display: inline-block;
+    width: 0.55em;
+    height: 0.55em;
+    background: currentColor;
+    border-radius: 50%;
+    margin-right: 0.5em;
+  }
+  & .throughput {
+    font-size: 2.7em;
+    font-weight: 600;
+    letter-spacing: -0.045em;
+    line-height: 1.12;
+  }
+  & .graph svg {
+    width: 100%;
+    height: 6.25rem;
+    color: var(--jsy-color-action);
+    display: block;
+  }
+  & .axis {
+    font-size: 0.8125em;
+    margin-top: 0.35rem;
+  }
+  & dl {
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+  }
+  & dl > div {
+    border-top: 1px solid var(--jsy-color-border-strong);
+    padding-block: calc(var(--jsy-row-padding) * 0.52);
+  }
+  & dl > div:last-child {
+    border-bottom: 1px solid var(--jsy-color-border-strong);
+  }
+  & dt {
+    font-weight: 600;
+  }
+  & dd {
+    margin: 0;
+  }
+  & > h2 {
+    margin: 1em 0 0.65em;
+  }
+  & .swatches {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 5.5em), 1fr));
+    gap: 0.85rem;
+    font-weight: 600;
+  }
+  & .swatches i {
+    display: block;
+    border: 1px solid var(--jsy-color-border);
+    border-radius: var(--jsy-radius-default);
+    height: 3.25rem;
+    margin-bottom: 0.3rem;
+  }
+  & .swatches small {
+    display: block;
+    font-weight: 400;
+    color: var(--jsy-color-text-muted);
+    font-family: var(--jsy-font-mono);
+    font-size: 0.8em;
+  }
+}
+@container (max-width: 46rem) {
+  .overview .pair {
+    grid-template-columns: 1fr;
+  }
+  .overview .letters {
+    font-size: min(10em, 31cqi);
+  }
+}
+@container (max-width: 30rem) {
+  .overview .type-specimen p {
+    font-size: 0.96em;
+    text-wrap: balance;
+  }
+  .overview .pair > section {
+    padding: min(5cqi, var(--jsy-inset));
+  }
+  .overview .weights {
+    gap: 0.4rem;
+  }
+  .overview .weights label {
+    font-size: 0.8em;
+  }
+  .overview .swatches {
+    font-size: 0.875em;
+  }
+  .overview .throughput {
+    font-size: 2.15em;
+  }
+}
+@media (forced-colors: active) {
+  .overview .weights label:has(:checked) {
+    text-decoration: underline double;
+  }
+}

@@ -1,0 +1,16 @@
+<div class="notes">
+  <p>Run <code>pnpm build</code> in the repository. Copy <code>foundation.css</code> from <code>dist/jsy-css/</code> beside your HTML file. To use IBM Plex Sans, copy <code>fonts.css</code> and the entire <code>assets/fonts/</code> directory too, including the licence.</p>
+  <p>Put <code>class="jsy"</code> on the body or a single region. Here the inner section uses compact spacing even when its parent is regular.</p>
+</div>
+<!-- example -->
+<div class="notes">
+  <h2>Choose what to load</h2>
+  <p>Open the HTML above and copy it into a page. You can omit the second stylesheet to use the system font. Use <code>all.css</code> in place of <code>foundation.css</code> for the full build. Both currently contain the foundation.</p>
+  <p>A bundler with the local preview package installed can resolve these imports directly.</p>
+  <pre><code>@import "@24vlh/jsy-css/foundation.css";
+@import "@24vlh/jsy-css/fonts.css";</code></pre>
+  <h2>Choose a surface</h2>
+  <p>The outermost region defaults to the system appearance, rust, regular spacing and 100% text. This guide starts in light mode for comparison. Add a <code>data-jsy-*</code> attribute to a nested <code>.jsy</code> to change one setting. The other choices carry through.</p>
+  <p>The page owns its controls and preferences. HTML handles the disclosure above. The CSS has no script dependency.</p>
+  <a href="./colour.html">Choose colour roles →</a>
+</div>

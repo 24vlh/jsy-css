@@ -27,5 +27,5 @@ jobs:
         run: pnpm install --frozen-lockfile --ignore-scripts
       - name: Install Chromium for package tests
         run: pnpm exec playwright install --only-shell chromium
-      - name: Check source, test guardrails, build and verify the packed consumer
+      - name: Verify the library and HTML guide with an installed package
         run: pnpm check

@@ -4,6 +4,7 @@ import { createRequire } from "node:module";
 import { delimiter, dirname, join } from "node:path";
 import { chromium } from "playwright";
 import fonts from "../scripts/fonts.json" with { type: "json" };
+import { verifyGuide } from "./guide.browser.mjs";
 
 // Run against the installed package, with no route to a working copy or external host.
 const origin = "http://foundation.test";
@@ -256,6 +257,7 @@ export async function verifyFoundations(cwd) {
     }
     assert.deepEqual(errors, []);
     console.log("Installed stylesheets passed Chromium", browser.version());
+    await verifyGuide(browser, dirname(files.get("/foundation.css")));
   } finally {
     await browser.close();
   }

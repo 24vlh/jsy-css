@@ -1,0 +1,222 @@
+import assert from "node:assert/strict";
+import { once } from "node:events";
+import { previewServer } from "../scripts/dev.mjs";
+import { compositions, guideFiles, pages } from "../scripts/guide.mjs";
+
+async function checkPage(page, url, title) {
+  const response = await page.goto(url);
+  assert.equal(response.status(), 200);
+  assert.equal(await page.title(), `${title} · JSY CSS`);
+  assert.equal(await page.locator("#sample").isVisible(), true);
+  assert.equal(
+    await page.locator("vite-error-overlay,webpack-dev-server-client-overlay").count(),
+    0,
+  );
+  await page.evaluate(() => document.fonts.ready);
+  await fits(page);
+}
+
+async function fits(page) {
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+  assert.equal(overflow, 0, `Horizontal overflow on ${page.url()}`);
+}
+
+// Compare the same widths so container queries have the same inputs.
+async function presentation(page, width) {
+  return page.locator("#sample").evaluate((root, inlineSize) => {
+    if (inlineSize) root.style.inlineSize = inlineSize;
+    const elements = [root, ...root.querySelectorAll("*")];
+    const properties = [
+      "display",
+      "fontFamily",
+      "fontSize",
+      "fontWeight",
+      "lineHeight",
+      "color",
+      "backgroundColor",
+      "gap",
+      "padding",
+      "borderRadius",
+      "minBlockSize",
+      "textDecorationLine",
+    ];
+    return elements.map((el) => {
+      const css = getComputedStyle(el);
+      return [el.localName, ...properties.map((key) => css[key])];
+    });
+  }, width);
+}
+
+async function checkExamples(page, origin) {
+  const separate = await page.context().newPage();
+  for (const [id, title] of Object.entries(pages)) {
+    const url = `${origin}/${id}.html?theme=blue&appearance=dark&density=compact&scale=125`;
+    await checkPage(page, url, title);
+    assert.equal(await page.locator("h1").textContent(), title);
+    assert.equal(await page.locator("nav [aria-current]").count(), 1);
+    const target = await page.locator(".source a").evaluate((el) => el.href);
+    const width = await page.locator("#sample").evaluate((el) => getComputedStyle(el).inlineSize);
+    const combined = await presentation(page);
+    await checkPage(separate, target, title);
+    assert.equal(await separate.locator('link[href="./guide.css"]').count(), 0);
+    assert.deepEqual(
+      await presentation(separate, width),
+      combined,
+      `Standalone example differs on ${id}`,
+    );
+    const markup = await page.locator(".source code").textContent();
+    assert.match(markup, /href="\.\/foundation\.css"/);
+    assert.match(markup, /data-jsy-scale="125"/);
+    // Exercise the exact copyable source without the guide or preview scripts.
+    await separate.setContent(
+      `<!doctype html><html lang="en"><title>Consumer</title>${markup}</html>`,
+    );
+    await separate.evaluate(() => document.fonts.ready);
+    assert.deepEqual(await presentation(separate, width), combined, `Copied HTML differs on ${id}`);
+  }
+  await separate.close();
+}
+
+async function checkControls(page, origin) {
+  await checkPage(page, origin, pages.index);
+  assert.equal(await page.locator(".swatches small").first().textContent(), "#B83D24");
+  for (const name of ["Dark", "Blue", "Compact", "Semibold 600"]) {
+    await page.getByRole("radio", { name, exact: true }).check();
+  }
+  await page.getByRole("combobox", { name: "Example text size" }).selectOption("150");
+  assert.equal(await page.locator(".swatches small").first().textContent(), "#9DCFFF");
+  assert.equal(await page.locator("#network").getAttribute("data-jsy-appearance"), "light");
+  for (const selector of [".source a", ".sidebar a", ".notes a"]) {
+    const state = new URL(
+      await page
+        .locator(selector)
+        .first()
+        .evaluate((el) => el.href),
+    ).searchParams;
+    assert.equal(state.get("theme"), "blue");
+    assert.equal(state.get("appearance"), "dark");
+    assert.equal(state.get("scale"), "150");
+    assert.equal(state.get("weight"), "600");
+  }
+  await page.reload();
+  assert.equal(
+    await page.locator(".letters").evaluate((el) => getComputedStyle(el).fontWeight),
+    "600",
+  );
+  assert.equal(
+    await page.locator("#sample").evaluate((el) => getComputedStyle(el).fontSize),
+    "24px",
+  );
+  await page.locator(".source summary").click();
+  await page.getByRole("button", { name: "Copy HTML" }).click();
+  await page.waitForFunction(
+    () => document.querySelector(".source output").textContent === "Copied",
+  );
+  assert.equal(
+    await page.evaluate(() => navigator.clipboard.readText()),
+    await page.locator(".source code").textContent(),
+  );
+  await page.getByRole("link", { name: "Spacing", exact: true }).click();
+  assert.deepEqual(
+    await page
+      .locator("#sample select")
+      .evaluateAll((items) => items.map((el) => getComputedStyle(el).minHeight)),
+    ["38px", "46px"],
+  );
+  await page.getByRole("button", { name: "Reset" }).click();
+  await page.waitForFunction(
+    () => document.getElementById("sample").dataset.jsyDensity === "regular",
+  );
+  assert.equal(await page.locator("#sample").getAttribute("data-jsy-scale"), "100");
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.locator(".sidebar summary").click();
+  await page.getByRole("link", { name: "Accessibility", exact: true }).click();
+  const summary = page.locator("#sample summary");
+  await summary.focus();
+  await page.keyboard.press("Enter");
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("Space");
+  assert.equal(await page.locator("#sample input").isChecked(), true);
+  assert.equal(
+    await page.locator("#sample input").evaluate((el) => getComputedStyle(el).outlineStyle),
+    "solid",
+  );
+}
+
+async function checkCompositions(page, origin) {
+  for (const [id, title] of Object.entries(compositions)) {
+    await checkPage(page, `${origin}/${id}.html`, title);
+  }
+  await page.goto(`${origin}/panel.html`);
+  await page.locator("#delayed").check();
+  assert.equal(await page.locator(".stations details:visible").count(), 2);
+  await page.locator(".stations summary:visible").first().click();
+  await page.getByRole("link", { name: "View curve" }).click();
+  assert.equal(await page.locator(":target").getAttribute("id"), "plot-2");
+  await page.getByRole("link", { name: "Article", exact: true }).click();
+  await page.locator("article summary").click();
+  assert.equal(await page.locator("article details p").isVisible(), true);
+}
+
+export async function verifyGuide(browser, packageDir) {
+  const files = await guideFiles(packageDir);
+  const server = previewServer(() => files);
+  server.listen(0, "127.0.0.1");
+  await once(server, "listening");
+  const origin = `http://127.0.0.1:${server.address().port}`;
+  const errors = [];
+  try {
+    assert.equal((await fetch(`${origin}/package.json`)).status, 404);
+    assert.equal((await fetch(origin, { method: "POST" })).status, 405);
+    for (const javaScriptEnabled of [true, false]) {
+      const context = await browser.newContext({
+        javaScriptEnabled,
+        permissions: ["clipboard-read", "clipboard-write"],
+      });
+      context.setDefaultTimeout(5000);
+      context.on("weberror", (e) => errors.push(e.error().message));
+      context.on("console", (message) => {
+        if (["error", "warning"].includes(message.type())) errors.push(message.text());
+      });
+      context.on("response", (response) => {
+        if (!response.ok()) errors.push(response.status());
+      });
+      await context.route("**/*", (route) => {
+        if (new URL(route.request().url()).origin === origin) return route.continue();
+        errors.push("Unexpected external request");
+        return route.abort();
+      });
+      const page = await context.newPage();
+      if (javaScriptEnabled) {
+        await checkExamples(page, origin);
+        await checkControls(page, origin);
+      } else {
+        await checkPage(page, origin, pages.index);
+        assert.equal(await page.locator("#options").isVisible(), false);
+        await page.locator(".source summary").click();
+        assert.equal(await page.locator(".source code").isVisible(), true);
+        await page.getByRole("link", { name: "Layout", exact: true }).click();
+        assert.equal(
+          await page.locator("#sample").evaluate((el) => getComputedStyle(el).display),
+          "grid",
+        );
+      }
+      await checkCompositions(page, origin);
+      await page.setViewportSize({ width: 320, height: 740 });
+      for (const [id, title] of Object.entries({ ...pages, ...compositions })) {
+        await checkPage(page, `${origin}/${id}.html?scale=200&appearance=contrast`, title);
+        if (id in pages) {
+          await page.locator(".source summary").click();
+          await fits(page);
+        }
+      }
+      await context.close();
+    }
+    assert.deepEqual(errors, []);
+    console.log(
+      "HTML guide passed with installed CSS, standalone and copied examples, with and without scripts",
+    );
+  } finally {
+    server.close();
+  }
+}

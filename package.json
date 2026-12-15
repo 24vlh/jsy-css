@@ -7,6 +7,8 @@
     "node": "^22.22.3 || ^24.15.0 || ^26.0.0"
   },
   "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build:docs": "pnpm build && node scripts/guide.mjs",
     "format": "biome format --write .",
     "lint": "biome check .",
     "privacy": "node scripts/privacy.mjs",
