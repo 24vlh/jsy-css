@@ -48,12 +48,14 @@ const exports = [
   "components/collection.css",
   "components/card.css",
   "components/figure.css",
+  "components/video.css",
   "patterns/shell.css",
   "patterns/workspace.css",
   "patterns/plan.css",
   "patterns/directory.css",
   "patterns/carousel.css",
   "patterns/gallery.css",
+  "patterns/playlist.css",
 ];
 const expected = ["package.json", ...exports, ...Object.keys(fonts)];
 

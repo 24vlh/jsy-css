@@ -37,6 +37,8 @@ Compare [cards](http://127.0.0.1:4201/cards.html), the [searchable directory](ht
 
 Compare the complete print and a crop in [Media figures](http://127.0.0.1:4201/figures.html). Open [Image galleries](http://127.0.0.1:4201/images.html), select a print and use the arrow keys or swipe to browse. Choose **Full detail** to pan, **Fit image** to resume browsing and Escape to return to the original link. Without JavaScript each link opens the image directly.
 
+Play a [captioned video](http://127.0.0.1:4201/video.html) and select a transcript time to jump to a crest. Try **Simulate load failure** and **Retry video**. In the [playlist](http://127.0.0.1:4201/playlist.html), change stations, then go back to resume the first clip. The WebM videos, posters and English captions work locally. The guide makes no video provider requests.
+
 To reuse a scripted demonstration, save the example script linked below the sample beside the HTML. For these examples, View HTML keeps the original markup with your preview settings. The CSS package contains no scripts.
 
 ## Try it in HTML

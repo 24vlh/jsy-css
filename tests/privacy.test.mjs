@@ -2,8 +2,23 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { printFiles } from "../scripts/figures.mjs";
+import films from "../scripts/films.json" with { type: "json" };
 import fonts from "../scripts/fonts.json" with { type: "json" };
 import prints from "../scripts/prints.json" with { type: "json" };
+
+test("video and poster bytes are pinned in both the checkout and guide", () => {
+  assert.equal(Object.keys(films).length, 6);
+  for (const path of Object.keys(films)) {
+    const bytes = readFileSync(`docs/${path}`);
+    assertPublicFile(path, bytes);
+    assertPublicFile(`docs/${path}`, bytes);
+    assert.throws(() => assertPublicFile(`other/${path}`, bytes), /Unreviewed/);
+    bytes[1] ^= 1;
+    assert.throws(() => assertPublicFile(path, bytes), /Unreviewed/);
+    assert.throws(() => assertPublicFile(`docs/${path}`, bytes), /Unreviewed/);
+  }
+});
+
 import { assertPublicFile } from "../scripts/privacy.mjs";
 
 test("the guide accepts each reviewed print only at its matching path", () => {

@@ -2,6 +2,7 @@ import { execFile } from "node:child_process";
 import { createHash } from "node:crypto";
 import { lstatSync, readFileSync } from "node:fs";
 import { promisify } from "node:util";
+import films from "./films.json" with { type: "json" };
 import fonts from "./fonts.json" with { type: "json" };
 import prints from "./prints.json" with { type: "json" };
 
@@ -29,6 +30,13 @@ const credential =
 export function assertPublicFile(name, bytes) {
   // Avoid echoing rejected content or potentially identifying filenames in CI.
   if (privatePath.test(name.replaceAll("\\", "/"))) throw new Error("Restricted file path");
+  // The same reviewed files live under docs/ in Git and at the guide root on export.
+  const media = name.startsWith("docs/") ? name.slice(5) : name;
+  if (Object.hasOwn(films, media)) {
+    if (createHash("sha256").update(bytes).digest("hex") !== films[media])
+      throw new Error("Unreviewed video or poster");
+    return;
+  }
   if (Object.hasOwn(fonts, name)) {
     if (createHash("sha256").update(bytes).digest("hex") !== fonts[name]) {
       throw new Error("Unreviewed font or licence content");
@@ -39,7 +47,10 @@ export function assertPublicFile(name, bytes) {
   if (Object.hasOwn(prints, name)) {
     if (createHash("sha256").update(bytes).digest("hex") !== prints[name])
       throw new Error("Unreviewed illustration");
-  } else if (bytes.includes(0) || /\.(?:svg|webp|png|jpe?g|gif|avif|woff2?|ttf|otf)$/i.test(name)) {
+  } else if (
+    bytes.includes(0) ||
+    /\.(?:svg|webp|png|jpe?g|gif|avif|webm|woff2?|ttf|otf)$/i.test(name)
+  ) {
     throw new Error("Unreviewed asset or binary");
   }
   const text = `${name}\n${new TextDecoder("utf-8", { fatal: true }).decode(bytes)}`;

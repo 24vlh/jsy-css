@@ -51,12 +51,14 @@ The host chooses when to require a modal, whether to allow multiple open disclos
 | `components/collection.css`   | Nested lists with separate selection and inspection targets                     |
 | `components/card.css`         | Content, media and action cards with optional horizontal layout                 |
 | `components/figure.css`       | Responsive media frames, figures, captions, credits and enlargement links       |
+| `components/video.css`        | Video headings, status, duration and timed transcript rows                      |
 | `patterns/shell.css`          | Application header, optional sidebar, content and footer                        |
 | `patterns/workspace.css`      | Responsive record list, properties pane and optional resize handle              |
 | `patterns/plan.css`           | Proposal, checks and actions arranged by available width                        |
 | `patterns/directory.css`      | Wrapping filters and a list of results in columns or compact rows               |
 | `patterns/carousel.css`       | Native horizontal list, snap positions and a header with optional controls      |
 | `patterns/gallery.css`        | Responsive image groups, a featured layout and an optional dialog viewer        |
+| `patterns/playlist.css`       | Responsive player and queue, poster links, duration badges and current item     |
 | `fonts.css`                   | Optional local font faces, with relative asset URLs and the font licence        |
 
 Use either the complete stylesheet or the selective route. Both come from the same sources. For a selective build, load the foundation once and add the components used in the markup. Font files remain optional for both routes. A system font stack keeps text usable without them.
@@ -94,6 +96,14 @@ Use `.jsy-gallery` on a list of figures. Set `--jsy-gallery-column` on the list 
 The [optional viewer](docs/examples/images.js) enhances ordinary links in each `data-images` group. It uses [a native dialog](docs/examples/viewer.html) with the dialog, button and icon styles. Each link keeps its destination for modified clicks and for browsers without the script or modal support. The example announces the position and title, retains captions on load failure and offers a retry. Full detail displays the source at its intrinsic size and gives the scroll area focus for panning. Fitting the image restores directional browsing. Closing returns focus to the original link.
 
 The guide generates its [six illustrations](scripts/scenes.mjs) locally. Their paths and SHA-256 digests are checked against [the reviewed prints](scripts/prints.json). Images and example scripts stay outside the package.
+
+### Video and playlists
+
+Wrap a native video in `.jsy-media` inside `.jsy-video`. Use the source dimensions, a matching poster and an accessible name. The browser owns playback and caption controls. A transcript remains available when the media cannot load. The [example script](docs/examples/video.js) turns timestamps into seek buttons and returns focus to the video. A seek preserves the paused or playing state. Retry reloads the same source and waits for the viewer to press Play.
+
+The [playlist](docs/examples/tide-playlist.html) uses an ordered list of fragment links. Each points to its own video. The queue sits alongside the player at a container width of 52em and below it on narrower surfaces. At 18em or less the label moves below its thumbnail. Use `aria-current="true"` for the selected entry when displaying one video at a time. The example pauses the previous video and preserves its position while the page stays open. It leaves the next selection to the viewer. A product owns any playback policy, persistence and provider integration.
+
+The three local WebM clips use VP9 video and Opus audio. The illustrations and tide curves show fictional stations. A synthesised chime marks each crest. [One cue list](scripts/lessons.mjs) supplies both the readable transcript and the short inline WebVTT track in each example. This lets captions work when opening the exported HTML from disk. Hosts using the inline tracks need to allow data URLs for media. The preview server supports single byte ranges for seeking. The [reviewed media digests](scripts/films.json) cover only the guide’s recordings and posters. The CSS package contains neither the clips nor any player script.
 
 ### Data presentation
 

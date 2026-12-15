@@ -9,6 +9,8 @@ const types = {
   ".css": "text/css; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
   ".svg": "image/svg+xml",
+  ".png": "image/png",
+  ".webm": "video/webm",
   ".ttf": "font/ttf",
   ".txt": "text/plain; charset=utf-8",
 };
@@ -27,16 +29,33 @@ export function previewServer(getFiles) {
       response.writeHead(404).end();
       return;
     }
+    // Let native players seek without fetching the entire recording again.
+    let body = bytes;
+    if (extname(name) === ".webm") {
+      response.setHeader("Accept-Ranges", "bytes");
+      const range = /^bytes=(\d*)-(\d*)$/.exec(request.headers.range ?? "");
+      if (request.method === "GET" && range && (range[1] || range[2])) {
+        const start = range[1] ? Number(range[1]) : Math.max(0, bytes.length - Number(range[2]));
+        const end =
+          range[1] && range[2] ? Math.min(Number(range[2]) + 1, bytes.length) : bytes.length;
+        if (start >= end) {
+          response.writeHead(416, { "Content-Range": `bytes */${bytes.length}` }).end();
+          return;
+        }
+        body = bytes.subarray(start, end);
+        response.setHeader("Content-Range", `bytes ${start}-${end - 1}/${bytes.length}`);
+      }
+    }
     response
-      .writeHead(200, {
+      .writeHead(body === bytes ? 200 : 206, {
         "content-type": types[extname(name)],
-        "content-length": bytes.length,
+        "content-length": body.length,
         "cache-control": "no-store",
         "x-content-type-options": "nosniff",
         "content-security-policy":
-          "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; frame-ancestors 'none'",
+          "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' data:; base-uri 'none'; frame-ancestors 'none'",
       })
-      .end(bytes);
+      .end(body);
   });
 }
 

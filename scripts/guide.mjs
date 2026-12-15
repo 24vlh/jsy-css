@@ -4,7 +4,9 @@ import { stylesheets } from "./build.mjs";
 import { cardExamples } from "./cards.mjs";
 import { buildRunner, environmentExamples } from "./environments.mjs";
 import { figureExamples, printFiles } from "./figures.mjs";
+import films from "./films.json" with { type: "json" };
 import fonts from "./fonts.json" with { type: "json" };
+import { videoExamples } from "./lessons.mjs";
 import { assertPublicFile } from "./privacy.mjs";
 import { resourceExamples } from "./resources.mjs";
 import { stationExamples } from "./stations.mjs";
@@ -56,6 +58,8 @@ export const pages = {
   carousel: "Card carousel",
   figures: "Media figures",
   images: "Image galleries",
+  video: "Video player",
+  playlist: "Video playlist",
 };
 export const compositions = {
   desktop: "Desktop manager",
@@ -101,6 +105,7 @@ const cards = ["card", "link", "button"];
 const directory = [...cards, "icon", "field"];
 const carousel = [...cards, "icon"];
 const images = ["figure", "button", "icon", "dialog"];
+const video = ["figure", "video", "disclosure", "notice", "button"];
 const components = {
   start: ["button"],
   buttons: ["button", "icon", "popover"],
@@ -142,6 +147,8 @@ const components = {
   carousel,
   figures: ["figure"],
   images,
+  video,
+  playlist: video,
   desktop: [
     ...directory,
     ...explorer,
@@ -157,8 +164,8 @@ const components = {
   ],
   spacing: ["field", "choice"],
   accessibility: ["choice"],
-  article: [...carousel, ...images],
-  gallery: [...directory, ...images],
+  article: [...carousel, ...images, ...video],
+  gallery: [...directory, ...images, ...video],
   panel: [
     ...explorer,
     ...plan,
@@ -184,8 +191,9 @@ const patterns = {
   directory: ["directory"],
   carousel: ["carousel"],
   images: ["gallery"],
+  playlist: ["playlist"],
   article: ["carousel", "gallery"],
-  gallery: ["directory", "gallery"],
+  gallery: ["directory", "gallery", "playlist"],
   panel: ["shell", "plan", "workspace"],
   desktop: ["shell", "workspace", "plan", "directory"],
 };
@@ -209,6 +217,7 @@ const interactive = new Set([
   "directory",
   "carousel",
   "images",
+  "video",
 ]);
 
 // Only these fictional settings are editable. Generate the same plan in every view.
@@ -269,6 +278,8 @@ export async function guideFiles(packageDir) {
   for (const name of ["guide.css", "guide.js", "preview.js"]) add(name, await read(name));
   const shell = await read("guide.html");
   for (const [name, print] of printFiles()) add(name, print);
+  for (const path of Object.keys(films)) add(path, await readFile(join("docs", path)));
+  const lessons = videoExamples((await read("examples/tide-playlist.html")).trim());
   const figures = figureExamples((await read("examples/viewer.html")).trim());
   const content = cardExamples(
     (await read("examples/directory-layout.html")).trim(),
@@ -301,13 +312,14 @@ export async function guideFiles(packageDir) {
       .replace("<!-- memory plan -->", () => memory)
       .replace("<!-- schedule plan -->", () => schedule)
       .replace("<!-- report history -->", () => reportHistory);
-    return figures(content(resources(environmentExamples(stationExamples(html)))));
+    return lessons(figures(content(resources(environmentExamples(stationExamples(html))))));
   };
   for (const [id, title] of Object.entries(pages)) {
     const sample = await example(id);
     const style = id === "index" ? `<style>\n${await read("examples/overview.css")}</style>` : "";
-    const script = interactive.has(id) ? `example-${id}.js` : "";
-    if (script) add(script, await read(`examples/${id}.js`));
+    const behaviourId = id === "playlist" ? "video" : id;
+    const script = interactive.has(behaviourId) ? `example-${behaviourId}.js` : "";
+    if (script && !files.has(script)) add(script, await read(`examples/${behaviourId}.js`));
     const behaviour = script ? `<script defer data-example src="./${script}"></script>` : "";
     const source = [importsFor(id), style, behaviour].filter(Boolean).join("\n");
     const standalone = `example-${id}.html`;
@@ -349,8 +361,8 @@ export async function guideFiles(packageDir) {
         "explorer",
         "directory",
       ],
-      article: ["carousel", "images"],
-      gallery: ["directory", "images"],
+      article: ["carousel", "images", "video"],
+      gallery: ["directory", "images", "video"],
       panel: ["trends", "history", "plan", "explorer"],
     };
     for (const name of scripts[id] ?? [])

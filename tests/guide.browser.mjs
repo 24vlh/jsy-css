@@ -11,6 +11,7 @@ import { verifyNavigation } from "./navigation.browser.mjs";
 import { verifyOperations } from "./operations.browser.mjs";
 import { verifyPlans } from "./plans.browser.mjs";
 import { verifyShell } from "./shell.browser.mjs";
+import { verifyVideo } from "./video.browser.mjs";
 
 async function checkPage(page, url, title) {
   const response = await page.goto(url);
@@ -390,6 +391,7 @@ export async function verifyGuide(browser, packageDir) {
       await verifyExplorer(page, origin, javaScriptEnabled);
       await verifyCards(page, origin, javaScriptEnabled);
       await verifyImages(page, origin, javaScriptEnabled);
+      await verifyVideo(page, origin, javaScriptEnabled);
       await checkCompositions(page, origin);
       await page.setViewportSize({ width: 320, height: 740 });
       for (const [id, title] of Object.entries({ ...pages, ...compositions })) {

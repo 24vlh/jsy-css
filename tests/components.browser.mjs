@@ -32,8 +32,9 @@ const components = [
   "collection",
   "card",
   "figure",
+  "video",
 ].map((name) => `components/${name}.css`);
-const patterns = ["shell", "workspace", "plan", "directory", "carousel", "gallery"].map(
+const patterns = ["shell", "workspace", "plan", "directory", "carousel", "gallery", "playlist"].map(
   (name) => `patterns/${name}.css`,
 );
 const selective = ["foundation.css", ...components, ...patterns];
@@ -131,6 +132,15 @@ const feedback = `
             <figcaption class="jsy-figure__caption">Inlet</figcaption>
           </figure>
         </div>
+        <div class="jsy-playlist">
+          <div class="jsy-playlist__layout">
+            <section class="jsy-video">
+              <h3 class="jsy-video__title">Episode</h3>
+              <ol class="jsy-video__transcript"><li class="jsy-video__cue"><time>0:00</time> <span>Start</span></li></ol>
+            </section>
+            <a class="jsy-playlist__entry" href="#target" aria-current="true">Episode</a>
+          </div>
+        </div>
         <div class="jsy-workspace">
           <div class="jsy-workspace__panes">
             <div class="jsy-workspace__list"><a class="jsy-workspace__item" href="#target">Station</a></div>
@@ -189,7 +199,8 @@ async function checkOrder(browser, files, entries, touch = false) {
   });
   try {
     await page.setContent(fixture);
-    const unscoped = "aside > *, aside .jsy-gallery, aside .jsy-gallery *";
+    const unscoped =
+      "aside > *, aside :is(.jsy-gallery, .jsy-playlist), aside :is(.jsy-gallery, .jsy-playlist) *";
     const outside = await measured(page, unscoped);
     for (const entry of entries) await page.addStyleTag({ path: files.get(`/${entry}`) });
     assert.deepEqual(await measured(page, unscoped), outside);
@@ -256,6 +267,7 @@ async function checkOrder(browser, files, entries, touch = false) {
       shell: await measured(page, "#feedback .jsy-shell *"),
       feedback: await measured(page, "#feedback > *"),
       media: await measured(page, "#feedback .jsy-gallery, #feedback .jsy-gallery *"),
+      playlist: await measured(page, "#feedback .jsy-playlist, #feedback .jsy-playlist *"),
     };
   } finally {
     await page.close();

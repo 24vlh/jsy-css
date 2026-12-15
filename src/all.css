@@ -30,9 +30,11 @@
 @import "./components/collection.css";
 @import "./components/card.css";
 @import "./components/figure.css";
+@import "./components/video.css";
 @import "./patterns/shell.css";
 @import "./patterns/workspace.css";
 @import "./patterns/plan.css";
 @import "./patterns/directory.css";
 @import "./patterns/carousel.css";
 @import "./patterns/gallery.css";
+@import "./patterns/playlist.css";
