@@ -3,6 +3,7 @@ import { once } from "node:events";
 import { previewServer } from "../scripts/dev.mjs";
 import { compositions, guideFiles, pages } from "../scripts/guide.mjs";
 import { verifyCards } from "./cards.browser.mjs";
+import { verifyCatalogue, verifyDestinations } from "./catalogue.browser.mjs";
 import { verifyData } from "./data.browser.mjs";
 import { verifyDesk } from "./desk.browser.mjs";
 import { verifyEquipment } from "./equipment.browser.mjs";
@@ -226,7 +227,7 @@ async function checkControls(page, origin) {
     await page.evaluate(() => navigator.clipboard.readText()),
     await page.locator(".source code").textContent(),
   );
-  await page.getByRole("link", { name: "Spacing", exact: true }).click();
+  await page.locator(".sidebar").getByRole("link", { name: "Spacing", exact: true }).click();
   // The deferred preview script applies the selected density after the HTML is parsed.
   await page.waitForURL("**/spacing.html*", { waitUntil: "domcontentloaded" });
   assert.equal(await page.locator("#sample").getAttribute("data-jsy-density"), "compact");
@@ -242,7 +243,7 @@ async function checkControls(page, origin) {
   );
   assert.equal(await page.locator("#sample").getAttribute("data-jsy-scale"), "100");
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.locator(".sidebar summary").click();
+  await page.locator(".guide-browse").click();
   await page.getByRole("link", { name: "Accessibility", exact: true }).click();
   const summary = page.locator("#sample summary");
   await summary.focus();
@@ -361,6 +362,7 @@ async function checkCompositions(page, origin) {
 
 export async function verifyGuide(browser, packageDir) {
   const files = await guideFiles(packageDir);
+  await verifyDestinations(files);
   const server = previewServer(() => files);
   server.listen(0, "127.0.0.1");
   await once(server, "listening");
@@ -399,7 +401,7 @@ export async function verifyGuide(browser, packageDir) {
         assert.equal(await page.locator("#options").isVisible(), false);
         await page.locator(".source summary").click();
         assert.equal(await page.locator(".source code").isVisible(), true);
-        await page.getByRole("link", { name: "Layout", exact: true }).click();
+        await page.locator(".sidebar").getByRole("link", { name: "Layout", exact: true }).click();
         assert.equal(
           await page.locator("#sample").evaluate((el) => getComputedStyle(el).display),
           "grid",
@@ -430,6 +432,7 @@ export async function verifyGuide(browser, packageDir) {
       await verifyEquipment(page, origin, javaScriptEnabled);
       await verifyPractice(page, origin, javaScriptEnabled);
       await verifyPageDirectory(page, origin, javaScriptEnabled);
+      await verifyCatalogue(page, origin, javaScriptEnabled);
       await checkCompositions(page, origin);
       await page.setViewportSize({ width: 320, height: 740 });
       for (const [id, title] of Object.entries({ ...pages, ...compositions })) {

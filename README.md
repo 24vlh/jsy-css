@@ -15,7 +15,9 @@ pnpm dev
 
 Open [the local guide](http://127.0.0.1:4201/). The top bar keeps appearance, theme colour, density and example text size available as you scroll. On small screens, **Display** shows the current values and opens the controls. Settings travel in links, including search results and the JSY Design System logo that takes you home. **Reset** restores Light, Rust, Regular and 100% and resets the current component sample. Full examples keep their own form entries and selections.
 
-**View HTML** shows the stylesheets and current markup. **Open example** loads the same example on its own. The Examples section opens full pages, including the [Coastal field notes website](http://127.0.0.1:4201/site.html), desktop manager and control panel.
+Use the sidebar or **Browse** on small screens to choose a topic. [All pages](http://127.0.0.1:4201/index.html#catalogue) lists every destination by task. The section link above the workspace takes you to its group. The arrows move to neighbouring topics and **Variants** links related views. With scripts enabled the guide remembers open groups and the position in the sidebar for the current tab.
+
+**View HTML** shows a component’s stylesheets and current markup. **Open example** loads that sample on its own. Full examples such as the [website](http://127.0.0.1:4201/site.html), [desktop manager](http://127.0.0.1:4201/desktop.html) and [control panel](http://127.0.0.1:4201/panel.html) open inside the guide. Choose **Standalone** for the [full-width control panel](http://127.0.0.1:4201/example-panel.html). Links to other full examples stay in that view. Use browser Back to retrace your steps.
 
 Open **Search guide** or press **Ctrl+K** or **Cmd+K** outside a text field. Try `answer cards` or `.jsy-answer-card`. Filter by guide pages or examples. Use the arrow keys to move through results, Enter to open a page and Escape to close search. **Clear** resets the query and filter. Search runs locally, including from the exported guide.
 

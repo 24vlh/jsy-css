@@ -64,7 +64,7 @@ export async function verifySite(page, origin, scripts) {
   await page.locator(".coast-charts figure").nth(1).locator("a").click();
   await location("gallery", "#plot-3");
   assert.match(await page.locator(":target").textContent(), /South quay/);
-  await footer.locator('a[href="#sample"]').click();
+  await footer.getByRole("link", { name: /Back to top/ }).click();
   assert.equal(await page.evaluate(() => scrollY), 0);
   await page.keyboard.press("Tab");
   await page.locator("a.jsy-skip:focus").waitFor();

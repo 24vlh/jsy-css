@@ -335,11 +335,15 @@ Keep raw palette and scale values internal. Components use semantic roles for te
 
 The [guide header](docs/guide-header.html) follows the skip link on reference pages and full examples. Its [controls](docs/guide-header.js) share the validated preview settings in local links. The guide measures the bar for scroll offsets. The component page owns sample resets and source updates. Full examples retain their own state. Standalone samples and copied HTML omit the header.
 
-The generator indexes guide text, example content and CSS class names in a relative script so [search](docs/guide-search.js) also works from disk. Each page and composition needs one sidebar link. Search uses the sidebar for section names where available. It matches all query words and ranks titles and file names first. A CSS selector such as `.jsy-answer-card` restricts results to examples using that class prefix. Queries stay in the open page. Without scripts the sidebar still lists every destination.
+The [catalogue](scripts/catalogue.mjs) supplies the order, sections, file names, titles, optional task labels and icons for the sidebar, the full directory and search. Every topic has a guide page and a separate `example-<name>.html` document. The generator keeps links between standalone simulations in that view. The sample’s own landmarks, skip link and controls stay independent of the guide. A fragment in the sample follows the standalone link when scripts are enabled.
+
+The generator indexes guide text, example content and CSS class names in a relative script so [search](docs/guide-search.js) also works from disk. Search matches all query words and prioritises exact titles, labels and file names. A CSS selector such as `.jsy-answer-card` restricts results to examples using that class prefix. Queries stay in the open page. Without scripts the sidebar and directory still link to every destination.
+
+[Guide navigation](docs/guide-navigation.js) uses native links and history. Each history entry remembers its open groups and sidebar scroll position. Session storage carries those settings and the pending focus destination across a page load. When storage is unavailable, the current section opens from the generated HTML.
 
 ### Add a guide page
 
-1. Add its title to `pages` and any selective imports to `components` and `patterns` in `scripts/guide.mjs`. Add a relative navigation link in `docs/guide.html`.
+1. Add the topic once to a reference group in `scripts/catalogue.mjs`. Keep its file name stable when changing its label. Add selective imports to `components` and `patterns` in `scripts/guide.mjs`.
 2. Write `docs/pages/<name>.html` with a single `<!-- example -->` marker. Explain the contract, the states the page controls and a boundary case to try. Keep the explanation useful without scripts.
 3. Write the runnable fragment in `docs/examples/<name>.html` with `id="sample"` and `class="jsy"` on its root. The generator includes the actual imports and markup in the source disclosure. The preview controls change the outer surface. A nested surface can hold a setting constant for comparison.
 4. Keep navigation and control styling in `docs/guide.css`. Every example must work without that stylesheet. Include any example-specific presentation in the copyable source, as the overview does for its illustration. Shared visual rules belong in `src/`.

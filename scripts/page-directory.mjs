@@ -1,3 +1,4 @@
+import { catalogue } from "./catalogue.mjs";
 import { profiles } from "./places.mjs";
 
 const guideGroups = [
@@ -81,13 +82,15 @@ function directory(groups, titles, current) {
     if (!titles[id]) throw new Error(`Missing directory destination: ${id}`);
     const key = `destination-${id}`;
     const active = id === current;
-    const description = context ? `${key}-context ${key}-summary` : `${key}-summary`;
+    const description = [context && `${key}-context`, summary && `${key}-summary`]
+      .filter(Boolean)
+      .join(" ");
     return `<li>
-        <a class="jsy-page-directory__link" href="./${id}.html"${active ? ' aria-current="page"' : ""} aria-labelledby="${key}" aria-describedby="${description}">
+        <a class="jsy-page-directory__link" href="./${id}.html"${active ? ' aria-current="page"' : ""} aria-labelledby="${key}"${description ? ` aria-describedby="${description}"` : ""}>
           <span>
             ${context ? `<span class="jsy-page-directory__context" id="${key}-context">${context}</span>` : ""}
             <span class="jsy-page-directory__title" id="${key}">${title}</span>
-            <span class="jsy-page-directory__summary" id="${key}-summary">${summary}</span>
+            ${summary ? `<span class="jsy-page-directory__summary" id="${key}-summary">${summary}</span>` : ""}
             ${active ? '<span class="jsy-page-directory__current">Current page</span>' : ""}
           </span>
           <span class="jsy-page-directory__arrow" aria-hidden="true">→</span>
@@ -96,8 +99,8 @@ function directory(groups, titles, current) {
   }
   return groups
     .map(
-      ({ title, description, entries }) => `<section class="jsy-page-directory__group">
-      <h2 class="jsy-page-directory__heading">${title}</h2>
+      ({ title, description, entries, anchor }) => `<section class="jsy-page-directory__group">
+      ${anchor ? `<h3 class="jsy-page-directory__heading" id="${anchor}" tabindex="-1">${title}</h3>` : `<h2 class="jsy-page-directory__heading">${title}</h2>`}
       ${description ? `<p class="jsy-page-directory__description">${description}</p>` : ""}
       <ul class="jsy-page-directory__list" role="list">
         ${entries.map(entry).join("\n        ")}
@@ -105,6 +108,21 @@ function directory(groups, titles, current) {
     </section>`,
     )
     .join("\n    ");
+}
+
+export function guideDirectory() {
+  const groups = catalogue.map(({ name, anchor, entries }) => ({
+    title: name,
+    anchor,
+    entries: entries.map(({ id, title, label }) => [id, label === title ? "" : title]),
+  }));
+  const labels = Object.fromEntries(
+    catalogue.flatMap(({ entries }) => entries.map(({ id, label }) => [id, label])),
+  );
+  return `<nav class="jsy-page-directory guide-directory" aria-labelledby="catalogue">
+    <h2 id="catalogue" tabindex="-1">All pages</h2>
+    ${directory(groups, labels, "index")}
+  </nav>`;
 }
 
 export function pageDirectories(pages, compositions) {

@@ -22,7 +22,7 @@
     renderPreview(params);
     const url = new URL(location.href);
     url.search = params.toString();
-    history.replaceState(null, "", url);
+    history.replaceState(history.state, "", url);
     syncForm();
     form.dispatchEvent(new Event("previewchange"));
   }

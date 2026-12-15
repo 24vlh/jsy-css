@@ -1,23 +1,4 @@
 const form = document.getElementById("options");
-const menu = document.querySelector(".sidebar");
-const mobile = matchMedia("(max-width: 56rem)");
-function setMenu() {
-  menu.open = !mobile.matches;
-  if (menu.open) {
-    const active = menu.querySelector("[aria-current]");
-    if (active.offsetTop + active.offsetHeight > menu.clientHeight) {
-      menu.scrollTop = active.offsetTop - menu.clientHeight / 2;
-      // Start on a full row, even when scrolling stops at the end of the list.
-      const top = [...menu.querySelectorAll("nav > *")].findLast(
-        (row) => row.offsetTop <= menu.scrollTop,
-      );
-      if (top) menu.scrollTop = top.offsetTop - 8;
-    }
-  }
-}
-setMenu();
-mobile.addEventListener("change", setMenu);
-
 const code = document.querySelector(".source code");
 const displayedSample = code.querySelector("span");
 const status = document.querySelector(".source output");

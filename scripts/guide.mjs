@@ -2,6 +2,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { stylesheets } from "./build.mjs";
 import { cardExamples } from "./cards.mjs";
+import { compositions, navigation as guideNavigation, locationBar, pages } from "./catalogue.mjs";
 import { buildRunner, environmentExamples } from "./environments.mjs";
 import { equipmentExamples } from "./equipment.mjs";
 import { figureExamples, printFiles } from "./figures.mjs";
@@ -9,7 +10,7 @@ import films from "./films.json" with { type: "json" };
 import fonts from "./fonts.json" with { type: "json" };
 import { journeyExamples } from "./journeys.mjs";
 import { filmInvitation, videoExamples } from "./lessons.mjs";
-import { pageDirectories } from "./page-directory.mjs";
+import { guideDirectory, pageDirectories } from "./page-directory.mjs";
 import { placeExamples, profiles } from "./places.mjs";
 import { practiceExamples } from "./practice.mjs";
 import { assertPublicFile } from "./privacy.mjs";
@@ -17,117 +18,7 @@ import { publicationExamples } from "./publications.mjs";
 import { resourceExamples } from "./resources.mjs";
 import { stationExamples, stationPicker } from "./stations.mjs";
 
-export const pages = {
-  index: "Foundations",
-  start: "Getting started",
-  colour: "Colour",
-  typography: "Typography",
-  spacing: "Spacing",
-  layout: "Layout",
-  accessibility: "Accessibility",
-  buttons: "Buttons",
-  links: "Links",
-  icons: "Icons",
-  fields: "Fields",
-  choices: "Choices",
-  "searchable-selection": "Searchable selection",
-  segmented: "Segmented selection",
-  chips: "Removable chips",
-  "date-time": "Date and time",
-  reorder: "Reorder items",
-  "guided-forms": "Guided forms",
-  switches: "Switches",
-  quantities: "Quantities",
-  files: "Files",
-  status: "Status and badges",
-  progress: "Progress and loading",
-  notices: "Notices",
-  notifications: "Notifications",
-  disclosures: "Disclosures",
-  tabs: "Tabs",
-  dialogs: "Dialogs",
-  drawers: "Drawers",
-  tooltips: "Tooltips",
-  popovers: "Popovers",
-  menus: "Command menus",
-  metrics: "Metrics and details",
-  tables: "Tables",
-  records: "Sorting and paging",
-  filters: "Collection filters",
-  "data-states": "Data states",
-  shells: "Application shells",
-  navigation: "Navigation and tools",
-  workspace: "Split workspace",
-  health: "Health and connection",
-  capacity: "Capacity",
-  trends: "Trends and sparklines",
-  history: "Activity and logs",
-  "live-logs": "Live logs",
-  changes: "Change comparison",
-  dependencies: "Dependencies",
-  plan: "Guided operations",
-  collection: "Collections",
-  versions: "Version history",
-  explorer: "Resource explorer",
-  transfers: "Transfer recovery",
-  cards: "Cards",
-  directory: "Searchable directory",
-  carousel: "Card carousel",
-  figures: "Media figures",
-  images: "Image galleries",
-  video: "Video player",
-  playlist: "Video playlist",
-  reading: "Long-form reading",
-  document: "Document navigation",
-  code: "Code excerpts",
-  masthead: "Site headers",
-  "site-menu": "Full-screen navigation",
-  breadcrumbs: "Breadcrumbs",
-  "page-directory": "Page directories",
-  footer: "Site footers",
-  cover: "Publication covers",
-  featured: "Featured content",
-  articles: "Article lists",
-  related: "Related reading",
-  place: "Place summaries",
-  overview: "At a glance",
-  "place-collections": "Place collections",
-  "route-cards": "Route cards",
-  itinerary: "Numbered stops",
-  visits: "Visit history",
-  actions: "Calls to action",
-  sharing: "Sharing and channels",
-  invitations: "Film invitations",
-  subscriptions: "Subscriptions and membership",
-  contributions: "Contributions",
-  products: "Product summaries",
-  specifications: "Specifications",
-  comparisons: "Model comparison",
-  kits: "Kit builder",
-  "single-choice": "Single choice",
-  "multiple-choice": "Multiple choice",
-  "answer-cards": "Answer cards",
-};
-export const compositions = {
-  desktop: "Desktop manager",
-  site: "Coastal field notes",
-  contents: "Field guide directory",
-  journal: "Coastal journal",
-  essay: "How big is the bay?",
-  article: "Article",
-  technical: "Technical guide",
-  gallery: "Gallery",
-  coast: "Six stations along the coast",
-  route: "From lighthouse to bridge",
-  logbook: "Coastal logbook",
-  "reading-room": "The reading room",
-  equipment: "Field recording kit",
-  practice: "Tide chart practice",
-  ...Object.fromEntries(Object.values(profiles).map(({ slug, name }) => [slug, name])),
-  panel: "Control panel",
-  rounds: "Station rounds",
-  desk: "Report desk",
-};
+export { compositions, pages };
 
 const read = (file) => readFile(join("docs", file), "utf8");
 const escapeHtml = (text) =>
@@ -495,25 +386,38 @@ export async function guideFiles(packageDir) {
   for (const name of [...stylesheets, ...Object.keys(fonts)]) {
     add(name, await readFile(join(packageDir, name)));
   }
-  for (const name of ["guide.css", "guide.js", "guide-header.js", "preview.js"])
+  for (const name of [
+    "guide.css",
+    "guide.js",
+    "guide-header.js",
+    "guide-navigation.js",
+    "preview.js",
+  ])
     add(name, await read(name));
   const guideHeader = (await read("guide-header.html")).trim();
   const tools = `<link rel="stylesheet" href="./guide.css">
       <script defer src="./guide-header.js"></script>
-      <script defer src="./guide-search.js"></script>`;
-  // Keep the skip link first and the copyable example independent of the guide.
-  function withHeader(body) {
-    const skip = body.match(/^<body\b[^>]*>\s*<a\b[^>]*jsy-sr-only[^>]*>[^<]+<\/a>/);
-    if (!skip) throw new Error("Missing skip link before the guide header");
-    return body.replace(skip[0], () => `${skip[0]}\n  ${guideHeader}`);
+      <script defer src="./guide-search.js"></script>
+      <script defer src="./guide-navigation.js"></script>`;
+  const shell = await read("guide.html");
+  const directory = guideDirectory();
+  function workspacePage(
+    id,
+    content,
+    skip = '<a class="jsy-sr-only" href="#content">Skip to content</a>',
+  ) {
+    return `<body id="guide-top" class="jsy" data-jsy-appearance="light">
+  ${skip}
+  ${guideHeader}
+  <div class="workspace">
+    ${guideNavigation(id)}
+    <div class="guide-pane">
+      ${locationBar(id)}
+      ${content}
+    </div>
+  </div>
+</body>`;
   }
-  const profileLinks = Object.values(profiles)
-    .map(
-      ({ slug, name }) =>
-        `<a href="./${slug}.html" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 21 9 9h6l2 12M4 21h16M8 9V5l4-3 4 3v4M2 5h3m14 0h3"/></svg>${name}<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>`,
-    )
-    .join("\n        ");
-  const shell = (await read("guide.html")).replace("<!-- station links -->", () => profileLinks);
   const index = {};
   for (const [name, print] of printFiles()) add(name, print);
   for (const path of Object.keys(films)) add(path, await readFile(join("docs", path)));
@@ -688,7 +592,7 @@ export async function guideFiles(packageDir) {
     if (guide.length !== 2) throw new Error(`Expected one example in ${id}`);
     index[`${id}.html`] = searchEntry(title, guide.join(" "), sample);
     const body = shell
-      .replace(`<a href="./${id}.html"`, `<a href="./${id}.html" aria-current="page"`)
+      .replace("{{directory}}", () => (id === "index" ? directory : ""))
       .replace("{{title}}", title)
       .replace("{{intro}}", guide[0])
       .replace("{{notes}}", guide[1])
@@ -704,7 +608,7 @@ export async function guideFiles(packageDir) {
       ${tools}
       <script defer src="./guide.js"></script>
       ${behaviour}`,
-        withHeader(body),
+        workspacePage(id, body),
       ),
     );
   }
@@ -765,7 +669,19 @@ export async function guideFiles(packageDir) {
     const body = await example(id);
     const main = body.match(/<main\b[^>]*>(.*?)<\/main>/s)?.[1] ?? "";
     index[`${id}.html`] = searchEntry(title, main, main, true);
-    add(`${id}.html`, documentPage(entry, title, tools + head, withHeader(body)));
+    // Keep application links inside the chosen view, including without JavaScript.
+    const standalone = body.replaceAll(/href="\.\/([\w-]+)\.html/g, (link, slug) =>
+      Object.hasOwn(compositions, slug) ? `href="./example-${slug}.html` : link,
+    );
+    add(`example-${id}.html`, documentPage(entry, title, head, standalone));
+
+    const parts = body.match(
+      /^<body([^>]*)>\s*(<a\b[^>]*jsy-sr-only[^>]*>[^<]+<\/a>)(.*)<\/body>$/s,
+    );
+    if (!parts) throw new Error(`Expected a full example and skip link in ${id}`);
+    const [, attributes, skip, content] = parts;
+    const demo = `<div${attributes}>${content.replaceAll('href="#sample"', 'href="#guide-top"')}</div>`;
+    add(`${id}.html`, documentPage(entry, title, tools + head, workspacePage(id, demo, skip)));
   }
   // A classic, relative script also works when opening the export from disk.
   add(

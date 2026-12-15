@@ -23,26 +23,10 @@
   let entries;
   function collect() {
     const items = [];
-    const sidebar = document.querySelector(".sidebar nav");
-    const home = document.querySelector(".masthead .brand");
-    // Full examples have their own navigation. Use the same offline index there.
-    const sources =
-      sidebar?.children ??
-      Object.keys(guideIndex).map((file) => {
-        const source = document.createElement("a");
-        source.href = `./${file}`;
-        if (source.pathname === location.pathname) source.setAttribute("aria-current", "page");
-        return source;
-      });
-    let section;
-    for (const source of sources) {
-      if (source.tagName === "H2") {
-        section = source.textContent;
-        continue;
-      }
+    for (const source of document.querySelectorAll(".sidebar nav a")) {
+      const section = source.closest("details").querySelector("summary").textContent;
       const file = new URL(source.href).pathname.split("/").pop();
       const { title, terms, classes, example } = guideIndex[file];
-      if (!sidebar) section = example ? "Examples" : "Guide";
       const row = template.content.firstElementChild.cloneNode(true);
       const link = document.createElement("a");
       link.className = "jsy-page-directory__link";
@@ -51,7 +35,10 @@
       const current = source.hasAttribute("aria-current");
       const category = example ? "examples" : "guide";
       const context = row.querySelector(".jsy-page-directory__context");
-      context.textContent = current ? `${section} · Current page` : section;
+      const task = source.textContent;
+      context.textContent = [section, task !== title && task, current && "Current page"]
+        .filter(Boolean)
+        .join(" · ");
       const label = row.querySelector(".jsy-page-directory__title");
       label.textContent = title;
       label.id = `result-${items.length}`;
@@ -62,13 +49,15 @@
       const icon = source.querySelector("svg");
       if (icon) link.prepend(icon.cloneNode(true));
       const name = normalize(title);
+      const alias = normalize(task);
       const slug = normalize(file.slice(0, -5));
-      const labels = normalize(`${name} ${source.textContent} ${slug} ${section}`);
+      const labels = normalize(`${name} ${alias} ${slug} ${section}`);
       items.push({
         row,
-        destination: () => `./${file}${home.search}`,
+        source,
         link,
         name,
+        alias,
         slug,
         classes,
         category,
@@ -80,7 +69,7 @@
   }
 
   function rank(item, query, words) {
-    if (item.name === query || item.slug === query) return 0;
+    if (item.name === query || item.slug === query || item.alias === query) return 0;
     if (item.name.startsWith(query)) return 1;
     if (words.every((word) => item.name.includes(word))) return 2;
     if (words.every((word) => item.labels.includes(word))) return 3;
@@ -111,7 +100,7 @@
   function open() {
     entries ??= collect();
     // Preview controls can change the destinations while search is closed.
-    for (const entry of entries) entry.link.href = entry.destination();
+    for (const entry of entries) entry.link.setAttribute("href", entry.source.getAttribute("href"));
     filter();
     dialog.showModal();
     field.focus();
@@ -135,9 +124,9 @@
       event.key.toLowerCase() !== "k" ||
       event.defaultPrevented ||
       event.isComposing ||
-      document.querySelector(":modal") ||
+      document.querySelector(":modal, :popover-open") ||
       event.target.isContentEditable ||
-      event.target.closest("input, textarea, select")
+      event.target.closest("input, textarea, select, [role=textbox]")
     )
       return;
     event.preventDefault();

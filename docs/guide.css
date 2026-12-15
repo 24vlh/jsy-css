@@ -11,7 +11,7 @@
 body:not([data-jsy-appearance="contrast"]) .contrast-note {
   display: none;
 }
-:where(.masthead, .sidebar, .page-title, #options, .source) {
+:where(.masthead, .sidebar, .guide-location, .page-title, #options, .source) {
   & a,
   & button,
   & summary,
@@ -102,51 +102,216 @@ body > .jsy-sr-only:focus {
     margin-inline-end: 1.2rem;
   }
 }
+/* Documentation navigation stays outside the CSS package and the live sample. */
 .workspace {
   display: grid;
   min-height: calc(100dvh - var(--guide-height));
-  grid-template-columns: clamp(13.875rem, 17vw, 17rem) minmax(0, 1fr);
+  grid-template-columns: clamp(14.5rem, 18vw, 17.5rem) minmax(0, 1fr);
+}
+.guide-pane {
+  min-width: 0;
 }
 .sidebar {
+  position: sticky;
+  inset-block-start: var(--guide-height);
+  align-self: start;
+  block-size: calc(100dvh - var(--guide-height));
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  background: var(--jsy-color-canvas);
   border-inline-end: 1px solid var(--jsy-color-border);
-  padding: 2rem 0.75rem;
-  & summary {
-    display: none;
+  padding: 0.75rem;
+  & summary,
+  & a {
+    inline-size: 100%;
+    border-radius: 0.375rem;
+    cursor: pointer;
+    padding: 0.45rem 0.65rem;
+    min-height: 2.6rem;
+    line-height: 1.35;
+    font-size: 0.9375rem;
   }
-  &:where(:not([open])) summary {
-    display: flex;
+  & summary {
+    font-weight: 600;
+    list-style: none;
+    justify-content: space-between;
+    & :where(svg) {
+      width: 1rem;
+      color: var(--jsy-color-text-muted);
+      transform: rotate(-90deg);
+    }
+  }
+  & :where(details[open] summary) svg {
+    transform: rotate(0);
+  }
+  & details[open] {
+    padding-block-end: 0.5rem;
+  }
+  & :where(nav) a {
+    padding-inline-start: 1rem;
+    color: var(--jsy-color-text-muted);
+    gap: 0.65rem;
+  }
+  & :is(summary, a):hover {
+    color: var(--jsy-color-action);
+    background-color: var(--jsy-color-surface-soft);
+  }
+  & nav a[aria-current] {
+    color: var(--jsy-color-action);
+    background-color: var(--jsy-color-action-soft);
+    font-weight: 600;
+  }
+  & .guide-all {
+    font-weight: 600;
+    color: var(--jsy-color-action);
+    margin-block-end: 0.5rem;
+  }
+}
+:where(.sidebar, .guide-variants) summary::-webkit-details-marker {
+  display: none;
+}
+.guide-location {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.375rem 0.75rem;
+  padding: 0.5rem clamp(1rem, 2.6vw, 3rem);
+  border-block-end: 1px solid var(--jsy-color-border);
+  background-color: var(--jsy-color-surface-soft);
+  color: var(--jsy-color-text-muted);
+  font-size: 0.9375rem;
+  & a,
+  & summary {
+    min-block-size: 2.25rem;
+    gap: 0.45rem;
+    cursor: pointer;
   }
   & h2 {
-    margin: 0 0 1rem 1rem;
-    text-transform: uppercase;
-    font-size: 0.8rem;
-    letter-spacing: 0.16em;
-    color: var(--jsy-color-text-muted);
+    margin: 0;
+    font-size: inherit;
+    line-height: 1.4;
+    letter-spacing: normal;
+    color: var(--jsy-color-text);
+    border-inline-start: 1px solid var(--jsy-color-border-strong);
+    padding-inline-start: 0.75rem;
   }
-  & :where(a) + h2 {
-    margin-top: 2.5rem;
+  & summary {
+    list-style: none;
+    padding-inline: 0.5rem;
+  }
+  & svg {
+    height: 1.15rem;
+    width: 1.15rem;
+  }
+}
+.guide-steps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-inline-start: auto;
+  gap: 0.25rem;
+  & > a,
+  & summary {
+    justify-content: center;
+    min-inline-size: 2.25rem;
+    border-radius: 0.375rem;
+    &:where(:hover) {
+      background: var(--jsy-color-canvas);
+      color: var(--jsy-color-action);
+    }
+  }
+  & .guide-standalone {
+    padding-inline: 0.625rem;
+    font-weight: 600;
+    color: var(--jsy-color-action);
+  }
+}
+.guide-variants {
+  position: relative;
+  & div {
+    position: absolute;
+    inset-block-start: 100%;
+    inset-inline-end: 0;
+    inline-size: max-content;
+    max-inline-size: min(18rem, 85vw);
+    padding: 0.5rem;
+    background: var(--jsy-color-canvas);
+    border-radius: var(--jsy-radius-panel);
+    border: 1px solid var(--jsy-color-border);
+    box-shadow: var(--jsy-shadow-overlay);
+    z-index: var(--jsy-layer-sticky);
   }
   & a {
-    padding: 0.6rem 0.875rem;
     width: 100%;
-    border-radius: 0.45rem;
-    margin-bottom: 0.3rem;
-    gap: 0.875rem;
-    line-height: 1.5;
-    min-height: 2.75rem;
-    font-size: 1.0625rem;
+    padding: 0.4rem 0.625rem;
+    border-radius: var(--jsy-radius-default);
+    &:where(:hover) {
+      background: var(--jsy-color-surface-soft);
+    }
   }
-  & :where(a svg) + svg {
-    width: 0.9em;
-    margin-left: -0.65rem;
+}
+.guide-directory {
+  padding-block-start: 1.5rem;
+  border-block-start: 1px solid var(--jsy-color-border);
+}
+.masthead .guide-browse {
+  display: none;
+}
+@media (max-width: 56rem) {
+  .workspace {
+    display: block;
   }
-  & a:where(:hover) {
-    background: var(--jsy-color-surface-soft);
+  .masthead .guide-browse {
+    display: inline-flex;
   }
-  & [aria-current] {
-    color: var(--jsy-color-action);
-    font-weight: 600;
-    background: var(--jsy-color-action-soft);
+  .sidebar {
+    position: static;
+    block-size: auto;
+    max-block-size: 45dvh;
+    border-block-end: 1px solid var(--jsy-color-border);
+  }
+  body:has(.guide-browse[aria-expanded="true"]) .sidebar {
+    position: fixed;
+    z-index: calc(var(--jsy-layer-sticky) + 1);
+    inset-inline-start: 0;
+    inset-block-start: var(--guide-height);
+    inline-size: min(100%, 21rem);
+    max-block-size: none;
+    block-size: calc(100dvh - var(--guide-height));
+    box-shadow: var(--jsy-shadow-overlay);
+  }
+  .sidebar a,
+  .sidebar summary {
+    min-block-size: 2.75rem;
+  }
+}
+@media (max-width: 48rem) {
+  .masthead .repo {
+    display: none;
+  }
+}
+@media (max-width: 38rem) {
+  .masthead .brand span {
+    display: none;
+  }
+  .masthead .brand svg {
+    width: 1.8rem;
+    height: 1.8rem;
+  }
+}
+@media (max-width: 33rem) {
+  .guide-location {
+    padding: 0.45rem 0.875rem;
+    gap: 0 0.5rem;
+    font-size: 0.875rem;
+  }
+  .guide-steps {
+    gap: 0;
+  }
+  .guide-variants div {
+    inset-inline: 0 auto;
+    max-inline-size: min(65vw, 14rem);
   }
 }
 #content {
@@ -353,37 +518,7 @@ body > .jsy-sr-only:focus {
     font-size: 1.125rem;
   }
 }
-@media (width > 56rem) {
-  .sidebar {
-    position: sticky;
-    inset-block-start: var(--guide-height);
-    align-self: start;
-    max-block-size: calc(100dvh - var(--guide-height));
-    overflow: auto;
-    scrollbar-width: thin;
-  }
-}
 @media (max-width: 56rem) {
-  .workspace {
-    display: block;
-  }
-  .sidebar {
-    border-inline-end: 0;
-    border-bottom: 1px solid var(--jsy-color-border);
-    padding: 0 clamp(1rem, 2.6vw, 3rem);
-    & summary {
-      display: flex;
-      list-style: none;
-      min-height: 2.75rem;
-      cursor: pointer;
-    }
-    & nav {
-      padding-block: 1rem;
-    }
-    & :where(a) + h2 {
-      margin-top: 1.5rem;
-    }
-  }
   .masthead {
     gap: 0 1rem;
   }
@@ -418,7 +553,7 @@ body > .jsy-sr-only:focus {
   }
 }
 /* The reading index has its own sticky position inside the full examples. */
-body#sample .jsy-document__index {
+.guide-pane #sample .jsy-document__index {
   --jsy-document-offset: calc(var(--guide-height) + 1rem);
 }
 @media (max-width: 77rem), (max-height: 35rem) {
@@ -512,6 +647,7 @@ body#sample .jsy-document__index {
 }
 @media print {
   .masthead,
+  .guide-location,
   .sidebar {
     display: none;
   }
