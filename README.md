@@ -35,6 +35,8 @@ Browse [collections](http://127.0.0.1:4201/collection.html) and [version history
 
 Compare [cards](http://127.0.0.1:4201/cards.html), the [searchable directory](http://127.0.0.1:4201/directory.html) and the [card carousel](http://127.0.0.1:4201/carousel.html). Select **Twin peaks** and switch to **List**. Follow a card from the [article](http://127.0.0.1:4201/article.html#related-title) to its plot in the [gallery](http://127.0.0.1:4201/gallery.html). In the [desktop tool directory](http://127.0.0.1:4201/desktop.html#tools), choose **Monitor** to find storage and activity.
 
+Compare the complete print and a crop in [Media figures](http://127.0.0.1:4201/figures.html). Open [Image galleries](http://127.0.0.1:4201/images.html), select a print and use the arrow keys or swipe to browse. Choose **Full detail** to pan, **Fit image** to resume browsing and Escape to return to the original link. Without JavaScript each link opens the image directly.
+
 To reuse a scripted demonstration, save the example script linked below the sample beside the HTML. For these examples, View HTML keeps the original markup with your preview settings. The CSS package contains no scripts.
 
 ## Try it in HTML

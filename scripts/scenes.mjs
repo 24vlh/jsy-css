@@ -53,14 +53,17 @@ const scenes = {
   },
 };
 
-export function scene(name) {
+export function scene(name, standalone = false) {
   const {
     colours: [sky, sunlight, far, near, sea, ink],
     sun,
     landmark,
   } = scenes[name];
   const birds = sun > 180 ? 135 : 52;
-  return `<svg viewBox="0 0 360 166" aria-hidden="true" focusable="false" style="color:${ink}">
+  const attributes = standalone
+    ? 'xmlns="http://www.w3.org/2000/svg" width="1800" height="830"'
+    : 'aria-hidden="true" focusable="false"';
+  return `<svg viewBox="0 0 360 166" ${attributes} style="color:${ink}">
     <path fill="${sky}" d="M0 0H360V166H0Z"/>
     <circle cx="${sun}" cy="60" r="31" fill="${sunlight}"/>
     <path fill="${sunlight}" opacity=".72" d="M-5 36H104L90 32H72Q63 20 49 29H22ZM260 56H360V51H340Q324 40 310 50H285Z"/>

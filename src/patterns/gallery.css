@@ -1,0 +1,77 @@
+@layer jsy.tokens, jsy.base, jsy.layout, jsy.components, jsy.patterns, jsy.utilities;
+
+@layer jsy.patterns {
+  :where(.jsy .jsy-gallery) {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(100%, var(--jsy-gallery-column, 16em)), 1fr)
+      );
+    align-items: start;
+    gap: var(--jsy-gap);
+    min-inline-size: 0;
+    padding: 0;
+    margin: 0;
+    list-style-type: "";
+  }
+  :where(.jsy .jsy-gallery > *) {
+    margin: 0;
+    min-inline-size: 0;
+  }
+  :where(.jsy .jsy-gallery--featured > :first-child) {
+    grid-column: 1 / -1;
+  }
+  :where(.jsy dialog.jsy-viewer) {
+    inline-size: 72rem;
+    max-inline-size: calc(100% - 1rem);
+    max-block-size: calc(100dvh - 1rem);
+  }
+  :where(.jsy .jsy-viewer__controls) {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: calc(var(--jsy-gap-inline) / 2);
+    padding: var(--jsy-gap-inline);
+  }
+  :where(.jsy .jsy-viewer__position) {
+    min-inline-size: 0;
+    font-variant-numeric: tabular-nums;
+    margin-inline-end: auto;
+    padding-inline: 0.25em;
+  }
+  :where(.jsy .jsy-viewer__arrow:dir(rtl)) {
+    transform: scaleX(-1);
+  }
+  :where(.jsy .jsy-viewer__stage) {
+    overflow: auto;
+    overscroll-behavior: contain;
+    max-block-size: 62dvh;
+    background-color: var(--jsy-color-surface-soft);
+    touch-action: pan-y pinch-zoom;
+  }
+  :where(.jsy .jsy-viewer__stage:focus-visible) {
+    outline-offset: calc(-1 * var(--jsy-focus-width));
+  }
+  :where(.jsy .jsy-viewer__stage:has([role="status"])) {
+    padding: var(--jsy-gap);
+  }
+  :where(.jsy .jsy-viewer__stage > img) {
+    display: block;
+    margin-inline: auto;
+    inline-size: 100%;
+    max-block-size: 62dvh;
+    object-fit: contain;
+  }
+  /* Let the native scroll area handle panning and arrow keys at full detail. */
+  :where(.jsy .jsy-viewer__stage--detail) {
+    touch-action: auto;
+  }
+  :where(.jsy .jsy-viewer__stage--detail > img) {
+    inline-size: auto;
+    max-inline-size: none;
+    max-block-size: none;
+  }
+  :where(.jsy .jsy-viewer__caption) {
+    padding: 0 var(--jsy-gap) var(--jsy-gap);
+  }
+}

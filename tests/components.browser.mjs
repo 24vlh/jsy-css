@@ -31,8 +31,9 @@ const components = [
   "steps",
   "collection",
   "card",
+  "figure",
 ].map((name) => `components/${name}.css`);
-const patterns = ["shell", "workspace", "plan", "directory", "carousel"].map(
+const patterns = ["shell", "workspace", "plan", "directory", "carousel", "gallery"].map(
   (name) => `patterns/${name}.css`,
 );
 const selective = ["foundation.css", ...components, ...patterns];
@@ -124,6 +125,12 @@ const feedback = `
           <header class="jsy-carousel__header"><h3>Places</h3></header>
           <ul class="jsy-carousel__track"><li>North basin</li><li>South quay</li></ul>
         </section>
+        <div class="jsy-gallery">
+          <figure class="jsy-figure">
+            <div class="jsy-media"><video muted width="192" height="108"></video></div>
+            <figcaption class="jsy-figure__caption">Inlet</figcaption>
+          </figure>
+        </div>
         <div class="jsy-workspace">
           <div class="jsy-workspace__panes">
             <div class="jsy-workspace__list"><a class="jsy-workspace__item" href="#target">Station</a></div>
@@ -182,9 +189,10 @@ async function checkOrder(browser, files, entries, touch = false) {
   });
   try {
     await page.setContent(fixture);
-    const outside = await measured(page, "aside > *");
+    const unscoped = "aside > *, aside .jsy-gallery, aside .jsy-gallery *";
+    const outside = await measured(page, unscoped);
     for (const entry of entries) await page.addStyleTag({ path: files.get(`/${entry}`) });
-    assert.deepEqual(await measured(page, "aside > *"), outside);
+    assert.deepEqual(await measured(page, unscoped), outside);
     const rowControls = (id) =>
       measured(page, `#${id} > :not(.jsy-quantity), #${id} .jsy-quantity > *`);
     const regular = await rowControls("form");
@@ -247,6 +255,7 @@ async function checkOrder(browser, files, entries, touch = false) {
       data,
       shell: await measured(page, "#feedback .jsy-shell *"),
       feedback: await measured(page, "#feedback > *"),
+      media: await measured(page, "#feedback .jsy-gallery, #feedback .jsy-gallery *"),
     };
   } finally {
     await page.close();
@@ -299,6 +308,8 @@ async function checkStates(page) {
   await page.setViewportSize({ width: 320, height: 740 });
   await page.locator("main").evaluate((el) => (el.dataset.jsyScale = "200"));
   assert.equal(await styles("#long", "fontSize"), "32px");
+  assert.equal(await styles("aside video", "width"), "192px");
+  assert.equal(await styles("main video", "width"), await styles("main .jsy-media", "width"));
   assert.ok((await measured(page, "#long"))[0].height > 46);
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320);
 }

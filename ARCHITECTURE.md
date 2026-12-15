@@ -50,11 +50,13 @@ The host chooses when to require a modal, whether to allow multiple open disclos
 | `components/steps.css`        | Ordered stages with a numbered current step                                     |
 | `components/collection.css`   | Nested lists with separate selection and inspection targets                     |
 | `components/card.css`         | Content, media and action cards with optional horizontal layout                 |
+| `components/figure.css`       | Responsive media frames, figures, captions, credits and enlargement links       |
 | `patterns/shell.css`          | Application header, optional sidebar, content and footer                        |
 | `patterns/workspace.css`      | Responsive record list, properties pane and optional resize handle              |
 | `patterns/plan.css`           | Proposal, checks and actions arranged by available width                        |
 | `patterns/directory.css`      | Wrapping filters and a list of results in columns or compact rows               |
 | `patterns/carousel.css`       | Native horizontal list, snap positions and a header with optional controls      |
+| `patterns/gallery.css`        | Responsive image groups, a featured layout and an optional dialog viewer        |
 | `fonts.css`                   | Optional local font faces, with relative asset URLs and the font licence        |
 
 Use either the complete stylesheet or the selective route. Both come from the same sources. For a selective build, load the foundation once and add the components used in the markup. Font files remain optional for both routes. A system font stack keeps text usable without them.
@@ -82,6 +84,16 @@ The [directory script](docs/examples/directory.js) filters a local set of names 
 Place a labelled, keyboard-focusable list with `.jsy-carousel__track` inside `.jsy-carousel`. Use one list item per entry. A card is optional. The track fits one whole item, then two at 38em, three at 58em and four at 78em of container width. Set `--jsy-carousel-limit` to an integer from 1 to 4 on the carousel or track to lower the maximum. The default is 4. Native scrolling and snap positions work with no script.
 
 The [optional controls](docs/examples/carousel.js) measure the visible entries from the start of the reading direction and update the range when the track scrolls or resizes. Previous and Next stay focusable at the ends. If all entries fit, the controls disappear and focus returns to the list when needed. The list handles arrow keys, Home and End only while it has focus. Links and buttons within a card retain their usual behaviour.
+
+### Figures and image galleries
+
+Use [a figure and caption](docs/examples/figures.html) to keep an illustration, its explanation and its credit together. Wrap an image, picture or video in `.jsy-media`. Supply intrinsic dimensions on the media. The default preserves the natural proportions. An optional `--jsy-media-ratio` accepts a positive CSS ratio such as `4 / 3` and fits the entire image into that frame. Use `.jsy-media--crop` for images that can lose an edge. Set `--jsy-media-position` to a CSS position to keep the subject visible. It defaults to `center`. Both values inherit from the frame or an enclosing group.
+
+Use `.jsy-gallery` on a list of figures. Set `--jsy-gallery-column` on the list or an ancestor to a preferred minimum column width, a positive CSS length that defaults to 16em. Two entries share a row when both fit. Add `.jsy-gallery--featured` to give the first entry a full row. An image link can point to a larger source. Keep its description on the image and the action in the link name.
+
+The [optional viewer](docs/examples/images.js) enhances ordinary links in each `data-images` group. It uses [a native dialog](docs/examples/viewer.html) with the dialog, button and icon styles. Each link keeps its destination for modified clicks and for browsers without the script or modal support. The example announces the position and title, retains captions on load failure and offers a retry. Full detail displays the source at its intrinsic size and gives the scroll area focus for panning. Fitting the image restores directional browsing. Closing returns focus to the original link.
+
+The guide generates its [six illustrations](scripts/scenes.mjs) locally. Their paths and SHA-256 digests are checked against [the reviewed prints](scripts/prints.json). Images and example scripts stay outside the package.
 
 ### Data presentation
 

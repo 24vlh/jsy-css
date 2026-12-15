@@ -1,0 +1,75 @@
+@layer jsy.tokens, jsy.base, jsy.layout, jsy.components, jsy.patterns, jsy.utilities;
+
+@layer jsy.components {
+  :where(.jsy .jsy-figure) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--jsy-gap-inline);
+    align-content: start;
+    min-inline-size: 0;
+    margin: 0;
+  }
+  :where(.jsy .jsy-figure__caption) {
+    display: grid;
+    gap: 0.25em;
+    max-inline-size: var(--jsy-content-measure);
+    line-height: var(--jsy-line-height-body);
+  }
+  :where(.jsy .jsy-figure__caption > *) {
+    margin-block: 0;
+  }
+  :where(.jsy .jsy-figure__credit) {
+    font-size: var(--jsy-type-small);
+    color: var(--jsy-color-text-muted);
+  }
+
+  /* Keep the native width and height hint until a host sets a frame ratio. */
+  :where(.jsy .jsy-media) {
+    display: block;
+    position: relative;
+    min-inline-size: 0;
+    background: var(--jsy-color-surface-soft);
+    border-radius: var(--jsy-radius-default);
+  }
+  :where(.jsy .jsy-media > picture) {
+    display: block;
+    border-radius: inherit;
+  }
+  :where(.jsy .jsy-media > :is(img, video), .jsy .jsy-media > picture > img) {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    border-radius: inherit;
+    aspect-ratio: var(--jsy-media-ratio, revert-layer);
+    object-fit: contain;
+    object-position: var(--jsy-media-position, center);
+  }
+  :where(.jsy .jsy-media--crop > img, .jsy .jsy-media--crop > picture > img) {
+    object-fit: cover;
+  }
+  :where(.jsy a.jsy-media) {
+    cursor: zoom-in;
+  }
+  :where(.jsy .jsy-media__expand) {
+    position: absolute;
+    inset-block-end: var(--jsy-gap-inline);
+    inset-inline-end: var(--jsy-gap-inline);
+    display: grid;
+    place-items: center;
+    padding: 0.375em;
+    border-radius: var(--jsy-radius-default);
+    background-color: var(--jsy-color-canvas);
+    color: var(--jsy-color-text);
+    box-shadow: var(--jsy-shadow-raised);
+    pointer-events: none;
+  }
+  :where(.jsy .jsy-media:is(:hover, :focus-visible) .jsy-media__expand) {
+    background-color: var(--jsy-color-action);
+    color: var(--jsy-color-on-action);
+  }
+  @media (forced-colors: active) {
+    :where(.jsy .jsy-media__expand) {
+      border: 1px solid CanvasText;
+    }
+  }
+}

@@ -29,8 +29,10 @@
 @import "./components/steps.css";
 @import "./components/collection.css";
 @import "./components/card.css";
+@import "./components/figure.css";
 @import "./patterns/shell.css";
 @import "./patterns/workspace.css";
 @import "./patterns/plan.css";
 @import "./patterns/directory.css";
 @import "./patterns/carousel.css";
+@import "./patterns/gallery.css";

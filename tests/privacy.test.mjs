@@ -1,8 +1,26 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
+import { printFiles } from "../scripts/figures.mjs";
 import fonts from "../scripts/fonts.json" with { type: "json" };
+import prints from "../scripts/prints.json" with { type: "json" };
 import { assertPublicFile } from "../scripts/privacy.mjs";
+
+test("the guide accepts each reviewed print only at its matching path", () => {
+  const files = printFiles();
+  assert.equal(files.length, 6);
+  assert.deepEqual(
+    files.map(([path]) => path),
+    Object.keys(prints),
+  );
+  for (const [path, svg] of files) {
+    const bytes = Buffer.from(svg);
+    assertPublicFile(path, bytes);
+    assert.throws(() => assertPublicFile(`copy/${path}`, bytes), /Unreviewed/);
+    bytes[0] ^= 1;
+    assert.throws(() => assertPublicFile(path, bytes), /Unreviewed/);
+  }
+});
 
 test("the approved fonts and licence require both the reviewed path and exact bytes", () => {
   assert.equal(Object.keys(fonts).length, 4);

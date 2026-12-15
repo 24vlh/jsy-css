@@ -47,11 +47,13 @@ const exports = [
   "components/steps.css",
   "components/collection.css",
   "components/card.css",
+  "components/figure.css",
   "patterns/shell.css",
   "patterns/workspace.css",
   "patterns/plan.css",
   "patterns/directory.css",
   "patterns/carousel.css",
+  "patterns/gallery.css",
 ];
 const expected = ["package.json", ...exports, ...Object.keys(fonts)];
 

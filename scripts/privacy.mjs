@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { lstatSync, readFileSync } from "node:fs";
 import { promisify } from "node:util";
 import fonts from "./fonts.json" with { type: "json" };
+import prints from "./prints.json" with { type: "json" };
 
 // Inspect files Git can deliver, including new files before a developer stages them.
 export async function projectFiles() {
@@ -34,7 +35,11 @@ export function assertPublicFile(name, bytes) {
     }
     return;
   }
-  if (bytes.includes(0) || /\.(?:svg|webp|png|jpe?g|gif|avif|woff2?|ttf|otf)$/i.test(name)) {
+  // Only the six reviewed, generated illustrations may enter the HTML guide.
+  if (Object.hasOwn(prints, name)) {
+    if (createHash("sha256").update(bytes).digest("hex") !== prints[name])
+      throw new Error("Unreviewed illustration");
+  } else if (bytes.includes(0) || /\.(?:svg|webp|png|jpe?g|gif|avif|woff2?|ttf|otf)$/i.test(name)) {
     throw new Error("Unreviewed asset or binary");
   }
   const text = `${name}\n${new TextDecoder("utf-8", { fatal: true }).decode(bytes)}`;
