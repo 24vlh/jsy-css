@@ -30,8 +30,11 @@ const components = [
   "dependencies",
   "steps",
   "collection",
+  "card",
 ].map((name) => `components/${name}.css`);
-const patterns = ["patterns/shell.css", "patterns/workspace.css", "patterns/plan.css"];
+const patterns = ["shell", "workspace", "plan", "directory", "carousel"].map(
+  (name) => `patterns/${name}.css`,
+);
 const selective = ["foundation.css", ...components, ...patterns];
 const controls = `
   <button type="button" class="jsy-button jsy-button--primary">Review</button>
@@ -109,6 +112,18 @@ const feedback = `
             <a class="jsy-collection__item" href="#target" aria-current="true">Snapshot<small>v3</small></a>
           </li>
         </ul>
+        <div class="jsy-directory">
+          <ul class="jsy-directory__list">
+            <li><article class="jsy-card jsy-card--soft"><div class="jsy-card__body">
+              <h3 class="jsy-card__title">Reports</h3>
+              <div class="jsy-card__actions"><button type="button" class="jsy-button">Review</button></div>
+            </div></article></li>
+          </ul>
+        </div>
+        <section class="jsy-carousel">
+          <header class="jsy-carousel__header"><h3>Places</h3></header>
+          <ul class="jsy-carousel__track"><li>North basin</li><li>South quay</li></ul>
+        </section>
         <div class="jsy-workspace">
           <div class="jsy-workspace__panes">
             <div class="jsy-workspace__list"><a class="jsy-workspace__item" href="#target">Station</a></div>

@@ -1,0 +1,65 @@
+@layer jsy.tokens, jsy.base, jsy.layout, jsy.components, jsy.patterns, jsy.utilities;
+
+@layer jsy.patterns {
+  :where(.jsy .jsy-carousel) {
+    container: jsy-carousel / inline-size;
+    min-inline-size: 0;
+  }
+  :where(.jsy .jsy-carousel__header, .jsy .jsy-carousel__controls) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--jsy-gap-inline);
+  }
+  :where(.jsy .jsy-carousel__header) {
+    justify-content: space-between;
+    margin-block-end: var(--jsy-gap);
+  }
+  :where(.jsy .jsy-carousel__header > *) {
+    margin-block: 0;
+    min-inline-size: 0;
+  }
+  :where(.jsy .jsy-carousel__controls) {
+    font-variant-numeric: tabular-nums;
+  }
+  :where(.jsy .jsy-carousel__arrow:dir(rtl)) {
+    transform: scaleX(-1);
+  }
+  :where(.jsy .jsy-carousel__track) {
+    display: grid;
+    grid-auto-flow: column;
+    --_jsy-fit: 1;
+    --_jsy-columns: clamp(1, var(--jsy-carousel-limit, 4), var(--_jsy-fit));
+    grid-auto-columns: calc((100% + var(--jsy-gap)) / var(--_jsy-columns) - var(--jsy-gap));
+    gap: var(--jsy-gap);
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0 0 var(--jsy-gap-inline);
+    list-style-type: "";
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scroll-snap-type: inline mandatory;
+  }
+  :where(.jsy .jsy-carousel__track > li) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    min-inline-size: 0;
+    margin: 0;
+    scroll-snap-align: start;
+  }
+  @container jsy-carousel (width >= 38em) {
+    :where(.jsy .jsy-carousel__track) {
+      --_jsy-fit: 2;
+    }
+  }
+  @container jsy-carousel (width >= 58em) {
+    :where(.jsy .jsy-carousel__track) {
+      --_jsy-fit: 3;
+    }
+  }
+  @container jsy-carousel (width >= 78em) {
+    :where(.jsy .jsy-carousel__track) {
+      --_jsy-fit: 4;
+    }
+  }
+}

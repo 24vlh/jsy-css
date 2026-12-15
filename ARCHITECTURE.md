@@ -49,9 +49,12 @@ The host chooses when to require a modal, whether to allow multiple open disclos
 | `components/dependencies.css` | Providers and dependent items in nested lists                                   |
 | `components/steps.css`        | Ordered stages with a numbered current step                                     |
 | `components/collection.css`   | Nested lists with separate selection and inspection targets                     |
+| `components/card.css`         | Content, media and action cards with optional horizontal layout                 |
 | `patterns/shell.css`          | Application header, optional sidebar, content and footer                        |
 | `patterns/workspace.css`      | Responsive record list, properties pane and optional resize handle              |
 | `patterns/plan.css`           | Proposal, checks and actions arranged by available width                        |
+| `patterns/directory.css`      | Wrapping filters and a list of results in columns or compact rows               |
+| `patterns/carousel.css`       | Native horizontal list, snap positions and a header with optional controls      |
 | `fonts.css`                   | Optional local font faces, with relative asset URLs and the font licence        |
 
 Use either the complete stylesheet or the selective route. Both come from the same sources. For a selective build, load the foundation once and add the components used in the markup. Font files remain optional for both routes. A system font stack keeps text usable without them.
@@ -65,6 +68,20 @@ For a button with an inline SVG, a bundler can load these files from the install
 ```
 
 For plain HTML, copy the selected files from the installed package into the site's static assets, preserve relative paths and link them in the same order. No runtime package resolver is needed in the browser.
+
+### Cards and directories
+
+Use an article for an independent story or a figure for a chart. The [card examples](docs/examples/cards.html) use an optional `.jsy-card__media` followed by a `.jsy-card__body`. Images keep their proportions. An action group at the end of the body aligns with its neighbours when space allows. Use separate links and buttons for separate actions. The soft variant uses the current surface colours. A direct fragment link highlights its target card.
+
+Use `.jsy-directory__list` on a list of results. Set `--jsy-directory-column` to a CSS length on the list or its container for the preferred minimum column width, 18em by default. A column can shrink to the available space. For compact rows, add `.jsy-directory__list--rows` to the list and `.jsy-card--horizontal` to each card. Media and text wrap when their preferred widths of 12em and 22em plus spacing no longer fit.
+
+The [directory script](docs/examples/directory.js) filters a local set of names and descriptions. Changing the layout preserves filters and order. The [gallery](docs/examples/gallery.html) and [tool directory](docs/examples/desktop.html) share this behaviour. A host owns the records, matching rules, navigation and any remote requests. A directory can link to independent destinations. Use a collection with checkboxes for batch selection.
+
+### Card carousels
+
+Place a labelled, keyboard-focusable list with `.jsy-carousel__track` inside `.jsy-carousel`. Use one list item per entry. A card is optional. The track fits one whole item, then two at 38em, three at 58em and four at 78em of container width. Set `--jsy-carousel-limit` to an integer from 1 to 4 on the carousel or track to lower the maximum. The default is 4. Native scrolling and snap positions work with no script.
+
+The [optional controls](docs/examples/carousel.js) measure the visible entries from the start of the reading direction and update the range when the track scrolls or resizes. Previous and Next stay focusable at the ends. If all entries fit, the controls disappear and focus returns to the list when needed. The list handles arrow keys, Home and End only while it has focus. Links and buttons within a card retain their usual behaviour.
 
 ### Data presentation
 

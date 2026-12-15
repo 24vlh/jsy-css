@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { once } from "node:events";
 import { previewServer } from "../scripts/dev.mjs";
 import { compositions, guideFiles, pages } from "../scripts/guide.mjs";
+import { verifyCards } from "./cards.browser.mjs";
 import { verifyData } from "./data.browser.mjs";
 import { verifyExplorer } from "./explorer.browser.mjs";
 import { verifyFeedback } from "./feedback.browser.mjs";
@@ -386,6 +387,7 @@ export async function verifyGuide(browser, packageDir) {
       await verifyOperations(page, origin, javaScriptEnabled);
       await verifyPlans(page, origin, javaScriptEnabled);
       await verifyExplorer(page, origin, javaScriptEnabled);
+      await verifyCards(page, origin, javaScriptEnabled);
       await checkCompositions(page, origin);
       await page.setViewportSize({ width: 320, height: 740 });
       for (const [id, title] of Object.entries({ ...pages, ...compositions })) {

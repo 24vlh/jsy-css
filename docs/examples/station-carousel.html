@@ -1,0 +1,18 @@
+<section class="jsy-carousel" aria-labelledby="related-title" aria-roledescription="carousel">
+  <header class="jsy-carousel__header">
+    <h2 id="related-title">Explore the stations</h2>
+    <div class="jsy-carousel__controls" hidden>
+      <output></output>
+      <button class="jsy-button jsy-button--icon" type="button" aria-label="Previous station" aria-controls="station-track" data-previous>
+        <svg aria-hidden="true" class="jsy-icon jsy-carousel__arrow" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+      </button>
+      <button class="jsy-button jsy-button--icon" type="button" aria-label="Next station" aria-controls="station-track" data-next>
+        <svg aria-hidden="true" class="jsy-icon jsy-carousel__arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+      </button>
+    </div>
+  </header>
+  <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: The track supports native keyboard scrolling without scripts. -->
+  <ul class="jsy-carousel__track" id="station-track" aria-label="Station charts" tabindex="0">
+    <!-- slides -->
+  </ul>
+</section>

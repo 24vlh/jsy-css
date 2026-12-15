@@ -33,6 +33,8 @@ Explore [change comparison](http://127.0.0.1:4201/changes.html), [dependencies](
 
 Browse [collections](http://127.0.0.1:4201/collection.html) and [version history](http://127.0.0.1:4201/versions.html). In the [resource explorer](http://127.0.0.1:4201/explorer.html), tick **Build runner**, search for **Documentation** and tick it too. Choose **Review destination** to see both records. Select **Keep both** and choose a different name for the new copy. The [desktop snapshots](http://127.0.0.1:4201/desktop.html#snapshots) and [report archive](http://127.0.0.1:4201/panel.html#reports) use the same controls. Copies exist only in the open page.
 
+Compare [cards](http://127.0.0.1:4201/cards.html), the [searchable directory](http://127.0.0.1:4201/directory.html) and the [card carousel](http://127.0.0.1:4201/carousel.html). Select **Twin peaks** and switch to **List**. Follow a card from the [article](http://127.0.0.1:4201/article.html#related-title) to its plot in the [gallery](http://127.0.0.1:4201/gallery.html). In the [desktop tool directory](http://127.0.0.1:4201/desktop.html#tools), choose **Monitor** to find storage and activity.
+
 To reuse a scripted demonstration, save the example script linked below the sample beside the HTML. For these examples, View HTML keeps the original markup with your preview settings. The CSS package contains no scripts.
 
 ## Try it in HTML

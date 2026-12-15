@@ -1,6 +1,7 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { stylesheets } from "./build.mjs";
+import { cardExamples } from "./cards.mjs";
 import { buildRunner, environmentExamples } from "./environments.mjs";
 import fonts from "./fonts.json" with { type: "json" };
 import { assertPublicFile } from "./privacy.mjs";
@@ -49,6 +50,9 @@ export const pages = {
   collection: "Collections",
   versions: "Version history",
   explorer: "Resource explorer",
+  cards: "Cards",
+  directory: "Searchable directory",
+  carousel: "Card carousel",
 };
 export const compositions = {
   desktop: "Desktop manager",
@@ -90,6 +94,9 @@ const explorer = [
   "dialog",
   "notice",
 ];
+const cards = ["card", "link", "button"];
+const directory = [...cards, "icon", "field"];
+const carousel = [...cards, "icon"];
 const components = {
   start: ["button"],
   buttons: ["button", "icon", "popover"],
@@ -126,7 +133,11 @@ const components = {
   collection,
   versions,
   explorer,
+  cards: [...cards, "popover"],
+  directory,
+  carousel,
   desktop: [
+    ...directory,
     ...explorer,
     ...plan,
     ...workspace,
@@ -140,8 +151,8 @@ const components = {
   ],
   spacing: ["field", "choice"],
   accessibility: ["choice"],
-  article: ["link"],
-  gallery: ["link"],
+  article: carousel,
+  gallery: directory,
   panel: [
     ...explorer,
     ...plan,
@@ -164,8 +175,12 @@ const patterns = {
   workspace: ["workspace"],
   plan: ["plan"],
   explorer: ["workspace"],
+  directory: ["directory"],
+  carousel: ["carousel"],
+  article: ["carousel"],
+  gallery: ["directory"],
   panel: ["shell", "plan", "workspace"],
-  desktop: ["shell", "workspace", "plan"],
+  desktop: ["shell", "workspace", "plan", "directory"],
 };
 const interactive = new Set([
   "quantities",
@@ -184,6 +199,8 @@ const interactive = new Set([
   "history",
   "plan",
   "explorer",
+  "directory",
+  "carousel",
 ]);
 
 // Only these fictional settings are editable. Generate the same plan in every view.
@@ -243,6 +260,10 @@ export async function guideFiles(packageDir) {
   }
   for (const name of ["guide.css", "guide.js", "preview.js"]) add(name, await read(name));
   const shell = await read("guide.html");
+  const content = cardExamples(
+    (await read("examples/directory-layout.html")).trim(),
+    (await read("examples/station-carousel.html")).trim(),
+  );
   const resources = resourceExamples((await read("examples/resources.html")).trim());
   const reportHistory = (await read("examples/report-history.html")).trim();
   const template = (await read("examples/operation.html")).trim();
@@ -270,7 +291,7 @@ export async function guideFiles(packageDir) {
       .replace("<!-- memory plan -->", () => memory)
       .replace("<!-- schedule plan -->", () => schedule)
       .replace("<!-- report history -->", () => reportHistory);
-    return resources(environmentExamples(stationExamples(html)));
+    return content(resources(environmentExamples(stationExamples(html))));
   };
   for (const [id, title] of Object.entries(pages)) {
     const sample = await example(id);
@@ -308,7 +329,18 @@ export async function guideFiles(packageDir) {
     let head = id === "panel" ? `<style>\n${await read("examples/panel.css")}</style>` : "";
     if (id === "desktop") add("example-desktop.js", await read("examples/desktop.js"));
     const scripts = {
-      desktop: ["shells", "workspace", "desktop", "trends", "history", "plan", "explorer"],
+      desktop: [
+        "shells",
+        "workspace",
+        "desktop",
+        "trends",
+        "history",
+        "plan",
+        "explorer",
+        "directory",
+      ],
+      article: ["carousel"],
+      gallery: ["directory"],
       panel: ["trends", "history", "plan", "explorer"],
     };
     for (const name of scripts[id] ?? [])

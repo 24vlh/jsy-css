@@ -1,0 +1,93 @@
+@layer jsy.tokens, jsy.base, jsy.layout, jsy.components, jsy.patterns, jsy.utilities;
+
+@layer jsy.components {
+  :where(.jsy .jsy-card) {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    min-inline-size: 0;
+    border: 1px solid var(--jsy-color-border);
+    border-radius: var(--jsy-radius-panel);
+    background-color: var(--jsy-color-canvas);
+    color: var(--jsy-color-text);
+  }
+  :where(.jsy .jsy-card--soft) {
+    background-color: var(--jsy-color-surface-soft);
+  }
+  :where(.jsy .jsy-card:target) {
+    border-color: var(--jsy-color-action);
+    box-shadow: inset 0 0 0 1px var(--jsy-color-action);
+  }
+  :where(.jsy .jsy-card__media) {
+    min-inline-size: 0;
+    margin: 0;
+    border-start-start-radius: inherit;
+    border-start-end-radius: inherit;
+  }
+  :where(
+    .jsy .jsy-card__media > :is(img, svg, video, picture),
+    .jsy .jsy-card__media > picture > img
+  ) {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    border-radius: inherit;
+  }
+  :where(.jsy .jsy-card__body) {
+    display: flex;
+    flex: auto;
+    flex-direction: column;
+    align-items: start;
+    gap: var(--jsy-gap-inline);
+    min-inline-size: 0;
+    padding: var(--jsy-gap);
+  }
+  :where(.jsy .jsy-card__body > *) {
+    margin-block: 0;
+    max-inline-size: 100%;
+  }
+  :where(.jsy .jsy-card__body > p) {
+    max-inline-size: min(100%, var(--jsy-content-measure));
+  }
+  :where(.jsy .jsy-card__meta) {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.25em var(--jsy-gap-inline);
+    font-size: var(--jsy-type-small);
+    color: var(--jsy-color-text-muted);
+  }
+  :where(.jsy .jsy-card__title) {
+    font-size: var(--jsy-type-heading);
+    line-height: 1.2;
+    font-weight: 600;
+  }
+  :where(.jsy .jsy-card__actions) {
+    margin-block-start: auto;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--jsy-gap-inline);
+  }
+  /* A row wraps when the media and the copy cannot both keep their preferred width. */
+  :where(.jsy .jsy-card--horizontal) {
+    flex-flow: row wrap;
+    align-items: center;
+    padding: var(--jsy-gap-inline);
+    gap: var(--jsy-gap-inline);
+  }
+  :where(.jsy .jsy-card--horizontal > .jsy-card__media) {
+    flex: 1 1 12em;
+    border-radius: var(--jsy-radius-default);
+  }
+  :where(.jsy .jsy-card--horizontal > .jsy-card__body) {
+    flex: 3 1 22em;
+    padding: var(--jsy-gap-inline);
+    gap: calc(var(--jsy-gap-inline) / 2);
+  }
+  @media (forced-colors: active) {
+    :where(.jsy .jsy-card) {
+      border-color: CanvasText;
+    }
+  }
+}

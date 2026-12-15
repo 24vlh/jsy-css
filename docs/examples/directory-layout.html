@@ -1,0 +1,39 @@
+<div class="jsy-directory" data-directory>
+  <form class="jsy-directory__filters" aria-label="Filter {{label}}" hidden>
+    <label class="jsy-field jsy-directory__search">
+      <span class="jsy-field__label">Find {{label}}</span>
+      <input type="search" class="jsy-text-input" autocomplete="off" placeholder="Search names and descriptions">
+    </label>
+    <label class="jsy-field jsy-directory__filter">
+      <span class="jsy-field__label">{{filter}}</span>
+      <select class="jsy-select" data-category-filter autocomplete="off">
+        <option value="">All</option><!-- categories -->
+      </select>
+    </label>
+    <label class="jsy-field jsy-directory__filter">
+      <span class="jsy-field__label">Order by</span>
+      <select class="jsy-select" data-order autocomplete="off">
+        <option value="">Original order</option>
+        <option value="az">Name A–Z</option>
+        <option value="za">Name Z–A</option>
+      </select>
+    </label>
+    <button class="jsy-button" type="reset">Clear filters</button>
+  </form>
+  <div class="jsy-cluster" style="justify-content:space-between" data-display hidden>
+    <output></output>
+    <fieldset class="jsy-cluster" style="border:0;padding:0;margin:0">
+      <legend class="jsy-sr-only">Display {{label}}</legend>
+      <button class="jsy-button" type="button" data-layout="grid" aria-pressed="true">
+        <svg class="jsy-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Grid
+      </button>
+      <button class="jsy-button" type="button" data-layout="rows" aria-pressed="false">
+        <svg class="jsy-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h1m4 0h11M4 12h1m4 0h11M4 19h1m4 0h11"/></svg>List
+      </button>
+    </fieldset>
+  </div>
+  <p data-no-match hidden>No matches. Change the search or clear the filters.</p>
+  <ul class="jsy-directory__list" aria-label="Available {{label}}">
+    <!-- entries -->
+  </ul>
+</div>
