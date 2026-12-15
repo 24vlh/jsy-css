@@ -10,13 +10,13 @@ Use the native element that carries the meaning. A button performs an action and
 
 ## One package with two ways to load it
 
-| Export from `@24vlh/jsy-css` | Purpose |
-| --- | --- |
-| `all.css` | Foundation, layouts, components, patterns and utilities in one stylesheet |
-| `foundation.css` | Layer order, design tokens, typography defaults, base elements and focus treatment |
-| `components/button.css` | Button styles and variants, loaded alongside the foundation |
-| `patterns/carousel.css` | Layout of a carousel, with its component requirements listed in the HTML guide |
-| `fonts.css` | Optional local font faces, with relative asset URLs and the font licence |
+| Export from `@24vlh/jsy-css` | Purpose                                                                            |
+| ---------------------------- | ---------------------------------------------------------------------------------- |
+| `all.css`                    | Foundation, layouts, components, patterns and utilities in one stylesheet          |
+| `foundation.css`             | Layer order, design tokens, typography defaults, base elements and focus treatment |
+| `components/button.css`      | Button styles and variants, loaded alongside the foundation                        |
+| `patterns/carousel.css`      | Layout of a carousel, with its component requirements listed in the HTML guide     |
+| `fonts.css`                  | Optional local font faces, with relative asset URLs and the font licence           |
 
 Use either the complete stylesheet or the selective route. Both come from the same sources. Load the foundation once for a selective build. Each guide lists the exact additional files its example needs. A pattern can arrange a button without importing every component. Font files remain optional for both routes. A system font stack keeps text usable without them.
 
@@ -39,12 +39,12 @@ Declare the same cascade order in each entry so the first loaded file establishe
 
 Layout and pattern rules control placement, wrapping and gaps. Each component owns its internal spacing, size and interaction states. A toolbar must never resize all descendant buttons. Utilities apply only when explicitly selected. Keep selectors low in specificity and avoid global resets.
 
-| Choice | Public control | Effect |
-| --- | --- | --- |
-| Appearance | `data-jsy-appearance` | `system` by default, with explicit `light`, `dark` and `contrast` options |
-| Density | `data-jsy-density` | `regular` by default or `compact` for closer spacing |
-| Theme | Documented `--jsy-*` properties | The host supplies role values such as `--jsy-color-action` and `--jsy-color-on-action` together |
-| Typography | `--jsy-font-body` and `--jsy-font-mono` | The host can select its own font families |
+| Choice     | Public control                          | Effect                                                                                          |
+| ---------- | --------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| Appearance | `data-jsy-appearance`                   | `system` by default, with explicit `light`, `dark` and `contrast` options                       |
+| Density    | `data-jsy-density`                      | `regular` by default or `compact` for closer spacing                                            |
+| Theme      | Documented `--jsy-*` properties         | The host supplies role values such as `--jsy-color-action` and `--jsy-color-on-action` together |
+| Typography | `--jsy-font-body` and `--jsy-font-mono` | The host can select its own font families                                                       |
 
 Apply these choices at a surface boundary. Nested regions inherit each choice until they explicitly change it. Changing density must preserve the colour scheme, visible focus and usable pointer targets. Respect reduced motion and forced colours. Product names, logos and preferred settings belong to the host.
 
@@ -52,13 +52,13 @@ Keep raw palette and scale values internal. Components use semantic roles for te
 
 ## Source and reference
 
-| Location | Responsibility |
-| --- | --- |
-| `src/` | Tokens, base elements, layouts, components, patterns, utilities and entry stylesheets |
-| `assets/` | Redistributable fonts, icons and required notices |
-| `docs/` | Plain HTML guide, minimal interactive examples and full-page compositions |
-| `tests/` | Selector, package, browser, accessibility and visual regression checks |
-| `scripts/` | Build, local preview and verification commands |
+| Location   | Responsibility                                                                        |
+| ---------- | ------------------------------------------------------------------------------------- |
+| `src/`     | Tokens, base elements, layouts, components, patterns, utilities and entry stylesheets |
+| `assets/`  | Redistributable fonts, icons and required notices                                     |
+| `docs/`    | Plain HTML guide, minimal interactive examples and full-page compositions             |
+| `tests/`   | Selector, package, browser, accessibility and visual regression checks                |
+| `scripts/` | Build, local preview and verification commands                                        |
 
 The planned `pnpm dev` command opens a local preview on loopback port 4201. The guide loads built styles. Each page shows native markup, imports, variants, states, accessibility requirements and a meaningful edge case. Where an interaction needs script, isolate it in the example and identify what the page must implement. Keep the reference useful with scripting disabled.
 

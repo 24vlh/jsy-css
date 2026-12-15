@@ -2,9 +2,24 @@
 
 The visual foundation of the JSY Design System. The same HTML and CSS should work in a public website, a dense control panel or a desktop web view.
 
-**Design proposal.** This repository currently documents the intended interface. The package and HTML reference are still to be built.
+**Build preview.** The two CSS entry points currently declare the cascade order. Component styles and the HTML guide are planned. The preview archive is for testing and cannot be published.
 
-## One button, two contexts
+## Verify a checkout
+
+Use the Node.js version in `.node-version` and the pnpm version in `package.json`. Run both commands from the repository root.
+
+```sh
+pnpm install --frozen-lockfile --ignore-scripts
+pnpm check
+```
+
+`pnpm check` checks public files, runs Biome, checks CSS selectors and imports, runs the tests and builds both stylesheets. It inspects the actual contents of `dist/jsy-css.tgz`, installs that archive in a temporary project offline and resolves both exported stylesheets.
+
+Use `pnpm format` to apply formatting, `pnpm lint` to check it, `pnpm test` for focused tests and `pnpm build` to rebuild the stylesheets. Run `pnpm run verify:package` after a build to repeat the archive and consumer checks.
+
+Run `pnpm privacy` before pushing. It checks tracked and new non-ignored files for restricted paths, email addresses, credential patterns and unreviewed assets. Inspect staged changes and commit metadata yourself as well. The [verification workflow](.github/workflows/verify.yml) runs after a push and on pull requests. It has read-only access and never publishes a package.
+
+## Proposed button markup
 
 The button keeps the same markup in a form and a compact toolbar. The surrounding surface sets the density.
 
