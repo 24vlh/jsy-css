@@ -49,6 +49,8 @@ Explore [place summaries](http://127.0.0.1:4201/place.html), [at-a-glance naviga
 
 Try the [route card](http://127.0.0.1:4201/route-cards.html), [numbered stops](http://127.0.0.1:4201/itinerary.html) and [visit history](http://127.0.0.1:4201/visits.html). Open [From lighthouse to bridge](http://127.0.0.1:4201/route.html) and choose stop 4. Follow **Outer pier** to its profile, open the dated visit, then return to the same stop from the [logbook](http://127.0.0.1:4201/logbook.html). The illustrated route, station links and six entries work offline without scripts.
 
+Open [the reading room](http://127.0.0.1:4201/reading-room.html) to watch a tide, preview a monthly letter and draft a field note. The guide covers [calls to action](http://127.0.0.1:4201/actions.html), [film invitations](http://127.0.0.1:4201/invitations.html), [subscriptions and membership](http://127.0.0.1:4201/subscriptions.html) and [contributions](http://127.0.0.1:4201/contributions.html). All previews run locally. Without scripts, both letters, the writing prompt and the film links remain available.
+
 To reuse a scripted demonstration, save the example script linked below the sample beside the HTML. For these examples, View HTML keeps the original markup with your preview settings. The CSS package contains no scripts.
 
 ## Try it in HTML

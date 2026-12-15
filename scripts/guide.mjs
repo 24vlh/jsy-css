@@ -7,7 +7,7 @@ import { figureExamples, printFiles } from "./figures.mjs";
 import films from "./films.json" with { type: "json" };
 import fonts from "./fonts.json" with { type: "json" };
 import { journeyExamples } from "./journeys.mjs";
-import { videoExamples } from "./lessons.mjs";
+import { filmInvitation, videoExamples } from "./lessons.mjs";
 import { placeExamples, profiles } from "./places.mjs";
 import { assertPublicFile } from "./privacy.mjs";
 import { publicationExamples } from "./publications.mjs";
@@ -79,6 +79,10 @@ export const pages = {
   "route-cards": "Route cards",
   itinerary: "Numbered stops",
   visits: "Visit history",
+  actions: "Calls to action",
+  invitations: "Film invitations",
+  subscriptions: "Subscriptions and membership",
+  contributions: "Contributions",
 };
 export const compositions = {
   desktop: "Desktop manager",
@@ -91,6 +95,7 @@ export const compositions = {
   coast: "Six stations along the coast",
   route: "From lighthouse to bridge",
   logbook: "Coastal logbook",
+  "reading-room": "The reading room",
   ...Object.fromEntries(Object.values(profiles).map(({ slug, name }) => [slug, name])),
   panel: "Control panel",
 };
@@ -143,6 +148,8 @@ const siteLayout = ["masthead", "footer"];
 const stories = [...reading, "figure", "story", "article-list"];
 const place = [...reading, "figure", "data"];
 const profileComponents = [...website, ...place, "contents", "overview"];
+const actions = ["actions", "button", "link"];
+const invitations = [...actions, "icon", "figure", "disclosure", "prose"];
 const components = {
   start: ["button"],
   buttons: ["button", "icon", "popover"],
@@ -202,6 +209,11 @@ const components = {
   "route-cards": ["card", "link", "data"],
   itinerary: ["link"],
   visits: ["visits", "icon"],
+  actions,
+  invitations,
+  subscriptions: [...actions, "choice", "disclosure", "prose"],
+  contributions: [...actions, "field", "figure", "prose"],
+  "reading-room": [...website, ...invitations, "choice", "field"],
   coast: [...website, ...directory, "data"],
   route: [...website, "figure", "visits"],
   logbook: [...website, "figure"],
@@ -222,8 +234,8 @@ const components = {
   ],
   spacing: ["field", "choice"],
   accessibility: ["choice"],
-  site: [...website, ...stories],
-  journal: [...website, ...stories],
+  site: [...website, ...stories, "actions"],
+  journal: [...website, ...stories, "actions"],
   essay: [...website, ...stories],
   article: [...website, ...navigation, ...carousel, ...images, ...video, "field"],
   technical: [...website, ...navigation, ...code, ...trends, ...stories],
@@ -263,12 +275,17 @@ const patterns = {
   "place-collections": ["directory"],
   coast: [...siteLayout, "directory"],
   itinerary: ["itinerary"],
+  actions: ["invitation"],
+  invitations: ["invitation"],
+  subscriptions: ["invitation"],
+  contributions: ["invitation"],
+  "reading-room": [...siteLayout, "invitation"],
   route: [...siteLayout, "cover", "itinerary"],
   logbook: siteLayout,
   profile: [...siteLayout, "place"],
   "video-profile": [...siteLayout, "place"],
-  site: [...siteLayout, "cover", "featured"],
-  journal: [...siteLayout, "cover"],
+  site: [...siteLayout, "cover", "featured", "invitation"],
+  journal: [...siteLayout, "cover", "invitation"],
   essay: [...siteLayout, "cover"],
   article: [...siteLayout, "document", "carousel", "gallery"],
   technical: [...siteLayout, "document"],
@@ -300,6 +317,8 @@ const interactive = new Set([
   "document",
   "code",
   "masthead",
+  "subscriptions",
+  "contributions",
 ]);
 
 // Only these fictional settings are editable. Generate the same plan in every view.
@@ -375,6 +394,10 @@ export async function guideFiles(packageDir) {
   const settings = (await read("examples/reading-settings.html")).trim();
   const mark = (await read("examples/site-identity.html")).trim();
   const selection = (await read("examples/journal-selection.html")).trim();
+  const invitation = (await read("examples/reading-room-invitation.html")).trim();
+  const film = filmInvitation((await read("examples/film-invitation.html")).trim());
+  const readerOptions = (await read("examples/reader-options.html")).trim();
+  const exercise = (await read("examples/note-exercise.html")).trim();
   const header = (await read("examples/site-header.html"))
     .trim()
     .replace("<!-- site identity -->", () => mark);
@@ -405,7 +428,11 @@ export async function guideFiles(packageDir) {
     const active = `href="./${id}.html"`;
     const currentPage = (fragment) => fragment.replace(active, `${active} aria-current="page"`);
     const section =
-      profile || id === "route" || id === "logbook" ? "coast" : id === "essay" ? "journal" : "";
+      profile || id === "route" || id === "logbook"
+        ? "coast"
+        : id === "essay" || id === "reading-room"
+          ? "journal"
+          : "";
     const sectionLink = `href="./${section}.html"`;
     const html = (await read(`examples/${profile ? "profile" : id}.html`))
       .trim()
@@ -416,6 +443,10 @@ export async function guideFiles(packageDir) {
       )
       .replace("<!-- site footer -->", () => currentPage(footer))
       .replace("<!-- journal selection -->", () => selection)
+      .replace("<!-- reading room invitation -->", () => invitation)
+      .replace("<!-- film invitation -->", () => film)
+      .replace("<!-- reader options -->", () => readerOptions)
+      .replace("<!-- note exercise -->", () => exercise)
       .replace("<!-- memory plan -->", () => memory)
       .replace("<!-- schedule plan -->", () => schedule)
       .replace("<!-- reading settings -->", () => settings)
@@ -477,6 +508,7 @@ export async function guideFiles(packageDir) {
       coast: ["masthead", "directory"],
       route: ["masthead"],
       logbook: ["masthead"],
+      "reading-room": ["masthead", "subscriptions", "contributions"],
       profile: ["masthead"],
       "video-profile": ["masthead", "video"],
       essay: ["masthead"],

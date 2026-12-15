@@ -92,6 +92,22 @@ function player({ id, station, topic, description, duration, cues }, index) {
   </section>`;
 }
 
+export function filmInvitation(template) {
+  const film = lessons.find(({ id }) => id === "outer-pier");
+  const choices = lessons
+    .map(
+      ({ id, station, topic, duration }) =>
+        `<li><a class="jsy-link jsy-link--action" href="./gallery.html#film-${id}">${station} · ${topic} (${clock(duration)})</a></li>`,
+    )
+    .join("\n");
+  return template
+    .replaceAll("{{film}}", film.id)
+    .replace("{{station}}", film.station)
+    .replace("{{duration}}", clock(film.duration))
+    .replace("{{seconds}}", String(film.duration))
+    .replace("<!-- film choices -->", () => choices);
+}
+
 export function stationLesson(name) {
   const lesson = lessons.find(({ station }) => station === name);
   return lesson ? player(lesson, 0) : "";

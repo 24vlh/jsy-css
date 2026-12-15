@@ -1,0 +1,22 @@
+@layer jsy.tokens, jsy.base, jsy.layout, jsy.components, jsy.patterns, jsy.utilities;
+
+@layer jsy.components {
+  :where(.jsy .jsy-actions) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--jsy-gap-inline) var(--jsy-gap);
+    min-inline-size: 0;
+    container: jsy-actions / inline-size;
+  }
+  :where(.jsy .jsy-actions > *) {
+    max-inline-size: 100%;
+  }
+  @container jsy-actions (width < 22em) {
+    :where(.jsy .jsy-actions > :is(a, button)) {
+      flex-basis: 100%;
+      justify-content: center;
+      text-align: center;
+    }
+  }
+}

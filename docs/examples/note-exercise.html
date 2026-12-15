@@ -1,0 +1,35 @@
+<section class="jsy-invitation" id="contribute" tabindex="-1" aria-labelledby="exercise-title">
+  <div class="jsy-invitation__layout">
+    <div class="jsy-invitation__body">
+      <p class="jsy-prose__meta">Field club · Exercise 01</p>
+      <h2 class="jsy-invitation__title" id="exercise-title">A note from the inlet</h2>
+      <p>Look at the patch of sunlight between the trees. Imagine the boat has just passed. What changes on the surface?</p>
+      <figure class="jsy-figure">
+        <div class="jsy-media">
+          <img src="./images/western-inlet.svg" width="1800" height="830" alt="A single paddler crosses a strip of light between two wooded banks.">
+        </div>
+        <figcaption><a class="jsy-link" href="./logbook.html#visit-western-inlet">Read an example from Western inlet</a></figcaption>
+      </figure>
+    </div>
+    <div class="jsy-invitation__aside">
+      <form class="jsy-stack" data-contribution autocomplete="off" hidden>
+        <label class="jsy-field">
+          <span class="jsy-field__label">Your field note</span>
+          <textarea class="jsy-textarea" rows="4" required maxlength="280" aria-describedby="note-hint" spellcheck="false"></textarea>
+        </label>
+        <small id="note-hint">Up to 280 characters. This draft stays on the page. Nothing is submitted or saved.</small>
+        <div class="jsy-actions">
+          <button type="submit" class="jsy-button jsy-button--primary">Preview note</button>
+          <button type="reset" class="jsy-button">Clear draft</button>
+        </div>
+        <div aria-live="polite" aria-atomic="true">
+          <section class="jsy-stack" data-draft hidden>
+            <h3>Western inlet · Draft</h3>
+            <p style="white-space:pre-wrap"></p>
+          </section>
+        </div>
+      </form>
+      <p data-prompt>Write two sentences on paper. Use the first to describe the light and the second to describe the wake. Compare your observation with the logbook.</p>
+    </div>
+  </div>
+</section>

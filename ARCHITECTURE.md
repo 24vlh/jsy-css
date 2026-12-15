@@ -61,6 +61,7 @@ The host chooses when to require a modal, whether to allow multiple open disclos
 | `components/article-list.css` | Summary lists with separators or responsive columns                             |
 | `components/overview.css`     | Linked summaries with optional thumbnails and current page                      |
 | `components/visits.css`       | Responsive list of dated links to individual entries                            |
+| `components/actions.css`      | Primary and secondary links or buttons that wrap and stack in narrow spaces     |
 | `patterns/shell.css`          | Application header, optional sidebar, content and footer                        |
 | `patterns/workspace.css`      | Responsive record list, properties pane and optional resize handle              |
 | `patterns/plan.css`           | Proposal, checks and actions arranged by available width                        |
@@ -75,6 +76,7 @@ The host chooses when to require a modal, whether to allow multiple open disclos
 | `patterns/featured.css`       | Lead feature and supporting stories                                             |
 | `patterns/place.css`          | Place name, introduction, optional media and structured details                 |
 | `patterns/itinerary.css`      | Numbered stops, connecting line, stop details and fragment targets              |
+| `patterns/invitation.css`     | Invitation copy with optional media, duration, image strip or adjacent actions  |
 | `fonts.css`                   | Optional local font faces, with relative asset URLs and the font licence        |
 
 Use either the complete stylesheet or the selective route. Both come from the same sources. For a selective build, load the foundation once and add the components used in the markup. Font files remain optional for both routes. A system font stack keeps text usable without them.
@@ -164,6 +166,14 @@ The [route card](docs/examples/route-card.html) combines a horizontal card and a
 The [illustration](docs/examples/coast-map.html) and [marker positioning](docs/examples/route.css) belong to the demonstration. The [guide builder](scripts/journeys.mjs) uses a single set of fictional points for the line, numbers and links. On narrow surfaces the diagram shows plain numbers so the controls cannot overlap. Every destination is also available in the ordered list, including when a reader skips the drawing.
 
 Use `.jsy-visits` for dated entries. Each row links to one visit and includes a machine-readable date and time. The date moves above the title below 24em of list width. Use separate fragment IDs for the [logbook](docs/examples/logbook.html) and the stops so readers can follow a dated entry back to the route. The host supplies the sequence, times, destinations and media.
+
+### Invitations and calls to action
+
+Use `.jsy-actions` around native links and buttons in document order. The group wraps and stacks below 22em of its own width. The author chooses the primary action and supplies the destinations and labels. The group can stand alone or sit beside an [invitation](docs/examples/reading-room-invitation.html).
+
+Inside `.jsy-invitation`, place a body in `.jsy-invitation__layout` with optional media or an aside. At 44em the media shares the width equally with the body. An aside receives more space for actions or a form. The [film invitation](docs/examples/film-invitation.html) links a still image and duration to a separate player through a labelled action. The [lesson data](scripts/lessons.mjs) supplies the same destinations and times for the invitation and playlist.
+
+The [reading room](docs/examples/reading-room.html) combines the film, [reader options](docs/examples/reader-options.html) and a [writing exercise](docs/examples/note-exercise.html). Optional guide scripts preview a sample letter or plain text in memory. All links, sample letters and prompts work without scripts. Subscription, membership, payments, consent, storage and publication decisions belong to the host application.
 
 ### Data presentation
 

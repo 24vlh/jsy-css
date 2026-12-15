@@ -1,0 +1,23 @@
+<section class="jsy-invitation" aria-labelledby="film-title">
+  <div class="jsy-invitation__layout">
+    <div class="jsy-invitation__media jsy-media">
+      <img src="./films/{{film}}.png" width="960" height="540" alt="">
+      <time class="jsy-invitation__duration" datetime="PT{{seconds}}S" dir="ltr">{{duration}}</time>
+    </div>
+    <div class="jsy-invitation__body">
+      <p class="jsy-prose__meta">Short film · {{station}}</p>
+      <h2 class="jsy-invitation__title" id="film-title">One long high tide</h2>
+      <p>Follow the marker through a day at Outer pier. Watch the curve flatten at noon. How long does the water stay near its highest point?</p>
+      <div class="jsy-actions">
+        <a class="jsy-button jsy-button--primary" href="./gallery.html#film-{{film}}"><svg class="jsy-icon jsy-icon--solid" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3v18l15-9z"/></svg>Watch the film</a>
+        <a class="jsy-link jsy-link--action" href="./logbook.html#visit-{{film}}">Read the field note</a>
+      </div>
+      <details class="jsy-disclosure">
+        <summary>All three films</summary>
+        <ul class="jsy-disclosure__body">
+          <!-- film choices -->
+        </ul>
+      </details>
+    </div>
+  </div>
+</section>

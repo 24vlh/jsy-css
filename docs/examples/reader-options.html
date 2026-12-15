@@ -1,0 +1,59 @@
+<div class="jsy-grid" style="--jsy-column-min:24em">
+  <section class="jsy-invitation jsy-invitation--accent" id="subscription" tabindex="-1" aria-labelledby="subscription-title">
+    <div class="jsy-invitation__layout">
+      <div class="jsy-invitation__body">
+        <p class="jsy-prose__meta">Subscription preview</p>
+        <h2 class="jsy-invitation__title" id="subscription-title">Letters from the coast</h2>
+        <p>Choose the illustrated journal or a short film to see a sample monthly letter.</p>
+        <div>
+          <form class="jsy-stack" data-subscription autocomplete="off" hidden>
+            <fieldset class="jsy-choices">
+              <legend>What would you like to receive?</legend>
+              <label class="jsy-choice"><input class="jsy-radio" type="radio" name="edition" value="journal" checked>Journal highlights</label>
+              <label class="jsy-choice"><input class="jsy-radio" type="radio" name="edition" value="film">Film of the month</label>
+            </fieldset>
+            <small>This preview stays on the page. It creates no subscription and sends no email.</small>
+            <div class="jsy-actions">
+              <button type="submit" class="jsy-button jsy-button--primary">Preview letter</button>
+              <a class="jsy-link jsy-link--action" href="./journal.html">Current issue</a>
+            </div>
+          </form>
+          <div class="jsy-stack" data-letters aria-live="polite">
+            <div data-edition="journal" class="jsy-stack" style="padding-block-start:var(--jsy-gap-inline)">
+              <strong>Journal highlights · Between the tides</strong>
+              <p>A boat in the foreground changes how wide a bay feels. Try covering it with a fingertip.</p>
+              <div><a class="jsy-link" href="./essay.html">Read “How big is the bay?”</a></div>
+            </div>
+            <div data-edition="film" class="jsy-stack" style="padding-block-start:var(--jsy-gap-inline)">
+              <strong>Film of the month · South quay</strong>
+              <p>Listen for two chimes. The higher note marks the taller of the day’s two peaks.</p>
+              <div><a class="jsy-link" href="./gallery.html#film-south-quay">Watch South quay</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="jsy-invitation" id="membership" tabindex="-1" aria-labelledby="club-title">
+    <div class="jsy-invitation__layout">
+      <div class="jsy-invitation__body">
+        <p class="jsy-prose__meta">Membership preview</p>
+        <h2 class="jsy-invitation__title" id="club-title">The field club</h2>
+        <p>Practise looking closely. Each club exercise pairs a set of prints with a short writing prompt.</p>
+        <div class="jsy-invitation__strip">
+          <img src="./images/north-basin.svg" width="1800" height="830" alt="">
+          <img src="./images/western-inlet.svg" width="1800" height="830" alt="">
+          <img src="./images/harbour-entrance.svg" width="1800" height="830" alt="">
+        </div>
+        <details class="jsy-disclosure">
+          <summary>What’s included?</summary>
+          <div class="jsy-disclosure__body">Six full-size coastal prints, a guided observation exercise and example notes from every stop. Try the exercise without an account.</div>
+        </details>
+        <div class="jsy-actions">
+          <a class="jsy-button jsy-button--primary" href="./reading-room.html#contribute">Try the exercise</a>
+          <a class="jsy-link jsy-link--action" href="./gallery.html#prints">Browse prints</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

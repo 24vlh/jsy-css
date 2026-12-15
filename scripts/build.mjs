@@ -47,6 +47,7 @@ export const stylesheets = [
   "components/article-list.css",
   "components/overview.css",
   "components/visits.css",
+  "components/actions.css",
   "patterns/shell.css",
   "patterns/workspace.css",
   "patterns/plan.css",
@@ -61,6 +62,7 @@ export const stylesheets = [
   "patterns/featured.css",
   "patterns/place.css",
   "patterns/itinerary.css",
+  "patterns/invitation.css",
 ];
 export async function buildPackage() {
   await mkdir(outdir, { recursive: true });
