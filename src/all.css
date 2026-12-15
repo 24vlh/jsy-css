@@ -15,3 +15,6 @@
 @import "./components/dialog.css";
 @import "./components/tooltip.css";
 @import "./components/popover.css";
+@import "./components/data.css";
+@import "./components/table.css";
+@import "./components/pagination.css";

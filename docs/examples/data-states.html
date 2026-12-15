@@ -1,0 +1,54 @@
+<div id="sample" class="jsy jsy-stack" data-jsy-appearance="light">
+  <form class="jsy-stack" id="report-states" aria-label="Report preview">
+    <label class="jsy-field" style="max-inline-size:21em" hidden><span class="jsy-field__label">Preview a state</span>
+      <select class="jsy-select">
+        <option value="ready">Ready</option>
+        <option value="loading">Loading</option>
+        <option value="empty">Empty</option>
+        <option value="unavailable">Unavailable reading</option>
+        <option value="error">Error</option>
+      </select>
+    </label>
+    <h3 id="reports-heading">North basin · Last hour</h3>
+    <output class="jsy-sr-only"></output>
+    <div class="jsy-stack" id="report-content">
+      <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: A keyboard stop lets readers scroll the table with the arrow keys. -->
+      <section class="jsy-table-scroll" aria-labelledby="reports-heading" tabindex="0">
+        <table class="jsy-table" aria-label="North basin water levels" style="--jsy-table-min:20em">
+          <thead><tr><th scope="col">Local time</th><th scope="col" class="jsy-table__number">Height (m)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">10:30</th><td class="jsy-table__number">1.6</td></tr>
+            <tr><th scope="row">10:15</th><td class="jsy-table__number"><span id="height">1.5</span><strong id="missing" hidden>Unavailable</strong></td></tr>
+            <tr><th scope="row">10:00</th><td class="jsy-table__number">1.4</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <h3 id="message-examples">Sample messages</h3>
+      <div class="jsy-stack" data-state="loading">
+        <div class="jsy-cluster"><span class="jsy-spinner" aria-hidden="true"></span>Loading readings…</div>
+        <span class="jsy-skeleton jsy-skeleton--pulse" aria-hidden="true"></span>
+        <span class="jsy-skeleton jsy-skeleton--pulse" aria-hidden="true"></span>
+      </div>
+      <aside class="jsy-notice" data-state="empty">
+        <div class="jsy-notice__content">
+          <strong class="jsy-notice__title">No reports in this hour</strong>
+          <p class="jsy-notice__message">The station has no reports for the requested period.</p>
+          <div class="jsy-notice__actions"><button type="button" class="jsy-button" hidden>Show sample readings</button></div>
+        </div>
+      </aside>
+      <aside class="jsy-notice jsy-notice--warning" data-state="unavailable">
+        <div class="jsy-notice__content">
+          <strong class="jsy-notice__title">One reading is unavailable</strong>
+          <p class="jsy-notice__message">The 10:15 report arrived without a height. The other readings are available.</p>
+        </div>
+      </aside>
+      <aside class="jsy-notice jsy-notice--error" data-state="error">
+        <div class="jsy-notice__content">
+          <strong class="jsy-notice__title">Could not load reports</strong>
+          <p class="jsy-notice__message">The station did not respond. Try requesting this hour again.</p>
+          <div class="jsy-notice__actions"><button type="button" class="jsy-button" hidden>Retry sample</button></div>
+        </div>
+      </aside>
+    </div>
+  </form>
+</div>

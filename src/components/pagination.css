@@ -1,0 +1,40 @@
+@layer jsy.tokens, jsy.base, jsy.layout, jsy.components, jsy.patterns, jsy.utilities;
+
+@layer jsy.components {
+  :where(.jsy .jsy-pagination) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem;
+    font-variant-numeric: tabular-nums;
+  }
+  :where(.jsy .jsy-pagination__page) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: var(--jsy-control-target);
+    min-block-size: var(--jsy-control-target);
+    padding: 0.25em 0.5em;
+    border-radius: var(--jsy-radius-default);
+    border: 1px solid transparent;
+    color: var(--jsy-color-action);
+    font-weight: 600;
+    background: transparent;
+  }
+  :where(.jsy .jsy-pagination__page:is(:any-link, :enabled):hover) {
+    background: var(--jsy-color-action-soft);
+    color: var(--jsy-color-action-hover);
+    text-decoration: underline;
+  }
+  :where(.jsy .jsy-pagination__page[aria-current="page"]) {
+    border-color: currentColor;
+    background: var(--jsy-color-action-soft);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  :where(.jsy .jsy-pagination__page:disabled) {
+    color: var(--jsy-color-text-muted);
+    border-style: dashed;
+    border-color: var(--jsy-color-border);
+  }
+}

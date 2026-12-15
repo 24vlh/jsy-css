@@ -17,6 +17,9 @@ const components = [
   "dialog",
   "tooltip",
   "popover",
+  "data",
+  "table",
+  "pagination",
 ].map((name) => `components/${name}.css`);
 const selective = ["foundation.css", ...components];
 const controls = `
@@ -51,6 +54,15 @@ const feedback = `
   </dialog>
   <span class="jsy-tooltip" role="tooltip">Reading time</span>
   <div class="jsy-popover" popover>Local time</div>
+  <dl class="jsy-metric jsy-metric--positive"><dt>Active</dt><dd>4</dd></dl>
+  <dl class="jsy-facts jsy-facts--stacked"><div><dt>Area</dt><dd>East</dd></div></dl>
+  <div class="jsy-table-scroll">
+    <table class="jsy-table">
+      <thead><tr><th scope="col" aria-sort="ascending"><button class="jsy-table__sort" type="button">Name</button></th></tr></thead>
+      <tbody><tr><td class="jsy-table__number">12</td></tr></tbody>
+    </table>
+  </div>
+  <nav class="jsy-pagination"><button type="button" class="jsy-pagination__page" aria-current="page">1</button></nav>
 `;
 const fixture = `<!doctype html><html lang="en"><title>Control checks</title><body>
   <main class="jsy" data-jsy-appearance="light">
@@ -145,7 +157,18 @@ async function checkOrder(browser, files, entries, touch = false) {
     const states = await measured(page, "#target button");
     assert.equal(states[0].cursor, "progress");
     assert.equal(states[2].cursor, "not-allowed");
-    return { regular, compact, states, open, feedback: await measured(page, "#feedback > *") };
+    const data = await measured(
+      page,
+      "#feedback dd, #feedback th, #feedback td, #feedback .jsy-pagination__page",
+    );
+    return {
+      regular,
+      compact,
+      states,
+      open,
+      data,
+      feedback: await measured(page, "#feedback > *"),
+    };
   } finally {
     await page.close();
   }
@@ -163,6 +186,9 @@ async function checkStates(page) {
   assert.equal(await styles("[aria-busy]", "animationName", "::before"), "jsy-button-wait");
   assert.equal(await styles("#feedback .jsy-spinner", "animationName"), "jsy-spin");
   assert.equal(await styles("#feedback .jsy-skeleton", "animationName"), "jsy-pulse");
+  assert.equal(await styles("#feedback td", "textAlign"), "end");
+  assert.equal(await styles("#feedback td", "fontVariantNumeric"), "tabular-nums");
+  assert.equal(await styles("#feedback .jsy-facts > div", "flexDirection"), "column");
   await page.emulateMedia({ reducedMotion: "reduce" });
   assert.equal(await styles("#feedback .jsy-spinner", "animationName"), "none");
   assert.equal(await styles("#feedback .jsy-skeleton", "animationName"), "none");
@@ -183,6 +209,7 @@ async function checkStates(page) {
   assert.equal(await styles("#target textarea", "borderStyle"), "dashed");
   assert.equal(await styles("[aria-pressed]", "borderStyle"), "double");
   assert.equal(await styles("#feedback .jsy-notice", "borderStyle"), "solid");
+  assert.match(await styles("#feedback .jsy-pagination__page", "textDecorationLine"), /underline/);
   assert.equal(await styles("#feedback progress", "borderStyle"), "solid");
   assert.equal(await styles(toggle, "forcedColorAdjust"), "none");
   await page.setViewportSize({ width: 320, height: 740 });

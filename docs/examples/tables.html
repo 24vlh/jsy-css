@@ -1,0 +1,22 @@
+<div id="sample" class="jsy jsy-stack" data-jsy-appearance="light">
+  <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: A keyboard stop lets readers scroll the table with the arrow keys. -->
+  <section class="jsy-table-scroll" aria-label="Shift totals" tabindex="0">
+    <table class="jsy-table" style="--jsy-table-min:28em">
+      <caption>Reports received by 10:30</caption>
+      <thead><tr><th scope="col">Area</th><th scope="col" class="jsy-table__number">Received</th><th scope="col" class="jsy-table__number">Expected</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Inner harbour</th><td class="jsy-table__number">2</td><td class="jsy-table__number">2</td></tr>
+        <tr><th scope="row">Outer harbour</th><td class="jsy-table__number">2</td><td class="jsy-table__number">4</td></tr>
+      </tbody>
+      <tfoot><tr><th scope="row">Total</th><td class="jsy-table__number">4</td><td class="jsy-table__number">6</td></tr></tfoot>
+    </table>
+  </section>
+  <section class="jsy jsy-stack" data-jsy-density="compact">
+    <h3 id="comparison-title">Station comparison</h3>
+    <p>On narrow screens, scroll across for report ages and charts. Focus the table area and use the arrow keys to scroll.</p>
+    <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: A keyboard stop lets readers scroll the table with the arrow keys. -->
+    <section class="jsy-table-scroll jsy-table-scroll--sticky" tabindex="0" aria-labelledby="comparison-title">
+      <!-- station comparison -->
+    </section>
+  </section>
+</div>

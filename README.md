@@ -2,7 +2,7 @@
 
 JSY CSS gives ordinary HTML a shared visual foundation for websites, control panels and desktop web views. It has no runtime dependencies.
 
-**Preview.** The build includes typography, colour, density, responsive layouts and accessibility rules, plus buttons, links, inline icons and native form controls. It covers switches, quantities, file selection, status indicators, badges, progress, loading placeholders and notices. It also includes disclosures, accordions, tabs, dialogs, drawers, tooltips and popovers. The preview archive is for testing and cannot be published.
+**Preview.** The build includes typography, colour, density, responsive layouts and accessibility rules. Select individual styles for navigation, form controls, feedback, overlays and data displays, or use the complete stylesheet. The [export list](ARCHITECTURE.md#one-package-with-two-ways-to-load-it) describes every entry. The preview archive is for testing and cannot be published.
 
 ## Run the HTML guide
 
@@ -22,6 +22,8 @@ Run `pnpm build:docs` for a standalone copy in `dist/docs/`. Keep its files toge
 Try [quantities](http://127.0.0.1:4201/quantities.html), [file selection](http://127.0.0.1:4201/files.html), [progress](http://127.0.0.1:4201/progress.html) and [notices](http://127.0.0.1:4201/notices.html). File names and contents stay local.
 
 Use the keyboard to explore [tabs](http://127.0.0.1:4201/tabs.html), [dialogs](http://127.0.0.1:4201/dialogs.html) and [tooltips](http://127.0.0.1:4201/tooltips.html). Without the example scripts, tab sections and hints are visible inline. The [control panel](http://127.0.0.1:4201/panel.html) combines disclosures, a drawer and a popover. Its buttons use native dialog commands and the Popover API. In a host without command support, call `showModal()` from the opening button.
+
+Explore [metrics and details](http://127.0.0.1:4201/metrics.html), [tables](http://127.0.0.1:4201/tables.html), [sorting and paging](http://127.0.0.1:4201/records.html) and [data states](http://127.0.0.1:4201/data-states.html). In the control panel, choose **Show delayed stations only** and **Compare in a table**. The list and table share one fictional set of readings. The guide runs all filtering and sorting in the browser.
 
 To reuse a scripted demonstration, save the example script linked below the sample beside the HTML. For these examples, View HTML keeps the original markup with your preview settings. The CSS package contains no scripts.
 

@@ -1,0 +1,12 @@
+<div class="notes">
+  <p>Select a station, change pages and filter for delayed reports. The count includes hidden selections. Choose Height twice to reverse the sort order. On narrow screens, scroll across to reach it.</p>
+</div>
+<!-- example -->
+<div class="notes">
+  <h2>Keep the table and controls in sync</h2>
+  <p>Save <a href="./example-records.js" download>example-records.js</a> beside the HTML to try the controls. Without the script all six rows remain visible. The example sorts measurements numerically and local times as zero-padded text within a single day.</p>
+  <p>Use a <code>.jsy-table__sort</code> button in each sortable column header. Set <code>aria-sort</code> on the active header only. Add <code>.jsy-table__select</code> to a labelled checkbox to highlight its row. Selection follows each station when the table changes order.</p>
+  <p>Group page controls in a named <code>nav.jsy-pagination</code>. Use <code>.jsy-pagination__page</code> for page numbers and <code>aria-current="page"</code> for the current one. Use links for URLs or buttons for in-place updates. Guard actions marked <code>aria-disabled</code> in the handler.</p>
+  <p>Here, changing the filter or order returns to the first page. Clear selection keeps the current filters. Reset table restores the original order and clears all choices. The host chooses these behaviours and the page size.</p>
+  <a href="./data-states.html">Show loading, missing data and failures →</a>
+</div>

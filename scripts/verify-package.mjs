@@ -33,6 +33,9 @@ const exports = [
   "components/dialog.css",
   "components/tooltip.css",
   "components/popover.css",
+  "components/data.css",
+  "components/table.css",
+  "components/pagination.css",
 ];
 const expected = ["package.json", ...exports, ...Object.keys(fonts)];
 

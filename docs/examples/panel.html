@@ -29,10 +29,10 @@
     </dialog>
     <p>Sample readings from six stations at 10:30. Filter the list or expand a station to inspect its last report.</p>
     <section class="jsy jsy-stack" data-jsy-density="compact" aria-label="Station reports" style="margin-block:var(--jsy-inset)">
-      <div class="jsy-grid" style="--jsy-column-min:12rem">
-        <div style="background:var(--jsy-color-surface-soft);padding:var(--jsy-inset);border-radius:var(--jsy-radius-panel)">Stations<br><strong style="font-size:2em;color:var(--jsy-color-text)">6</strong></div>
-        <div style="background:var(--jsy-color-surface-soft);padding:var(--jsy-inset);border-radius:var(--jsy-radius-panel)">Online<br><strong style="font-size:2em;color:var(--jsy-color-positive)">4</strong></div>
-        <div style="background:var(--jsy-color-surface-soft);padding:var(--jsy-inset);border-radius:var(--jsy-radius-panel)">Delayed<br><strong style="font-size:2em;color:var(--jsy-color-warning)">2</strong></div>
+      <div class="jsy-grid" style="--jsy-column-min:12em">
+        <dl class="jsy-metric"><dt>Stations</dt><dd>6</dd></dl>
+        <dl class="jsy-metric jsy-metric--positive"><dt>Online</dt><dd>4</dd></dl>
+        <dl class="jsy-metric jsy-metric--warning"><dt>Delayed</dt><dd>2</dd></dl>
       </div>
       <label for="received">Current reports received · 4 of 6</label>
       <progress id="received" class="jsy-progress" value="4" max="6">4 of 6</progress>
@@ -56,55 +56,19 @@
         </label>
         <button class="jsy-button" type="reset">Clear filter</button>
       </form>
+      <label class="jsy-choice">
+        <input class="jsy-checkbox" id="compare" type="checkbox"> Compare in a table
+      </label>
       <div class="stations jsy-accordion">
-        <details class="jsy-disclosure" data-status="online">
-          <summary><span class="jsy-cluster"><span>North basin</span><span class="jsy-status jsy-status--positive">Online</span></span></summary>
-          <div class="jsy-disclosure__body jsy-cluster">
-            <span>Last report 10:30</span>
-            <span>Height 1.6 m</span>
-            <a class="jsy-link jsy-link--action" href="./gallery.html#plot-1">View curve</a>
-          </div>
-        </details>
-        <details class="jsy-disclosure" data-status="delayed">
-          <summary><span class="jsy-cluster"><span>Harbour entrance</span><span class="jsy-status jsy-status--warning">Delayed</span></span></summary>
-          <div class="jsy-disclosure__body jsy-cluster">
-            <span>Last report 09:50</span>
-            <span>Height 1.2 m</span>
-            <a class="jsy-link jsy-link--action" href="./gallery.html#plot-2">View curve</a>
-          </div>
-        </details>
-        <details class="jsy-disclosure" data-status="online">
-          <summary><span class="jsy-cluster"><span>South quay</span><span class="jsy-status jsy-status--positive">Online</span></span></summary>
-          <div class="jsy-disclosure__body jsy-cluster">
-            <span>Last report 10:29</span>
-            <span>Height 2.1 m</span>
-            <a class="jsy-link jsy-link--action" href="./gallery.html#plot-3">View curve</a>
-          </div>
-        </details>
-        <details class="jsy-disclosure" data-status="online">
-          <summary><span class="jsy-cluster"><span>Outer pier</span><span class="jsy-status jsy-status--positive">Online</span></span></summary>
-          <div class="jsy-disclosure__body jsy-cluster">
-            <span>Last report 10:30</span>
-            <span>Height 2.9 m</span>
-            <a class="jsy-link jsy-link--action" href="./gallery.html#plot-4">View curve</a>
-          </div>
-        </details>
-        <details class="jsy-disclosure" data-status="online">
-          <summary><span class="jsy-cluster"><span>Western inlet</span><span class="jsy-status jsy-status--positive">Online</span></span></summary>
-          <div class="jsy-disclosure__body jsy-cluster">
-            <span>Last report 10:28</span>
-            <span>Height 1.7 m</span>
-            <a class="jsy-link jsy-link--action" href="./gallery.html#plot-5">View curve</a>
-          </div>
-        </details>
-        <details class="jsy-disclosure" data-status="delayed">
-          <summary><span class="jsy-cluster"><span>East channel</span><span class="jsy-status jsy-status--warning">Delayed</span></span></summary>
-          <div class="jsy-disclosure__body jsy-cluster">
-            <span>Last report 09:45</span>
-            <span>Height 1.4 m</span>
-            <a class="jsy-link jsy-link--action" href="./gallery.html#plot-6">View curve</a>
-          </div>
-        </details>
+        <!-- station details -->
+      </div>
+      <div class="comparison jsy-stack">
+        <h2 id="comparison-title">Latest readings</h2>
+        <small>Times are local to the stations. On narrow screens, scroll across for report ages and charts.</small>
+        <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: A keyboard stop lets readers scroll the table with the arrow keys. -->
+        <section class="jsy-table-scroll" tabindex="0" aria-labelledby="comparison-title">
+          <!-- station comparison -->
+        </section>
       </div>
     </section>
   </main>

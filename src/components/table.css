@@ -1,0 +1,126 @@
+@layer jsy.tokens, jsy.base, jsy.layout, jsy.components, jsy.patterns, jsy.utilities;
+
+@layer jsy.components {
+  /* The scroll region contains wide comparisons, even inside a narrow grid cell. */
+  :where(.jsy .jsy-table-scroll) {
+    container: jsy-table / inline-size;
+    isolation: isolate;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    overflow: auto;
+    overscroll-behavior-inline: contain;
+    /* Reveal the entire focused action when only its edge was visible. */
+    scroll-padding-inline: min(6em, 30%);
+    border: 1px solid var(--jsy-color-border);
+    border-radius: var(--jsy-radius-panel);
+  }
+  :where(.jsy table.jsy-table) {
+    inline-size: 100%;
+    min-inline-size: var(--jsy-table-min, auto);
+    border-collapse: separate;
+    border-spacing: 0;
+    font: inherit;
+    text-align: start;
+    color: var(--jsy-color-text);
+    background: var(--jsy-color-canvas);
+  }
+  :where(.jsy .jsy-table > caption) {
+    text-align: start;
+    padding: var(--jsy-row-padding) var(--jsy-gap);
+    font-weight: 600;
+  }
+  :where(.jsy .jsy-table-scroll > .jsy-table > caption) {
+    position: sticky;
+    inset-inline-start: 0;
+    inline-size: 100cqi;
+  }
+  :where(.jsy .jsy-table > :is(thead, tbody, tfoot) > tr > :is(th, td)) {
+    padding: var(--jsy-row-padding) var(--jsy-gap);
+    text-align: start;
+    vertical-align: middle;
+    border-block-end: 1px solid var(--jsy-color-border);
+    background: inherit;
+  }
+  :where(.jsy .jsy-table > :is(thead, tfoot) > tr) {
+    background: var(--jsy-color-surface);
+    font-weight: 600;
+  }
+  :where(.jsy .jsy-table > tbody > tr) {
+    background: var(--jsy-color-canvas);
+  }
+  :where(.jsy .jsy-table > tbody > tr:is(:hover, :focus-within)) {
+    background: var(--jsy-color-surface-soft);
+  }
+  :where(.jsy .jsy-table > tbody > tr:has(.jsy-table__select:checked)) {
+    background: var(--jsy-color-action-soft);
+  }
+  :where(.jsy .jsy-table > :last-child > tr:last-child > :is(th, td)) {
+    border-block-end: 0;
+  }
+  :where(.jsy .jsy-table > :is(thead, tbody, tfoot) > tr > th) {
+    font-weight: 600;
+  }
+  :where(.jsy .jsy-table__number) {
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+  }
+  :where(.jsy .jsy-table__sort) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5em;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    font: inherit;
+    text-align: inherit;
+    color: inherit;
+  }
+  :where(.jsy .jsy-table__sort:hover, .jsy .jsy-table th[aria-sort] > .jsy-table__sort) {
+    color: var(--jsy-color-action);
+    text-decoration: underline;
+    text-underline-offset: 0.22em;
+  }
+  :where(.jsy .jsy-table th:has(> .jsy-table__sort:not([hidden]))) {
+    padding-block: 0.25rem;
+  }
+
+  /* Keep a short screen free of competing vertical scroll areas. */
+  @media (height >= 36rem) {
+    :where(.jsy .jsy-table-scroll--sticky) {
+      max-block-size: 16em;
+      scroll-padding-block-start: 5em;
+      scroll-padding-block-end: 2em;
+    }
+    :where(.jsy .jsy-table-scroll--sticky > .jsy-table > thead) {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 2;
+    }
+  }
+
+  /* Keep the label within the viewport even when the row can no longer be pinned. */
+  :where(.jsy .jsy-table--pinned) {
+    table-layout: fixed;
+  }
+  :where(.jsy .jsy-table--pinned > thead > tr > th:first-child) {
+    inline-size: min(12em, 90cqi);
+  }
+  @container jsy-table (inline-size >= 32em) {
+    :where(.jsy .jsy-table--pinned > :is(thead, tbody, tfoot) > tr > th:first-child) {
+      position: sticky;
+      inset-inline-start: 0;
+      z-index: 1;
+      border-inline-end: 1px solid var(--jsy-color-border-strong);
+    }
+    :where(.jsy .jsy-table--pinned tr > :not(:first-child) :focus) {
+      scroll-margin-inline-start: 13em;
+    }
+  }
+  @media (forced-colors: active) {
+    :where(.jsy .jsy-table > tbody > tr:has(.jsy-table__select:checked)) {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+    }
+  }
+}

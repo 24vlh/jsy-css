@@ -3,6 +3,7 @@ import { dirname, join } from "node:path";
 import { stylesheets } from "./build.mjs";
 import fonts from "./fonts.json" with { type: "json" };
 import { assertPublicFile } from "./privacy.mjs";
+import { stationExamples } from "./stations.mjs";
 
 export const pages = {
   index: "Foundations",
@@ -29,6 +30,10 @@ export const pages = {
   drawers: "Drawers",
   tooltips: "Tooltips",
   popovers: "Popovers",
+  metrics: "Metrics and details",
+  tables: "Tables",
+  records: "Sorting and paging",
+  "data-states": "Data states",
 };
 export const compositions = {
   article: "Article",
@@ -58,6 +63,10 @@ const components = {
   drawers: ["dialog", "button", "link", "status"],
   tooltips: ["tooltip", "button", "icon"],
   popovers: ["popover", "button", "link"],
+  metrics: ["data", "link", "status"],
+  tables: ["table", "link", "status"],
+  records: ["table", "pagination", "field", "choice", "button", "status", "link"],
+  "data-states": ["table", "field", "progress", "notice", "button"],
   spacing: ["field", "choice"],
   accessibility: ["choice"],
   article: ["link"],
@@ -72,6 +81,8 @@ const components = {
     "disclosure",
     "dialog",
     "popover",
+    "data",
+    "table",
   ],
 };
 const interactive = new Set([
@@ -82,6 +93,8 @@ const interactive = new Set([
   "tabs",
   "dialogs",
   "tooltips",
+  "records",
+  "data-states",
 ]);
 
 function importsFor(id) {
@@ -124,7 +137,7 @@ export async function guideFiles(packageDir) {
   for (const name of ["guide.css", "guide.js", "preview.js"]) add(name, await read(name));
   const shell = await read("guide.html");
   for (const [id, title] of Object.entries(pages)) {
-    const sample = (await read(`examples/${id}.html`)).trim();
+    const sample = stationExamples((await read(`examples/${id}.html`)).trim());
     const style = id === "index" ? `<style>\n${await read("examples/overview.css")}</style>` : "";
     const script = interactive.has(id) ? `example-${id}.js` : "";
     if (script) add(script, await read(`examples/${id}.js`));
@@ -157,7 +170,10 @@ export async function guideFiles(packageDir) {
   }
   for (const [id, title] of Object.entries(compositions)) {
     const style = id === "panel" ? `<style>\n${await read("examples/panel.css")}</style>` : "";
-    add(`${id}.html`, documentPage(id, title, style, await read(`examples/${id}.html`)));
+    add(
+      `${id}.html`,
+      documentPage(id, title, style, stationExamples(await read(`examples/${id}.html`))),
+    );
   }
   return files;
 }

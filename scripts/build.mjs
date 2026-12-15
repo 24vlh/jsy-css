@@ -22,6 +22,9 @@ export const stylesheets = [
   "components/dialog.css",
   "components/tooltip.css",
   "components/popover.css",
+  "components/data.css",
+  "components/table.css",
+  "components/pagination.css",
 ];
 export async function buildPackage() {
   await mkdir(outdir, { recursive: true });

@@ -101,7 +101,10 @@ async function checkContrast(page) {
           pair(role, "surface-soft");
           for (const fg of [role, "text", "action", "action-hover"]) pair(fg, `${role}-soft`);
         }
-        pair("text", "action-soft");
+        // Selected rows can contain links, status text, checkboxes and focus outlines.
+        for (const role of ["text", "action", "action-hover", "positive", "warning"])
+          pair(role, "action-soft");
+        for (const role of ["focus", "border-strong"]) pair(role, "action-soft", 3);
         pair("on-action", "action");
         pair("on-action", "action-hover");
       }

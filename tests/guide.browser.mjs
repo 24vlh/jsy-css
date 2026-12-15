@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { once } from "node:events";
 import { previewServer } from "../scripts/dev.mjs";
 import { compositions, guideFiles, pages } from "../scripts/guide.mjs";
+import { verifyData } from "./data.browser.mjs";
 import { verifyFeedback } from "./feedback.browser.mjs";
 import { verifyNavigation } from "./navigation.browser.mjs";
 
@@ -376,6 +377,7 @@ export async function verifyGuide(browser, packageDir) {
       await checkComponentExamples(page, origin, javaScriptEnabled);
       await verifyFeedback(page, origin, javaScriptEnabled);
       await verifyNavigation(page, origin, javaScriptEnabled);
+      await verifyData(page, origin, javaScriptEnabled);
       await checkCompositions(page, origin);
       await page.setViewportSize({ width: 320, height: 740 });
       for (const [id, title] of Object.entries({ ...pages, ...compositions })) {

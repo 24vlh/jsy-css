@@ -36,6 +36,9 @@ The host chooses when to require a modal, whether to allow multiple open disclos
 | `components/dialog.css`      | Native dialogs, backdrops and drawers at either inline edge                     |
 | `components/tooltip.css`     | Inline descriptions and floating text hints                                     |
 | `components/popover.css`     | Native popovers with anchor positioning and a centred fallback                  |
+| `components/data.css`        | Metric cards and responsive term and value pairs                                |
+| `components/table.css`       | Native tables, scroll areas, sticky headings, pinned row headers and selection  |
+| `components/pagination.css`  | Page navigation, current page and page number controls                          |
 | `fonts.css`                  | Optional local font faces, with relative asset URLs and the font licence        |
 
 Use either the complete stylesheet or the selective route. Both come from the same sources. For a selective build, load the foundation once and add the components used in the markup. Font files remain optional for both routes. A system font stack keeps text usable without them.
@@ -49,6 +52,12 @@ For a button with an inline SVG, a bundler can load these files from the install
 ```
 
 For plain HTML, copy the selected files from the installed package into the site's static assets, preserve relative paths and link them in the same order. No runtime package resolver is needed in the browser.
+
+### Data presentation
+
+Use definition lists for single measures and descriptive details. Use a native table when the relationship between column and row headers matters. Place it in a named, keyboard-focusable `.jsy-table-scroll` region to contain horizontal scrolling. Set `--jsy-table-min` on the table to a CSS length when the content needs a minimum width. Its default is `auto`. The [table examples](docs/pages/tables.html) describe how the pinned column and sticky headings respond to available space.
+
+The host provides labels, units and values. It orders and filters records, chooses how selection survives a page change, sets `aria-sort` on the sorted header and marks the current page with `aria-current="page"`. A checked `.jsy-table__select` checkbox highlights its row. A host should keep the selected records identifiable even when they are outside the visible page. The [local table example](docs/examples/records.js) demonstrates this with a small in-memory collection.
 
 ## Predictable appearance
 
@@ -94,7 +103,7 @@ Keep raw palette and scale values internal. Components use semantic roles for te
 5. If an interaction requires a handler, register the page in `interactive` and supply an optional `docs/examples/<name>.js`. Link to the generated `example-<name>.js` with `download` in the notes. Leave the native example usable without it. Reveal extra buttons only after registering their handlers. The guide captures the initial markup before these scripts run, so local selections stay out of copies.
 6. Run `pnpm check`. The [guide checks](tests/guide.browser.mjs) compare presentation across the three renderings for every registered page. Add interaction checks for new behaviour. Inspect the result in a full-page composition where neighbouring elements can affect it.
 
-Guide scripts, charts and sample data stay outside the runtime archive. The article, gallery and control panel use native navigation and controls. The station data is fictional.
+Guide scripts, charts and sample data stay outside the runtime archive. The article, gallery and control panel use native navigation and controls. [The station fixture](scripts/stations.mjs) fills the station rows, comparison and disclosure examples from one fictional snapshot at build time. The generated HTML contains the actual records, so the table remains readable when scripts are disabled.
 
 ## Verification and releases
 

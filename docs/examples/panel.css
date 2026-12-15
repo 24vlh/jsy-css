@@ -6,6 +6,8 @@
     margin-inline-start: auto;
   }
 }
-#sample:has(#delayed:checked) [data-status="online"] {
+#sample:has(#delayed:checked) [data-status="online"],
+#sample:has(#compare:checked) .stations,
+#sample:has(#compare:not(:checked)) .comparison {
   display: none;
 }

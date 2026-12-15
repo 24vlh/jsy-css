@@ -1,0 +1,59 @@
+@layer jsy.tokens, jsy.base, jsy.layout, jsy.components, jsy.patterns, jsy.utilities;
+
+@layer jsy.components {
+  :where(.jsy dl.jsy-metric, .jsy dl.jsy-facts) {
+    min-inline-size: 0;
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+  }
+  :where(.jsy .jsy-metric) {
+    padding: var(--jsy-inset);
+    border-radius: var(--jsy-radius-panel);
+    background-color: var(--jsy-color-surface-soft);
+    border: 1px solid var(--jsy-color-border);
+  }
+  :where(.jsy .jsy-metric > dt) {
+    font-weight: 600;
+  }
+  :where(.jsy .jsy-metric > dd) {
+    margin: var(--jsy-gap-inline) 0 0;
+    color: var(--jsy-color-text-muted);
+    font-size: var(--jsy-type-small);
+  }
+  :where(.jsy .jsy-metric > dt + dd) {
+    font-size: 2em;
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.035em;
+    color: var(--jsy-color-text);
+  }
+  :where(.jsy .jsy-metric--positive > dt + dd) {
+    color: var(--jsy-color-positive);
+  }
+  :where(.jsy .jsy-metric--warning > dt + dd) {
+    color: var(--jsy-color-warning);
+  }
+
+  :where(.jsy .jsy-facts > div) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.125em var(--jsy-gap);
+    padding-block: var(--jsy-row-padding);
+    border-block-end: 1px solid var(--jsy-color-border);
+  }
+  :where(.jsy .jsy-facts > div > dt) {
+    flex: 1 1 9em;
+    color: var(--jsy-color-text-muted);
+  }
+  :where(.jsy .jsy-facts > div > dd) {
+    flex: 2 1 14em;
+    margin: 0;
+    font-weight: 600;
+  }
+  :where(.jsy .jsy-facts--stacked > div) {
+    flex-direction: column;
+  }
+  :where(.jsy .jsy-facts--stacked > div > :is(dt, dd)) {
+    flex: none;
+  }
+}

@@ -1,0 +1,45 @@
+<div id="sample" class="jsy" data-jsy-appearance="light">
+  <form class="jsy-stack" id="station-browser" aria-label="Station browser">
+    <div id="filters" class="jsy-stack" hidden>
+      <div class="jsy-cluster" style="align-items:end">
+        <label class="jsy-field" style="flex:2 1 14em"><span class="jsy-field__label">Find a station</span>
+          <input class="jsy-text-input" type="search" placeholder="Station name" autocomplete="off">
+        </label>
+        <label class="jsy-field" style="flex:1 1 11em"><span class="jsy-field__label">Status</span>
+          <select class="jsy-select">
+            <option value="">All stations</option>
+            <option value="online">Online</option>
+            <option value="delayed">Delayed</option>
+          </select>
+        </label>
+        <button type="reset" class="jsy-button">Reset table</button>
+      </div>
+      <div class="jsy-cluster" style="justify-content:space-between;min-block-size:var(--jsy-control-target)">
+        <output></output>
+        <button class="jsy-button jsy-button--quiet" id="clear-selection" type="button" disabled>Clear selection</button>
+      </div>
+    </div>
+    <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: A keyboard stop lets readers scroll the table with the arrow keys. -->
+    <section class="jsy-table-scroll" tabindex="0" aria-label="Latest station reports">
+      <table class="jsy-table" style="--jsy-table-min:54em;table-layout:fixed" aria-label="Water levels at 10:30">
+        <thead>
+          <tr>
+            <th scope="col" data-sort="text" style="width:min(15em,90cqi)">Station</th>
+            <th scope="col">Status</th>
+            <th scope="col" class="jsy-table__number" data-sort="text">Last report</th>
+            <th scope="col" class="jsy-table__number" data-sort="number">Height (m)</th>
+            <th scope="col">Chart</th>
+          </tr>
+        </thead>
+        <tbody>
+        <!-- station rows -->
+        </tbody>
+      </table>
+    </section>
+    <p id="no-stations" hidden>No stations match these filters. Change the name or status, or reset the table.</p>
+    <nav class="jsy-pagination" aria-label="Station pages" hidden>
+      <button type="button" class="jsy-button">Previous</button>
+      <button type="button" class="jsy-button">Next</button>
+    </nav>
+  </form>
+</div>
