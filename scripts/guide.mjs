@@ -354,6 +354,7 @@ const interactive = new Set([
   "comparisons",
   "kits",
   "questions",
+  "answer-cards",
 ]);
 
 // Only these fictional settings are editable. Generate the same plan in every view.
@@ -435,6 +436,7 @@ export async function guideFiles(packageDir) {
   const exercise = (await read("examples/note-exercise.html")).trim();
   const practice = practiceExamples((await read("examples/practice-question.html")).trim());
   const review = (await read("examples/review-cards.html")).trim();
+  const quickCards = (await read("examples/quick-cards.html")).trim();
   const equipment = equipmentExamples({
     cover: (await read("examples/recorder-cover.html")).trim(),
     illustration: (await read("examples/recorder.html")).trim(),
@@ -494,6 +496,7 @@ export async function guideFiles(packageDir) {
       .replace("<!-- reader options -->", () => readerOptions)
       .replace("<!-- note exercise -->", () => exercise)
       .replace("<!-- review cards -->", () => review)
+      .replace("<!-- quick cards -->", () => quickCards)
       .replace("<!-- memory plan -->", () => memory)
       .replace("<!-- schedule plan -->", () => schedule)
       .replace("<!-- reading settings -->", () => settings)
@@ -564,7 +567,7 @@ export async function guideFiles(packageDir) {
       logbook: ["masthead"],
       "reading-room": ["masthead", "subscriptions", "contributions"],
       equipment: ["masthead", "comparisons", "kits"],
-      practice: ["masthead", "questions"],
+      practice: ["masthead", "questions", "answer-cards"],
       profile: ["masthead"],
       "video-profile": ["masthead", "video"],
       essay: ["masthead"],

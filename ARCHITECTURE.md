@@ -63,7 +63,7 @@ The host chooses when to require a modal, whether to allow multiple open disclos
 | `components/visits.css`       | Responsive list of dated links to individual entries                            |
 | `components/actions.css`      | Primary and secondary links or buttons that wrap and stack in narrow spaces     |
 | `components/features.css`     | Ordered feature descriptions with native numbering and separators               |
-| `components/answer-card.css`  | Question and answer tickets using native disclosures in two layouts             |
+| `components/answer-card.css`  | Expandable tickets, immediate choice feedback and reversible two-sided cards    |
 | `patterns/shell.css`          | Application header, optional sidebar, content and footer                        |
 | `patterns/workspace.css`      | Responsive record list, properties pane and optional resize handle              |
 | `patterns/plan.css`           | Proposal, checks and actions arranged by available width                        |
@@ -190,6 +190,10 @@ The [guide data](scripts/equipment.mjs) supplies the figures, equal rows and exa
 ### Questions and answer cards
 
 Use native `details` and `summary` for an [answer card](docs/examples/review-cards.html). The prompt remains visible while the answer is open. The compact card moves the action to the side from 20em of card width. Both layouts keep the same focus target with and without scripts.
+
+The [quick cards](docs/examples/quick-cards.html) start as disclosures. The [example script](docs/examples/answer-cards.js) enhances each one into a single button. In a highlight pair, `aria-pressed` marks the choice and the host applies `.jsy-answer-card--correct` and `.jsy-answer-card--incorrect` with visible feedback. Keep the answer key in the host.
+
+For a flip, place the front and back inside `.jsy-answer-card__turn` and set `aria-expanded` on the button. The faces share one grid cell sized to the taller side. Set `aria-hidden="true"` on the inactive face, keep both faces free of nested controls and announce the result in a status region. This works for a single recall prompt or a pair where only one choice turns at a time. With reduced motion the face switches immediately.
 
 Inside `.jsy-question`, the optional context and the form share a row at 46em. Each form adapts to its own width. Keep a fieldset and legend around related choices. Use radio buttons for one answer and checkboxes for a set. Pair the correct, incorrect and missed modifiers with explicit text inside the label. [The example](docs/examples/practice-question.html) also uses a status region to announce an explanation.
 

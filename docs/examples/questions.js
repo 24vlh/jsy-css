@@ -85,6 +85,7 @@
   if (restart) {
     restart.addEventListener("click", () => {
       for (const form of exercises) form.reset();
+      for (const group of document.querySelectorAll("form[data-card-set]")) group.reset();
       for (const card of document.querySelectorAll(".jsy-question details, .jsy-answer-card"))
         card.open = false;
       exercises[0].closest(".jsy-question").focus();

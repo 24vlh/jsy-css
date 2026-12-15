@@ -1,9 +1,14 @@
 <div class="notes">
-  <p>Reveal an answer with a click, Enter or Space. Activate the same control again to hide it. The question stays visible while you read the explanation.</p>
+  <p>Pick A or B, then try the mental challenge. Click, tap or press Enter or Space. Choose the same card again to start over.</p>
 </div>
 <!-- example -->
 <div class="notes">
+  <h2>Choose how to reveal the answer</h2>
+  <p><strong>A/B highlight.</strong> Picking either card marks the correct answer and identifies your choice. You can try the other card immediately.</p>
+  <p><strong>A/B flip.</strong> Only the chosen card turns over. Read the result and explanation, then flip it back or choose the other card.</p>
+  <p><strong>Question flip.</strong> Think of your answer before you turn the card over. Flip back to see the question again.</p>
+  <p>Save the <a href="./example-answer-cards.js" download>example script</a> beside the copied HTML for these interactions. Without it, each card opens to reveal its answer. The script keeps focus on a single button and hides the inactive face from assistive technology. Reduced motion makes the change instant.</p>
   <h2>Keep the question in view</h2>
   <p>Use <code>details</code> with a <code>summary</code> as its first child. The browser manages keyboard focus and announces the expanded state. Supply both action labels in the page language. Keep links and other controls inside the answer body.</p>
-  <p>The first ticket places its action below the question. Add <code>.jsy-answer-card--compact</code> to put the action alongside the question when the card is at least 20em wide. The cards work without JavaScript and can open independently. Try them in <a href="./practice.html#review">the review section</a>.</p>
+  <p>The standard ticket places its action below the question. Add <code>.jsy-answer-card--compact</code> to put the action alongside the question when the card is at least 20em wide. These cards open independently. Try them in <a href="./practice.html#review">the review section</a>.</p>
 </div>
