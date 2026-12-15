@@ -44,6 +44,14 @@
     font-weight: 600;
     color: var(--_jsy-answer-ink, var(--jsy-color-text));
   }
+  :where(.jsy .jsy-answer-card--pick .jsy-question__option) {
+    /* Leave room for the result line before a choice is made. */
+    min-block-size: calc(3em + 2 * var(--jsy-gap-inline) + 2px);
+  }
+  :where(.jsy .jsy-answer-card--flipping .jsy-question__option) {
+    background-color: var(--jsy-color-canvas);
+    border-color: var(--jsy-color-border-strong);
+  }
   :where(.jsy .jsy-question__option--correct) {
     --_jsy-answer-ink: var(--jsy-color-positive);
     --_jsy-answer-fill: var(--jsy-color-positive-soft);

@@ -152,15 +152,44 @@
     transform: rotateY(180deg);
   }
 
-  :where(.jsy .jsy-answer-card--correct) {
-    --_jsy-ticket-ink: var(--jsy-color-positive);
-    --_jsy-ticket-fill: var(--jsy-color-positive-soft);
+  /* Both A/B options and the prompt belong to one surface. */
+  :where(.jsy .jsy-answer-card--pick) {
+    min-inline-size: 0;
+    padding: var(--jsy-gap);
+    border: 1px solid var(--jsy-color-border-strong);
+    border-radius: var(--jsy-radius-panel);
+    background-color: var(--jsy-color-canvas);
+    color: var(--jsy-color-text);
+    break-inside: avoid;
   }
-  :where(.jsy .jsy-answer-card--incorrect) {
-    --_jsy-ticket-ink: var(--jsy-color-negative);
-    --_jsy-ticket-fill: var(--jsy-color-negative-soft);
+  :where(.jsy .jsy-answer-card__diagram) {
+    display: block;
+    inline-size: 100%;
+    block-size: clamp(5em, 28cqi, 8em);
+    margin-block-start: var(--jsy-gap-inline);
+    color: var(--jsy-color-action);
   }
-  :where(.jsy :is(.jsy-answer-card--pick, .jsy-answer-card--recall) > summary) {
+
+  /* Turn the same content through the edge without ever mirroring the text. */
+  :where(.jsy .jsy-answer-card--flipping) {
+    --_jsy-turn-distance: max(140rem, 200vw);
+    animation: jsy-answer-flip calc(3 * var(--jsy-motion-duration)) ease-in;
+  }
+  @keyframes jsy-answer-flip {
+    0%,
+    100% {
+      transform: perspective(var(--_jsy-turn-distance)) scale(1) rotateY(0deg);
+    }
+    49.999% {
+      transform: perspective(var(--_jsy-turn-distance)) scale(0.8) rotateY(90deg);
+    }
+    50% {
+      transform: perspective(var(--_jsy-turn-distance)) scale(0.8) rotateY(-90deg);
+      animation-timing-function: ease-out;
+    }
+  }
+
+  :where(.jsy .jsy-answer-card--recall > summary) {
     min-block-size: var(--jsy-control-target);
     grid-template-rows: auto;
   }
@@ -186,25 +215,6 @@
     font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-  }
-  :where(.jsy .jsy-answer-card__letter) {
-    display: grid;
-    place-items: center;
-    inline-size: 2em;
-    block-size: 2em;
-    border-radius: 50%;
-    background-color: var(--_jsy-ticket-ink, var(--jsy-color-action));
-    color: var(--_jsy-ticket-fill, var(--jsy-color-on-action));
-    font-weight: 700;
-  }
-  :where(.jsy .jsy-answer-card[aria-pressed="true"] .jsy-answer-card__letter) {
-    outline: 2px solid var(--_jsy-ticket-ink, var(--jsy-color-action));
-    outline-offset: 3px;
-  }
-  :where(.jsy .jsy-answer-card__front svg) {
-    width: 100%;
-    height: 3em;
-    color: var(--_jsy-ticket-ink, var(--jsy-color-action));
   }
   :where(.jsy :is(.jsy-answer-card__front, .jsy-answer-card__back) > strong) {
     font-size: var(--jsy-type-heading);
@@ -247,24 +257,25 @@
     font-size: 1.5em;
     text-wrap: balance;
   }
-  :where(.jsy .jsy-answer-card:is(:hover, :focus-within) small) {
+  :where(.jsy .jsy-answer-card--recall:is(:hover, :focus-within) small) {
     text-decoration: underline;
     text-underline-offset: 0.2em;
-  }
-  :where(.jsy details.jsy-answer-card--pick > .jsy-answer-card__body) {
-    display: block;
-    padding: var(--jsy-gap-inline);
   }
   :where(.jsy details.jsy-answer-card > .jsy-answer-card__back > small) {
     display: none;
   }
   @media (forced-colors: active) {
-    :where(.jsy .jsy-answer-card__letter, .jsy .jsy-answer-card__front svg) {
-      color: ButtonText;
+    :where(.jsy .jsy-answer-card--recall :is(.jsy-answer-card__front, .jsy-answer-card__back)) {
+      --_jsy-ticket-ink: ButtonText;
+      --_jsy-ticket-fill: ButtonFace;
+      border-color: ButtonText;
+      background-image: none;
     }
-    :where(.jsy .jsy-answer-card__letter) {
-      background-color: ButtonFace;
-      border: 1px solid ButtonText;
+    :where(.jsy .jsy-answer-card__diagram) {
+      color: CanvasText;
+    }
+    :where(.jsy .jsy-answer-card__diagram text) {
+      fill: Canvas;
     }
     :where(.jsy .jsy-answer-card__stub) {
       background-color: ButtonFace;

@@ -23,103 +23,118 @@ async function checkCards(page) {
   }
 }
 
-async function checkQuickCards(page, scripts) {
-  const groups = page.locator("form[data-card-set]");
-  const picks = groups.first();
-  const pair = groups.nth(1);
-  const recall = groups.last();
-  assert.equal(await groups.count(), 3);
+async function checkCardGuide(page, origin, scripts) {
+  await page.goto(`${origin}/answer-cards.html`);
+  await page.evaluate(() => document.fonts.ready);
+  const cards = page.locator("form.jsy-answer-card--pick");
+  const crest = cards.first();
+  const tide = cards.last();
+  const recall = page.locator('[data-card-set="recall"]');
+  assert.equal(await cards.count(), 2);
+  for (const card of [crest, tide]) {
+    assert.equal(await card.locator("fieldset").count(), 1);
+    assert.equal(await card.getByRole("radio").count(), 2);
+    assert.equal(await card.locator(".jsy-answer-card .jsy-answer-card").count(), 0);
+    assert.equal(await card.locator("[data-explanation]").isVisible(), !scripts);
+  }
   if (!scripts) {
-    for (const [index, result] of [
-      /Incorrect/,
-      /Correct/,
-      /Correct/,
-      /Incorrect/,
-      /Tidal range/,
-    ].entries()) {
-      const ticket = groups.locator("details").nth(index);
-      const summary = ticket.locator("summary");
+    for (const [card, result] of [
+      [crest, /B is the crest/],
+      [tide, /A rises by 2 m/],
+      [recall, /Tidal range/],
+    ]) {
+      if (card !== recall) await card.getByRole("radio").first().press("Space");
+      const summary = card.locator("summary");
       await summary.press("Space");
-      assert.match(await ticket.innerText(), result);
+      assert.match(await card.innerText(), result);
       await summary.press("Enter");
-      assert.doesNotMatch(await ticket.innerText(), result);
+      assert.doesNotMatch(await card.innerText(), result);
     }
     return;
   }
 
-  const [low, high] = await picks.getByRole("button").all();
-  const [rising, falling] = await pair.getByRole("button").all();
-  const card = recall.getByRole("button");
-  const expanded = (button) => button.getAttribute("aria-expanded");
-  const heights = () => groups.evaluateAll((items) => items.map((item) => item.offsetHeight));
-  const before = await heights();
+  const low = crest.getByRole("radio").first();
+  const high = crest.getByRole("radio").last();
+  const rising = tide.getByRole("radio").first();
+  const falling = tide.getByRole("radio").last();
+  const results = (card) => card.locator(".jsy-question__result:visible").allTextContents();
+  const sizes = () =>
+    cards.evaluateAll((items) => items.map((item) => [item.offsetWidth, item.offsetHeight]));
+  const before = await sizes();
   await low.press("Space");
-  assert.equal(await low.getAttribute("aria-pressed"), "true");
-  assert.match(await low.innerText(), /Incorrect/);
-  assert.match(await high.innerText(), /Correct/);
-  assert.equal(
-    await high.evaluate((el) => el.classList.contains("jsy-answer-card--correct")),
-    true,
-  );
-  await high.press("Enter");
-  assert.equal(await low.getAttribute("aria-pressed"), "false");
-  assert.doesNotMatch(await low.innerText(), /Incorrect/);
-  assert.match(await picks.getByRole("status").textContent(), /Correct/);
-  await high.press("Space");
-  assert.equal(await picks.locator(".jsy-answer-card--correct").count(), 0);
+  assert.deepEqual(await results(crest), ["Incorrect", "Correct"]);
+  assert.deepEqual(await results(tide), []);
+  assert.equal(await crest.evaluate((el) => el.getAnimations().length), 0);
+  await page.keyboard.press("ArrowRight");
+  assert.ok(await high.isChecked());
+  assert.deepEqual(await results(crest), ["Correct"]);
 
-  assert.doesNotMatch(await pair.ariaSnapshot(), /Incorrect/);
-  await falling.press("Enter");
-  assert.equal(await expanded(falling), "true");
-  assert.equal(await expanded(rising), "false");
-  assert.match(await falling.ariaSnapshot(), /Incorrect/);
-  assert.match(await pair.getByRole("status").textContent(), /falls by 2 m/);
-  await rising.press("Space");
-  assert.equal(await expanded(falling), "false");
-  assert.equal(await expanded(rising), "true");
-  assert.match(await rising.ariaSnapshot(), /Correct/);
+  // Pause the card in the same event loop turn as selection, even on a busy runner.
+  const selectAndPause = () =>
+    tide.evaluate((card) => {
+      card.querySelector("input").click();
+      const animation = card
+        .getAnimations()
+        .find((item) => item.animationName === "jsy-answer-flip");
+      animation.pause();
+      animation.currentTime = animation.effect.getTiming().duration * 0.4;
+      return animation.effect.target === card && getComputedStyle(card).transform !== "none";
+    });
+  assert.ok(await selectAndPause());
+  assert.deepEqual(await results(tide), []);
+  await rising.press("ArrowRight");
+  assert.ok(await falling.isChecked());
+  assert.deepEqual(await results(tide), []);
+  await tide.evaluate((card) => card.getAnimations()[0].finish());
+  assert.deepEqual(await results(tide), ["Correct", "Incorrect"]);
+  assert.match(await tide.getByRole("status").textContent(), /A rises by 2 m/);
+  assert.ok(await falling.evaluate((el) => el.matches(":focus")));
+  assert.deepEqual(await sizes(), before);
+  await tide.getByRole("button", { name: "Try again" }).press("Enter");
+  assert.deepEqual(await results(tide), []);
+  assert.ok(await rising.evaluate((el) => el.matches(":focus")));
+  assert.ok(await high.isChecked());
+  assert.ok(await selectAndPause());
+
+  const card = recall.getByRole("button");
   assert.doesNotMatch(await card.ariaSnapshot(), /Tidal range/);
   await card.press("Enter");
   assert.ok(await card.evaluate((el) => el.matches(":focus-visible")));
   assert.match(await card.ariaSnapshot(), /Tidal range/);
-  assert.equal(await expanded(rising), "true");
-  assert.deepEqual(await heights(), before);
   const turn = card.locator(".jsy-answer-card__turn");
   await turn.evaluate((el) => Promise.all(el.getAnimations().map((effect) => effect.finished)));
   assert.equal(await turn.evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).m11), -1);
   await card.press("Space");
-  assert.equal(await expanded(card), "false");
   assert.doesNotMatch(await card.ariaSnapshot(), /Tidal range/);
-  await low.click();
-  await card.click();
-}
 
-async function checkCardGuide(page, origin, scripts) {
-  await page.goto(`${origin}/answer-cards.html`);
-  await page.evaluate(() => document.fonts.ready);
-  await checkQuickCards(page, scripts);
-  if (!scripts) return;
-  const active = page.locator('[data-card-set] :is([aria-pressed="true"], [aria-expanded="true"])');
-  assert.equal(await active.count(), 3);
   await page.getByRole("button", { name: "Reset", exact: true }).click();
-  await active.first().waitFor({ state: "detached" });
+  await cards.locator("input:checked").first().waitFor({ state: "detached" });
+  assert.deepEqual(await results(crest), []);
+  assert.deepEqual(await results(tide), []);
+  assert.equal(await tide.evaluate((el) => el.getAnimations().length), 0);
+
   await page.emulateMedia({ reducedMotion: "reduce", forcedColors: "active" });
   try {
-    const card = page.locator("button.jsy-answer-card--recall");
+    await rising.press("Space");
+    assert.deepEqual(await results(tide), ["Correct"]);
+    assert.equal(await tide.evaluate((el) => el.getAnimations().length), 0);
     await card.click();
     assert.match(await card.ariaSnapshot(), /Tidal range/);
     assert.equal(await card.evaluate((el) => el.getAnimations({ subtree: true }).length), 0);
-    await page.locator('[data-card-set="highlight"] button').first().click();
-    const letters = page.locator(".jsy-answer-card__letter");
+    // Both faces must use the same system ink as the button in forced colours.
     assert.ok(
-      await letters.evaluateAll((items) =>
-        items.every((item) => {
-          const style = getComputedStyle(item);
-          return (
-            style.color !== style.backgroundColor &&
-            style.color === getComputedStyle(item.nextElementSibling).color
-          );
-        }),
+      await turn.evaluate((el) =>
+        [...el.children].every(
+          (face) => getComputedStyle(face).color === getComputedStyle(el.parentElement).color,
+        ),
+      ),
+    );
+    const diagram = tide.locator("svg");
+    assert.ok(
+      await diagram.evaluate(
+        (el) =>
+          getComputedStyle(el.querySelector("text")).fill !==
+          getComputedStyle(el.querySelector("circle")).fill,
       ),
     );
   } finally {
@@ -177,6 +192,7 @@ async function checkAnswers(page, first, second) {
   assert.equal(await progress.getAttribute("value"), "3");
   assert.equal(await page.locator(".jsy-notice--success:visible").count(), 3);
   await page.locator("summary:has(.jsy-answer-card__stub)").first().press("Space");
+  await page.locator(".jsy-answer-card--pick input").first().press("Space");
   await page.locator("button.jsy-answer-card--recall").press("Space");
   assert.equal(await progress.getAttribute("value"), "3");
   await page.getByRole("button", { name: "Start over" }).press("Enter");
@@ -207,7 +223,7 @@ export async function verifyPractice(page, origin, scripts) {
   const second = page.locator("#south-quay");
   assert.equal(await first.getByRole("radio").count(), 4);
   assert.equal(await second.getByRole("checkbox").count(), 4);
-  assert.equal(await page.locator("main legend").count(), 3);
+  assert.equal(await page.locator("form[data-question] legend").count(), 3);
   const context = first.locator("figure");
   const form = first.locator("form");
   const chart = await context.boundingBox();

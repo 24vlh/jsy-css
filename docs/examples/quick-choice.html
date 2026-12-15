@@ -1,0 +1,29 @@
+<form class="jsy-answer-card jsy-answer-card--pick jsy-question__body" data-card-set="{{mode}}" autocomplete="off">
+  <fieldset class="jsy-choices">
+    <legend class="jsy-question__prompt">{{prompt}}</legend>
+    <svg class="jsy-answer-card__diagram" aria-hidden="true" viewBox="0 0 360 112" fill="none" stroke="currentColor">
+      <path d="M4 20H356M4 56H356M4 92H356" stroke-dasharray="3 5" opacity=".3"/>
+      <path d="{{curve}}V108H4Z" fill="currentColor" opacity=".08" stroke="none"/>
+      <path d="{{curve}}" stroke-width="2.75" stroke-linecap="round"/>
+      <g fill="currentColor">
+        <circle cx="{{ax}}" cy="{{ay}}" r="15"/>
+        <circle cx="{{bx}}" cy="{{by}}" r="15"/>
+      </g>
+      <g fill="var(--jsy-color-on-action)" stroke="none" text-anchor="middle" font-size="17" font-weight="600">
+        <text x="{{ax}}" y="{{ay}}" dy=".35em">A</text>
+        <text x="{{bx}}" y="{{by}}" dy=".35em">B</text>
+      </g>
+    </svg>
+    <div class="jsy-question__options">
+      <!-- answer options -->
+    </div>
+  </fieldset>
+  <div class="jsy-cluster" style="justify-content:space-between">
+    <details class="jsy-disclosure" data-explanation>
+      <summary>Check your answer</summary>
+      <div class="jsy-disclosure__body">{{explanation}}</div>
+    </details>
+    <span role="status" aria-atomic="true" hidden style="flex:1 1 11em">Choose A or B.</span>
+    <button type="reset" class="jsy-button jsy-button--quiet">Clear choice</button>
+  </div>
+</form>

@@ -52,13 +52,38 @@ const questions = [
   },
 ];
 
-function question(template, entry) {
-  const { station, description, prompt, options, answers, explanation, reading, link } = entry;
-  const slug = stationSlug(station);
-  const plot = plots.find((item) => item.name === station);
-  const { path } = stationPrint(station);
-  const multiple = answers.length > 1;
-  const type = multiple ? "checkbox" : "radio";
+const quickChoices = [
+  {
+    slug: "crest-pick",
+    mode: "highlight",
+    prompt: "Which point is the crest?",
+    curve: "M4 56C34 76 58 92 92 92C156 92 204 20 268 20C302 20 326 36 356 56",
+    ax: 92,
+    ay: 92,
+    bx: 268,
+    by: 20,
+    options: ["A · Low point", "B · High point"],
+    answers: ["B · High point"],
+    explanation: "B is the crest.",
+  },
+  {
+    slug: "rise-pick",
+    mode: "flip",
+    prompt: "Which tide is rising?",
+    curve: "M4 92C92 92 104 20 180 20S268 92 356 92",
+    ax: 96.5,
+    ay: 56,
+    bx: 263.5,
+    by: 56,
+    options: ["A · 1 m to 3 m", "B · 3 m to 1 m"],
+    answers: ["A · 1 m to 3 m"],
+    explanation: "A rises by 2 m.",
+  },
+];
+
+function renderQuestion(template, fields) {
+  const { slug, options, answers } = fields;
+  const type = answers.length > 1 ? "checkbox" : "radio";
   const choices = options
     .map(
       (option, i) => `<label class="jsy-question__option jsy-choice jsy-choice--card">
@@ -67,30 +92,28 @@ function question(template, entry) {
         </label>`,
     )
     .join("\n        ");
-  const fields = {
-    station,
-    slug,
-    description,
-    prompt,
-    explanation,
-    reading,
-    link,
-    path,
-    instruction: multiple ? "Select all that apply." : "Choose one answer.",
-  };
   return template
     .replaceAll(/{{(\w+)}}/g, (_, key) => {
       if (!Object.hasOwn(fields, key)) throw new Error(`Unknown practice field: ${key}`);
       return fields[key];
     })
-    .replace("<!-- practice chart -->", () => chart(plot))
     .replace("<!-- answer options -->", () => choices);
 }
 
-export function practiceExamples(template) {
-  const items = questions.map((entry) => question(template, entry));
+export function practiceExamples(template, quickTemplate) {
+  const items = questions.map((entry) => {
+    const plot = plots.find((item) => item.name === entry.station);
+    return renderQuestion(template, {
+      ...entry,
+      slug: stationSlug(entry.station),
+      path: stationPrint(entry.station).path,
+      instruction: entry.answers.length > 1 ? "Select all that apply." : "Choose one answer.",
+    }).replace("<!-- practice chart -->", () => chart(plot));
+  });
+  const cards = quickChoices.map((entry) => renderQuestion(quickTemplate, entry));
   return (html) =>
     html
+      .replace("<!-- quick choices -->", () => cards.join("\n"))
       .replace("<!-- single question -->", () => items[0])
       .replace("<!-- multiple question -->", () => items[1])
       .replace("<!-- practice questions -->", () => items.join("\n"));

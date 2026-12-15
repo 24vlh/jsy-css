@@ -55,7 +55,7 @@ Try the [field recording kit](http://127.0.0.1:4201/equipment.html). Read the [p
 
 Open [tide chart practice](http://127.0.0.1:4201/practice.html) and check an interval, compare two crests and describe a slope. Try the [single choice](http://127.0.0.1:4201/single-choice.html) and [multiple choice](http://127.0.0.1:4201/multiple-choice.html) questions. Each chart has a written description.
 
-Try the [answer cards](http://127.0.0.1:4201/answer-cards.html). Choose A or B to highlight the correct answer or turn over the selected card. Answer the next question in your head, then flip the card to check. Without scripts, open each card to read its answer.
+Try the [answer cards](http://127.0.0.1:4201/answer-cards.html). Choose A or B on each card. The first card highlights the answer immediately. The second flips as a whole before showing the same feedback. Answer the next question in your head, then flip the card to check. Without scripts, open the explanations to check your answers.
 
 To reuse a scripted demonstration, save the example script linked below the sample beside the HTML. For these examples, View HTML keeps the original markup with your preview settings. The CSS package contains no scripts.
 

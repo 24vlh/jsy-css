@@ -237,7 +237,7 @@ const components = {
   equipment: [...website, ...products, ...specifications, ...comparisons, ...kits],
   "single-choice": questions,
   "multiple-choice": questions,
-  "answer-cards": ["answer-card"],
+  "answer-cards": ["answer-card", "choice", "button", "disclosure"],
   practice: [...website, ...questions, "answer-card", "progress"],
   coast: [...website, ...directory, "data"],
   route: [...website, "figure", "visits"],
@@ -311,6 +311,7 @@ const patterns = {
   equipment: [...siteLayout, "cover", "setup", "invitation"],
   "single-choice": ["question"],
   "multiple-choice": ["question"],
+  "answer-cards": ["question"],
   practice: [...siteLayout, "question"],
   route: [...siteLayout, "cover", "itinerary"],
   logbook: siteLayout,
@@ -434,7 +435,10 @@ export async function guideFiles(packageDir) {
   const film = filmInvitation((await read("examples/film-invitation.html")).trim());
   const readerOptions = (await read("examples/reader-options.html")).trim();
   const exercise = (await read("examples/note-exercise.html")).trim();
-  const practice = practiceExamples((await read("examples/practice-question.html")).trim());
+  const practice = practiceExamples(
+    (await read("examples/practice-question.html")).trim(),
+    (await read("examples/quick-choice.html")).trim(),
+  );
   const review = (await read("examples/review-cards.html")).trim();
   const quickCards = (await read("examples/quick-cards.html")).trim();
   const equipment = equipmentExamples({

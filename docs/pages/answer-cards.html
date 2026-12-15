@@ -1,13 +1,13 @@
 <div class="notes">
-  <p>Pick A or B, then try the mental challenge. Click, tap or press Enter or Space. Choose the same card again to start over.</p>
+  <p>Choose A or B on each card. The crest card highlights the answer immediately. The rising tide card flips first, then shows the same feedback.</p>
 </div>
 <!-- example -->
 <div class="notes">
   <h2>Choose how to reveal the answer</h2>
-  <p><strong>A/B highlight.</strong> Picking either card marks the correct answer and identifies your choice. You can try the other card immediately.</p>
-  <p><strong>A/B flip.</strong> Only the chosen card turns over. Read the result and explanation, then flip it back or choose the other card.</p>
+  <p><strong>A/B choices.</strong> Each card holds one question and two radio buttons. Click or tap an option, or use Space and the arrow keys. The correct answer turns green. A wrong choice turns red. Both have text labels. Change your choice or use <strong>Try again</strong> to clear the card.</p>
+  <p><strong>Optional flip.</strong> The entire card turns before the result appears. The question, diagram and choices stay together. With reduced motion both cards respond immediately.</p>
   <p><strong>Question flip.</strong> Think of your answer before you turn the card over. Flip back to see the question again.</p>
-  <p>Save the <a href="./example-answer-cards.js" download>example script</a> beside the copied HTML for these interactions. Without it, each card opens to reveal its answer. The script keeps focus on a single button and hides the inactive face from assistive technology. Reduced motion makes the change instant.</p>
+  <p>Save the <a href="./example-answer-cards.js" download>example script</a> beside the copied HTML. Set <code>data-card-set</code> to <code>highlight</code> or <code>flip</code> on the A/B form. Without the script, choose an option and open <strong>Check your answer</strong> to compare it yourself.</p>
   <h2>Keep the question in view</h2>
   <p>Use <code>details</code> with a <code>summary</code> as its first child. The browser manages keyboard focus and announces the expanded state. Supply both action labels in the page language. Keep links and other controls inside the answer body.</p>
   <p>The standard ticket places its action below the question. Add <code>.jsy-answer-card--compact</code> to put the action alongside the question when the card is at least 20em wide. These cards open independently. Try them in <a href="./practice.html#review">the review section</a>.</p>
