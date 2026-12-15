@@ -44,6 +44,19 @@
   :where(.jsy .jsy-comparison__values > div:last-child > dd) {
     font-weight: 600;
   }
+  /* Alternatives carry equal weight. Keep each label beside its value on small surfaces. */
+  :where(.jsy .jsy-comparison--options .jsy-comparison__values > div > dd) {
+    font-weight: 600;
+  }
+  @container jsy-comparison (width < 22em) {
+    :where(.jsy .jsy-comparison--options .jsy-comparison__values > div) {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.125em var(--jsy-gap-inline);
+    }
+  }
   @container jsy-comparison (width >= 22em) {
     :where(.jsy .jsy-comparison__values) {
       grid-template-columns: repeat(3, minmax(0, 1fr));

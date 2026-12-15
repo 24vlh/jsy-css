@@ -43,6 +43,7 @@ const components = [
   "overview",
   "visits",
   "actions",
+  "features",
 ].map((name) => `components/${name}.css`);
 const patterns = [
   "shell",
@@ -60,6 +61,7 @@ const patterns = [
   "place",
   "itinerary",
   "invitation",
+  "setup",
 ].map((name) => `patterns/${name}.css`);
 const selective = ["foundation.css", ...components, ...patterns];
 const controls = `
@@ -253,6 +255,18 @@ const feedback = `
             <span class="jsy-visits__direction">→</span>
           </a></li></ol>
         </div>
+        <div class="jsy-setup">
+          <div class="jsy-setup__layout">
+            <ol class="jsy-features"><li><strong>Channels</strong><p>Stereo</p></li><li>Weight</li></ol>
+            <div class="jsy-setup__summary">
+              <div class="jsy-comparison jsy-comparison--options">
+                <dl class="jsy-comparison__values jsy-comparison__values--pair">
+                  <div><dt>Small</dt><dd>60 g</dd></div><div><dt>Large</dt><dd>120 g</dd></div>
+                </dl>
+              </div>
+            </div>
+          </div>
+        </div>
         <section class="jsy-invitation jsy-invitation--accent">
           <div class="jsy-invitation__layout">
             <div class="jsy-invitation__media">Poster<time class="jsy-invitation__duration" datetime="PT15S">0:15</time></div>
@@ -321,7 +335,7 @@ async function checkOrder(browser, files, entries, touch = false) {
   try {
     await page.setContent(fixture);
     const groups =
-      "aside :is(.jsy-gallery, .jsy-playlist, .jsy-document, .site, .publication, .places, .journey, .jsy-invitation)";
+      "aside :is(.jsy-gallery, .jsy-playlist, .jsy-document, .site, .publication, .places, .journey, .jsy-invitation, .jsy-setup)";
     const unscoped = `aside > *, ${groups}, ${groups} *`;
     const outside = await measured(page, unscoped);
     for (const entry of entries) await page.addStyleTag({ path: files.get(`/${entry}`) });
@@ -344,6 +358,12 @@ async function checkOrder(browser, files, entries, touch = false) {
         .locator("#feedback .jsy-invitation")
         .evaluate((el) => getComputedStyle(el).containerType),
       "inline-size",
+    );
+    assert.equal(
+      await page
+        .locator("#feedback .jsy-setup__layout")
+        .evaluate((el) => getComputedStyle(el).display),
+      "grid",
     );
     const rowControls = (id) =>
       measured(page, `#${id} > :not(.jsy-quantity), #${id} .jsy-quantity > *`);
@@ -415,6 +435,7 @@ async function checkOrder(browser, files, entries, touch = false) {
       places: await measured(page, "#feedback .places, #feedback .places *"),
       journey: await measured(page, "#feedback .journey, #feedback .journey *"),
       invitation: await measured(page, "#feedback .jsy-invitation, #feedback .jsy-invitation *"),
+      setup: await measured(page, "#feedback .jsy-setup, #feedback .jsy-setup *"),
     };
   } finally {
     await page.close();
@@ -445,6 +466,7 @@ async function checkStates(page) {
   assert.equal(await styles("#feedback .jsy-overview", "display"), "grid");
   assert.equal(await styles("#feedback .jsy-visits a", "display"), "grid");
   assert.equal(await styles("#feedback .jsy-actions", "display"), "flex");
+  assert.equal(await styles("#feedback .jsy-features", "listStyleType"), "decimal-leading-zero");
   await page.emulateMedia({ reducedMotion: "reduce" });
   assert.equal(await styles("#feedback .jsy-spinner", "animationName"), "none");
   assert.equal(await styles("#feedback .jsy-skeleton", "animationName"), "none");

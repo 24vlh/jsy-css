@@ -3,6 +3,7 @@ import { dirname, join } from "node:path";
 import { stylesheets } from "./build.mjs";
 import { cardExamples } from "./cards.mjs";
 import { buildRunner, environmentExamples } from "./environments.mjs";
+import { equipmentExamples } from "./equipment.mjs";
 import { figureExamples, printFiles } from "./figures.mjs";
 import films from "./films.json" with { type: "json" };
 import fonts from "./fonts.json" with { type: "json" };
@@ -83,6 +84,10 @@ export const pages = {
   invitations: "Film invitations",
   subscriptions: "Subscriptions and membership",
   contributions: "Contributions",
+  products: "Product summaries",
+  specifications: "Specifications",
+  comparisons: "Model comparison",
+  kits: "Kit builder",
 };
 export const compositions = {
   desktop: "Desktop manager",
@@ -96,6 +101,7 @@ export const compositions = {
   route: "From lighthouse to bridge",
   logbook: "Coastal logbook",
   "reading-room": "The reading room",
+  equipment: "Field recording kit",
   ...Object.fromEntries(Object.values(profiles).map(({ slug, name }) => [slug, name])),
   panel: "Control panel",
 };
@@ -150,6 +156,10 @@ const place = [...reading, "figure", "data"];
 const profileComponents = [...website, ...place, "contents", "overview"];
 const actions = ["actions", "button", "link"];
 const invitations = [...actions, "icon", "figure", "disclosure", "prose"];
+const products = [...actions, "data", "prose"];
+const specifications = ["features", "data", "disclosure"];
+const comparisons = ["choice", "comparison", "link"];
+const kits = [...actions, "choice", "data"];
 const components = {
   start: ["button"],
   buttons: ["button", "icon", "popover"],
@@ -214,6 +224,11 @@ const components = {
   subscriptions: [...actions, "choice", "disclosure", "prose"],
   contributions: [...actions, "field", "figure", "prose"],
   "reading-room": [...website, ...invitations, "choice", "field"],
+  products,
+  specifications,
+  comparisons,
+  kits,
+  equipment: [...website, ...products, ...specifications, ...comparisons, ...kits],
   coast: [...website, ...directory, "data"],
   route: [...website, "figure", "visits"],
   logbook: [...website, "figure"],
@@ -280,6 +295,10 @@ const patterns = {
   subscriptions: ["invitation"],
   contributions: ["invitation"],
   "reading-room": [...siteLayout, "invitation"],
+  products: ["cover"],
+  specifications: ["setup"],
+  kits: ["setup"],
+  equipment: [...siteLayout, "cover", "setup", "invitation"],
   route: [...siteLayout, "cover", "itinerary"],
   logbook: siteLayout,
   profile: [...siteLayout, "place"],
@@ -319,6 +338,8 @@ const interactive = new Set([
   "masthead",
   "subscriptions",
   "contributions",
+  "comparisons",
+  "kits",
 ]);
 
 // Only these fictional settings are editable. Generate the same plan in every view.
@@ -398,6 +419,13 @@ export async function guideFiles(packageDir) {
   const film = filmInvitation((await read("examples/film-invitation.html")).trim());
   const readerOptions = (await read("examples/reader-options.html")).trim();
   const exercise = (await read("examples/note-exercise.html")).trim();
+  const equipment = equipmentExamples({
+    cover: (await read("examples/recorder-cover.html")).trim(),
+    illustration: (await read("examples/recorder.html")).trim(),
+    specifications: (await read("examples/recorder-specs.html")).trim(),
+    comparison: (await read("examples/recorder-comparison.html")).trim(),
+    kit: (await read("examples/recorder-kit.html")).trim(),
+  });
   const header = (await read("examples/site-header.html"))
     .trim()
     .replace("<!-- site identity -->", () => mark);
@@ -430,7 +458,7 @@ export async function guideFiles(packageDir) {
     const section =
       profile || id === "route" || id === "logbook"
         ? "coast"
-        : id === "essay" || id === "reading-room"
+        : id === "essay" || id === "reading-room" || id === "equipment"
           ? "journal"
           : "";
     const sectionLink = `href="./${section}.html"`;
@@ -451,7 +479,8 @@ export async function guideFiles(packageDir) {
       .replace("<!-- schedule plan -->", () => schedule)
       .replace("<!-- reading settings -->", () => settings)
       .replace("<!-- report history -->", () => reportHistory);
-    const publication = publicationExamples(destinations(journeys(html, profile), profile));
+    const guide = equipment(html, id === "equipment");
+    const publication = publicationExamples(destinations(journeys(guide, profile), profile));
     return lessons(figures(content(resources(environmentExamples(stationExamples(publication))))));
   };
   for (const [id, title] of Object.entries(pages)) {
@@ -509,6 +538,7 @@ export async function guideFiles(packageDir) {
       route: ["masthead"],
       logbook: ["masthead"],
       "reading-room": ["masthead", "subscriptions", "contributions"],
+      equipment: ["masthead", "comparisons", "kits"],
       profile: ["masthead"],
       "video-profile": ["masthead", "video"],
       essay: ["masthead"],

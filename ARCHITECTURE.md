@@ -45,7 +45,7 @@ The host chooses when to require a modal, whether to allow multiple open disclos
 | `components/trend.css`        | SVG line charts, sparklines, external axis labels and an inspection marker      |
 | `components/timeline.css`     | Ordered events with timestamps and an optional current step                     |
 | `components/log.css`          | Scrollable log entries with time, source and wrapping messages                  |
-| `components/comparison.css`   | Saved, current and proposed values with a conflict treatment                    |
+| `components/comparison.css`   | Review changes and conflicts or compare two or three alternatives               |
 | `components/dependencies.css` | Providers and dependent items in nested lists                                   |
 | `components/steps.css`        | Ordered stages with a numbered current step                                     |
 | `components/collection.css`   | Nested lists with separate selection and inspection targets                     |
@@ -62,6 +62,7 @@ The host chooses when to require a modal, whether to allow multiple open disclos
 | `components/overview.css`     | Linked summaries with optional thumbnails and current page                      |
 | `components/visits.css`       | Responsive list of dated links to individual entries                            |
 | `components/actions.css`      | Primary and secondary links or buttons that wrap and stack in narrow spaces     |
+| `components/features.css`     | Ordered feature descriptions with native numbering and separators               |
 | `patterns/shell.css`          | Application header, optional sidebar, content and footer                        |
 | `patterns/workspace.css`      | Responsive record list, properties pane and optional resize handle              |
 | `patterns/plan.css`           | Proposal, checks and actions arranged by available width                        |
@@ -77,6 +78,7 @@ The host chooses when to require a modal, whether to allow multiple open disclos
 | `patterns/place.css`          | Place name, introduction, optional media and structured details                 |
 | `patterns/itinerary.css`      | Numbered stops, connecting line, stop details and fragment targets              |
 | `patterns/invitation.css`     | Invitation copy with optional media, duration, image strip or adjacent actions  |
+| `patterns/setup.css`          | Feature or selection area with an optional summary alongside or below it        |
 | `fonts.css`                   | Optional local font faces, with relative asset URLs and the font licence        |
 
 Use either the complete stylesheet or the selective route. Both come from the same sources. For a selective build, load the foundation once and add the components used in the markup. Font files remain optional for both routes. A system font stack keeps text usable without them.
@@ -174,6 +176,14 @@ Use `.jsy-actions` around native links and buttons in document order. The group 
 Inside `.jsy-invitation`, place a body in `.jsy-invitation__layout` with optional media or an aside. At 44em the media shares the width equally with the body. An aside receives more space for actions or a form. The [film invitation](docs/examples/film-invitation.html) links a still image and duration to a separate player through a labelled action. The [lesson data](scripts/lessons.mjs) supplies the same destinations and times for the invitation and playlist.
 
 The [reading room](docs/examples/reading-room.html) combines the film, [reader options](docs/examples/reader-options.html) and a [writing exercise](docs/examples/note-exercise.html). Optional guide scripts preview a sample letter or plain text in memory. All links, sample letters and prompts work without scripts. Subscription, membership, payments, consent, storage and publication decisions belong to the host application.
+
+### Product details and comparisons
+
+The [field recording guide](docs/examples/equipment.html) uses a publication cover with a facts grid, actions and a self-contained [illustration](docs/examples/recorder.html). Use an ordered `.jsy-features` list for numbered descriptions. Place the main content first inside `.jsy-setup__layout`, with an optional `.jsy-setup__summary` after it. When the enclosing `.jsy-setup` reaches 46em, the two areas share the row. The same layout pairs choices with their resulting selection.
+
+For two or three alternatives, add `.jsy-comparison--options` to `.jsy-comparison`. All values receive the same emphasis. Keep each label beside its value in the markup so it remains clear when the row wraps. Use `.jsy-comparison__values--pair` for two alternatives and a native table for larger matrices.
+
+The [guide data](scripts/equipment.mjs) supplies the figures, equal rows and example choices. The [filter](docs/examples/comparisons.js) hides shared rows on request. The [kit example](docs/examples/kits.js) adds the selected weights. With scripts disabled, every specification and labelled choice remains available. The host decides equivalence, units, defaults, compatibility, suppliers and transactions.
 
 ### Data presentation
 

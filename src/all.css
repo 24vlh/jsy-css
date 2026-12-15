@@ -41,6 +41,7 @@
 @import "./components/overview.css";
 @import "./components/visits.css";
 @import "./components/actions.css";
+@import "./components/features.css";
 @import "./patterns/shell.css";
 @import "./patterns/workspace.css";
 @import "./patterns/plan.css";
@@ -56,3 +57,4 @@
 @import "./patterns/place.css";
 @import "./patterns/itinerary.css";
 @import "./patterns/invitation.css";
+@import "./patterns/setup.css";

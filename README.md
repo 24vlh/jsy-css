@@ -51,6 +51,8 @@ Try the [route card](http://127.0.0.1:4201/route-cards.html), [numbered stops](h
 
 Open [the reading room](http://127.0.0.1:4201/reading-room.html) to watch a tide, preview a monthly letter and draft a field note. The guide covers [calls to action](http://127.0.0.1:4201/actions.html), [film invitations](http://127.0.0.1:4201/invitations.html), [subscriptions and membership](http://127.0.0.1:4201/subscriptions.html) and [contributions](http://127.0.0.1:4201/contributions.html). All previews run locally. Without scripts, both letters, the writing prompt and the film links remain available.
 
+Try the [field recording kit](http://127.0.0.1:4201/equipment.html). Read the [product summary](http://127.0.0.1:4201/products.html) and [specifications](http://127.0.0.1:4201/specifications.html), [compare three fictional recorders](http://127.0.0.1:4201/comparisons.html), then [pack a kit](http://127.0.0.1:4201/kits.html). Choose a different recorder or add headphones to see the total weight change. The comparison and checklist work offline. Scripts add filtering and arithmetic.
+
 To reuse a scripted demonstration, save the example script linked below the sample beside the HTML. For these examples, View HTML keeps the original markup with your preview settings. The CSS package contains no scripts.
 
 ## Try it in HTML
