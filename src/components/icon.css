@@ -1,0 +1,28 @@
+@layer jsy.tokens, jsy.base, jsy.layout, jsy.components, jsy.patterns, jsy.utilities;
+
+@layer jsy.components {
+  :where(.jsy svg.jsy-icon) {
+    display: inline-block;
+    flex: none;
+    inline-size: 1.3125em;
+    block-size: 1.3125em;
+    vertical-align: -0.25em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.65;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  :where(.jsy svg.jsy-icon.jsy-icon--compact) {
+    inline-size: 0.75em;
+    block-size: 0.75em;
+    vertical-align: baseline;
+    stroke-width: 1.7;
+  }
+
+  :where(.jsy svg.jsy-icon.jsy-icon--solid) {
+    fill: currentColor;
+    stroke: none;
+  }
+}

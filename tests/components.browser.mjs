@@ -1,0 +1,145 @@
+import assert from "node:assert/strict";
+
+const components = ["icon", "button", "link", "field", "choice"].map(
+  (name) => `components/${name}.css`,
+);
+const selective = ["foundation.css", ...components];
+const controls = `
+  <button type="button" class="jsy-button jsy-button--primary">Review</button>
+  <a class="jsy-button jsy-button--primary" href="#target">Review</a>
+  <a class="jsy-link jsy-link--action" href="#target">Details</a>
+  <button class="jsy-button jsy-button--icon" type="button" aria-label="Close">
+    <svg class="jsy-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg>
+  </button>
+  <input class="jsy-text-input" aria-label="Title">
+  <select class="jsy-select" aria-label="Interval"><option>Hourly</option></select>
+  <label class="jsy-choice"><input type="checkbox" class="jsy-checkbox"> Include all</label>
+`;
+const fixture = `<!doctype html><html lang="en"><title>Control checks</title><body>
+  <main class="jsy" data-jsy-appearance="light">
+    <form class="jsy-cluster" id="form">${controls}</form>
+    <div class="jsy jsy-cluster" id="panel" data-jsy-density="compact"
+      data-jsy-theme="blue" data-jsy-appearance="dark">${controls}</div>
+    <div class="jsy-cluster" id="target">
+      <button class="jsy-button" type="button" disabled aria-busy="true">Preparing</button>
+      <button class="jsy-button" type="button" aria-pressed="true">Pin</button>
+      <fieldset disabled>
+        <button class="jsy-button" type="button">Unavailable</button>
+      </fieldset>
+      <textarea class="jsy-textarea" aria-invalid="true" aria-label="Notes"></textarea>
+    </div>
+    <button class="jsy-button" type="button" id="long">AReallyLongLabelThatMustWrapWithoutClippingText</button>
+  </main>
+  <aside>${controls}</aside>
+</body></html>`;
+
+async function measured(page, selector) {
+  return page.locator(selector).evaluateAll((elements) =>
+    elements.map((node) => {
+      const css = getComputedStyle(node);
+      return {
+        height: node.getBoundingClientRect().height,
+        width: node.getBoundingClientRect().width,
+        background: css.backgroundColor,
+        color: css.color,
+        min: css.minBlockSize,
+        padding: css.padding,
+        border: css.border,
+        cursor: css.cursor,
+        display: css.display,
+        font: css.fontSize,
+      };
+    }),
+  );
+}
+
+async function checkOrder(browser, files, entries, touch = false) {
+  const page = await browser.newPage({ hasTouch: touch, viewport: { width: 1180, height: 840 } });
+  try {
+    await page.setContent(fixture);
+    const outside = await measured(page, "aside > *");
+    for (const entry of entries) await page.addStyleTag({ path: files.get(`/${entry}`) });
+    assert.deepEqual(await measured(page, "aside > *"), outside);
+    const regular = await measured(page, "#form > *");
+    const compact = await measured(page, "#panel > *");
+    for (const [row, height] of [
+      [regular, 46],
+      [compact, touch ? 44 : 38],
+    ]) {
+      for (const item of row) {
+        assert.equal(item.min, `${height}px`);
+        assert.equal(item.height, height);
+      }
+      assert.equal(row[0].background, row[1].background);
+      assert.equal(row[0].color, row[1].color);
+      assert.equal(row[3].width, height);
+    }
+    assert.equal(regular[0].background, "rgb(184, 61, 36)");
+    assert.equal(compact[0].background, "rgb(157, 207, 255)");
+    assert.equal((await measured(page, "#form svg"))[0].width, 21);
+    await page.locator("#panel").evaluate((node) => (node.dataset.jsyDensity = "regular"));
+    assert.equal((await measured(page, "#panel button"))[0].height, 46);
+    assert.deepEqual(await measured(page, "#form > *"), regular);
+    const states = await measured(page, "#target button");
+    assert.equal(states[0].cursor, "progress");
+    assert.equal(states[2].cursor, "not-allowed");
+    return { regular, compact, states };
+  } finally {
+    await page.close();
+  }
+}
+
+async function checkStates(page) {
+  const styles = async (selector, key, pseudo = null) =>
+    page
+      .locator(selector)
+      .evaluate((el, [property, part]) => getComputedStyle(el, part)[property], [key, pseudo]);
+  await page.keyboard.press("Tab");
+  assert.equal(await styles("#form button:first-child", "outlineStyle"), "solid");
+  assert.equal(await styles("#target textarea", "borderBottomWidth"), "3px");
+  assert.equal(await styles("[aria-pressed]", "textDecorationLine"), "underline");
+  assert.equal(await styles("[aria-busy]", "animationName", "::before"), "jsy-button-wait");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  assert.equal(await styles("[aria-busy]", "animationName", "::before"), "none");
+  const button = page.locator("#form button:first-child");
+  const previous = await styles("#form button:first-child", "backgroundColor");
+  await button.hover();
+  assert.notEqual(await styles("#form button:first-child", "backgroundColor"), previous);
+  await page.mouse.down();
+  assert.equal(await styles("#form button:first-child", "textDecorationLine"), "underline");
+  await page.mouse.up();
+  await page.emulateMedia({ forcedColors: "active" });
+  assert.equal(await styles("#target textarea", "borderStyle"), "dashed");
+  assert.equal(await styles("[aria-pressed]", "borderStyle"), "double");
+  await page.setViewportSize({ width: 320, height: 740 });
+  await page.locator("main").evaluate((el) => (el.dataset.jsyScale = "200"));
+  assert.equal(await styles("#long", "fontSize"), "32px");
+  assert.ok((await measured(page, "#long"))[0].height > 46);
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320);
+}
+
+export async function verifyComponents(browser, files) {
+  const full = await checkOrder(browser, files, ["all.css"]);
+  assert.deepEqual(await checkOrder(browser, files, selective), full);
+  assert.deepEqual(await checkOrder(browser, files, selective.toReversed()), full);
+  await checkOrder(browser, files, selective, true);
+  const page = await browser.newPage();
+  try {
+    await page.setContent(fixture);
+    await page.addStyleTag({ path: files.get("/foundation.css") });
+    const plain = await measured(page, "#form > *");
+    await page.addStyleTag({ path: files.get("/components/button.css") });
+    const buttonsOnly = await measured(page, "#form > *");
+    assert.equal(buttonsOnly[0].background, full.regular[0].background);
+    for (const i of [2, 4, 5, 6]) assert.deepEqual(buttonsOnly[i], plain[i]);
+    for (const name of components.filter((n) => n !== "components/button.css")) {
+      await page.addStyleTag({ path: files.get(`/${name}`) });
+    }
+    await checkStates(page);
+  } finally {
+    await page.close();
+  }
+  console.log(
+    "Controls passed full, selective and reversed imports, mixed densities and touch targets",
+  );
+}

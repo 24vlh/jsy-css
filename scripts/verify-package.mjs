@@ -13,7 +13,17 @@ import { assertPublicFile } from "./privacy.mjs";
 
 const run = promisify(execFile);
 const packageName = "@24vlh/jsy-css";
-const expected = ["package.json", "all.css", "foundation.css", "fonts.css", ...Object.keys(fonts)];
+const exports = [
+  "all.css",
+  "foundation.css",
+  "fonts.css",
+  "components/icon.css",
+  "components/button.css",
+  "components/link.css",
+  "components/field.css",
+  "components/choice.css",
+];
+const expected = ["package.json", ...exports, ...Object.keys(fonts)];
 
 function checkManifest(pkg) {
   assert.equal(pkg.name, packageName);
@@ -28,11 +38,10 @@ function checkManifest(pkg) {
     "Unexpected package dependencies or scripts",
   );
   assert.ok(!pkg.peerDependencies);
-  assert.deepEqual(pkg.exports, {
-    "./all.css": "./all.css",
-    "./foundation.css": "./foundation.css",
-    "./fonts.css": "./fonts.css",
-  });
+  assert.deepEqual(
+    pkg.exports,
+    Object.fromEntries(exports.map((name) => [`./${name}`, `./${name}`])),
+  );
 }
 
 export async function inspectArchive(archive) {

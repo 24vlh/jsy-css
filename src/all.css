@@ -1,1 +1,6 @@
 @import "./foundation.css";
+@import "./components/icon.css";
+@import "./components/button.css";
+@import "./components/link.css";
+@import "./components/field.css";
+@import "./components/choice.css";

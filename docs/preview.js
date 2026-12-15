@@ -1,7 +1,10 @@
 // The same optional controls apply to a standalone example and the example in the guide.
 const preview = document.getElementById("sample");
-// Assigning link.search turns relative hrefs into absolute URLs. Keep the original links.
-const localLinks = document.querySelectorAll('a[href^="./"]');
+// Keep copyable examples portable, including when reading the guide from disk.
+const localLinks = Array.from(document.querySelectorAll('a[href^="./"]'), (link) => {
+  const [path, fragment] = link.getAttribute("href").split("#");
+  return { link, path, hash: fragment ? `#${fragment}` : "" };
+});
 const systemDark = matchMedia("(prefers-color-scheme: dark)");
 const forced = matchMedia("(forced-colors: active)");
 const options = {
@@ -46,7 +49,8 @@ function renderPreview(params) {
         : colour;
     }
   }
-  for (const link of localLinks) link.search = search.toString();
+  const query = search.size ? `?${search}` : "";
+  for (const { link, path, hash } of localLinks) link.setAttribute("href", path + query + hash);
 }
 function loadPreview() {
   renderPreview(new URLSearchParams(location.search));

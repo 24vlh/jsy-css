@@ -1,0 +1,50 @@
+<div id="sample" class="jsy jsy-stack" data-jsy-appearance="light">
+  <section class="jsy-stack" style="padding:var(--jsy-inset);background:var(--jsy-color-surface-soft);border-radius:var(--jsy-radius-panel)">
+    <h3>Report actions</h3>
+    <div class="jsy-cluster">
+      <button class="jsy-button jsy-button--primary" type="button" popovertarget="report">
+        <svg class="jsy-icon jsy-icon--solid" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7Z"/></svg> Preview report
+      </button>
+      <button class="jsy-button" type="button" popovertarget="stations">
+        <svg class="jsy-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M3 6h1M3 12h1M3 18h1"/></svg> Stations
+      </button>
+      <button class="jsy-button jsy-button--quiet" type="button" popovertarget="about">About the data</button>
+    </div>
+  </section>
+  <div class="jsy-grid">
+    <section class="jsy-stack">
+      <h3>Compact toolbar</h3>
+      <div class="jsy jsy-cluster" data-jsy-density="compact">
+        <button class="jsy-button jsy-button--ink" type="button" popovertarget="report">Preview report</button>
+        <button class="jsy-button jsy-button--icon" type="button" popovertarget="stations" aria-label="Show stations">
+          <svg class="jsy-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M3 6h1M3 12h1M3 18h1"/></svg>
+        </button>
+        <button class="jsy-button jsy-button--icon" type="button" popovertarget="about" aria-label="About the data">
+          <svg class="jsy-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>
+        </button>
+      </div>
+    </section>
+    <section class="jsy-stack">
+      <h3>Unavailable actions</h3>
+      <div class="jsy-cluster">
+        <button class="jsy-button" type="button" disabled>Publish</button>
+        <button class="jsy-button jsy-button--primary" type="button" disabled aria-busy="true">Preparing…</button>
+      </div>
+    </section>
+  </div>
+  <div id="report" class="jsy" popover style="max-inline-size:min(28rem,90%);border:1px solid var(--jsy-color-border-strong);padding:var(--jsy-inset);border-radius:var(--jsy-radius-panel);box-shadow:var(--jsy-shadow-overlay)">
+    <h3>Station report</h3>
+    <p>Four stations are online. The harbour entrance and east channel have delayed readings.</p>
+    <button class="jsy-button" type="button" popovertarget="report" popovertargetaction="hide">Close</button>
+  </div>
+  <div id="stations" class="jsy" popover style="max-inline-size:min(28rem,90%);border:1px solid var(--jsy-color-border-strong);padding:var(--jsy-inset);border-radius:var(--jsy-radius-panel);box-shadow:var(--jsy-shadow-overlay)">
+    <h3>Reporting stations</h3>
+    <p>North basin, harbour entrance, south quay, outer pier, western inlet and east channel.</p>
+    <button class="jsy-button" type="button" popovertarget="stations" popovertargetaction="hide">Close</button>
+  </div>
+  <div id="about" class="jsy" popover style="max-inline-size:min(28rem,90%);border:1px solid var(--jsy-color-border-strong);padding:var(--jsy-inset);border-radius:var(--jsy-radius-panel);box-shadow:var(--jsy-shadow-overlay)">
+    <h3>About the data</h3>
+    <p>These six fictional stations illustrate a daily water level report.</p>
+    <button class="jsy-button" type="button" popovertarget="about" popovertargetaction="hide">Close</button>
+  </div>
+</div>

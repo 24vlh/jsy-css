@@ -13,11 +13,17 @@ const status = document.querySelector(".source output");
 const sample = document.getElementById("sample");
 function updateSource() {
   const snapshot = sample.cloneNode(true);
-  for (const input of snapshot.querySelectorAll("input")) {
+  for (const input of snapshot.querySelectorAll('input[type="radio"],input[type="checkbox"]')) {
     input.toggleAttribute("checked", input.checked);
   }
-  for (const select of snapshot.querySelectorAll("select")) {
-    for (const option of select.options) option.toggleAttribute("selected", option.selected);
+  // Cloning a select restores its default option. Read the live selections before serialising.
+  const options = sample.querySelectorAll("option");
+  for (const [index, option] of snapshot.querySelectorAll("option").entries()) {
+    option.toggleAttribute("selected", options[index].selected);
+  }
+  // Leave free text at its example value when copying a form.
+  for (const input of snapshot.querySelectorAll('input[type="number"],input[type="range"]')) {
+    input.setAttribute("value", input.value);
   }
   displayedSample.textContent = snapshot.outerHTML;
   status.textContent = "";
@@ -41,12 +47,16 @@ function apply() {
 form.addEventListener("change", apply);
 form.addEventListener("reset", () => {
   requestAnimationFrame(() => {
-    for (const input of sample.querySelectorAll("input")) input.checked = input.defaultChecked;
-    for (const select of sample.querySelectorAll("select")) select.selectedIndex = 0;
+    for (const exampleForm of sample.querySelectorAll("form")) exampleForm.reset();
+    for (const input of sample.querySelectorAll("input"))
+      if (!input.form) input.checked = input.defaultChecked;
+    for (const select of sample.querySelectorAll("select"))
+      if (!select.form) select.selectedIndex = 0;
     apply();
   });
 });
 sample.addEventListener("change", apply);
+sample.addEventListener("reset", () => requestAnimationFrame(updateSource));
 sample.addEventListener("toggle", updateSource, true);
 systemDark.addEventListener("change", updateSource);
 forced.addEventListener("change", updateSource);

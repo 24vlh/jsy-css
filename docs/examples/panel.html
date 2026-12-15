@@ -1,10 +1,10 @@
 <body id="sample" class="jsy" data-jsy-appearance="light">
   <header class="jsy-wrap jsy-cluster" style="padding-block:var(--jsy-gap);border-bottom:1px solid var(--jsy-color-border)">
-    <a href="./index.html" style="margin-inline-end:auto">← JSY CSS</a>
+    <a class="jsy-link" href="./index.html" style="margin-inline-end:auto">← JSY CSS</a>
     <nav aria-label="Examples" class="jsy-cluster">
-      <a href="./article.html">Article</a>
-      <a href="./gallery.html">Gallery</a>
-      <a href="./panel.html" aria-current="page">Control panel</a>
+      <a class="jsy-link" href="./article.html">Article</a>
+      <a class="jsy-link" href="./gallery.html">Gallery</a>
+      <a class="jsy-link" href="./panel.html" aria-current="page">Control panel</a>
     </nav>
   </header>
   <main class="jsy-wrap jsy-section">
@@ -16,16 +16,19 @@
         <div style="background:var(--jsy-color-surface-soft);padding:var(--jsy-inset);border-radius:var(--jsy-radius-panel)">Online<br><strong style="font-size:2em;color:var(--jsy-color-positive)">4</strong></div>
         <div style="background:var(--jsy-color-surface-soft);padding:var(--jsy-inset);border-radius:var(--jsy-radius-panel)">Delayed<br><strong style="font-size:2em;color:var(--jsy-color-warning)">2</strong></div>
       </div>
-      <label class="jsy-cluster" style="min-height:var(--jsy-control-target)">
-        <input id="delayed" type="checkbox"> Show delayed stations only
-      </label>
+      <form class="jsy-cluster" aria-label="Filter reports">
+        <label class="jsy-choice">
+          <input class="jsy-checkbox" id="delayed" type="checkbox"> Show delayed stations only
+        </label>
+        <button class="jsy-button" type="reset">Clear filter</button>
+      </form>
       <div class="stations">
         <details data-status="online">
           <summary>North basin · <strong style="color:var(--jsy-color-positive)">Online</strong></summary>
           <div class="jsy-cluster">
             <span>Last report 10:30</span>
             <span>Height 1.6 m</span>
-            <a href="./gallery.html#plot-1">View curve</a>
+            <a class="jsy-link jsy-link--action" href="./gallery.html#plot-1">View curve</a>
           </div>
         </details>
         <details data-status="delayed">
@@ -33,7 +36,7 @@
           <div class="jsy-cluster">
             <span>Last report 09:50</span>
             <span>Height 1.2 m</span>
-            <a href="./gallery.html#plot-2">View curve</a>
+            <a class="jsy-link jsy-link--action" href="./gallery.html#plot-2">View curve</a>
           </div>
         </details>
         <details data-status="online">
@@ -41,7 +44,7 @@
           <div class="jsy-cluster">
             <span>Last report 10:29</span>
             <span>Height 2.1 m</span>
-            <a href="./gallery.html#plot-3">View curve</a>
+            <a class="jsy-link jsy-link--action" href="./gallery.html#plot-3">View curve</a>
           </div>
         </details>
         <details data-status="online">
@@ -49,7 +52,7 @@
           <div class="jsy-cluster">
             <span>Last report 10:30</span>
             <span>Height 2.9 m</span>
-            <a href="./gallery.html#plot-4">View curve</a>
+            <a class="jsy-link jsy-link--action" href="./gallery.html#plot-4">View curve</a>
           </div>
         </details>
         <details data-status="online">
@@ -57,7 +60,7 @@
           <div class="jsy-cluster">
             <span>Last report 10:28</span>
             <span>Height 1.7 m</span>
-            <a href="./gallery.html#plot-5">View curve</a>
+            <a class="jsy-link jsy-link--action" href="./gallery.html#plot-5">View curve</a>
           </div>
         </details>
         <details data-status="delayed">
@@ -65,7 +68,7 @@
           <div class="jsy-cluster">
             <span>Last report 09:45</span>
             <span>Height 1.4 m</span>
-            <a href="./gallery.html#plot-6">View curve</a>
+            <a class="jsy-link jsy-link--action" href="./gallery.html#plot-6">View curve</a>
           </div>
         </details>
       </div>

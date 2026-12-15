@@ -1,0 +1,110 @@
+@layer jsy.tokens, jsy.base, jsy.layout, jsy.components, jsy.patterns, jsy.utilities;
+
+@layer jsy.components {
+  /* A destination can share the action's presentation without changing its native role. */
+  :where(.jsy :is(button, a).jsy-button) {
+    --_jsy-fill: var(--jsy-color-canvas);
+    --_jsy-ink: var(--jsy-color-text);
+    --_jsy-edge: var(--jsy-color-border-strong);
+    --_jsy-hover: var(--jsy-color-surface);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--jsy-gap-inline);
+    max-inline-size: 100%;
+    min-inline-size: var(--jsy-control-target);
+    min-block-size: var(--jsy-control-target);
+    padding: 0.375em calc(var(--jsy-gap-inline) + 0.5rem);
+    border: 1px solid var(--_jsy-edge);
+    border-radius: var(--jsy-radius-default);
+    background-color: var(--_jsy-fill);
+    color: var(--_jsy-ink);
+    font-weight: 600;
+    line-height: 1.375;
+    text-align: center;
+    text-decoration: none;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  :where(.jsy .jsy-button.jsy-button--primary) {
+    --_jsy-fill: var(--jsy-color-action);
+    --_jsy-ink: var(--jsy-color-on-action);
+    --_jsy-edge: transparent;
+    --_jsy-hover: var(--jsy-color-action-hover);
+  }
+
+  :where(.jsy .jsy-button.jsy-button--quiet) {
+    --_jsy-fill: transparent;
+    --_jsy-edge: transparent;
+    --_jsy-hover: var(--jsy-color-action-soft);
+  }
+
+  :where(.jsy .jsy-button.jsy-button--ink) {
+    --_jsy-fill: var(--jsy-color-text);
+    --_jsy-edge: transparent;
+    --_jsy-ink: var(--jsy-color-canvas);
+    --_jsy-hover: var(--jsy-color-text-muted);
+  }
+
+  :where(.jsy .jsy-button.jsy-button--icon) {
+    padding: 0.375em;
+    aspect-ratio: 1;
+    flex: none;
+  }
+
+  :where(.jsy .jsy-button:hover:not(:disabled, [aria-disabled="true"])) {
+    background-color: var(--_jsy-hover);
+    transition: background-color var(--jsy-motion-duration) var(--jsy-motion-easing);
+  }
+  :where(.jsy .jsy-button:active, .jsy button.jsy-button[aria-pressed="true"]) {
+    border-color: currentColor;
+    box-shadow: inset 0 0 0 1px currentColor;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  :where(.jsy button.jsy-button[aria-pressed="true"]) {
+    background-color: var(--jsy-color-action-soft);
+    color: var(--jsy-color-text);
+  }
+  :where(.jsy .jsy-button:is(:disabled, [aria-disabled="true"])) {
+    background-color: var(--jsy-color-surface);
+    color: var(--jsy-color-text-muted);
+    border-color: var(--jsy-color-border);
+    cursor: not-allowed;
+    box-shadow: none;
+    text-decoration: none;
+  }
+
+  /* Keep the caller's progress label visible even when motion is reduced. */
+  :where(.jsy button.jsy-button[aria-busy="true"]) {
+    cursor: progress;
+  }
+  :where(.jsy button.jsy-button[aria-busy="true"])::before {
+    content: "";
+    flex: none;
+    inline-size: 1em;
+    block-size: 1em;
+    border: 0.125em solid currentColor;
+    border-inline-end-color: transparent;
+    border-radius: 50%;
+    animation: jsy-button-wait 0.8s linear infinite;
+  }
+  @keyframes jsy-button-wait {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+  @media (forced-colors: active) {
+    :where(.jsy .jsy-button) {
+      border-color: ButtonText;
+    }
+    :where(.jsy button.jsy-button[aria-pressed="true"]) {
+      border: 3px double ButtonText;
+    }
+    :where(.jsy .jsy-button:is(:disabled, [aria-disabled="true"])) {
+      color: GrayText;
+      border-color: GrayText;
+    }
+  }
+}

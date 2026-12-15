@@ -1,5 +1,6 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
+import { stylesheets } from "./build.mjs";
 import fonts from "./fonts.json" with { type: "json" };
 import { assertPublicFile } from "./privacy.mjs";
 
@@ -11,6 +12,11 @@ export const pages = {
   spacing: "Spacing",
   layout: "Layout",
   accessibility: "Accessibility",
+  buttons: "Buttons",
+  links: "Links",
+  icons: "Icons",
+  fields: "Fields",
+  choices: "Choices",
 };
 export const compositions = {
   article: "Article",
@@ -21,10 +27,30 @@ export const compositions = {
 const read = (file) => readFile(join("docs", file), "utf8");
 const escapeHtml = (text) =>
   text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
-const imports =
-  '<link rel="stylesheet" href="./foundation.css">\n<link rel="stylesheet" href="./fonts.css">';
+const components = {
+  buttons: ["button", "icon"],
+  links: ["link", "button", "icon"],
+  icons: ["icon"],
+  fields: ["field", "button"],
+  choices: ["choice", "field", "button"],
+  spacing: ["field", "choice"],
+  accessibility: ["choice"],
+  article: ["link"],
+  gallery: ["link"],
+  panel: ["button", "choice", "link"],
+};
 
-function documentPage(title, head, body) {
+function importsFor(id) {
+  const entries = (components[id] ?? []).map((name) => `components/${name}.css`);
+  return ["foundation.css", ...entries, "fonts.css"]
+    .map((name) => {
+      if (!stylesheets.includes(name)) throw new Error(`Unknown stylesheet: ${name}`);
+      return `<link rel="stylesheet" href="./${name}">`;
+    })
+    .join("\n");
+}
+
+function documentPage(id, title, head, body) {
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -32,7 +58,7 @@ function documentPage(title, head, body) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${title} · JSY CSS</title>
   <link rel="icon" href="data:,">
-  ${imports}
+  ${importsFor(id)}
   <script defer src="./preview.js"></script>
   ${head}
 </head>
@@ -48,7 +74,7 @@ export async function guideFiles(packageDir) {
     assertPublicFile(name, bytes);
     files.set(name, bytes);
   }
-  for (const name of ["foundation.css", "fonts.css", ...Object.keys(fonts)]) {
+  for (const name of [...stylesheets, ...Object.keys(fonts)]) {
     add(name, await readFile(join(packageDir, name)));
   }
   for (const name of ["guide.css", "guide.js", "preview.js"]) add(name, await read(name));
@@ -56,9 +82,9 @@ export async function guideFiles(packageDir) {
   for (const [id, title] of Object.entries(pages)) {
     const sample = (await read(`examples/${id}.html`)).trim();
     const style = id === "index" ? `<style>\n${await read("examples/overview.css")}</style>` : "";
-    const source = [imports, style].filter(Boolean).join("\n");
+    const source = [importsFor(id), style].filter(Boolean).join("\n");
     const example = `example-${id}.html`;
-    add(example, documentPage(title, style, `<body>\n${sample}\n</body>`));
+    add(example, documentPage(id, title, style, `<body>\n${sample}\n</body>`));
     const guide = (await read(`pages/${id}.html`)).split("<!-- example -->");
     if (guide.length !== 2) throw new Error(`Expected one example in ${id}`);
     const body = shell
@@ -72,6 +98,7 @@ export async function guideFiles(packageDir) {
     add(
       `${id}.html`,
       documentPage(
+        id,
         title,
         `${style}
       <link rel="stylesheet" href="./guide.css">
@@ -82,7 +109,7 @@ export async function guideFiles(packageDir) {
   }
   for (const [id, title] of Object.entries(compositions)) {
     const style = id === "panel" ? `<style>\n${await read("examples/panel.css")}</style>` : "";
-    add(`${id}.html`, documentPage(title, style, await read(`examples/${id}.html`)));
+    add(`${id}.html`, documentPage(id, title, style, await read(`examples/${id}.html`)));
   }
   return files;
 }

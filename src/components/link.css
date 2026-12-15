@@ -1,0 +1,54 @@
+@layer jsy.tokens, jsy.base, jsy.layout, jsy.components, jsy.patterns, jsy.utilities;
+
+@layer jsy.components {
+  :where(.jsy a.jsy-link) {
+    color: var(--jsy-color-action);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    overflow-wrap: anywhere;
+  }
+  :where(.jsy a.jsy-link.jsy-link--quiet) {
+    color: var(--jsy-color-text-muted);
+  }
+  :where(.jsy a.jsy-link:is(.jsy-link--action, .jsy-link--round)) {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--jsy-gap-inline);
+    min-block-size: var(--jsy-control-target);
+    max-inline-size: 100%;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  :where(.jsy a.jsy-link.jsy-link--round) {
+    min-inline-size: var(--jsy-control-target);
+    aspect-ratio: 1;
+    justify-content: center;
+    padding: 0.375em;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+  }
+  :where(.jsy a.jsy-link:any-link:is(:hover, :active)) {
+    color: var(--jsy-color-action-hover);
+    text-decoration: underline;
+    text-decoration-thickness: 0.12em;
+  }
+  :where(.jsy a.jsy-link.jsy-link--round:any-link:is(:hover, :active)) {
+    background-color: var(--jsy-color-action);
+    color: var(--jsy-color-on-action);
+    border-color: var(--jsy-color-action);
+  }
+  :where(.jsy a.jsy-link[aria-current]:not([aria-current="false"])) {
+    font-weight: 600;
+    text-decoration: underline double;
+  }
+  :where(.jsy a.jsy-link[aria-disabled="true"]) {
+    color: var(--jsy-color-text-muted);
+    cursor: not-allowed;
+    text-decoration: none;
+  }
+  @media (forced-colors: active) {
+    :where(.jsy a.jsy-link[aria-disabled="true"]) {
+      color: GrayText;
+    }
+  }
+}

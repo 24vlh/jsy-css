@@ -1,6 +1,6 @@
 # JSY CSS architecture
 
-The [foundation](FOUNDATIONS.md) and [HTML guide](README.md#run-the-html-guide) are available in the preview. Components and patterns are planned.
+The [foundation](FOUNDATIONS.md) supports independently selectable components. The [HTML guide](README.md#run-the-html-guide) provides runnable examples and their markup.
 
 ## What belongs here
 
@@ -12,17 +12,23 @@ Use the native element that carries the meaning. A button performs an action and
 
 | Export from `@24vlh/jsy-css` | Purpose                                                                         |
 | ---------------------------- | ------------------------------------------------------------------------------- |
-| `all.css`                    | Everything implemented so far, currently equivalent to `foundation.css`         |
+| `all.css`                    | Foundation and all components                                                   |
 | `foundation.css`             | Layer order, tokens, typography, base elements, layouts and accessibility rules |
+| `components/button.css`      | Buttons and anchors with button styling, including busy and pressed states      |
+| `components/link.css`        | Text, quiet, action and round links                                             |
+| `components/icon.css`        | Inline SVG sizing and paint using the current text colour                       |
+| `components/field.css`       | Labels, hints, errors, text inputs, textareas, selects and ranges               |
+| `components/choice.css`      | Grouped choices, checkboxes, radios and selectable cards                        |
 | `fonts.css`                  | Optional local font faces, with relative asset URLs and the font licence        |
 
-Use either the complete stylesheet or the selective route. Both come from the same sources. Load the foundation once for a selective build. Future component and pattern entries will build on it. Font files remain optional for both routes. A system font stack keeps text usable without them.
+Use either the complete stylesheet or the selective route. Both come from the same sources. For a selective build, load the foundation once and add the components used in the markup. Font files remain optional for both routes. A system font stack keeps text usable without them.
 
-For example, a bundler can load the foundation with IBM Plex Sans from the installed preview.
+For a button with an inline SVG, a bundler can load these files from the installed preview.
 
 ```css
 @import "@24vlh/jsy-css/foundation.css";
-@import "@24vlh/jsy-css/fonts.css";
+@import "@24vlh/jsy-css/components/button.css";
+@import "@24vlh/jsy-css/components/icon.css";
 ```
 
 For plain HTML, copy the selected files from the installed package into the site's static assets, preserve relative paths and link them in the same order. No runtime package resolver is needed in the browser.
@@ -64,7 +70,7 @@ Keep raw palette and scale values internal. Components use semantic roles for te
 
 ### Add a guide page
 
-1. Add its title to `pages` in `scripts/guide.mjs` and a relative navigation link in `docs/guide.html`.
+1. Add its title to `pages` and any selective imports to `components` in `scripts/guide.mjs`. Add a relative navigation link in `docs/guide.html`.
 2. Write `docs/pages/<name>.html` with a single `<!-- example -->` marker. Explain the contract, the states the page controls and a boundary case to try. Keep the explanation useful without scripts.
 3. Write the runnable fragment in `docs/examples/<name>.html` with `id="sample"` and `class="jsy"` on its root. The generator includes the actual imports and markup in the source disclosure. The preview controls change the outer surface. A nested surface can hold a setting constant for comparison.
 4. Keep navigation and control styling in `docs/guide.css`. Every example must work without that stylesheet. Include any example-specific presentation in the copyable source, as the overview does for its illustration. Shared visual rules belong in `src/`.

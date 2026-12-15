@@ -1,0 +1,40 @@
+<div id="sample" class="jsy" data-jsy-appearance="light">
+  <form class="jsy-stack" aria-label="Reading preferences">
+    <fieldset class="jsy-choices">
+      <legend>Report format</legend>
+      <div class="jsy-grid">
+        <label class="jsy-choice jsy-choice--card">
+          <input type="radio" class="jsy-radio" name="format" value="summary" checked>
+          <span><strong>Summary</strong><small>One line per station</small></span>
+        </label>
+        <label class="jsy-choice jsy-choice--card">
+          <input type="radio" class="jsy-radio" name="format" value="detail">
+          <span><strong>Detailed</strong><small>All readings and notes</small></span>
+        </label>
+        <label class="jsy-choice jsy-choice--card">
+          <input type="radio" class="jsy-radio" name="format" value="archive" disabled>
+          <span><strong>Archive</strong><small>Unavailable offline</small></span>
+        </label>
+      </div>
+    </fieldset>
+    <div class="jsy-grid" style="padding:var(--jsy-inset);background:var(--jsy-color-surface-soft);border-radius:var(--jsy-radius-panel)">
+      <fieldset class="jsy-choices" aria-describedby="included">
+        <legend>Include in the report</legend>
+        <p class="jsy-field__hint" id="included">Choose any combination.</p>
+        <label class="jsy-choice"><input class="jsy-checkbox" type="checkbox" name="charts" checked> Station charts</label>
+        <label class="jsy-choice"><input class="jsy-checkbox" type="checkbox" name="notes"> Shift notes</label>
+        <label class="jsy-choice"><input class="jsy-checkbox" type="checkbox" disabled> External data</label>
+      </fieldset>
+      <fieldset class="jsy-choices">
+        <legend>Time display</legend>
+        <div class="jsy-cluster">
+          <label class="jsy-choice"><input class="jsy-radio" type="radio" name="time" value="local" checked> Local time</label>
+          <label class="jsy-choice"><input class="jsy-radio" type="radio" name="time" value="utc"> UTC</label>
+        </div>
+      </fieldset>
+    </div>
+    <div class="jsy-cluster">
+      <button class="jsy-button" type="reset">Restore defaults</button>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,45 @@
+<div id="sample" class="jsy" data-jsy-appearance="light">
+  <form class="jsy-stack" aria-label="Report settings">
+    <div class="jsy-grid">
+      <div class="jsy-field">
+        <label class="jsy-field__label" for="report-title">Report name <small>Required</small></label>
+        <input class="jsy-text-input" id="report-title" required value="Daily readings" aria-describedby="title-help">
+        <span class="jsy-field__hint" id="title-help">Shown above the station readings.</span>
+      </div>
+      <div class="jsy-field">
+        <label class="jsy-field__label" for="interval">Time interval</label>
+        <select class="jsy-select" id="interval">
+          <option>Every 15 minutes</option>
+          <option>Every 30 minutes</option>
+          <option>Every hour</option>
+        </select>
+      </div>
+    </div>
+    <div class="jsy-field">
+      <label class="jsy-field__label" for="notes">Notes <small>Optional</small></label>
+      <textarea class="jsy-textarea" id="notes" rows="3" placeholder="Add context for the next shift"></textarea>
+    </div>
+    <div class="jsy-grid">
+      <div class="jsy-field">
+        <label class="jsy-field__label" for="station">Station code</label>
+        <input class="jsy-text-input" id="station" value="NB-06" readonly>
+      </div>
+      <div class="jsy-field">
+        <label class="jsy-field__label" for="sync">Automatic delivery</label>
+        <select class="jsy-select" id="sync" disabled><option>Offline</option></select>
+      </div>
+      <div class="jsy-field">
+        <label class="jsy-field__label" for="opacity">Chart opacity</label>
+        <input class="jsy-range" id="opacity" type="range" min="0" max="100" value="75">
+      </div>
+    </div>
+    <div class="jsy-field jsy-field--validate">
+      <label class="jsy-field__label" for="threshold">Reading limit <small>Required</small></label>
+      <input class="jsy-text-input" id="threshold" type="number" min="1" max="24" required value="36" aria-describedby="limit-error">
+      <span class="jsy-field__error" id="limit-error">Enter a number between 1 and 24.</span>
+    </div>
+    <div class="jsy-cluster">
+      <button class="jsy-button" type="reset">Restore defaults</button>
+    </div>
+  </form>
+</div>

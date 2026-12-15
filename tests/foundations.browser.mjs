@@ -3,7 +3,9 @@ import { existsSync } from "node:fs";
 import { createRequire } from "node:module";
 import { delimiter, dirname, join } from "node:path";
 import { chromium } from "playwright";
+import { stylesheets } from "../scripts/build.mjs";
 import fonts from "../scripts/fonts.json" with { type: "json" };
+import { verifyComponents } from "./components.browser.mjs";
 import { verifyGuide } from "./guide.browser.mjs";
 
 // Run against the installed package, with no route to a working copy or external host.
@@ -202,7 +204,7 @@ async function checkTouch(browser, path) {
 export async function verifyFoundations(cwd) {
   const installed = createRequire(join(cwd, "package.json"));
   const files = new Map();
-  for (const entry of ["all.css", "foundation.css", "fonts.css"]) {
+  for (const entry of stylesheets) {
     files.set(`/${entry}`, installed.resolve(`@24vlh/jsy-css/${entry}`));
   }
   for (const file of Object.keys(fonts))
@@ -257,6 +259,7 @@ export async function verifyFoundations(cwd) {
     }
     assert.deepEqual(errors, []);
     console.log("Installed stylesheets passed Chromium", browser.version());
+    await verifyComponents(browser, files);
     await verifyGuide(browser, dirname(files.get("/foundation.css")));
   } finally {
     await browser.close();

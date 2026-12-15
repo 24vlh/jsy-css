@@ -5,10 +5,11 @@
 <!-- example -->
 <div class="notes">
   <h2>Choose what to load</h2>
-  <p>Open the HTML above and copy it into a page. You can omit the second stylesheet to use the system font. Use <code>all.css</code> in place of <code>foundation.css</code> for the full build. Both currently contain the foundation.</p>
-  <p>A bundler with the local preview package installed can resolve these imports directly.</p>
+  <p>Open the HTML above and copy it into a page. You can omit <code>fonts.css</code> to use the system font. For the foundation and every component together, use <code>all.css</code> in place of <code>foundation.css</code>.</p>
+  <p>To load just the components you use, start with the foundation and copy the files listed in each example, keeping the <code>components/</code> directory. For example, a bundler can load a <a href="./buttons.html">button</a> with an inline icon from the installed preview.</p>
   <pre><code>@import "@24vlh/jsy-css/foundation.css";
-@import "@24vlh/jsy-css/fonts.css";</code></pre>
+@import "@24vlh/jsy-css/components/button.css";
+@import "@24vlh/jsy-css/components/icon.css";</code></pre>
   <h2>Choose a surface</h2>
   <p>The outermost region defaults to the system appearance, rust, regular spacing and 100% text. This guide starts in light mode for comparison. Add a <code>data-jsy-*</code> attribute to a nested <code>.jsy</code> to change one setting. The other choices carry through.</p>
   <p>The page owns its controls and preferences. HTML handles the disclosure above. The CSS has no script dependency.</p>

@@ -2,11 +2,21 @@ import { copyFile, mkdir, writeFile } from "node:fs/promises";
 import { build } from "esbuild";
 
 const outdir = "dist/jsy-css";
-const entries = ["all.css", "foundation.css", "fonts.css"];
+export const stylesheets = [
+  "all.css",
+  "foundation.css",
+  "fonts.css",
+  "components/icon.css",
+  "components/button.css",
+  "components/link.css",
+  "components/field.css",
+  "components/choice.css",
+];
 export async function buildPackage() {
   await mkdir(outdir, { recursive: true });
   await build({
-    entryPoints: entries.map((name) => `src/${name}`),
+    entryPoints: stylesheets.map((name) => `src/${name}`),
+    outbase: "src",
     bundle: true,
     outdir,
     loader: { ".ttf": "file" },
@@ -20,7 +30,7 @@ export async function buildPackage() {
     version: "0.0.0",
     private: true,
     sideEffects: ["**/*.css"],
-    exports: Object.fromEntries(entries.map((name) => [`./${name}`, `./${name}`])),
+    exports: Object.fromEntries(stylesheets.map((name) => [`./${name}`, `./${name}`])),
   };
   await writeFile(`${outdir}/package.json`, `${JSON.stringify(manifest, null, 2)}\n`);
 }

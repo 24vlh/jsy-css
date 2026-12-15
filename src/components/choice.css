@@ -1,0 +1,73 @@
+@layer jsy.tokens, jsy.base, jsy.layout, jsy.components, jsy.patterns, jsy.utilities;
+
+@layer jsy.components {
+  :where(.jsy fieldset.jsy-choices) {
+    min-inline-size: 0;
+    padding: 0;
+    border: 0;
+    margin: 0;
+  }
+  :where(.jsy .jsy-choices > legend) {
+    max-inline-size: 100%;
+    font-weight: 600;
+    padding: 0;
+    margin-block-end: calc(var(--jsy-gap-inline) * 0.5);
+  }
+  :where(.jsy label.jsy-choice) {
+    display: flex;
+    align-items: center;
+    gap: var(--jsy-gap-inline);
+    min-inline-size: 0;
+    min-block-size: var(--jsy-control-target);
+    font-weight: 400;
+    line-height: 1.5;
+    cursor: pointer;
+  }
+  :where(.jsy .jsy-choice small) {
+    display: block;
+    color: var(--jsy-color-text-muted);
+  }
+  :where(.jsy :is(input.jsy-checkbox[type="checkbox"], input.jsy-radio[type="radio"])) {
+    flex: none;
+    margin: 0;
+    inline-size: 1.125em;
+    block-size: 1.125em;
+    accent-color: var(--jsy-color-action);
+    cursor: pointer;
+  }
+  :where(.jsy label.jsy-choice.jsy-choice--card) {
+    border: 1px solid var(--jsy-color-border-strong);
+    border-radius: var(--jsy-radius-default);
+    padding: var(--jsy-gap-inline);
+  }
+  :where(.jsy .jsy-choice--card:has(input:enabled):hover) {
+    border-color: var(--jsy-color-action);
+    background-color: var(--jsy-color-surface-soft);
+  }
+  :where(.jsy .jsy-choice--card:has(input:checked)) {
+    border-color: var(--jsy-color-action);
+    background-color: var(--jsy-color-action-soft);
+  }
+  :where(
+    .jsy :is(.jsy-checkbox, .jsy-radio):is([aria-invalid="true"], :user-invalid):not(:focus-visible)
+  ) {
+    outline: 2px dashed var(--jsy-color-negative);
+    outline-offset: 2px;
+  }
+  :where(.jsy .jsy-choice:has(input:disabled), .jsy :is(.jsy-checkbox, .jsy-radio):disabled) {
+    cursor: not-allowed;
+    color: var(--jsy-color-text-muted);
+  }
+  :where(.jsy .jsy-choice--card:has(input:disabled)) {
+    border-color: var(--jsy-color-border);
+    background-color: var(--jsy-color-surface);
+  }
+  @media (forced-colors: active) {
+    :where(.jsy :is(.jsy-checkbox, .jsy-radio)) {
+      accent-color: auto;
+    }
+    :where(.jsy .jsy-choice:has(input:disabled)) {
+      color: GrayText;
+    }
+  }
+}

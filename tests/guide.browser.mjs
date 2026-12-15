@@ -23,6 +23,15 @@ async function fits(page) {
 
 // Compare the same widths so container queries have the same inputs.
 async function presentation(page, width) {
+  // Sample settled colours without waiting on the continuous progress indicator.
+  await page.evaluate(() =>
+    Promise.all(
+      document
+        .getAnimations()
+        .filter((animation) => animation instanceof CSSTransition)
+        .map((animation) => animation.finished),
+    ),
+  );
   return page.locator("#sample").evaluate((root, inlineSize) => {
     if (inlineSize) root.style.inlineSize = inlineSize;
     const elements = [root, ...root.querySelectorAll("*")];
@@ -53,7 +62,7 @@ async function checkExamples(page, origin) {
     const url = `${origin}/${id}.html?theme=blue&appearance=dark&density=compact&scale=125`;
     await checkPage(page, url, title);
     assert.equal(await page.locator("h1").textContent(), title);
-    assert.equal(await page.locator("nav [aria-current]").count(), 1);
+    assert.equal(await page.locator(".sidebar nav [aria-current]").count(), 1);
     const target = await page.locator(".source a").evaluate((el) => el.href);
     const width = await page.locator("#sample").evaluate((el) => getComputedStyle(el).inlineSize);
     const combined = await presentation(page);
@@ -67,12 +76,28 @@ async function checkExamples(page, origin) {
     const markup = await page.locator(".source code").textContent();
     assert.match(markup, /href="\.\/foundation\.css"/);
     assert.match(markup, /data-jsy-scale="125"/);
+    assert.doesNotMatch(markup, /(?:file|https?):\/\//, "Examples must keep relative paths");
     // Exercise the exact copyable source without the guide or preview scripts.
     await separate.setContent(
       `<!doctype html><html lang="en"><title>Consumer</title>${markup}</html>`,
     );
     await separate.evaluate(() => document.fonts.ready);
     assert.deepEqual(await presentation(separate, width), combined, `Copied HTML differs on ${id}`);
+    if (markup.includes("./components/")) {
+      const full = markup
+        .replace("./foundation.css", "./all.css")
+        .replaceAll(/<link rel="stylesheet" href="\.\/components\/[\w-]+\.css">/g, "");
+      assert.doesNotMatch(full, /\.\/components\//);
+      await separate.setContent(
+        `<!doctype html><html lang="en"><title>Consumer</title>${full}</html>`,
+      );
+      await separate.evaluate(() => document.fonts.ready);
+      assert.deepEqual(
+        await presentation(separate, width),
+        combined,
+        `Complete stylesheet differs on ${id}`,
+      );
+    }
   }
   await separate.close();
 }
@@ -143,6 +168,70 @@ async function checkControls(page, origin) {
   );
 }
 
+async function checkComponentExamples(page, origin, javaScriptEnabled) {
+  await page.goto(`${origin}/buttons.html`);
+  const trigger = page.getByRole("button", { name: "Show stations" });
+  await trigger.focus();
+  await page.keyboard.press("Enter");
+  assert.ok(await page.locator("#stations").isVisible());
+  await page.keyboard.press("Escape");
+  assert.ok(await page.locator("#stations").isHidden());
+  assert.ok(await page.getByRole("button", { name: "Publish" }).isDisabled());
+
+  await page.goto(`${origin}/fields.html`);
+  const limit = page.locator("#threshold");
+  assert.ok(await page.locator("#limit-error").isVisible());
+  await limit.fill("12");
+  assert.ok(await page.locator("#limit-error").isHidden());
+  await page.locator("#report-title").fill("");
+  await page.keyboard.press("Tab");
+  assert.ok(await page.locator("#report-title:user-invalid").count());
+  await page.locator("#report-title").fill("Test title");
+  assert.ok(!(await page.locator("#station").isEditable()));
+  assert.ok(await page.locator("#sync").isDisabled());
+  await page.locator("#notes").fill("Test note");
+  await page.locator("#interval").selectOption("Every hour");
+  await page.locator("#opacity").focus();
+  await page.keyboard.press("ArrowRight");
+  assert.equal(await page.locator("#opacity").inputValue(), "76");
+  if (javaScriptEnabled) {
+    const markup = await page.locator(".source code").textContent();
+    assert.match(markup, /<option selected="">Every hour<\/option>/);
+    assert.match(markup, /id="threshold"[^>]+value="12"/);
+    assert.match(markup, /id="opacity"[^>]+value="76"/);
+    assert.doesNotMatch(markup, /Test title|Test note/);
+    assert.doesNotMatch(decodeURIComponent(page.url()), /Test/);
+  }
+  await page.getByRole("button", { name: "Restore defaults" }).click();
+  assert.equal(await page.locator("#notes").inputValue(), "");
+  assert.equal(await page.locator("#interval").inputValue(), "Every 15 minutes");
+  assert.equal(await limit.inputValue(), "36");
+  assert.ok(await page.locator("#limit-error").isVisible());
+  if (javaScriptEnabled) {
+    await page.waitForFunction(() =>
+      document
+        .querySelector(".source code")
+        .textContent.includes('<option selected="">Every 15 minutes</option>'),
+    );
+  }
+
+  await page.goto(`${origin}/choices.html`);
+  await page.locator('[value="summary"]').focus();
+  await page.keyboard.press("ArrowRight");
+  assert.ok(await page.locator('[value="detail"]').isChecked());
+  assert.ok(await page.locator('[value="local"]').isChecked());
+  assert.ok(await page.locator('[value="archive"]').isDisabled());
+  await page.getByText("Shift notes", { exact: true }).click();
+  assert.ok(await page.locator('[name="notes"]').isChecked());
+  await page.getByRole("button", { name: "Restore defaults" }).click();
+  assert.ok(await page.locator('[value="summary"]').isChecked());
+  assert.ok(!(await page.locator('[name="notes"]').isChecked()));
+
+  await page.goto(`${origin}/links.html`);
+  await page.getByRole("link", { name: "Next page, icons" }).click();
+  assert.equal(await page.locator("#sample svg.jsy-icon").count(), 15);
+}
+
 async function checkCompositions(page, origin) {
   for (const [id, title] of Object.entries(compositions)) {
     await checkPage(page, `${origin}/${id}.html`, title);
@@ -150,6 +239,9 @@ async function checkCompositions(page, origin) {
   await page.goto(`${origin}/panel.html`);
   await page.locator("#delayed").check();
   assert.equal(await page.locator(".stations details:visible").count(), 2);
+  await page.getByRole("button", { name: "Clear filter" }).click();
+  assert.equal(await page.locator(".stations details:visible").count(), 6);
+  await page.locator("#delayed").check();
   await page.locator(".stations summary:visible").first().click();
   await page.getByRole("link", { name: "View curve" }).click();
   assert.equal(await page.locator(":target").getAttribute("id"), "plot-2");
@@ -201,6 +293,7 @@ export async function verifyGuide(browser, packageDir) {
           "grid",
         );
       }
+      await checkComponentExamples(page, origin, javaScriptEnabled);
       await checkCompositions(page, origin);
       await page.setViewportSize({ width: 320, height: 740 });
       for (const [id, title] of Object.entries({ ...pages, ...compositions })) {

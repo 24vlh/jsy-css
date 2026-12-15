@@ -1,0 +1,106 @@
+@layer jsy.tokens, jsy.base, jsy.layout, jsy.components, jsy.patterns, jsy.utilities;
+
+@layer jsy.components {
+  :where(.jsy .jsy-field) {
+    display: grid;
+    align-content: start;
+    gap: calc(var(--jsy-gap-inline) * 0.625);
+    grid-template-columns: minmax(0, 1fr);
+    min-inline-size: 0;
+  }
+  :where(.jsy .jsy-field__label) {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.25em var(--jsy-gap-inline);
+    font-weight: 600;
+  }
+  :where(.jsy .jsy-field__label small) {
+    margin-inline-start: auto;
+    color: var(--jsy-color-text-muted);
+    font-weight: 400;
+  }
+  :where(.jsy :is(.jsy-field__hint, .jsy-field__error)) {
+    margin: 0;
+    font-size: var(--jsy-type-small);
+    color: var(--jsy-color-text-muted);
+  }
+  :where(.jsy .jsy-field__error) {
+    color: var(--jsy-color-negative);
+    font-weight: 600;
+  }
+  :where(
+    .jsy .jsy-field__error:empty,
+    .jsy .jsy-field--validate > :valid:not([aria-invalid="true"]) + .jsy-field__error
+  ) {
+    display: none;
+  }
+  :where(.jsy :is(input.jsy-text-input, textarea.jsy-textarea, select.jsy-select)) {
+    display: block;
+    inline-size: 100%;
+    min-inline-size: 0;
+    min-block-size: var(--jsy-control-target);
+    padding: 0.3em var(--jsy-gap-inline);
+    border: 1px solid var(--jsy-color-border-strong);
+    border-radius: var(--jsy-radius-default);
+    background-color: var(--jsy-color-canvas);
+    color: var(--jsy-color-text);
+    font-weight: 400;
+    line-height: 1.5;
+  }
+  :where(.jsy textarea.jsy-textarea) {
+    resize: vertical;
+    padding-block: var(--jsy-gap-inline);
+  }
+  :where(.jsy select.jsy-select:enabled) {
+    cursor: pointer;
+  }
+  :where(.jsy :is(.jsy-text-input, .jsy-textarea))::placeholder {
+    color: var(--jsy-color-text-muted);
+    opacity: 1;
+  }
+  :where(.jsy :is(.jsy-text-input, .jsy-textarea, .jsy-select):is(:hover, :focus-visible)) {
+    border-color: var(--jsy-color-action);
+  }
+  :where(.jsy :is(.jsy-text-input, .jsy-textarea)[readonly]) {
+    background-color: var(--jsy-color-surface-soft);
+    color: var(--jsy-color-text-muted);
+  }
+  :where(
+    .jsy :is(.jsy-text-input, .jsy-textarea, .jsy-select):is([aria-invalid="true"], :user-invalid),
+    .jsy .jsy-field--validate > :is(.jsy-text-input, .jsy-textarea, .jsy-select):invalid
+  ) {
+    border-color: var(--jsy-color-negative);
+    background-color: var(--jsy-color-negative-soft);
+    border-block-end-width: 3px;
+  }
+  :where(.jsy :is(.jsy-text-input, .jsy-textarea, .jsy-select):disabled) {
+    background-color: var(--jsy-color-surface);
+    border: 1px solid var(--jsy-color-border);
+    color: var(--jsy-color-text-muted);
+    cursor: not-allowed;
+  }
+  :where(.jsy input.jsy-range[type="range"]) {
+    inline-size: 100%;
+    min-inline-size: 0;
+    min-block-size: var(--jsy-control-target);
+    margin: 0;
+    accent-color: var(--jsy-color-action);
+  }
+  :where(.jsy input.jsy-range:enabled) {
+    cursor: pointer;
+  }
+  @media (forced-colors: active) {
+    :where(
+      .jsy
+        :is(.jsy-text-input, .jsy-textarea, .jsy-select):is([aria-invalid="true"], :user-invalid),
+      .jsy .jsy-field--validate > :is(.jsy-text-input, .jsy-textarea, .jsy-select):invalid
+    ) {
+      border-style: dashed;
+    }
+    :where(.jsy :is(.jsy-text-input, .jsy-textarea, .jsy-select):disabled) {
+      color: GrayText;
+      border-color: GrayText;
+    }
+  }
+}

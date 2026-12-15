@@ -1,0 +1,20 @@
+<div class="notes">
+  <p>Change the reading limit from 36 to 12 to clear the error. Clear the report name and move focus away to try validation after editing. Restore the defaults to try again.</p>
+</div>
+<!-- example -->
+<div class="notes">
+  <h2>Connect a field</h2>
+  <p>Use <code>.jsy-field</code> to arrange the label, control and description. Match the label’s <code>for</code> to a unique control <code>id</code>. Reference help or error text by its ID in <code>aria-describedby</code>.</p>
+  <dl>
+    <dt>Input</dt><dd><code>.jsy-text-input</code> supports text, search, email, password, URL, telephone and number inputs. Set the native type and autocomplete for the task.</dd>
+    <dt>Textarea</dt><dd><code>.jsy-textarea</code> respects the initial row count and allows vertical resizing.</dd>
+    <dt>Select</dt><dd><code>.jsy-select</code> keeps the native menu, keyboard controls and multiple selection.</dd>
+    <dt>Range</dt><dd><code>.jsy-range</code> keeps the browser slider. The host sets limits, step and any displayed value.</dd>
+  </dl>
+  <h2>Tell users how to correct an error</h2>
+  <p>For immediate feedback, add <code>.jsy-field--validate</code> and put the error immediately after the control. The message follows the native constraints you set. The example uses <code>required</code>, <code>min</code> and <code>max</code>.</p>
+  <p>The browser supplies <code>:user-invalid</code> after interaction. The page can also set <code>aria-invalid="true"</code> and supply a specific correction in <code>.jsy-field__error</code>. Clear both when the problem is resolved.</p>
+  <p>Read-only text remains focusable and selectable. A disabled control cannot be edited or submitted. Keep a visible label even when a placeholder is present.</p>
+  <p>With JavaScript enabled, View HTML includes your selected interval, reading limit and slider value. The report name and notes keep their original example text when you copy the markup.</p>
+  <a href="./choices.html">Group related choices →</a>
+</div>

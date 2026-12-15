@@ -1,0 +1,21 @@
+<div class="notes">
+  <p>Open a report or the station list. Change the density and compare the same actions in the toolbar, which stays compact. The last two controls show disabled and busy states.</p>
+</div>
+<!-- example -->
+<div class="notes">
+  <h2>Choose an action</h2>
+  <p>Use a native button for an action. Set <code>type="button"</code> unless the action submits or resets a form. The browser handles the example popovers and their Escape key behaviour.</p>
+  <dl>
+    <dt>Secondary</dt><dd><code>.jsy-button</code> gives a standard outlined action.</dd>
+    <dt>Primary</dt><dd>Add <code>.jsy-button--primary</code> to emphasise the main action in the current theme.</dd>
+    <dt>Quiet</dt><dd>Add <code>.jsy-button--quiet</code> for a lower emphasis action.</dd>
+    <dt>Ink</dt><dd>Add <code>.jsy-button--ink</code> for a strong neutral fill. It follows the appearance.</dd>
+    <dt>Icon only</dt><dd>Add <code>.jsy-button--icon</code> and give the button an accessible name. Hide the decorative SVG from assistive technology.</dd>
+  </dl>
+  <h2>State belongs to the page</h2>
+  <p>Use <code>disabled</code> to prevent activation. For work in progress, change the text and set <code>aria-busy="true"</code>. The spinner becomes static when motion is reduced. Busy alone leaves the action available.</p>
+  <p>For a toggle, keep the same accessible name and update <code>aria-pressed</code> after the state changes. The page supplies the handler.</p>
+  <pre><code>&lt;button type="button" class="jsy-button" aria-pressed="true"&gt;Pin report&lt;/button&gt;</code></pre>
+  <p>Set density on a surrounding <code>.jsy</code> region. The button grows if text wraps. The same classes work on an anchor with a real destination.</p>
+  <a href="./links.html">Compare action links →</a>
+</div>
