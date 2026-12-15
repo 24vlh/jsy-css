@@ -23,11 +23,13 @@ The server watches `src/`, `assets/` and `docs/`. Refresh after a successful reb
 
 Run `pnpm build:docs` for a standalone copy in `dist/docs/`. Keep its files together. Navigation, native controls and source disclosures work without JavaScript. The optional scripts control previews, carry settings between pages in the URL and enable copying.
 
+Try [searchable selection](http://127.0.0.1:4201/searchable-selection.html), [segmented selection](http://127.0.0.1:4201/segmented.html) and [removable chips](http://127.0.0.1:4201/chips.html). In the [control panel](http://127.0.0.1:4201/panel.html#station-filters), add North basin and East channel. Choose **Delayed** to see East channel, then remove its chip to try the empty state. **Clear filters** restores all six stations.
+
 Try [quantities](http://127.0.0.1:4201/quantities.html), [file selection](http://127.0.0.1:4201/files.html), [progress](http://127.0.0.1:4201/progress.html) and [notices](http://127.0.0.1:4201/notices.html). File names and contents stay local.
 
 Use the keyboard to explore [tabs](http://127.0.0.1:4201/tabs.html), [dialogs](http://127.0.0.1:4201/dialogs.html) and [tooltips](http://127.0.0.1:4201/tooltips.html). Without the example scripts, tab sections and hints are visible inline. The [control panel](http://127.0.0.1:4201/panel.html) combines disclosures, a drawer and a popover. Its buttons use native dialog commands and the Popover API. In a host without command support, call `showModal()` from the opening button.
 
-Explore [metrics and details](http://127.0.0.1:4201/metrics.html), [tables](http://127.0.0.1:4201/tables.html), [sorting and paging](http://127.0.0.1:4201/records.html) and [data states](http://127.0.0.1:4201/data-states.html). In the control panel, choose **Show delayed stations only** and **Compare in a table**. The list and table share one fictional set of readings. The guide runs all filtering and sorting in the browser.
+Explore [metrics and details](http://127.0.0.1:4201/metrics.html), [tables](http://127.0.0.1:4201/tables.html), [sorting and paging](http://127.0.0.1:4201/records.html) and [data states](http://127.0.0.1:4201/data-states.html). In the control panel, choose **Delayed** and **Compare in a table**. The list and table share one fictional set of readings. The guide runs all filtering and sorting in the browser.
 
 Try [application shells](http://127.0.0.1:4201/shells.html), [navigation and tools](http://127.0.0.1:4201/navigation.html) and the [split workspace](http://127.0.0.1:4201/workspace.html). Open the [desktop manager](http://127.0.0.1:4201/desktop.html), pick a stopped environment, select **Start sample** and follow **View activity**. The simulation changes only this page. Reloading restores the fictional records.
 

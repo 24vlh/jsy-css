@@ -15,7 +15,7 @@ import { practiceExamples } from "./practice.mjs";
 import { assertPublicFile } from "./privacy.mjs";
 import { publicationExamples } from "./publications.mjs";
 import { resourceExamples } from "./resources.mjs";
-import { stationExamples } from "./stations.mjs";
+import { stationExamples, stationPicker } from "./stations.mjs";
 
 export const pages = {
   index: "Foundations",
@@ -30,6 +30,9 @@ export const pages = {
   icons: "Icons",
   fields: "Fields",
   choices: "Choices",
+  "searchable-selection": "Searchable selection",
+  segmented: "Segmented selection",
+  chips: "Removable chips",
   switches: "Switches",
   quantities: "Quantities",
   files: "Files",
@@ -169,6 +172,8 @@ const specifications = ["features", "data", "disclosure"];
 const comparisons = ["choice", "comparison", "link"];
 const kits = [...actions, "choice", "data"];
 const questions = [...actions, "choice", "disclosure", "figure", "notice", "prose"];
+const pickerStyles = ["field", "combobox", "button", "icon"];
+const segmented = ["choice", "segmented", "button"];
 const components = {
   start: ["button"],
   buttons: ["button", "icon", "popover"],
@@ -176,6 +181,9 @@ const components = {
   icons: ["icon"],
   fields: ["field", "button"],
   choices: ["choice", "field", "button"],
+  "searchable-selection": pickerStyles,
+  segmented,
+  chips: [...pickerStyles, "chip"],
   switches: ["switch", "button"],
   quantities: ["quantity", "field", "button"],
   files: ["file", "field", "button"],
@@ -271,6 +279,9 @@ const components = {
   technical: [...website, ...navigation, ...code, ...trends, ...stories],
   gallery: [...website, ...directory, ...images, ...video, "contents"],
   panel: [
+    ...pickerStyles,
+    ...segmented,
+    "chip",
     ...explorer,
     ...plan,
     ...trends,
@@ -333,6 +344,7 @@ const patterns = {
   desktop: ["shell", "workspace", "plan", "directory"],
 };
 const interactive = new Set([
+  "selection",
   "quantities",
   "files",
   "progress",
@@ -460,6 +472,8 @@ export async function guideFiles(packageDir) {
   const resources = resourceExamples((await read("examples/resources.html")).trim());
   const reportHistory = (await read("examples/report-history.html")).trim();
   const activity = (await read("examples/activity.html")).trim();
+  const picker = (await read("examples/station-picker.html")).trim();
+  const reportStatus = (await read("examples/report-status.html")).trim();
   const settings = (await read("examples/reading-settings.html")).trim();
   const mark = (await read("examples/site-identity.html")).trim();
   const selection = (await read("examples/journal-selection.html")).trim();
@@ -534,6 +548,8 @@ export async function guideFiles(packageDir) {
       .replace("<!-- review cards -->", () => review)
       .replace("<!-- quick cards -->", () => quickCards)
       .replace("<!-- memory plan -->", () => memory)
+      .replace("<!-- station picker -->", () => stationPicker(picker, id))
+      .replace("<!-- report status -->", () => reportStatus)
       .replace("<!-- schedule plan -->", () => schedule)
       .replace("<!-- session activity -->", () =>
         activity.replace(
@@ -558,6 +574,8 @@ export async function guideFiles(packageDir) {
         "place-collections": "directory",
         "single-choice": "questions",
         "multiple-choice": "questions",
+        "searchable-selection": "selection",
+        chips: "selection",
       }[id] ?? id;
     const script = interactive.has(behaviourId) ? `example-${behaviourId}.js` : "";
     if (script && !files.has(script)) add(script, await read(`examples/${behaviourId}.js`));
@@ -591,6 +609,7 @@ export async function guideFiles(packageDir) {
     );
   }
   add("example-activity.js", await read("examples/activity.js"));
+  add("example-panel.js", await read("examples/panel.js"));
   for (const [id, title] of Object.entries(compositions)) {
     let head = ["panel", "site", "route"].includes(id)
       ? `<style>\n${await read(`examples/${id}.css`)}</style>`
@@ -623,7 +642,7 @@ export async function guideFiles(packageDir) {
       article: ["masthead", "carousel", "images", "video", "document"],
       technical: ["masthead", "trends", "document", "code"],
       gallery: ["masthead", "directory", "images", "video"],
-      panel: ["trends", "history", "activity", "plan", "explorer"],
+      panel: ["selection", "panel", "trends", "history", "activity", "plan", "explorer"],
     };
     const entry = profiles[id] ? (profiles[id].lesson ? "video-profile" : "profile") : id;
     for (const name of scripts[entry] ?? [])

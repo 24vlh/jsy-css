@@ -1,0 +1,15 @@
+<div id="sample" class="jsy" data-jsy-appearance="light">
+  <form class="jsy-stack" aria-label="Report preferences">
+    <!-- report status -->
+    <fieldset class="jsy-choices" aria-describedby="view-hint">
+      <legend>Report view</legend>
+      <div class="jsy-segmented">
+        <label><input type="radio" name="view" value="list" checked>Station list</label>
+        <label><input type="radio" name="view" value="table">Comparison table</label>
+        <label><input type="radio" name="view" value="map" disabled>Live map</label>
+      </div>
+      <small id="view-hint">The live map needs a connection.</small>
+    </fieldset>
+    <div><button class="jsy-button" type="reset">Restore defaults</button></div>
+  </form>
+</div>

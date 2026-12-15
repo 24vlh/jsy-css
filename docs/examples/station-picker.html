@@ -1,0 +1,17 @@
+<div class="jsy-field" data-station-picker>
+  <label class="jsy-field__label" for="station-choice">{{station label}}</label>
+  <select id="station-choice" name="stations" class="jsy-select" autocomplete="off" multiple>
+    <!-- station options -->
+  </select>
+  <div class="jsy-combobox" hidden>
+    <input class="jsy-text-input" id="station-query" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="station-options" aria-describedby="station-hint station-error" autocomplete="off" spellcheck="false" placeholder="Type a station name">
+    <button class="jsy-button jsy-button--icon" type="button" aria-label="Browse stations" aria-controls="station-options" aria-expanded="false" tabindex="-1">
+      <svg class="jsy-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+    <div class="jsy-combobox__list" id="station-options" role="listbox" aria-label="Available stations" hidden></div>
+  </div>
+  <small class="jsy-field__hint" id="station-hint" hidden>Use ↑ or ↓ to browse, Enter to choose and Escape to cancel.</small>
+  <span class="jsy-field__error" id="station-error" role="alert"></span>
+  <output class="jsy-field__hint" aria-live="polite"></output>
+  <section class="jsy-cluster" aria-label="Selected stations" data-chips hidden></section>
+</div>

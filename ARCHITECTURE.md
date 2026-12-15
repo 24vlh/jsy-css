@@ -25,6 +25,9 @@ The host chooses when to require a modal, whether to allow multiple open disclos
 | `components/icon.css`           | Inline SVG sizing and paint using the current text colour                       |
 | `components/field.css`          | Labels, hints, errors, text inputs, textareas, selects and ranges               |
 | `components/choice.css`         | Grouped choices, checkboxes, radios and selectable cards                        |
+| `components/combobox.css`       | Editable selection, anchored or inline listbox and highlighted options          |
+| `components/segmented.css`      | Wrapping groups of single-choice radio labels                                   |
+| `components/chip.css`           | Fixed labels and removable selections                                           |
 | `components/switch.css`         | On and off settings with native checkbox state and a moving thumb               |
 | `components/quantity.css`       | Editable quantities and optional step buttons                                   |
 | `components/file.css`           | Native file inputs, selection lists, sizes and per-file errors                  |
@@ -95,6 +98,14 @@ For a button with an inline SVG, a bundler can load these files from the install
 ```
 
 For plain HTML, copy the selected files from the installed package into the site's static assets, preserve relative paths and link them in the same order. No runtime package resolver is needed in the browser.
+
+### Selection controls
+
+The [station picker](docs/examples/station-picker.html) starts with a native select. The optional [example script](docs/examples/selection.js) keeps the submitted values in that select while the user searches. It uses a labelled combobox and a listbox with a single active suggestion. Anchor positioning lets the list open in a native popover. Where anchoring is unavailable the list stays in the flow. The application supplies the options, matching rules and acceptance policy.
+
+Use native radios inside `.jsy-segmented` for one choice from a short list. Use a button with `.jsy-chip` and an accessible removal label for each removable value. A span with the same class represents a fixed label. After removal the example focuses the next chip, the previous chip or the search field, in that order.
+
+The [control panel](docs/examples/panel.js) applies station filters to both the list and the comparison table. The status radios and table switch continue to work without scripts. The readings and totals stay independent of these local filters.
 
 ### Cards and directories
 

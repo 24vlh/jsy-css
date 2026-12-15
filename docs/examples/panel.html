@@ -70,17 +70,21 @@
               </section>
             </div>
           </div>
-          <div class="jsy-toolbar">
-            <form class="jsy-cluster" aria-label="Filter reports">
-              <label class="jsy-choice">
-                <input class="jsy-checkbox" id="delayed" type="checkbox"> Show delayed stations only
-              </label>
-              <button class="jsy-button" type="reset">Clear filter</button>
-            </form>
-            <label class="jsy-choice">
-              <input class="jsy-checkbox" id="compare" type="checkbox"> Compare in a table
-            </label>
-          </div>
+          <form id="station-filters" class="jsy-stack" aria-label="Filter reports">
+            <div class="jsy-cluster" style="align-items:start;gap:var(--jsy-gap)">
+              <div hidden data-station-search style="flex:1 1 17em;max-inline-size:32em">
+                <!-- station picker -->
+              </div>
+              <!-- report status -->
+            </div>
+            <div class="jsy-cluster">
+              <button class="jsy-button" type="reset">Clear filters</button>
+              <output data-matches hidden></output>
+            </div>
+          </form>
+          <label class="jsy-choice">
+            <input class="jsy-checkbox" id="compare" type="checkbox"> Compare in a table
+          </label>
           <div class="stations jsy-accordion">
             <!-- station details -->
           </div>

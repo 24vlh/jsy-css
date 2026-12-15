@@ -1,0 +1,72 @@
+@layer jsy.tokens, jsy.base, jsy.layout, jsy.components, jsy.patterns, jsy.utilities;
+
+@layer jsy.components {
+  :where(.jsy .jsy-combobox) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: stretch;
+    column-gap: var(--jsy-gap-inline);
+    min-inline-size: 0;
+    anchor-scope: --jsy-combobox;
+    anchor-name: --jsy-combobox;
+  }
+  :where(.jsy .jsy-combobox__list) {
+    grid-column: 1 / -1;
+    margin: 0.375rem 0 0;
+    padding: 0.25rem;
+    min-inline-size: 0;
+    max-block-size: min(18em, 38dvb);
+    border: 1px solid var(--jsy-color-border-strong);
+    border-radius: var(--jsy-radius-default);
+    color: var(--jsy-color-text);
+    background-color: var(--jsy-color-canvas);
+    font: inherit;
+    overflow: auto;
+    overscroll-behavior: contain;
+    box-shadow: var(--jsy-shadow-overlay);
+  }
+  /* The same list can sit in flow or open above the surrounding content. */
+  :where(.jsy .jsy-combobox__list[popover]) {
+    position: fixed;
+    position-anchor: --jsy-combobox;
+    position-area: block-end;
+    position-try-fallbacks: flip-block;
+    inset: auto;
+    margin: 0.375rem 0;
+    inline-size: anchor-size(width);
+    max-inline-size: calc(100dvi - 1rem);
+  }
+  :where(.jsy .jsy-combobox__list > [role="option"]) {
+    display: flex;
+    align-items: center;
+    min-block-size: var(--jsy-control-target);
+    padding: 0.25em var(--jsy-gap-inline);
+    margin: 0;
+    border-radius: var(--jsy-radius-default);
+    cursor: pointer;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+  :where(.jsy .jsy-combobox__list > [role="option"]:hover) {
+    background-color: var(--jsy-color-surface-soft);
+  }
+  :where(.jsy .jsy-combobox__list > [aria-selected="true"]) {
+    color: var(--jsy-color-text);
+    background-color: var(--jsy-color-action-soft);
+    box-shadow: inset 0 0 0 2px var(--jsy-color-action);
+    font-weight: 600;
+  }
+  :where(.jsy .jsy-combobox__list > [aria-disabled="true"]) {
+    color: var(--jsy-color-text-muted);
+    cursor: not-allowed;
+  }
+  @media (forced-colors: active) {
+    :where(.jsy .jsy-combobox__list > [aria-selected="true"]) {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+    }
+    :where(.jsy .jsy-combobox__list > [aria-disabled="true"]) {
+      color: GrayText;
+    }
+  }
+}

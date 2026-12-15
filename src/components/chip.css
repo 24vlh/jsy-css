@@ -1,0 +1,54 @@
+@layer jsy.tokens, jsy.base, jsy.layout, jsy.components, jsy.patterns, jsy.utilities;
+
+@layer jsy.components {
+  :where(.jsy .jsy-chip) {
+    display: inline-flex;
+    align-items: center;
+    max-inline-size: 100%;
+    gap: 0.5em;
+    padding: 0.25em 0.875em;
+    border: 1px solid var(--jsy-color-border);
+    border-radius: 1.5em;
+    background-color: var(--jsy-color-surface-soft);
+    color: var(--jsy-color-text);
+    line-height: 1.4;
+    text-align: start;
+    overflow-wrap: anywhere;
+  }
+  :where(.jsy button.jsy-chip) {
+    min-block-size: var(--jsy-control-target);
+    border-color: var(--jsy-color-action);
+    background-color: var(--jsy-color-action-soft);
+    cursor: pointer;
+  }
+  :where(.jsy button.jsy-chip)::after {
+    content: "";
+    flex: none;
+    inline-size: 0.875em;
+    block-size: 0.875em;
+    background:
+      linear-gradient(currentColor 0 0) center / 100% 2px no-repeat,
+      linear-gradient(currentColor 0 0) center / 2px 100% no-repeat;
+    transform: rotate(45deg);
+    forced-color-adjust: none;
+  }
+  :where(.jsy button.jsy-chip:enabled:hover) {
+    border-color: var(--jsy-color-action-hover);
+    box-shadow: inset 0 0 0 1px var(--jsy-color-action-hover);
+  }
+  :where(.jsy button.jsy-chip:disabled) {
+    cursor: not-allowed;
+    color: var(--jsy-color-text-muted);
+    background-color: var(--jsy-color-surface);
+    border-color: var(--jsy-color-border);
+  }
+  @media (forced-colors: active) {
+    :where(.jsy button.jsy-chip)::after {
+      color: ButtonText;
+    }
+    :where(.jsy button.jsy-chip:disabled),
+    :where(.jsy button.jsy-chip:disabled)::after {
+      color: GrayText;
+    }
+  }
+}

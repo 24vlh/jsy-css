@@ -6,6 +6,9 @@ const components = [
   "link",
   "field",
   "choice",
+  "combobox",
+  "segmented",
+  "chip",
   "switch",
   "quantity",
   "file",
@@ -78,6 +81,7 @@ const controls = `
   <select class="jsy-select" aria-label="Interval"><option>Hourly</option></select>
   <label class="jsy-choice"><input type="checkbox" class="jsy-checkbox"> Include all</label>
   <label class="jsy-switch"><input type="checkbox" role="switch" checked> Live</label>
+  <button type="button" class="jsy-chip" aria-label="Remove North basin">North basin</button>
   <div class="jsy-quantity">
     <button class="jsy-quantity__step" type="button" aria-label="Decrease">−</button>
     <input class="jsy-quantity__value" type="number" aria-label="Count" value="4">
@@ -85,6 +89,8 @@ const controls = `
   </div>
 `;
 const feedback = `
+  <div class="jsy-segmented"><label><input type="radio" name="sample" checked>All</label><label><input type="radio" name="sample">Online</label></div>
+  <div class="jsy-combobox"><ul class="jsy-combobox__list" role="listbox" aria-label="Stations"><li role="option" aria-selected="true">North basin</li></ul></div>
   <input class="jsy-file" type="file" aria-label="Attachments">
   <span class="jsy-status jsy-status--warning">Delayed</span>
   <span class="jsy-badge jsy-badge--positive">Saved</span>
@@ -429,6 +435,13 @@ async function checkOrder(browser, files, entries, touch = false) {
       touch ? "44px" : "38px",
     );
     const drawer = page.locator("#feedback dialog");
+    for (const control of await measured(
+      page,
+      "#feedback .jsy-segmented label, #feedback [role=option]",
+    )) {
+      assert.equal(control.height, touch ? 44 : 38);
+      assert.ok(control.width >= (touch ? 44 : 38));
+    }
     const [mark] = await measured(page, "#feedback .jsy-collection__mark");
     assert.ok(mark.height >= (touch ? 44 : 38));
     assert.ok(mark.width >= (touch ? 44 : 38));

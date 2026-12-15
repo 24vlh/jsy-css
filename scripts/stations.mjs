@@ -21,7 +21,7 @@ export const stations = [
 });
 
 function details({ name, time, height, status, indicator, link }) {
-  return `<details class="jsy-disclosure" data-status="${status}">
+  return `<details class="jsy-disclosure" data-station="${stationSlug(name)}" data-status="${status}">
           <summary><span class="jsy-cluster"><span>${name}</span>${indicator}</span></summary>
           <div class="jsy-disclosure__body jsy-cluster">
             <span>Last report ${time}</span>
@@ -35,7 +35,7 @@ function row({ name, time, height, age, status, indicator, link }, compare) {
   const label = compare
     ? name
     : `<label><input hidden type="checkbox" class="jsy-checkbox jsy-table__select" aria-label="Select ${name}"><strong>${name}</strong></label>`;
-  return `<tr data-status="${status}">
+  return `<tr data-status="${status}"${compare ? ` data-station="${stationSlug(name)}"` : ""}>
           <th scope="row">${label}</th>
           <td>${indicator}</td>
           <td class="jsy-table__number">${time}</td>
@@ -130,6 +130,22 @@ function stationLog() {
       </div>`,
     )
     .join("\n      ");
+}
+
+export function stationPicker(template, page) {
+  const multiple = page !== "searchable-selection";
+  const initial = page === "chips" ? ["north-basin", "harbour-entrance", "east-channel"] : [];
+  const options = stations.map(({ name }) => {
+    const id = stationSlug(name);
+    return `<option value="${id}"${initial.includes(id) ? " selected" : ""}>${name}</option>`;
+  });
+  return template
+    .replace(
+      "{{station label}}",
+      page === "panel" ? "Filter by station" : multiple ? "Add stations" : "Report station",
+    )
+    .replace(" multiple>", multiple ? " multiple>" : ">")
+    .replace("<!-- station options -->", options.join("\n    "));
 }
 
 export function stationExamples(html) {
