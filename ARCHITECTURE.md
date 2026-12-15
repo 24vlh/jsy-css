@@ -52,9 +52,9 @@ The host chooses when to require a modal, whether to allow multiple open disclos
 | `components/card.css`         | Content, media and action cards with optional horizontal layout                 |
 | `components/figure.css`       | Responsive media frames, figures, captions, credits and enlargement links       |
 | `components/video.css`        | Video headings, status, duration and timed transcript rows                      |
-| `components/prose.css`        | Long-form paragraphs, leads, quotes, lists, inline code and notes                |
-| `components/contents.css`     | Section links, heading anchors and previous or next documents                  |
-| `components/code.css`         | Captioned code with wrapped or horizontally scrollable lines                   |
+| `components/prose.css`        | Long-form paragraphs, leads, quotes, lists, inline code and notes               |
+| `components/contents.css`     | Section links, heading anchors and previous or next documents                   |
+| `components/code.css`         | Captioned code with wrapped or horizontally scrollable lines                    |
 | `patterns/shell.css`          | Application header, optional sidebar, content and footer                        |
 | `patterns/workspace.css`      | Responsive record list, properties pane and optional resize handle              |
 | `patterns/plan.css`           | Proposal, checks and actions arranged by available width                        |
@@ -62,7 +62,7 @@ The host chooses when to require a modal, whether to allow multiple open disclos
 | `patterns/carousel.css`       | Native horizontal list, snap positions and a header with optional controls      |
 | `patterns/gallery.css`        | Responsive image groups, a featured layout and an optional dialog viewer        |
 | `patterns/playlist.css`       | Responsive player and queue, poster links, duration badges and current item     |
-| `patterns/document.css`       | Document header and reading column with a responsive contents panel            |
+| `patterns/document.css`       | Document header and reading column with a responsive contents panel             |
 | `fonts.css`                   | Optional local font faces, with relative asset URLs and the font licence        |
 
 Use either the complete stylesheet or the selective route. Both come from the same sources. For a selective build, load the foundation once and add the components used in the markup. Font files remain optional for both routes. A system font stack keeps text usable without them.
