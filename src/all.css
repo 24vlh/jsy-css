@@ -34,6 +34,8 @@
 @import "./components/prose.css";
 @import "./components/contents.css";
 @import "./components/code.css";
+@import "./components/identity.css";
+@import "./components/link-groups.css";
 @import "./patterns/shell.css";
 @import "./patterns/workspace.css";
 @import "./patterns/plan.css";
@@ -42,3 +44,5 @@
 @import "./patterns/gallery.css";
 @import "./patterns/playlist.css";
 @import "./patterns/document.css";
+@import "./patterns/masthead.css";
+@import "./patterns/footer.css";

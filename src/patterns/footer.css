@@ -1,0 +1,43 @@
+@layer jsy.tokens, jsy.base, jsy.layout, jsy.components, jsy.patterns, jsy.utilities;
+
+@layer jsy.patterns {
+  :where(.jsy .jsy-footer) {
+    background-color: var(--jsy-color-surface-soft);
+    color: var(--jsy-color-text);
+    border-block-start: 1px solid var(--jsy-color-border);
+    padding-block: var(--jsy-inset) var(--jsy-gap-inline);
+  }
+  :where(.jsy .jsy-footer__main, .jsy .jsy-footer__base) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--jsy-inset);
+    align-items: start;
+  }
+  :where(.jsy .jsy-footer__main > *) {
+    min-inline-size: 0;
+  }
+  :where(.jsy .jsy-footer__intro) {
+    flex: 1 1 16em;
+  }
+  :where(.jsy .jsy-footer__intro p) {
+    color: var(--jsy-color-text-muted);
+    max-inline-size: 34ch;
+    margin: 0.6em 0 0;
+  }
+  :where(.jsy .jsy-footer__links) {
+    flex: 2 1 30em;
+    --jsy-link-column: 11em;
+  }
+  :where(.jsy .jsy-footer__base) {
+    align-items: center;
+    gap: 0 var(--jsy-gap);
+    color: var(--jsy-color-text-muted);
+    font-size: var(--jsy-type-small);
+  }
+  :where(.jsy .jsy-footer__main + .jsy-footer__base) {
+    border-block-start: 1px solid var(--jsy-color-border);
+    margin-block-start: var(--jsy-inset);
+    padding-block-start: var(--jsy-gap-inline);
+  }
+}

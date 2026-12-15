@@ -1,6 +1,13 @@
 @layer jsy.tokens, jsy.base, jsy.layout, jsy.components, jsy.patterns, jsy.utilities;
 
 @layer jsy.components {
+  :where(.jsy .jsy-skip:focus) {
+    position: absolute;
+    inset-block-start: var(--jsy-gap-inline);
+    inset-inline-start: var(--jsy-gap-inline);
+    z-index: var(--jsy-layer-sticky);
+    max-inline-size: calc(100% - 2 * var(--jsy-gap-inline));
+  }
   :where(.jsy .jsy-navigation) {
     display: flex;
     flex-wrap: wrap;
@@ -54,6 +61,12 @@
     gap: var(--jsy-gap-inline);
     align-items: center;
     margin: 0;
+    min-inline-size: 0;
+    min-block-size: var(--jsy-control-target);
+  }
+  :where(.jsy .jsy-breadcrumbs > ol > li > a) {
+    display: inline-flex;
+    align-items: center;
     min-inline-size: 0;
     min-block-size: var(--jsy-control-target);
   }

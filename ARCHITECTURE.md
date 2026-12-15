@@ -55,6 +55,8 @@ The host chooses when to require a modal, whether to allow multiple open disclos
 | `components/prose.css`        | Long-form paragraphs, leads, quotes, lists, inline code and notes               |
 | `components/contents.css`     | Section links, heading anchors and previous or next documents                   |
 | `components/code.css`         | Captioned code with wrapped or horizontally scrollable lines                    |
+| `components/identity.css`     | Site identity link with an optional mark                                        |
+| `components/link-groups.css`  | Responsive columns of named destinations with optional descriptions             |
 | `patterns/shell.css`          | Application header, optional sidebar, content and footer                        |
 | `patterns/workspace.css`      | Responsive record list, properties pane and optional resize handle              |
 | `patterns/plan.css`           | Proposal, checks and actions arranged by available width                        |
@@ -63,6 +65,8 @@ The host chooses when to require a modal, whether to allow multiple open disclos
 | `patterns/gallery.css`        | Responsive image groups, a featured layout and an optional dialog viewer        |
 | `patterns/playlist.css`       | Responsive player and queue, poster links, duration badges and current item     |
 | `patterns/document.css`       | Document header and reading column with a responsive contents panel             |
+| `patterns/masthead.css`       | Site header, primary links, compact disclosure and grouped destinations         |
+| `patterns/footer.css`         | Site introduction, grouped links and utility row                                |
 | `fonts.css`                   | Optional local font faces, with relative asset URLs and the font licence        |
 
 Use either the complete stylesheet or the selective route. Both come from the same sources. For a selective build, load the foundation once and add the components used in the markup. Font files remain optional for both routes. A system font stack keeps text usable without them.
@@ -118,6 +122,16 @@ Use the [document pattern](docs/examples/document.html) when readers need to mov
 The [article](docs/examples/article.html) and [technical guide](docs/examples/technical.html) use an optional [example script](docs/examples/document.js) to mark the current section and adjust text size and line length locally. It leaves focus and browser history to the links. The examples store no reading history or preferences. The host chooses the order of documents and any persistence policy.
 
 Use a figure with a caption and a preformatted code element for an [excerpt](docs/examples/code.html). Long lines wrap by default. With `.jsy-code__source--scroll` the source scrolls inside its own box and wraps again for print. The [example controls](docs/examples/code.js) copy only the source text or select it for manual copying when clipboard access fails.
+
+### Website navigation
+
+The [field guide](docs/examples/site.html) shares a [header](docs/examples/site-header.html), an [identity](docs/examples/site-identity.html) and a [footer](docs/examples/site-footer.html) with the article, technical guide and gallery. The guide generator marks the current destination at build time. The host chooses the name, artwork, pages and labels. The CSS package contains no site identity or routing logic.
+
+Keep the skip link first in keyboard order. Combine `.jsy-skip`, `.jsy-sr-only` and `.jsy-button` on a link to the main element with `tabindex="-1"`. Use the existing navigation stylesheet for the breadcrumb and give each navigation region a distinct name. Keep the primary links and native disclosure in the same order at all widths.
+
+Place the initially hidden Menu button immediately before the links it controls. Below 52em of available header width the [optional script](docs/examples/masthead.js) reveals the button and lets it collapse the links. At wider sizes the links sit alongside the identity and the Explore panel opens beneath the bar. Escape dismisses the innermost open control and returns focus to its trigger. Without the script, all primary links stay visible and the disclosure opens in the page flow.
+
+Use `.jsy-link-groups` for both a detailed set of destinations and a shorter footer list. Size columns with `--jsy-link-column`. The footer can also contain a single row of utility links. Keep the website structure separate from the application shell so reading pages can scroll naturally and retain ordinary browser navigation.
 
 ### Data presentation
 

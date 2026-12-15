@@ -49,6 +49,16 @@ function chart({ d }) {
         <div class="jsy-cluster" style="justify-content:space-between;color:var(--jsy-color-text-muted)" aria-hidden="true"><small>00:00</small><small>12:00</small><small>24:00</small></div>`;
 }
 
+function featuredCurve(plot) {
+  return `<figure>
+    <div class="jsy-media">${chart(plot)}</div>
+    <figcaption>
+      <a class="jsy-link jsy-link--action" href="./gallery.html#${plot.id}">${plot.name} →</a>
+      <p>${plot.desc}</p>
+    </figcaption>
+  </figure>`;
+}
+
 function plotCard(plot) {
   return `<figure class="jsy-card jsy-card--soft" id="${plot.id}" tabindex="-1">
       <div class="jsy-card__media" style="padding:var(--jsy-gap)">${chart(plot)}</div>
@@ -139,11 +149,16 @@ export function cardExamples(layout, reel) {
   const carousel = reel.replace("<!-- slides -->", () => slides);
   const stations = directory(layout, plots, stationCard, "stations", "Curve shape");
   const gallery = directory(layout, plots, plotCard, "charts", "Curve shape");
+  const shapes = new Set(plots.map((plot) => plot.shape));
+  const featured = Array.from(shapes, (shape) =>
+    featuredCurve(plots.find((plot) => plot.shape === shape)),
+  );
   const desktop = directory(layout, tools, toolCard, "tools", "Task");
   return (html) =>
     html
       .replace("<!-- media card -->", () => stationCard(plots[0]))
       .replace("<!-- basin curve -->", () => chart(plots[0]))
+      .replace("<!-- featured curves -->", () => featured.join("\n"))
       .replace("<!-- station carousel -->", () => carousel)
       .replace("<!-- station directory -->", () => stations)
       .replace("<!-- chart directory -->", () => gallery)

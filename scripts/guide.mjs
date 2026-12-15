@@ -63,9 +63,13 @@ export const pages = {
   reading: "Long-form reading",
   document: "Document navigation",
   code: "Code excerpts",
+  masthead: "Site headers",
+  breadcrumbs: "Breadcrumbs",
+  footer: "Site footers",
 };
 export const compositions = {
   desktop: "Desktop manager",
+  site: "Coastal field notes",
   article: "Article",
   technical: "Technical guide",
   gallery: "Gallery",
@@ -113,6 +117,10 @@ const video = ["figure", "video", "disclosure", "notice", "button"];
 const reading = ["prose", "link"];
 const navigation = [...reading, "contents", "disclosure", "icon"];
 const code = ["code", "button"];
+const identity = ["identity", "link-groups"];
+const masthead = [...identity, "button", "icon"];
+const website = [...masthead, "navigation", "link", "prose"];
+const siteLayout = ["masthead", "footer"];
 const components = {
   start: ["button"],
   buttons: ["button", "icon", "popover"],
@@ -159,6 +167,9 @@ const components = {
   reading,
   document: navigation,
   code,
+  masthead,
+  breadcrumbs: [...reading, "navigation"],
+  footer: [...identity, "link"],
   desktop: [
     ...directory,
     ...explorer,
@@ -174,9 +185,10 @@ const components = {
   ],
   spacing: ["field", "choice"],
   accessibility: ["choice"],
-  article: [...navigation, ...carousel, ...images, ...video, "field"],
-  technical: [...navigation, ...code, ...trends],
-  gallery: [...directory, ...images, ...video, "contents", "prose"],
+  site: [...website, "figure"],
+  article: [...website, ...navigation, ...carousel, ...images, ...video, "field"],
+  technical: [...website, ...navigation, ...code, ...trends],
+  gallery: [...website, ...directory, ...images, ...video, "contents"],
   panel: [
     ...explorer,
     ...plan,
@@ -204,9 +216,12 @@ const patterns = {
   images: ["gallery"],
   playlist: ["playlist"],
   document: ["document"],
-  article: ["document", "carousel", "gallery"],
-  technical: ["document"],
-  gallery: ["directory", "gallery", "playlist"],
+  masthead: ["masthead"],
+  footer: ["footer"],
+  site: siteLayout,
+  article: [...siteLayout, "document", "carousel", "gallery"],
+  technical: [...siteLayout, "document"],
+  gallery: [...siteLayout, "directory", "gallery", "playlist"],
   panel: ["shell", "plan", "workspace"],
   desktop: ["shell", "workspace", "plan", "directory"],
 };
@@ -233,6 +248,7 @@ const interactive = new Set([
   "video",
   "document",
   "code",
+  "masthead",
 ]);
 
 // Only these fictional settings are editable. Generate the same plan in every view.
@@ -303,6 +319,13 @@ export async function guideFiles(packageDir) {
   const resources = resourceExamples((await read("examples/resources.html")).trim());
   const reportHistory = (await read("examples/report-history.html")).trim();
   const settings = (await read("examples/reading-settings.html")).trim();
+  const mark = (await read("examples/site-identity.html")).trim();
+  const header = (await read("examples/site-header.html"))
+    .trim()
+    .replace("<!-- site identity -->", () => mark);
+  const footer = (await read("examples/site-footer.html"))
+    .trim()
+    .replace("<!-- site identity -->", () => mark);
   const template = (await read("examples/operation.html")).trim();
   const memory = operation(template, {
     target: buildRunner.name,
@@ -323,8 +346,12 @@ export async function guideFiles(packageDir) {
       "Only future reports from North basin use the new interval. The morning report and its readings stay unchanged.",
   });
   const example = async (id) => {
+    const active = `href="./${id}.html"`;
+    const currentPage = (fragment) => fragment.replace(active, `${active} aria-current="page"`);
     const html = (await read(`examples/${id}.html`))
       .trim()
+      .replace("<!-- site header -->", () => currentPage(header))
+      .replace("<!-- site footer -->", () => currentPage(footer))
       .replace("<!-- memory plan -->", () => memory)
       .replace("<!-- schedule plan -->", () => schedule)
       .replace("<!-- reading settings -->", () => settings)
@@ -365,7 +392,9 @@ export async function guideFiles(packageDir) {
     );
   }
   for (const [id, title] of Object.entries(compositions)) {
-    let head = id === "panel" ? `<style>\n${await read("examples/panel.css")}</style>` : "";
+    let head = ["panel", "site"].includes(id)
+      ? `<style>\n${await read(`examples/${id}.css`)}</style>`
+      : "";
     if (id === "desktop") add("example-desktop.js", await read("examples/desktop.js"));
     const scripts = {
       desktop: [
@@ -378,9 +407,10 @@ export async function guideFiles(packageDir) {
         "explorer",
         "directory",
       ],
-      article: ["carousel", "images", "video", "document"],
-      technical: ["trends", "document", "code"],
-      gallery: ["directory", "images", "video"],
+      site: ["masthead"],
+      article: ["masthead", "carousel", "images", "video", "document"],
+      technical: ["masthead", "trends", "document", "code"],
+      gallery: ["masthead", "directory", "images", "video"],
       panel: ["trends", "history", "plan", "explorer"],
     };
     for (const name of scripts[id] ?? [])

@@ -1,27 +1,28 @@
-<body id="sample" class="jsy" data-jsy-appearance="light">
-  <header class="jsy-wrap jsy-cluster" style="padding-block:var(--jsy-gap);border-bottom:1px solid var(--jsy-color-border)">
-    <a class="jsy-link" href="./index.html" style="margin-inline-end:auto">← JSY CSS</a>
-    <nav aria-label="Examples" class="jsy-cluster">
-      <a class="jsy-link" href="./article.html">Article</a>
-      <a class="jsy-link" href="./technical.html">Technical guide</a>
-      <a class="jsy-link" href="./gallery.html" aria-current="page">Gallery</a>
-      <a class="jsy-link" href="./panel.html">Control panel</a>
-    </nav>
-  </header>
-  <main class="jsy-wrap jsy-section">
-    <p class="jsy-prose__meta">Coastal field notes · 3 of 3</p>
+<body id="sample" class="jsy" data-jsy-appearance="light" style="--jsy-container-max:74rem">
+  <a class="jsy-skip jsy-sr-only jsy-button" href="#main-content">Skip to content</a>
+  <!-- site header -->
+  <main id="main-content" tabindex="-1" class="jsy-wrap jsy-section">
+    <div class="jsy-cluster" style="justify-content:space-between">
+      <nav class="jsy-breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="./site.html">Home</a></li>
+          <li><span aria-current="page">Station gallery</span></li>
+        </ol>
+      </nav>
+      <span class="jsy-prose__meta">Field notes · 3 of 3</span>
+    </div>
     <h1>Station gallery</h1>
     <p>Six illustrative water levels over the same 24 hours. Compare the curves at their original proportions as the columns change.</p>
     <div style="--jsy-directory-column:22rem;margin-block:var(--jsy-inset)">
       <!-- chart directory -->
     </div>
     <a class="jsy-link" href="./article.html">How to read a tide chart →</a>
-    <section id="lessons" style="margin-block-start:var(--jsy-section-space)">
+    <section id="lessons" tabindex="-1" style="margin-block-start:var(--jsy-section-space)">
       <h2>Watch the tide change</h2>
       <p>Each marker travels across one fictional day. Choose a station to compare how often the water rises and how high it reaches.</p>
       <!-- tide playlist -->
     </section>
-    <section id="prints" data-images class="jsy-section" aria-labelledby="prints-title">
+    <section id="prints" tabindex="-1" data-images class="jsy-section" aria-labelledby="prints-title">
       <h2 id="prints-title">Coastal studies</h2>
       <p>From the lighthouse to the suspension bridge, each print marks one of the six stations. Open a print to explore the shoreline in detail.</p>
       <ul class="jsy-gallery jsy-gallery--featured" aria-labelledby="prints-title" style="--jsy-gallery-column:13em">
@@ -30,7 +31,8 @@
       <!-- image viewer -->
     </section>
     <nav class="jsy-sequence" aria-label="Coastal field notes">
-        <a rel="prev" href="./technical.html"><span class="jsy-sequence__direction"><svg aria-hidden="true" class="jsy-icon" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Previous</span>Show a gap in a chart</a>
-      </nav>
+      <a rel="prev" href="./technical.html"><span class="jsy-sequence__direction"><svg aria-hidden="true" class="jsy-icon" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Previous</span>Show a gap in a chart</a>
+    </nav>
   </main>
+  <!-- site footer -->
 </body>

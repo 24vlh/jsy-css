@@ -1,0 +1,51 @@
+/* This arrangement belongs to the field guide's front page. */
+#main-content {
+  container: coast / inline-size;
+}
+.coast-opening,
+.coast-reading {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--jsy-inset);
+  padding-block: clamp(2rem, 5cqi, 4rem);
+}
+.coast-opening h1 {
+  font-size: clamp(2.4em, 6cqi, 4.5em);
+  max-inline-size: 10ch;
+  line-height: 1.02;
+  margin-block-end: 0.3em;
+}
+.coast-opening > .jsy-media,
+.coast-reading > .jsy-media {
+  --jsy-media-ratio: 2 / 1;
+}
+.coast-charts {
+  padding-block: var(--jsy-inset);
+  border-block: 1px solid var(--jsy-color-border);
+}
+.coast-charts figure {
+  margin: 0;
+  min-inline-size: 0;
+}
+.coast-charts figcaption {
+  margin-block-start: var(--jsy-gap-inline);
+}
+.coast-charts .jsy-media {
+  padding: var(--jsy-gap-inline) var(--jsy-gap);
+}
+.coast-charts h2,
+.coast-charts p,
+.coast-reading p:last-of-type {
+  margin-block: 0;
+}
+@container coast (min-width: 48em) {
+  .coast-opening,
+  .coast-reading {
+    grid-template-columns: 2fr 3fr;
+    gap: 4cqi;
+  }
+  .coast-opening > .jsy-media {
+    --jsy-media-ratio: 5 / 3;
+  }
+}

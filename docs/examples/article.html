@@ -1,16 +1,17 @@
-<body id="sample" class="jsy" data-jsy-appearance="light">
-  <header class="jsy-wrap jsy-cluster" style="padding-block:var(--jsy-gap);border-bottom:1px solid var(--jsy-color-border)">
-    <a class="jsy-link" href="./index.html" style="margin-inline-end:auto">← JSY CSS</a>
-    <nav aria-label="Examples" class="jsy-cluster">
-      <a class="jsy-link" href="./article.html" aria-current="page">Article</a>
-      <a class="jsy-link" href="./technical.html">Technical guide</a>
-      <a class="jsy-link" href="./gallery.html">Gallery</a>
-      <a class="jsy-link" href="./panel.html">Control panel</a>
-    </nav>
-  </header>
-  <main class="jsy-wrap jsy-section jsy-document" style="--jsy-container-max:68rem">
+<body id="sample" class="jsy" data-jsy-appearance="light" style="--jsy-container-max:74rem">
+  <a class="jsy-skip jsy-sr-only jsy-button" href="#main-content">Skip to content</a>
+  <!-- site header -->
+  <main id="main-content" tabindex="-1" class="jsy-wrap jsy-section jsy-document" style="--jsy-container-max:68rem">
     <header class="jsy-document__header">
-      <p class="jsy-prose__meta">Coastal field notes · 1 of 3</p>
+      <div class="jsy-cluster" style="justify-content:space-between">
+        <nav class="jsy-breadcrumbs" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="./site.html">Home</a></li>
+            <li><span aria-current="page">Article</span></li>
+          </ol>
+        </nav>
+        <span class="jsy-prose__meta">Field notes · 1 of 3</span>
+      </div>
       <h1>How to read a tide chart</h1>
       <p class="jsy-prose__lead">A single high point tells you how far the water rose. The space between two high points tells you how long it took to return.</p>
     </header>
@@ -78,4 +79,5 @@
       <!-- station carousel -->
     </div>
   </main>
+  <!-- site footer -->
 </body>

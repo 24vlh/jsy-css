@@ -52,6 +52,8 @@ const exports = [
   "components/prose.css",
   "components/contents.css",
   "components/code.css",
+  "components/identity.css",
+  "components/link-groups.css",
   "patterns/shell.css",
   "patterns/workspace.css",
   "patterns/plan.css",
@@ -60,6 +62,8 @@ const exports = [
   "patterns/gallery.css",
   "patterns/playlist.css",
   "patterns/document.css",
+  "patterns/masthead.css",
+  "patterns/footer.css",
 ];
 const expected = ["package.json", ...exports, ...Object.keys(fonts)];
 

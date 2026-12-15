@@ -1,0 +1,45 @@
+@layer jsy.tokens, jsy.base, jsy.layout, jsy.components, jsy.patterns, jsy.utilities;
+
+@layer jsy.components {
+  :where(.jsy .jsy-link-groups) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--jsy-link-column, 14em)), 1fr));
+    gap: var(--jsy-inset);
+    min-inline-size: 0;
+  }
+  :where(.jsy .jsy-link-groups__title) {
+    margin: 0 0 0.5em;
+    font-size: 1em;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: normal;
+    color: var(--jsy-color-text-muted);
+  }
+  :where(.jsy .jsy-link-groups ul, .jsy .jsy-link-groups li) {
+    list-style-type: "";
+    padding: 0;
+    margin: 0;
+  }
+  :where(.jsy .jsy-link-groups a) {
+    display: grid;
+    align-content: center;
+    min-block-size: var(--jsy-control-target);
+    padding-block: 0.45em;
+    color: var(--jsy-color-text);
+    text-decoration: none;
+    line-height: 1.4;
+    gap: 0.2em;
+  }
+  :where(.jsy .jsy-link-groups a small) {
+    color: var(--jsy-color-text-muted);
+    font-weight: 400;
+  }
+  :where(.jsy .jsy-link-groups a[aria-current="page"]) {
+    font-weight: 600;
+    text-decoration: underline double;
+  }
+  :where(.jsy .jsy-link-groups a:hover) {
+    color: var(--jsy-color-action-hover);
+    text-decoration: underline;
+  }
+}

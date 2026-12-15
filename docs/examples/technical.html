@@ -1,16 +1,17 @@
-<body id="sample" class="jsy" data-jsy-appearance="light">
-  <header class="jsy-wrap jsy-cluster" style="padding-block:var(--jsy-gap);border-bottom:1px solid var(--jsy-color-border)">
-    <a class="jsy-link" href="./index.html" style="margin-inline-end:auto">← JSY CSS</a>
-    <nav aria-label="Examples" class="jsy-cluster">
-      <a class="jsy-link" href="./article.html">Article</a>
-      <a class="jsy-link" href="./technical.html" aria-current="page">Technical guide</a>
-      <a class="jsy-link" href="./gallery.html">Gallery</a>
-      <a class="jsy-link" href="./panel.html">Control panel</a>
-    </nav>
-  </header>
-  <main class="jsy-wrap jsy-section jsy-document" style="--jsy-container-max:68rem">
+<body id="sample" class="jsy" data-jsy-appearance="light" style="--jsy-container-max:74rem">
+  <a class="jsy-skip jsy-sr-only jsy-button" href="#main-content">Skip to content</a>
+  <!-- site header -->
+  <main id="main-content" tabindex="-1" class="jsy-wrap jsy-section jsy-document" style="--jsy-container-max:68rem">
     <header class="jsy-document__header">
-      <p class="jsy-prose__meta">Coastal field notes · 2 of 3</p>
+      <div class="jsy-cluster" style="justify-content:space-between">
+        <nav class="jsy-breadcrumbs" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="./site.html">Home</a></li>
+            <li><span aria-current="page">Technical guide</span></li>
+          </ol>
+        </nav>
+        <span class="jsy-prose__meta">Field notes · 2 of 3</span>
+      </div>
       <h1>Show a gap in a chart</h1>
       <p class="jsy-prose__lead">North basin reports every ten minutes. One reading is missing. Keep its place on the time axis and calculate the mean from the measurements you have.</p>
     </header>
@@ -105,4 +106,5 @@ const mean = samples.length ? total / samples.length : null;</code></pre>
       </article>
     </div>
   </main>
+  <!-- site footer -->
 </body>

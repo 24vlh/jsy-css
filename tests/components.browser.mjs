@@ -36,6 +36,8 @@ const components = [
   "prose",
   "contents",
   "code",
+  "identity",
+  "link-groups",
 ].map((name) => `components/${name}.css`);
 const patterns = [
   "shell",
@@ -46,6 +48,8 @@ const patterns = [
   "gallery",
   "playlist",
   "document",
+  "masthead",
+  "footer",
 ].map((name) => `patterns/${name}.css`);
 const selective = ["foundation.css", ...components, ...patterns];
 const controls = `
@@ -172,6 +176,24 @@ const feedback = `
             </div>
           </div>
         </div>
+        <div class="site">
+          <header class="jsy-masthead">
+            <div class="jsy-masthead__bar">
+              <a class="jsy-identity" href="#target">Field notes</a>
+              <nav class="jsy-masthead__links"><a href="#target" aria-current="page">Gallery</a></nav>
+            </div>
+          </header>
+          <nav class="jsy-breadcrumbs"><ol><li><a href="#target">Home</a></li><li>Gallery</li></ol></nav>
+          <footer class="jsy-footer">
+            <div class="jsy-footer__main">
+              <div class="jsy-footer__intro"><p>Notes</p></div>
+              <nav class="jsy-footer__links jsy-link-groups">
+                <div><p class="jsy-link-groups__title">Stations</p><ul><li><a href="#target">Charts</a></li></ul></div>
+              </nav>
+            </div>
+            <div class="jsy-footer__base">Overview</div>
+          </footer>
+        </div>
         <div class="jsy-workspace">
           <div class="jsy-workspace__panes">
             <div class="jsy-workspace__list"><a class="jsy-workspace__item" href="#target">Station</a></div>
@@ -231,7 +253,7 @@ async function checkOrder(browser, files, entries, touch = false) {
   try {
     await page.setContent(fixture);
     const unscoped =
-      "aside > *, aside :is(.jsy-gallery, .jsy-playlist, .jsy-document), aside :is(.jsy-gallery, .jsy-playlist, .jsy-document) *";
+      "aside > *, aside :is(.jsy-gallery, .jsy-playlist, .jsy-document, .site), aside :is(.jsy-gallery, .jsy-playlist, .jsy-document, .site) *";
     const outside = await measured(page, unscoped);
     for (const entry of entries) await page.addStyleTag({ path: files.get(`/${entry}`) });
     assert.deepEqual(await measured(page, unscoped), outside);
@@ -300,6 +322,7 @@ async function checkOrder(browser, files, entries, touch = false) {
       media: await measured(page, "#feedback .jsy-gallery, #feedback .jsy-gallery *"),
       playlist: await measured(page, "#feedback .jsy-playlist, #feedback .jsy-playlist *"),
       reading: await measured(page, "#feedback .jsy-document, #feedback .jsy-document *"),
+      site: await measured(page, "#feedback .site, #feedback .site *"),
     };
   } finally {
     await page.close();

@@ -1,0 +1,29 @@
+@layer jsy.tokens, jsy.base, jsy.layout, jsy.components, jsy.patterns, jsy.utilities;
+
+@layer jsy.components {
+  :where(.jsy .jsy-identity) {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55em;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    min-block-size: var(--jsy-control-target);
+    font-size: 1.3125em;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.035em;
+    color: var(--jsy-color-text);
+    text-decoration: none;
+  }
+  :where(.jsy .jsy-identity__mark) {
+    flex: none;
+    inline-size: 1.85em;
+    block-size: 1.85em;
+    object-fit: contain;
+    color: var(--jsy-color-action);
+  }
+  :where(.jsy a.jsy-identity:hover) {
+    color: var(--jsy-color-action-hover);
+    text-decoration: underline;
+  }
+}
