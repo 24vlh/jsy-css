@@ -27,6 +27,7 @@
 @import "./components/comparison.css";
 @import "./components/dependencies.css";
 @import "./components/steps.css";
+@import "./components/collection.css";
 @import "./patterns/shell.css";
 @import "./patterns/workspace.css";
 @import "./patterns/plan.css";

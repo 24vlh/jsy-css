@@ -1,0 +1,74 @@
+@layer jsy.tokens, jsy.base, jsy.layout, jsy.components, jsy.patterns, jsy.utilities;
+
+@layer jsy.components {
+  :where(.jsy .jsy-collection) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.125em;
+    margin: 0;
+    padding: 0;
+    list-style-type: "";
+  }
+  :where(.jsy .jsy-collection > li) {
+    margin: 0;
+    min-inline-size: 0;
+  }
+  :where(.jsy .jsy-collection--branch) {
+    margin-inline-start: min(4%, 0.75em);
+    padding-inline-start: min(4%, 0.75em);
+    border-inline-start: 1px solid var(--jsy-color-border);
+  }
+  :where(.jsy .jsy-collection__row) {
+    display: flex;
+    align-items: center;
+    border: 1px solid transparent;
+    border-radius: var(--jsy-radius-default);
+    padding-inline: 0.25em;
+  }
+  :where(.jsy .jsy-collection__row:has(:checked)) {
+    background: var(--jsy-color-action-soft);
+  }
+  :where(.jsy .jsy-collection__row:has(.jsy-collection__item[aria-current="true"])) {
+    border-color: var(--jsy-color-action);
+  }
+  :where(.jsy .jsy-collection__mark) {
+    flex: none;
+    display: grid;
+    place-items: center;
+    min-inline-size: var(--jsy-control-target);
+    min-block-size: var(--jsy-control-target);
+    cursor: pointer;
+  }
+  :where(.jsy .jsy-collection__item) {
+    flex: 1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.125em var(--jsy-gap-inline);
+    min-block-size: var(--jsy-control-target);
+    min-inline-size: 0;
+    padding: var(--jsy-row-padding) 0.25em;
+    color: var(--jsy-color-text);
+    text-decoration: none;
+  }
+  :where(.jsy .jsy-collection__item > small) {
+    margin-inline-start: auto;
+    color: var(--jsy-color-text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  :where(.jsy .jsy-collection__item[aria-current="true"]) {
+    color: var(--jsy-color-action);
+    font-weight: 600;
+  }
+  :where(.jsy .jsy-collection__item:any-link:hover) {
+    text-decoration: underline;
+  }
+  @media (forced-colors: active) {
+    :where(.jsy .jsy-collection__row:has(.jsy-collection__item[aria-current="true"])) {
+      border-color: Highlight;
+    }
+    :where(.jsy .jsy-collection__item[aria-current="true"]) {
+      text-decoration: underline double;
+    }
+  }
+}

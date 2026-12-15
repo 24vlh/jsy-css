@@ -1,0 +1,75 @@
+<div class="jsy-stack" data-explorer>
+  <div class="jsy-cluster">
+    <span class="jsy-badge jsy-badge--subtle">Simulation</span>
+    <small>Morning archive · 10:30 · Copies last until reload</small>
+  </div>
+  <form class="jsy-toolbar" data-tools hidden>
+    <label class="jsy-field" style="flex:1 1 13em">
+      <span class="jsy-sr-only">Find a resource</span>
+      <input type="search" class="jsy-text-input" autocomplete="off" placeholder="Find a resource">
+    </label>
+    <output data-count></output>
+    <div class="jsy-toolbar__group">
+      <button class="jsy-button jsy-button--quiet" type="button" data-clear disabled>Clear selection</button>
+      <button class="jsy-button jsy-button--primary" type="button" data-destination aria-haspopup="dialog" disabled>Review destination</button>
+    </div>
+  </form>
+  <section class="jsy-notice jsy-notice--success" data-copy-result aria-labelledby="copy-title" hidden>
+    <div class="jsy-notice__content">
+      <h3 id="copy-title" class="jsy-notice__title" tabindex="-1">Copy result</h3>
+      <ul></ul>
+    </div>
+  </section>
+  <div class="jsy-workspace">
+    <div class="jsy-workspace__panes" style="--jsy-workspace-list:39%">
+      <section id="resource-list" class="jsy-workspace__list jsy-stack" aria-label="Resources" tabindex="-1">
+        <ul class="jsy-collection">
+          <!-- folders -->
+        </ul>
+        <p data-empty hidden>No matches. Clear the search to see all resources.</p>
+      </section>
+      <section class="jsy-workspace__detail jsy-stack" aria-label="Resource inspector">
+        <!-- inspections -->
+      </section>
+    </div>
+  </div>
+  <dialog class="jsy-dialog jsy-dialog--wide" aria-labelledby="destination-title">
+    <header class="jsy-dialog__header">
+      <h3 class="jsy-dialog__title" id="destination-title" tabindex="-1">Review destination</h3>
+      <button type="button" class="jsy-button" data-cancel>Cancel</button>
+    </header>
+    <div class="jsy-dialog__body jsy-stack">
+      <label class="jsy-field">
+        <span class="jsy-field__label">Destination</span>
+        <select class="jsy-select" data-target autocomplete="off"><option>Working archive</option><option>Handoff</option></select>
+      </label>
+      <p data-inventory></p>
+      <p>Copy the latest version of each selected record. Replacing a copy removes the previous version from this destination only.</p>
+      <div class="jsy-stack" data-entries></div>
+      <template>
+        <fieldset class="jsy-choices">
+          <legend></legend>
+          <div class="jsy-grid">
+            <label class="jsy-field">
+              <span class="jsy-field__label">Action</span>
+              <select class="jsy-select" data-action></select>
+            </label>
+            <label class="jsy-field" hidden>
+              <span class="jsy-field__label">New name</span>
+              <input class="jsy-text-input" type="text" autocomplete="off" maxlength="64">
+              <span class="jsy-field__error"></span>
+            </label>
+          </div>
+        </fieldset>
+      </template>
+      <div class="jsy-cluster">
+        <button class="jsy-button jsy-button--quiet" type="button" data-compete>Simulate destination change</button>
+        <button class="jsy-button" type="button" data-reload hidden>Refresh review</button>
+      </div>
+      <output data-summary></output>
+    </div>
+    <footer class="jsy-dialog__footer">
+      <button class="jsy-button jsy-button--primary" type="button" data-copy disabled>Confirm copy</button>
+    </footer>
+  </dialog>
+</div>

@@ -39,6 +39,9 @@
     document.getElementById("activity-empty").hidden = true;
     document.getElementById("event").textContent = text;
   }
+  document.querySelector("#snapshots").addEventListener("filed", ({ detail }) => {
+    recordActivity("Copy", `Copied to ${detail.destination} · ${detail.names.join(", ")}.`);
+  });
   plan.addEventListener("result", ({ detail }) => {
     const action = detail.verified ? "Memory limit verified" : "Memory change failed";
     recordActivity("Memory", `${action} · Build runner · ${detail.observed}.`);

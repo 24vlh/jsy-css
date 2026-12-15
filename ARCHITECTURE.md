@@ -48,6 +48,7 @@ The host chooses when to require a modal, whether to allow multiple open disclos
 | `components/comparison.css`   | Saved, current and proposed values with a conflict treatment                    |
 | `components/dependencies.css` | Providers and dependent items in nested lists                                   |
 | `components/steps.css`        | Ordered stages with a numbered current step                                     |
+| `components/collection.css`   | Nested lists with separate selection and inspection targets                     |
 | `patterns/shell.css`          | Application header, optional sidebar, content and footer                        |
 | `patterns/workspace.css`      | Responsive record list, properties pane and optional resize handle              |
 | `patterns/plan.css`           | Proposal, checks and actions arranged by available width                        |
@@ -86,6 +87,14 @@ Use a `.jsy-comparison` to compare saved, current and proposed values for each f
 A `.jsy-plan` groups the proposal and its prerequisites. At 48em of available space, `.jsy-plan__layout` places `.jsy-plan__checks` alongside the proposal. Actions follow both. Use `.jsy-steps` for the ordered stages and mark the active item with `aria-current="step"`. The list communicates progress. The host chooses how to move between stages.
 
 The [optional example script](docs/examples/plan.js) reviews a single fictional setting. It compares the proposal with the current value, invalidates a stale review, handles cancellation and reads the result from the page. A failed write preserves the proposal for another review. A lost response leaves the outcome unknown until the user inspects the same attempt. The examples share [one template](docs/examples/operation.html) and store no changes beyond the document. Applications supply their own permission checks, dependency rules, revision checks, duplicate handling, execution and verification.
+
+### Exploring resources
+
+Use a native `.jsy-collection` list. Place a `.jsy-collection--branch` list inside a disclosure for each folder. A `.jsy-collection__row` can contain a checkbox label with `.jsy-collection__mark` and a separate link with `.jsy-collection__item`. Mark the inspected link with `aria-current="true"`. Checking an item changes its background independently. A trailing `small` element can show the revision.
+
+The [resource explorer](docs/examples/resources.html) places a collection beside a record in the existing split workspace. Use `.jsy-comparison__values--pair` with `.jsy-comparison__values` for two revisions. At 22em the two values sit side by side. Keep explicit labels for unknown values. The [example records](scripts/resources.mjs) describe an earlier capture and remain independent of live settings.
+
+The [simulation](docs/examples/explorer.js) keeps the selection across filters and folded folders. Review includes hidden selections. It checks a draft against one destination and requires an explicit decision for a name conflict. The example compares trimmed, case-insensitive names in Unicode NFC form and records copies in memory until reload. These are sample choices. Applications supply their own naming, access, revision, conflict and storage rules. Verify those conditions at the point of writing.
 
 ### Application layout
 

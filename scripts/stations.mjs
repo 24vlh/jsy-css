@@ -1,7 +1,7 @@
 import { trend } from "./trends.mjs";
 
 // One fictional 10:30 snapshot for the guide, the standalone examples and the panel.
-const stations = [
+export const stations = [
   ["North basin", "10:30", 1.6],
   ["Harbour entrance", "09:50", 1.2],
   ["South quay", "10:29", 2.1],

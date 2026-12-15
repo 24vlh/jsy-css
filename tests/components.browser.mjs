@@ -29,6 +29,7 @@ const components = [
   "comparison",
   "dependencies",
   "steps",
+  "collection",
 ].map((name) => `components/${name}.css`);
 const patterns = ["patterns/shell.css", "patterns/workspace.css", "patterns/plan.css"];
 const selective = ["foundation.css", ...components, ...patterns];
@@ -102,6 +103,12 @@ const feedback = `
             <div class="jsy-plan__checks"><ul class="jsy-dependencies"><li>Service<ul class="jsy-dependencies__children"><li>Ready</li></ul></li></ul></div>
           </div>
         </div>
+        <ul class="jsy-collection jsy-collection--branch">
+          <li class="jsy-collection__row">
+            <label class="jsy-collection__mark"><input type="checkbox" class="jsy-checkbox" aria-label="Select record" checked></label>
+            <a class="jsy-collection__item" href="#target" aria-current="true">Snapshot<small>v3</small></a>
+          </li>
+        </ul>
         <div class="jsy-workspace">
           <div class="jsy-workspace__panes">
             <div class="jsy-workspace__list"><a class="jsy-workspace__item" href="#target">Station</a></div>
@@ -184,11 +191,14 @@ async function checkOrder(browser, files, entries, touch = false) {
     assert.equal((await measured(page, "#form svg"))[0].width, 21);
     assert.equal(
       await page
-        .locator("#feedback input")
+        .locator("#feedback input[type=file]")
         .evaluate((el) => getComputedStyle(el, "::file-selector-button").minBlockSize),
       touch ? "44px" : "38px",
     );
     const drawer = page.locator("#feedback dialog");
+    const [mark] = await measured(page, "#feedback .jsy-collection__mark");
+    assert.ok(mark.height >= (touch ? 44 : 38));
+    assert.ok(mark.width >= (touch ? 44 : 38));
     assert.ok(await drawer.isHidden());
     assert.ok(await page.locator("#feedback [popover]").isHidden());
     await drawer.evaluate((el) => el.showModal());

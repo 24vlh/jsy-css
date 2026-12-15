@@ -1,7 +1,7 @@
 import { trend } from "./trends.mjs";
 
 // The guide and desktop composition render one set of fictional local environments.
-const environments = [
+export const environments = [
   [
     "web",
     "Web development",

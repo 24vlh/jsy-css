@@ -4,6 +4,7 @@ import { stylesheets } from "./build.mjs";
 import { buildRunner, environmentExamples } from "./environments.mjs";
 import fonts from "./fonts.json" with { type: "json" };
 import { assertPublicFile } from "./privacy.mjs";
+import { resourceExamples } from "./resources.mjs";
 import { stationExamples } from "./stations.mjs";
 
 export const pages = {
@@ -45,6 +46,9 @@ export const pages = {
   changes: "Change comparison",
   dependencies: "Dependencies",
   plan: "Guided operations",
+  collection: "Collections",
+  versions: "Version history",
+  explorer: "Resource explorer",
 };
 export const compositions = {
   desktop: "Desktop manager",
@@ -71,6 +75,20 @@ const plan = [
   "status",
   "notice",
   "disclosure",
+];
+const collection = ["collection", "choice", "disclosure"];
+const versions = ["data", "timeline", "comparison", "status", "disclosure"];
+const explorer = [
+  ...collection,
+  ...versions,
+  "icon",
+  "link",
+  "navigation",
+  "toolbar",
+  "field",
+  "button",
+  "dialog",
+  "notice",
 ];
 const components = {
   start: ["button"],
@@ -105,7 +123,11 @@ const components = {
   changes: ["comparison", "status", "notice"],
   dependencies: ["dependencies", "status", "disclosure", "link"],
   plan,
+  collection,
+  versions,
+  explorer,
   desktop: [
+    ...explorer,
     ...plan,
     ...workspace,
     ...trends,
@@ -121,6 +143,7 @@ const components = {
   article: ["link"],
   gallery: ["link"],
   panel: [
+    ...explorer,
     ...plan,
     ...trends,
     ...history,
@@ -140,7 +163,8 @@ const patterns = {
   shells: ["shell"],
   workspace: ["workspace"],
   plan: ["plan"],
-  panel: ["shell", "plan"],
+  explorer: ["workspace"],
+  panel: ["shell", "plan", "workspace"],
   desktop: ["shell", "workspace", "plan"],
 };
 const interactive = new Set([
@@ -159,6 +183,7 @@ const interactive = new Set([
   "trends",
   "history",
   "plan",
+  "explorer",
 ]);
 
 // Only these fictional settings are editable. Generate the same plan in every view.
@@ -218,6 +243,7 @@ export async function guideFiles(packageDir) {
   }
   for (const name of ["guide.css", "guide.js", "preview.js"]) add(name, await read(name));
   const shell = await read("guide.html");
+  const resources = resourceExamples((await read("examples/resources.html")).trim());
   const reportHistory = (await read("examples/report-history.html")).trim();
   const template = (await read("examples/operation.html")).trim();
   const memory = operation(template, {
@@ -244,7 +270,7 @@ export async function guideFiles(packageDir) {
       .replace("<!-- memory plan -->", () => memory)
       .replace("<!-- schedule plan -->", () => schedule)
       .replace("<!-- report history -->", () => reportHistory);
-    return environmentExamples(stationExamples(html));
+    return resources(environmentExamples(stationExamples(html)));
   };
   for (const [id, title] of Object.entries(pages)) {
     const sample = await example(id);
@@ -282,8 +308,8 @@ export async function guideFiles(packageDir) {
     let head = id === "panel" ? `<style>\n${await read("examples/panel.css")}</style>` : "";
     if (id === "desktop") add("example-desktop.js", await read("examples/desktop.js"));
     const scripts = {
-      desktop: ["shells", "workspace", "desktop", "trends", "history", "plan"],
-      panel: ["trends", "history", "plan"],
+      desktop: ["shells", "workspace", "desktop", "trends", "history", "plan", "explorer"],
+      panel: ["trends", "history", "plan", "explorer"],
     };
     for (const name of scripts[id] ?? [])
       head += `<script defer src="./example-${name}.js"></script>`;

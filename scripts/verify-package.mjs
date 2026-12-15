@@ -45,6 +45,7 @@ const exports = [
   "components/comparison.css",
   "components/dependencies.css",
   "components/steps.css",
+  "components/collection.css",
   "patterns/shell.css",
   "patterns/workspace.css",
   "patterns/plan.css",

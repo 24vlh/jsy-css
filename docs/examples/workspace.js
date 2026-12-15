@@ -1,5 +1,7 @@
 // The example owns the list, divider and selection behaviour.
-for (const workspace of document.querySelectorAll("#sample .jsy-workspace")) {
+for (const workspace of document.querySelectorAll(
+  "#sample .jsy-workspace:has(.jsy-workspace__divider)",
+)) {
   const panes = workspace.querySelector(".jsy-workspace__panes");
   const divider = workspace.querySelector(".jsy-workspace__divider");
   const list = workspace.querySelector(".jsy-workspace__list");

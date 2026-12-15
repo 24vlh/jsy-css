@@ -188,7 +188,8 @@ async function panel(page, enhanced) {
   await page.locator('.jsy-navigation [href="#report-history"]').click();
   assert.ok(await page.locator("#report-log").isVisible());
   if (enhanced) {
-    await page.getByRole("searchbox").fill("Harbour");
+    await page.getByRole("searchbox", { name: "Search entries" }).fill("Harbour");
+    assert.equal(await page.getByRole("searchbox", { name: "Find a resource" }).inputValue(), "");
     assert.equal(await page.locator(".jsy-log__entry:visible").count(), 2);
   }
 }
