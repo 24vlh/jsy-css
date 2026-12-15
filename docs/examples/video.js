@@ -112,7 +112,8 @@ for (const root of document.querySelectorAll(".jsy-playlist")) {
 
   function followFragment() {
     const index = links.findIndex((link) => link.hash === location.hash);
-    select(Math.max(index, 0));
+    if (index !== -1) select(index);
+    else if (current === undefined) select(0);
   }
   followFragment();
   window.addEventListener("hashchange", followFragment);

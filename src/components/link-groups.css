@@ -42,4 +42,17 @@
     color: var(--jsy-color-action-hover);
     text-decoration: underline;
   }
+  :where(.jsy .jsy-link-groups__feature) {
+    grid-column: 1 / -1;
+    border-block-start: 1px solid var(--jsy-color-border);
+    padding-block-start: var(--jsy-gap);
+  }
+  :where(.jsy .jsy-link-groups__feature img) {
+    inline-size: 100%;
+    block-size: clamp(8em, 32dvh, 23em);
+    object-fit: cover;
+    object-position: var(--jsy-feature-position, center);
+    border-radius: var(--jsy-radius-panel);
+    margin-block-end: var(--jsy-gap-inline);
+  }
 }

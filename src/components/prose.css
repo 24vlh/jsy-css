@@ -61,4 +61,34 @@
   :where(.jsy .jsy-prose > blockquote, .jsy .jsy-prose__note) > :where(:last-child) {
     margin-block-end: 0;
   }
+  :where(.jsy .jsy-prose__credit) {
+    display: block;
+    margin-block-start: 0.5em;
+    color: var(--jsy-color-text-muted);
+    font-size: var(--jsy-type-small);
+  }
+  :where(.jsy .jsy-prose__citation) {
+    line-height: 0;
+    margin-inline-start: 0.15em;
+    font-weight: 600;
+  }
+  :where(.jsy .jsy-prose__references) {
+    padding-inline-start: 1.5em;
+  }
+  :where(.jsy .jsy-prose__references > li) {
+    padding: var(--jsy-gap-inline);
+    border-block-start: 1px solid var(--jsy-color-border);
+  }
+  :where(.jsy .jsy-prose__references > li, .jsy .jsy-prose__citation a) {
+    scroll-margin-block: var(--jsy-document-offset, 1rem);
+  }
+  :where(
+    .jsy .jsy-prose mark,
+    .jsy .jsy-prose__references > li:target,
+    .jsy .jsy-prose__citation a:target
+  ) {
+    color: var(--jsy-color-text);
+    background-color: var(--jsy-color-action-soft);
+    border-block-end: 0.125em solid var(--jsy-color-action);
+  }
 }

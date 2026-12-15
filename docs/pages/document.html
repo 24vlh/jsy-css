@@ -1,9 +1,11 @@
 <div class="notes">
-  <p>Choose a section or follow the link in a heading. Each section has its own address. Use Back to contents to return to the list.</p>
+  <p>Mark a section as Read, choose Save place on another, then follow Resume in the contents panel. Open the <a href="./article.html">full article</a> to try Focus mode alongside the website navigation.</p>
 </div>
 <!-- example -->
 <div class="notes">
   <h2>Link into the document</h2>
+  <p>The section number follows your position. Only checking Read counts a section as read. Save place remembers one section at a time. Press the same button again to remove the bookmark. Resume takes you to the saved heading.</p>
+  <p>Focus mode centres the text in one column. Press Escape or use the same button to leave it. Under Reading settings, Reset reading restores the page typography, clears read marks and removes the saved place. Reloading also clears them. The example uses no account or browser storage.</p>
   <p>Use stable, unique IDs on headings. Give the target <code>tabindex="-1"</code> so the next Tab continues in that section. The heading link includes the title. Its decorative hash stays out of the accessible name.</p>
   <p>At 56em of available width the contents stay beside the text. Set <code>--jsy-document-offset</code> to clear a fixed header. Below that width the list sits above the text. Use ordinary links with <code>rel="prev"</code> and <code>rel="next"</code> for an ordered series.</p>
   <p>Save <a href="./example-document.js" download>example-document.js</a> beside the HTML to mark the current section with <code>aria-current="location"</code>. In the <a href="./technical.html">technical guide</a>, <code>data-responsive</code> also opens the list in the wide layout. All section links work without the script.</p>

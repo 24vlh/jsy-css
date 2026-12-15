@@ -132,4 +132,36 @@ export async function verifyVideo(page, origin, enhanced) {
   await page.reload();
   await last.waitFor();
   assert.equal(await links.last().getAttribute("aria-current"), "true");
+
+  // Ordinary page navigation must leave the viewer's choice and playhead alone.
+  await last.press("Space");
+  await page.waitForFunction(() => document.getElementById("film-outer-pier").currentTime > 0);
+  for (const [hash, paused] of [
+    ["prints", false],
+    ["lessons", true],
+  ]) {
+    if (paused) {
+      await last.evaluate((video) => {
+        video.pause();
+        video.currentTime = 6;
+      });
+    }
+    await page.evaluate(
+      (id) =>
+        new Promise((resolve) => {
+          window.addEventListener("hashchange", () => resolve(), { once: true });
+          location.hash = id;
+        }),
+      hash,
+    );
+    assert.equal(await links.last().getAttribute("aria-current"), "true");
+    assert.equal(await last.evaluate((video) => video.paused), paused);
+    if (paused) assert.equal(await last.evaluate((video) => video.currentTime), 6);
+  }
+  await page.goBack();
+  await page.waitForURL("**#prints");
+  assert.equal(await links.last().getAttribute("aria-current"), "true");
+  await links.nth(1).click();
+  await second.waitFor();
+  assert.ok(await last.evaluate((video) => video.paused && video.currentTime === 6));
 }

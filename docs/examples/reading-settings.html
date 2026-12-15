@@ -1,24 +1,40 @@
-<details class="jsy-disclosure" hidden data-reading-settings>
-  <summary>Reading settings</summary>
-  <div class="jsy-disclosure__body jsy-stack">
-    <div class="jsy-field">
-      <label class="jsy-field__label" for="text-size">Text size</label>
-      <select class="jsy-select" id="text-size">
-        <option value="">Match page</option>
-        <option value="100">100%</option>
-        <option value="125">125%</option>
-        <option value="150">150%</option>
-        <option value="200">200%</option>
-      </select>
-    </div>
-    <div class="jsy-field">
-      <label class="jsy-field__label" for="line-length">Line length</label>
-      <select class="jsy-select" id="line-length">
-        <option value="52ch">Short</option>
-        <option value="66ch" selected>Standard</option>
-        <option value="76ch">Long</option>
-      </select>
-      <small class="jsy-field__hint">Applies to this page’s reading column while you have it open.</small>
-    </div>
+<form class="jsy-document__tools" hidden data-reader>
+  <div class="jsy-cluster">
+    <span data-position></span>
+    <span data-count></span>
   </div>
-</details>
+  <a hidden class="jsy-link jsy-link--action" href="#contents" data-resume>Resume</a>
+  <button type="button" class="jsy-button" data-focus aria-pressed="false">Focus mode</button>
+  <details class="jsy-disclosure" data-reading-settings>
+    <summary>Reading settings</summary>
+    <div class="jsy-disclosure__body jsy-stack">
+      <div class="jsy-field">
+        <label class="jsy-field__label" for="text-size">Text size</label>
+        <select class="jsy-select" id="text-size">
+          <option value="">Match page</option>
+          <option value="100">100%</option>
+          <option value="125">125%</option>
+          <option value="150">150%</option>
+          <option value="200">200%</option>
+        </select>
+      </div>
+      <div class="jsy-field">
+        <label class="jsy-field__label" for="line-length">Line length</label>
+        <select class="jsy-select" id="line-length">
+          <option value="52ch">Short</option>
+          <option value="66ch" selected>Standard</option>
+          <option value="76ch">Long</option>
+        </select>
+        <small class="jsy-field__hint">Settings, read marks and your saved section last until you reload this page.</small>
+      </div>
+      <button class="jsy-button" type="reset">Reset reading</button>
+    </div>
+  </details>
+  <template>
+    <div class="jsy-cluster jsy-document__markers">
+      <label class="jsy-choice"><input type="checkbox" class="jsy-checkbox" autocomplete="off"> Read</label>
+      <button type="button" class="jsy-button jsy-button--quiet" aria-pressed="false">Save place</button>
+      <a class="jsy-link" href="#contents">Contents ↑</a>
+    </div>
+  </template>
+</form>

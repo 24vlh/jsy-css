@@ -24,6 +24,13 @@
     min-inline-size: 0;
     font-size: var(--jsy-type-small);
   }
+  :where(.jsy .jsy-code__tools > *) {
+    max-inline-size: 100%;
+  }
+  :where(.jsy .jsy-code__filename) {
+    display: block;
+    padding: var(--jsy-gap) var(--jsy-gap) 0;
+  }
   :where(.jsy .jsy-code__source) {
     margin: 0;
     min-inline-size: 0;

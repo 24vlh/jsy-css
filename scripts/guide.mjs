@@ -81,6 +81,7 @@ export const pages = {
   document: "Document navigation",
   code: "Code excerpts",
   masthead: "Site headers",
+  "site-menu": "Full-screen navigation",
   breadcrumbs: "Breadcrumbs",
   "page-directory": "Page directories",
   footer: "Site footers",
@@ -95,6 +96,7 @@ export const pages = {
   itinerary: "Numbered stops",
   visits: "Visit history",
   actions: "Calls to action",
+  sharing: "Sharing and channels",
   invitations: "Film invitations",
   subscriptions: "Subscriptions and membership",
   contributions: "Contributions",
@@ -169,8 +171,8 @@ const carousel = [...cards, "icon"];
 const images = ["figure", "button", "icon", "dialog"];
 const video = ["figure", "video", "disclosure", "notice", "button"];
 const reading = ["prose", "link"];
-const navigation = [...reading, "contents", "disclosure", "icon"];
-const code = ["code", "button"];
+const navigation = [...reading, "contents", "disclosure", "icon", "choice", "field", "button"];
+const code = ["code", "button", "field", "dialog"];
 const identity = ["identity", "link-groups"];
 const masthead = [...identity, "button", "icon"];
 const website = [...masthead, "navigation", "link", "prose"];
@@ -179,6 +181,7 @@ const stories = [...reading, "figure", "story", "article-list"];
 const place = [...reading, "figure", "data"];
 const profileComponents = [...website, ...place, "contents", "overview"];
 const actions = ["actions", "button", "link"];
+const sharing = [...actions, "icon", "field"];
 const invitations = [...actions, "icon", "figure", "disclosure", "prose"];
 const products = [...actions, "data", "prose"];
 const specifications = ["features", "data", "disclosure"];
@@ -253,6 +256,7 @@ const components = {
   document: navigation,
   code,
   masthead,
+  "site-menu": [...masthead, "link", "dialog"],
   breadcrumbs: [...reading, "navigation"],
   footer: [...identity, "link"],
   "page-directory": ["page-directory"],
@@ -268,6 +272,7 @@ const components = {
   itinerary: ["link"],
   visits: ["visits", "icon"],
   actions,
+  sharing,
   invitations,
   subscriptions: [...actions, "choice", "disclosure", "prose"],
   contributions: [...actions, "field", "figure", "prose"],
@@ -305,7 +310,7 @@ const components = {
   site: [...website, ...stories, "actions"],
   journal: [...website, ...stories, "actions"],
   essay: [...website, ...stories],
-  article: [...website, ...navigation, ...carousel, ...images, ...video, "field"],
+  article: [...website, ...navigation, ...carousel, ...images, ...video, ...sharing],
   technical: [...website, ...navigation, ...code, ...trends, ...stories],
   gallery: [...website, ...directory, ...images, ...video, "contents"],
   panel: [
@@ -407,6 +412,8 @@ const interactive = new Set([
   "document",
   "code",
   "masthead",
+  "site-menu",
+  "sharing",
   "subscriptions",
   "contributions",
   "comparisons",
@@ -524,6 +531,11 @@ export async function guideFiles(packageDir) {
   const visitOrder = (await read("examples/visit-order.html")).trim();
   const settings = (await read("examples/reading-settings.html")).trim();
   const mark = (await read("examples/site-identity.html")).trim();
+  const galleryMenu = (await read("examples/gallery-menu.html"))
+    .trim()
+    .replace("<!-- site identity -->", () => mark);
+  const shareArticle = (await read("examples/share-article.html")).trim();
+  const pairedCode = (await read("examples/paired-code.html")).trim();
   const selection = (await read("examples/journal-selection.html")).trim();
   const invitation = (await read("examples/reading-room-invitation.html")).trim();
   const film = filmInvitation((await read("examples/film-invitation.html")).trim());
@@ -623,6 +635,9 @@ export async function guideFiles(packageDir) {
         ),
       )
       .replace("<!-- reading settings -->", () => settings)
+      .replace("<!-- gallery menu -->", () => galleryMenu)
+      .replace("<!-- share article -->", () => shareArticle)
+      .replace("<!-- paired code -->", () => pairedCode)
       .replace("<!-- report history -->", () => reportHistory);
     const guide = equipment(practice(directories(html)), id === "equipment");
     const publication = publicationExamples(destinations(journeys(guide, profile), profile));
@@ -717,9 +732,9 @@ export async function guideFiles(packageDir) {
       profile: ["masthead"],
       "video-profile": ["masthead", "video"],
       essay: ["masthead"],
-      article: ["masthead", "carousel", "images", "video", "document"],
+      article: ["masthead", "carousel", "images", "video", "document", "sharing"],
       technical: ["masthead", "trends", "document", "code"],
-      gallery: ["masthead", "directory", "images", "video"],
+      gallery: ["masthead", "directory", "images", "video", "site-menu"],
       panel: [
         "selection",
         "panel",

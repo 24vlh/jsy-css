@@ -18,6 +18,7 @@ import { verifyPlaces } from "./places.browser.mjs";
 import { verifyPlans } from "./plans.browser.mjs";
 import { verifyPractice } from "./practice.browser.mjs";
 import { verifyPublications } from "./publications.browser.mjs";
+import { verifyPublishing } from "./publishing.browser.mjs";
 import { verifyReading } from "./reading.browser.mjs";
 import { verifyRecovery } from "./recovery.browser.mjs";
 import { verifyRounds } from "./rounds.browser.mjs";
@@ -415,6 +416,7 @@ export async function verifyGuide(browser, packageDir) {
       await verifyImages(page, origin, javaScriptEnabled);
       await verifyVideo(page, origin, javaScriptEnabled);
       await verifyReading(page, origin, javaScriptEnabled);
+      await verifyPublishing(page, origin, javaScriptEnabled);
       await verifySite(page, origin, javaScriptEnabled);
       await verifyPublications(page, origin, javaScriptEnabled);
       await verifyPlaces(page, origin, javaScriptEnabled);

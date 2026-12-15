@@ -192,7 +192,7 @@ export function stationExamples(html, id) {
     .replace("<!-- delayed facts -->", delayedFacts)
     .replace("<!-- delayed timeline -->", delayedTimeline)
     .replace("<!-- station trend -->", stationTrend)
-    .replace("<!-- heights -->", () => JSON.stringify(heights).replaceAll(",", ", "))
+    .replaceAll("<!-- heights -->", () => JSON.stringify(heights).replaceAll(",", ", "))
     .replace("<!-- station log -->", stationLog)
     .replace("<!-- station details -->", () => stations.map(details).join("\n        "))
     .replace("<!-- station comparison -->", comparison)

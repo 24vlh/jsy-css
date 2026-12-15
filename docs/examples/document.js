@@ -9,17 +9,97 @@ for (const layout of document.querySelectorAll(".jsy-document__layout")) {
   })).filter(({ target }) => target && body.contains(target));
   if (!entries.length) continue;
 
-  const settings = panel.querySelector("[data-reading-settings]");
-  if (settings) {
-    const size = settings.querySelector("#text-size");
-    const length = settings.querySelector("#line-length");
+  const reader = panel.querySelector("[data-reader]");
+  const position = reader?.querySelector("[data-position]");
+  if (reader) {
+    const size = reader.querySelector("#text-size");
+    const length = reader.querySelector("#line-length");
+    const resume = reader.querySelector("[data-resume]");
+    const count = reader.querySelector("[data-count]");
+    const toggle = reader.querySelector("[data-focus]");
+    const sheet = layout.closest(".jsy-document");
+    const template = reader.querySelector("template");
+    const sections = entries.map(({ link, target }) => {
+      const tools = template.content.firstElementChild.cloneNode(true);
+      const title = link.textContent;
+      const mark = tools.querySelector("input");
+      const save = tools.querySelector("button");
+      mark.setAttribute("aria-label", `Read · ${title}`);
+      save.setAttribute("aria-label", `Save place · ${title}`);
+      const badge = document.createElement("span");
+      badge.className = "jsy-document__read";
+      badge.textContent = "Read";
+      link.append(badge);
+      target.closest("section").append(tools);
+      mark.addEventListener("change", updateRead);
+      save.addEventListener("click", () =>
+        bookmark(save.getAttribute("aria-pressed") === "true" ? null : save),
+      );
+      return { title, link, mark, save, badge };
+    });
+    function updateRead() {
+      let total = 0;
+      for (const { mark, badge } of sections) {
+        badge.hidden = !mark.checked;
+        if (mark.checked) total++;
+      }
+      count.textContent = `${total} read`;
+    }
+    function bookmark(selected) {
+      for (const { save, link, title } of sections) {
+        save.setAttribute("aria-pressed", String(save === selected));
+        save.textContent = save === selected ? "✓ Save place" : "Save place";
+        if (save === selected) {
+          resume.href = link.hash;
+          resume.textContent = `Resume · ${title}`;
+        }
+      }
+      resume.hidden = !selected;
+      if (!selected) resume.removeAttribute("href");
+    }
+    function focusMode(on) {
+      const current = entries.find(({ link }) => link.hasAttribute("aria-current"));
+      const follow =
+        current &&
+        current.target.getBoundingClientRect().top < innerHeight / 2 &&
+        (on || !panel.contains(document.activeElement));
+      sheet.classList.toggle("jsy-document--focus", on);
+      toggle.setAttribute("aria-pressed", String(on));
+      if (on) contents.open = false;
+      if (follow && current !== entries[0]) {
+        if (on) current.target.focus({ preventScroll: true });
+        current.target.scrollIntoView();
+      } else if (document.activeElement === toggle) {
+        toggle.scrollIntoView({ block: "nearest" });
+      }
+    }
+    toggle.addEventListener("click", () => {
+      focusMode(toggle.getAttribute("aria-pressed") !== "true");
+    });
+    document.addEventListener("keydown", (event) => {
+      if (
+        event.key !== "Escape" ||
+        event.defaultPrevented ||
+        document.querySelector("dialog[open]")
+      )
+        return;
+      if (toggle.getAttribute("aria-pressed") === "true") focusMode(false);
+    });
     function apply() {
       if (size.value) body.dataset.jsyScale = size.value;
       else delete body.dataset.jsyScale;
       body.style.setProperty("--jsy-reading-measure", length.value);
     }
-    settings.addEventListener("change", apply);
-    settings.hidden = false;
+    reader.addEventListener("change", apply);
+    reader.addEventListener("reset", () => {
+      for (const { mark } of sections) mark.checked = false;
+      updateRead();
+      bookmark(null);
+      focusMode(false);
+      requestAnimationFrame(apply);
+    });
+    reader.hidden = false;
+    updateRead();
     apply();
   }
 
@@ -39,6 +119,8 @@ for (const layout of document.querySelectorAll(".jsy-document__layout")) {
     active?.removeAttribute("aria-current");
     active = current.link;
     active.setAttribute("aria-current", "location");
+    if (position)
+      position.textContent = `Section ${entries.indexOf(current) + 1} of ${entries.length}`;
   }
   function resize() {
     const wide = getComputedStyle(panel).position === "sticky";

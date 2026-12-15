@@ -1,0 +1,55 @@
+<div data-site-menu>
+  <nav class="jsy-cluster" aria-label="Station gallery shortcuts">
+    <a class="jsy-link jsy-link--action" href="./gallery.html#lessons">Films</a>
+    <a class="jsy-link jsy-link--action" href="./gallery.html#prints">Prints</a>
+    <a class="jsy-link jsy-link--action" href="./contents.html" data-menu-directory>Full directory</a>
+    <button class="jsy-button" type="button" aria-haspopup="dialog" hidden>
+      <svg class="jsy-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>
+      Browse the coast
+    </button>
+  </nav>
+  <dialog class="jsy-dialog jsy-dialog--full" aria-labelledby="coast-title">
+    <div class="jsy-wrap">
+      <div class="jsy-dialog__header">
+        <!-- site identity -->
+        <button type="button" class="jsy-button" data-close>Close</button>
+      </div>
+      <div class="jsy-dialog__body jsy-stack">
+        <h2 id="coast-title">Browse the coast</h2>
+        <nav class="jsy-link-groups" aria-label="Coastal field guide">
+          <div>
+            <h3 class="jsy-link-groups__title">In the gallery</h3>
+            <ul>
+              <li><a href="./gallery.html#lessons"><strong>Watch the tide</strong><small>Three short films with transcripts</small></a></li>
+              <li><a href="./gallery.html#prints"><strong>Coastal studies</strong><small>Six illustrated station prints</small></a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="jsy-link-groups__title">Read a chart</h3>
+            <ul>
+              <li><a href="./article.html#compare"><strong>Compare two stations</strong><small>Look for a steeper rise</small></a></li>
+              <li><a href="./technical.html#inspect"><strong>Find a missing reading</strong><small>Trace the gap at 09:20</small></a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="jsy-link-groups__title">Plan a visit</h3>
+            <ul>
+              <li><a href="./route.html"><strong>Walk the coast</strong><small>Plan your stops along the way</small></a></li>
+              <li><a href="./logbook.html"><strong>Read the logbook</strong><small>See notes from each visit</small></a></li>
+            </ul>
+          </div>
+          <div class="jsy-link-groups__feature" style="--jsy-feature-position:25% 12%">
+            <a href="./north-basin.html">
+              <img hidden data-src="./images/north-basin.svg" alt="" width="1800" height="830">
+              <strong>Visit the lighthouse at North basin →</strong>
+              <small>Follow the morning light across the harbour.</small>
+            </a>
+            <span role="status"></span>
+            <button type="button" class="jsy-button" data-retry hidden>Retry illustration</button>
+          </div>
+        </nav>
+        <a class="jsy-link jsy-link--action" href="./contents.html">Full directory →</a>
+      </div>
+    </div>
+  </dialog>
+</div>

@@ -17,7 +17,7 @@
   }
   :where(.jsy .jsy-identity__mark) {
     flex: none;
-    inline-size: 1.85em;
+    inline-size: min(var(--jsy-mark-width, 1.85em), 45%);
     block-size: 1.85em;
     object-fit: contain;
     color: var(--jsy-color-action);

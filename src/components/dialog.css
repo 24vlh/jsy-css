@@ -29,6 +29,14 @@
   :where(.jsy .jsy-dialog--wide) {
     inline-size: 50rem;
   }
+  :where(.jsy dialog.jsy-dialog--full) {
+    inline-size: 100%;
+    max-inline-size: 100%;
+    block-size: 100dvh;
+    max-block-size: 100dvh;
+    border: 0;
+    border-radius: 0;
+  }
   :where(.jsy .jsy-dialog__header, .jsy .jsy-dialog__footer) {
     display: flex;
     flex-wrap: wrap;

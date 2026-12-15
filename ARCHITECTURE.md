@@ -40,7 +40,7 @@ The host chooses when to require a modal, whether to allow multiple open disclos
 | `components/notice.css`         | Inline information, success, warning and error messages                         |
 | `components/disclosure.css`     | Native details and summaries, standalone or grouped into accordions             |
 | `components/tabs.css`           | Horizontal and vertical tab lists, selection, disabled states and panels        |
-| `components/dialog.css`         | Native dialogs, backdrops and drawers at either inline edge                     |
+| `components/dialog.css`         | Native dialogs, full-screen views, backdrops and drawers at either inline edge  |
 | `components/tooltip.css`        | Inline descriptions and floating text hints                                     |
 | `components/popover.css`        | Native popovers with anchor positioning and a centred fallback                  |
 | `components/menu.css`           | Split buttons and command menus with nested and disabled actions                |
@@ -60,11 +60,11 @@ The host chooses when to require a modal, whether to allow multiple open disclos
 | `components/card.css`           | Content, media and action cards with optional horizontal layout                 |
 | `components/figure.css`         | Responsive media frames, figures, captions, credits and enlargement links       |
 | `components/video.css`          | Video headings, status, duration and timed transcript rows                      |
-| `components/prose.css`          | Long-form paragraphs, leads, quotes, lists, inline code and notes               |
+| `components/prose.css`          | Long-form text, quotes, credits, marked passages, citations and references      |
 | `components/contents.css`       | Section links, heading anchors and previous or next documents                   |
-| `components/code.css`           | Captioned code with wrapped or horizontally scrollable lines                    |
+| `components/code.css`           | Captioned code, filenames and wrapped or horizontally scrollable lines          |
 | `components/identity.css`       | Site identity link with an optional mark                                        |
-| `components/link-groups.css`    | Responsive columns of named destinations with optional descriptions             |
+| `components/link-groups.css`    | Responsive groups of named destinations and optional featured illustrations     |
 | `components/story.css`          | Story title, summary, optional media and publication metadata                   |
 | `components/article-list.css`   | Summary lists with separators or responsive columns                             |
 | `components/overview.css`       | Linked summaries with optional thumbnails and current page                      |
@@ -80,7 +80,7 @@ The host chooses when to require a modal, whether to allow multiple open disclos
 | `patterns/carousel.css`         | Native horizontal list, snap positions and a header with optional controls      |
 | `patterns/gallery.css`          | Responsive image groups, a featured layout and an optional dialog viewer        |
 | `patterns/playlist.css`         | Responsive player and queue, poster links, duration badges and current item     |
-| `patterns/document.css`         | Document header and reading column with a responsive contents panel             |
+| `patterns/document.css`         | Responsive contents, reading column, section marks and focus mode               |
 | `patterns/masthead.css`         | Site header, primary links, compact disclosure and grouped destinations         |
 | `patterns/footer.css`           | Site introduction, grouped links and utility row                                |
 | `patterns/cover.css`            | Split and panoramic publication covers                                          |
@@ -162,17 +162,27 @@ The [playlist](docs/examples/tide-playlist.html) uses an ordered list of fragmen
 
 The three local WebM clips use VP9 video and Opus audio. The illustrations and tide curves show fictional stations. A synthesised chime marks each crest. [One cue list](scripts/lessons.mjs) supplies both the readable transcript and the short inline WebVTT track in each example. This lets captions work when opening the exported HTML from disk. Hosts using the inline tracks need to allow data URLs for media. The preview server supports single byte ranges for seeking. The [reviewed media digests](scripts/films.json) cover only the guide’s recordings and posters. The CSS package contains neither the clips nor any player script.
 
+After initial selection the [gallery player](docs/examples/video.js) follows only links to films in its own queue. Other page fragments leave the current film, playhead and playback state alone.
+
 ### Reading and document navigation
 
 Start with `.jsy-reading` from the foundation. The column follows the text size up to `--jsy-reading-measure` (66ch by default). Apply `.jsy-prose` to each section for consistent spacing between its direct children. A chart or player inside that section keeps its own internal layout.
 
 Use the [document pattern](docs/examples/document.html) when readers need to move between sections. At 56em of available space the contents panel sits beside the text and stays in view as the reader scrolls. A short viewport lets the panel scroll independently. Set `--jsy-document-offset` on the document to clear a fixed header. The same offset applies to section targets. Give each heading a stable ID and use ordinary fragment links in the contents and the heading itself. Use `rel="prev"` and `rel="next"` for links between documents.
 
-The [article](docs/examples/article.html) and [technical guide](docs/examples/technical.html) use an optional [example script](docs/examples/document.js) to mark the current section and adjust text size and line length locally. It leaves focus and browser history to the links. The examples store no reading history or preferences. The host chooses the order of documents and any persistence policy.
+The [article](docs/examples/article.html) gives each citation a unique address. A source may have multiple links back to passages. Use a focusable list entry for the source, a credit for attribution and `mark` for relevant phrases. The reference links work without scripts.
+
+The [reading example](docs/examples/document.js) tracks location separately from explicit read marks and a single saved section. Resume is a fragment link. The `.jsy-document--focus` modifier centres the column and hides only designated `.jsy-document__extra` regions. Reset clears the controls and restores the default size and measure. All state belongs to this document. The host chooses document order, persistence and any synchronisation.
 
 Use a figure with a caption and a preformatted code element for an [excerpt](docs/examples/code.html). Long lines wrap by default. With `.jsy-code__source--scroll` the source scrolls inside its own box and wraps again for print. The [example controls](docs/examples/code.js) copy only the source text or select it for manual copying when clipboard access fails.
 
+The [two-file example](docs/examples/paired-code.html) starts with one labelled source block per file. The optional selector reveals one at a time. Full preview moves the figure into a native dialog and returns it on close. It never evaluates source or converts the snippets into live markup.
+
 ### Website navigation
+
+The [gallery menu](docs/examples/gallery-menu.html) keeps shortcuts and a directory link in HTML. With dialog support it offers a full-screen guide through `.jsy-dialog--full`. A featured link spans the groups. Set `--jsy-feature-position` to frame the image and `--jsy-mark-width` on an identity for a wide mark. Loading and retry apply only to the illustration.
+
+The [sharing example](docs/examples/sharing.js) sends only a supplied public link and title to the device on request. Only Copy link writes to the clipboard. If that fails the address stays selectable. Channels use ordinary links. The application owns the canonical address, channel selection and integrations.
 
 The [field guide](docs/examples/site.html) shares a [header](docs/examples/site-header.html), an [identity](docs/examples/site-identity.html) and a [footer](docs/examples/site-footer.html) with the article, technical guide and gallery. The guide generator marks the current destination at build time. The host chooses the name, artwork, pages and labels. The CSS package contains no site identity or routing logic.
 

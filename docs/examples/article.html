@@ -1,6 +1,6 @@
 <body id="sample" class="jsy" data-jsy-appearance="light" style="--jsy-container-max:74rem">
   <a class="jsy-skip jsy-sr-only jsy-button" href="#main-content">Skip to content</a>
-  <!-- site header -->
+  <div class="jsy-document__extra"><!-- site header --></div>
   <main id="main-content" tabindex="-1" class="jsy-wrap jsy-section jsy-document" style="--jsy-container-max:68rem">
     <header class="jsy-document__header">
       <div class="jsy-cluster" style="justify-content:space-between">
@@ -25,6 +25,7 @@
               <li><a href="#intervals">Time between peaks</a></li>
               <li><a href="#compare">Compare stations</a></li>
               <li><a href="#watch">Watch the tide</a></li>
+              <li><a href="#references">References</a></li>
             </ul>
           </nav>
         </details>
@@ -40,12 +41,14 @@
             </div>
             <figcaption class="jsy-figure__caption"><strong>North basin</strong>Two peaks of similar height over one day.</figcaption>
           </figure>
-          <p>The first arch crests in the morning. The curve then descends towards noon and rises again in the afternoon. Both crests reach roughly the same height.</p>
+          <p>The first arch crests in the morning. The curve then descends towards noon and rises again in the afternoon. Both crests reach roughly the same height.<sup class="jsy-prose__citation"><a id="cite-curve" class="jsy-link" href="#source-basin" aria-label="Reference 1, basin curve">[1]</a></sup></p>
         </section>
         <section class="jsy-prose">
           <h2 id="intervals" tabindex="-1"><a class="jsy-permalink" href="#intervals">Look at the intervals<span aria-hidden="true">#</span></a></h2>
-          <p>Find the highest point of each arch and read the time below it. In this illustration the crests sit about half a day apart. Now compare the time each rise takes with the fall that follows it.</p>
-          <blockquote>Two curves can reach the same height and still tell different stories about the hours between peaks.</blockquote>
+          <p>Find the highest point of each arch and read the time below it. In this illustration the crests sit about <mark>half a day apart</mark>.<sup class="jsy-prose__citation"><a id="cite-time" class="jsy-link" href="#source-basin" aria-label="Reference 1, crest times">[1]</a></sup> Now compare the time each rise takes with the fall that follows it.</p>
+          <blockquote>Two curves can reach the same height and still tell different stories about the hours between peaks.
+            <footer class="jsy-prose__credit">Station observer, <cite>North basin field notebook</cite></footer>
+          </blockquote>
           <p>Follow the line all the way down to the low point. If the line breaks along the way, check for a <a class="jsy-link" href="./technical.html#inspect">missing reading</a> before you measure the slope.</p>
         </section>
         <section class="jsy-prose">
@@ -64,21 +67,38 @@
         </section>
         <section id="watch" tabindex="-1" class="jsy-prose">
           <h2><a class="jsy-permalink" href="#watch">Follow a day in twelve seconds<span aria-hidden="true">#</span></a></h2>
-          <p>Watch the marker cross the two crests. Listen for the chime at each peak and count how many seconds pass between them.</p>
+          <p>Watch the marker cross the two crests. Listen for the chime at each peak and count how many seconds pass between them.<sup class="jsy-prose__citation"><a id="cite-film" class="jsy-link" href="#source-films" aria-label="Reference 2, station films">[2]</a></sup></p>
           <!-- north lesson -->
           <a class="jsy-link jsy-link--action" href="./gallery.html#lessons">Compare all three tide lessons →</a>
           <div><a class="jsy-link jsy-link--action" href="./practice.html">Test your chart reading →</a></div>
         </section>
+        <section class="jsy-prose">
+          <h2 id="references" tabindex="-1"><a class="jsy-permalink" href="#references">References<span aria-hidden="true">#</span></a></h2>
+          <ol class="jsy-prose__references">
+            <li id="source-basin" tabindex="-1">
+              <cite><a class="jsy-link" href="./north-basin.html">North basin station chart</a></cite>. The two peaks sit about <mark>half a day apart</mark> on the same 24-hour scale.
+              <div class="jsy-cluster">
+                <a class="jsy-link" href="#cite-curve">Return to the curve</a>
+                <a class="jsy-link" href="#cite-time">Return to the intervals</a>
+              </div>
+            </li>
+            <li id="source-films" tabindex="-1">
+              <cite><a class="jsy-link" href="./gallery.html#lessons">Station films</a></cite>. North basin, South quay and Outer pier.
+              <div><a class="jsy-link" href="#cite-film">Return to the film</a></div>
+            </li>
+          </ol>
+        </section>
+        <!-- share article -->
         <a class="jsy-link" href="#contents">Back to contents</a>
         <nav class="jsy-sequence" aria-label="Coastal field notes">
         <a rel="next" href="./technical.html"><span class="jsy-sequence__direction">Next<svg aria-hidden="true" class="jsy-icon" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>Show a gap in a chart</a>
       </nav>
       </article>
     </div>
-    <div style="margin-block-start:var(--jsy-section-space)">
+    <div class="jsy-document__extra" style="margin-block-start:var(--jsy-section-space)">
       <p>Scroll through the stations to compare their curves over the same 24 hours.</p>
       <!-- station carousel -->
     </div>
   </main>
-  <!-- site footer -->
+  <div class="jsy-document__extra"><!-- site footer --></div>
 </body>
