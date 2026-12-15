@@ -20,11 +20,17 @@ export async function verifyReading(page, origin, scripts) {
     assert.equal(await open(settings), false);
     await settings.locator("summary").click();
     const length = settings.locator("#line-length");
+    // The width of a character depends on the loaded typeface.
+    await page.evaluate(() => document.fonts.ready);
     const width = (await article.boundingBox()).width;
     await length.selectOption("52ch");
     assert.ok((await article.boundingBox()).width < width);
     await length.selectOption("76ch");
     assert.ok((await article.boundingBox()).width > width);
+    await page.setViewportSize({ width: 1440, height: 800 });
+    const maximum = Number.parseFloat(await style(article, "maxInlineSize"));
+    assert.ok(Math.abs((await article.boundingBox()).width - maximum) < 1);
+    await page.setViewportSize({ width: 1280, height: 800 });
     await settings.locator("#text-size").selectOption("150");
     assert.equal(await style(article, "fontSize"), "24px");
     assert.equal(await style(panel, "fontSize"), "16px");
