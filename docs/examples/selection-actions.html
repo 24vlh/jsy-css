@@ -1,0 +1,19 @@
+<div class="jsy-split-button" data-commands hidden>
+  <button class="jsy-button jsy-button--primary" type="button" data-action="page">Select page</button>
+  <button class="jsy-button jsy-button--primary" type="button" aria-label="More selection actions" aria-haspopup="menu" aria-expanded="false" aria-controls="selection-menu" popovertarget="selection-menu">
+    <svg aria-hidden="true" class="jsy-icon" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+  </button>
+  <div class="jsy-popover jsy-menu" popover id="selection-menu">
+    <div role="menu" aria-label="Selection actions">
+      <button role="menuitem" type="button" tabindex="-1" data-action="all">Select all matches</button>
+      <button role="menuitem" type="button" tabindex="-1" aria-haspopup="menu" aria-expanded="false" aria-controls="by-status">Add by status</button>
+      <button role="menuitem" type="button" tabindex="-1" data-action="clear">Clear selection</button>
+      <button role="menuitem" type="button" tabindex="-1" aria-disabled="true">Import list (offline)</button>
+    </div>
+    <div role="menu" aria-label="Add matching stations by status" id="by-status" hidden>
+      <button role="menuitem" type="button" tabindex="-1" data-action="online">Online</button>
+      <button role="menuitem" type="button" tabindex="-1" data-action="delayed">Delayed</button>
+      <button role="menuitem" type="button" tabindex="-1" data-back>Back to actions</button>
+    </div>
+  </div>
+</div>

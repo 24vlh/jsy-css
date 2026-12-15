@@ -28,6 +28,7 @@ export const stylesheets = [
   "components/dialog.css",
   "components/tooltip.css",
   "components/popover.css",
+  "components/menu.css",
   "components/data.css",
   "components/table.css",
   "components/pagination.css",

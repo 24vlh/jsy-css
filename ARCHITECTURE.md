@@ -42,6 +42,7 @@ The host chooses when to require a modal, whether to allow multiple open disclos
 | `components/dialog.css`         | Native dialogs, backdrops and drawers at either inline edge                     |
 | `components/tooltip.css`        | Inline descriptions and floating text hints                                     |
 | `components/popover.css`        | Native popovers with anchor positioning and a centred fallback                  |
+| `components/menu.css`           | Split buttons and command menus with nested and disabled actions                |
 | `components/data.css`           | Metric cards and responsive term and value pairs                                |
 | `components/table.css`          | Native tables, scroll areas, sticky headings, pinned row headers and selection  |
 | `components/pagination.css`     | Page navigation, current page and page number controls                          |
@@ -109,6 +110,14 @@ The [station picker](docs/examples/station-picker.html) starts with a native sel
 Use native radios inside `.jsy-segmented` for one choice from a short list. Use a button with `.jsy-chip` and an accessible removal label for each removable value. A span with the same class represents a fixed label. After removal the example focuses the next chip, the previous chip or the search field, in that order.
 
 The [control panel](docs/examples/panel.js) applies station filters to both the list and the comparison table. The status radios and table switch continue to work without scripts. The readings and totals stay independent of these local filters.
+
+### Choosing stations and preparing reports
+
+The [report desk](docs/examples/desk.html) composes three independent examples. Each uses native controls and the same [station readings](scripts/stations.mjs). Only the example scripts know how to select stations or prepare a report.
+
+- Use `.jsy-split-button` for two adjacent buttons. The second opens a native `.jsy-popover.jsy-menu`. The [command example](docs/examples/menus.js) manages focus, typeahead and one submenu in the same popup. An unavailable command stays reachable with the arrow keys. The handler checks `aria-disabled` before dispatching an action. Use links for navigation.
+- The [collection example](docs/examples/filters.js) keeps draft criteria separate from the last successful chips, order and page. Only the latest search can replace that result. Checkboxes keep their original identities across pages. A remote host can retain the same selection by storing stable IDs across responses.
+- The [guided form](docs/examples/guided-forms.js) uses the existing steps, fields and buttons. Backward movement keeps native input values. The host chooses how to validate, when to retry and what a completed report contains. A change to the selected stations invalidates an unfinished review. A completed report remains a snapshot until the user starts another one.
 
 ### Planning a station round
 

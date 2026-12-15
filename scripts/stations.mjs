@@ -168,8 +168,26 @@ function visitRow({ name, time }, index) {
     </li>`;
 }
 
-export function stationExamples(html) {
+function selectionRows(id) {
+  const count = id === "guided-forms" ? 2 : id === "menus" ? 3 : stations.length;
+  return stations
+    .slice(0, count)
+    .map(
+      ({ name, status, time, height, indicator }) =>
+        `<label class="jsy-choice jsy-choice--card" data-station="${name}" data-status="${status}" data-height="${height}" data-time="${time}">
+      <input type="checkbox" class="jsy-checkbox" value="${stationSlug(name)}"${id === "guided-forms" ? " checked" : ""}>
+      <span class="jsy-cluster" style="flex:1;justify-content:space-between">
+        <span><strong>${name}</strong><small>${height} m · ${time}</small></span>
+        ${indicator}
+      </span>
+    </label>`,
+    )
+    .join("\n    ");
+}
+
+export function stationExamples(html, id) {
   return html
+    .replace("<!-- selection rows -->", () => selectionRows(id))
     .replace("<!-- visit rows -->", () => stations.map(visitRow).join("\n    "))
     .replace("<!-- delayed facts -->", delayedFacts)
     .replace("<!-- delayed timeline -->", delayedTimeline)

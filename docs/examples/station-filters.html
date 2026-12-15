@@ -1,0 +1,74 @@
+<form class="jsy-stack" data-collection data-filter-form aria-label="Station filters" autocomplete="off">
+  <div class="jsy-stack" data-filters hidden>
+    <div class="jsy-grid" style="--jsy-column-min:12em">
+      <label class="jsy-field">
+        <span class="jsy-field__label">Station name</span>
+        <input class="jsy-text-input" name="query" type="search" maxlength="64" placeholder="All stations">
+      </label>
+      <label class="jsy-field">
+        <span class="jsy-field__label">Status</span>
+        <select class="jsy-select" name="state">
+          <option value="">All statuses</option>
+          <option value="online">Online</option>
+          <option value="delayed">Delayed</option>
+        </select>
+      </label>
+      <label class="jsy-field">
+        <span class="jsy-field__label">Water level</span>
+        <select class="jsy-select" name="level">
+          <option value="">All levels</option>
+          <option value="low">Below 1.5 m</option>
+          <option value="mid">1.5 to under 2 m</option>
+          <option value="high">2 m or higher</option>
+        </select>
+      </label>
+      <label class="jsy-field">
+        <span class="jsy-field__label">Order</span>
+        <select class="jsy-select" name="order">
+          <option value="name">Name A–Z</option>
+          <option value="height">Highest first</option>
+        </select>
+      </label>
+    </div>
+    <div class="jsy-cluster">
+      <button type="submit" class="jsy-button jsy-button--primary">Apply filters</button>
+      <button type="button" class="jsy-button" data-clear>Clear filters</button>
+    </div>
+    <fieldset class="jsy-choices jsy-cluster" aria-label="Active filters" data-chips hidden></fieldset>
+  </div>
+  <div role="status" aria-atomic="true" data-message hidden></div>
+  <div class="jsy-cluster" data-failure hidden>
+    <button type="button" class="jsy-button" data-retry>Retry search</button>
+    <button type="button" class="jsy-button jsy-button--quiet" data-restore>Restore filters</button>
+  </div>
+  <div class="jsy-stack" data-results>
+    <div class="jsy-cluster" data-summary hidden style="justify-content:space-between">
+      <strong data-range tabindex="-1" aria-live="polite" aria-atomic="true"></strong>
+      <!-- collection actions -->
+    </div>
+    <div class="jsy-stack" style="gap:var(--jsy-gap-inline)" data-rows>
+      <!-- selection rows -->
+    </div>
+    <nav class="jsy-pagination" aria-label="Station pages" hidden>
+      <button type="button" class="jsy-button" data-prev>Previous</button>
+      <button type="button" class="jsy-button" data-next>Next</button>
+    </nav>
+  </div>
+  <div class="jsy-stack" style="gap:var(--jsy-gap-inline)" data-selection hidden>
+    <output></output>
+    <div><button type="button" class="jsy-button" data-none>Clear selection</button></div>
+  </div>
+  <details class="jsy-disclosure" data-test-search hidden>
+    <summary>Test search recovery</summary>
+    <div class="jsy-disclosure__body">
+      <label class="jsy-field">
+        <span class="jsy-field__label">Next search</span>
+        <select class="jsy-select" name="response">
+          <option value="">Normal</option>
+          <option value="slow">Delay by two seconds</option>
+          <option value="fail">Simulate an interruption</option>
+        </select>
+      </label>
+    </div>
+  </details>
+</form>

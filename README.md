@@ -27,6 +27,8 @@ Try [searchable selection](http://127.0.0.1:4201/searchable-selection.html), [se
 
 Try [quantities](http://127.0.0.1:4201/quantities.html), [file selection](http://127.0.0.1:4201/files.html), [progress](http://127.0.0.1:4201/progress.html) and [notices](http://127.0.0.1:4201/notices.html). File names and contents stay local.
 
+In [Report desk](http://127.0.0.1:4201/desk.html), choose **Add by status** from the arrow beside **Select page**. Add the delayed stations, filter for online stations and select one more. Review the report to see all three readings. Try [command menus](http://127.0.0.1:4201/menus.html), [collection filters](http://127.0.0.1:4201/filters.html) and [guided forms](http://127.0.0.1:4201/guided-forms.html) separately in the guide.
+
 Open [Station rounds](http://127.0.0.1:4201/rounds.html) from the control panel. Move Harbour entrance to the first position, enter a visit date and choose **Preview round**. Dismiss the message, then change the order to see the preview expire. The guide covers [date and time entry](http://127.0.0.1:4201/date-time.html), [reordering](http://127.0.0.1:4201/reorder.html) and [notifications](http://127.0.0.1:4201/notifications.html) separately.
 
 Use the keyboard to explore [tabs](http://127.0.0.1:4201/tabs.html), [dialogs](http://127.0.0.1:4201/dialogs.html) and [tooltips](http://127.0.0.1:4201/tooltips.html). Without the example scripts, tab sections and hints are visible inline. The [control panel](http://127.0.0.1:4201/panel.html) combines disclosures, a drawer and a popover. Its buttons use native dialog commands and the Popover API. In a host without command support, call `showModal()` from the opening button.

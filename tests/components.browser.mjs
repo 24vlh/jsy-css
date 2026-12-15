@@ -23,6 +23,7 @@ const components = [
   "dialog",
   "tooltip",
   "popover",
+  "menu",
   "data",
   "table",
   "pagination",
@@ -111,6 +112,11 @@ const feedback = `
   </dialog>
   <span class="jsy-tooltip" role="tooltip">Reading time</span>
   <div class="jsy-popover" popover>Local time</div>
+  <div class="jsy-split-button">
+    <button class="jsy-button" type="button">Select page</button>
+    <button class="jsy-button" type="button" aria-haspopup="menu">More</button>
+  </div>
+  <div class="jsy-menu jsy-popover" popover role="menu" aria-label="Commands"><button type="button" role="menuitem">Select page</button></div>
   <dl class="jsy-metric jsy-metric--positive"><dt>Active</dt><dd>4</dd></dl>
   <dl class="jsy-facts jsy-facts--stacked"><div><dt>Area</dt><dd>East</dd></div></dl>
   <div class="jsy-table-scroll">
@@ -360,6 +366,7 @@ async function measured(page, selector) {
         color: css.color,
         min: css.minBlockSize,
         padding: css.padding,
+        radius: css.borderRadius,
         border: css.border,
         cursor: css.cursor,
         display: css.display,
@@ -454,9 +461,14 @@ async function checkOrder(browser, files, entries, touch = false) {
         .evaluate((el) => getComputedStyle(el).overflowY),
       "auto",
     );
+    const popup = page.locator("#feedback .jsy-menu");
+    await popup.evaluate((el) => el.showPopover());
+    const menu = await measured(page, "#feedback .jsy-split-button button, #feedback .jsy-menu");
+    assert.match(menu[0].radius, / 0px 0px /);
+    assert.match(menu[1].radius, /^0px .* 0px$/);
     for (const control of await measured(
       page,
-      "#feedback .jsy-segmented label, #feedback [role=option]",
+      "#feedback .jsy-segmented label, #feedback [role=option], #feedback .jsy-menu [role=menuitem]",
     )) {
       assert.equal(control.height, touch ? 44 : 38);
       assert.ok(control.width >= (touch ? 44 : 38));
@@ -465,11 +477,12 @@ async function checkOrder(browser, files, entries, touch = false) {
     assert.ok(mark.height >= (touch ? 44 : 38));
     assert.ok(mark.width >= (touch ? 44 : 38));
     assert.ok(await drawer.isHidden());
-    assert.ok(await page.locator("#feedback [popover]").isHidden());
+    await popup.evaluate((el) => el.hidePopover());
+    assert.equal(await page.locator("#feedback [popover]:visible").count(), 0);
     await drawer.evaluate((el) => el.showModal());
     const [summary] = await measured(page, "#feedback summary");
     assert.ok(summary.height >= (touch ? 44 : 38));
-    for (const item of await measured(page, "#feedback button")) {
+    for (const item of await measured(page, "#feedback button:not([role=menuitem])")) {
       assert.equal(item.height, touch ? 44 : 38);
     }
     const open = await measured(page, "#feedback dialog, #feedback dialog button");
@@ -492,6 +505,7 @@ async function checkOrder(browser, files, entries, touch = false) {
     return {
       regular,
       compact,
+      menu,
       states,
       open,
       data,

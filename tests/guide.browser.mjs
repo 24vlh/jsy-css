@@ -4,6 +4,7 @@ import { previewServer } from "../scripts/dev.mjs";
 import { compositions, guideFiles, pages } from "../scripts/guide.mjs";
 import { verifyCards } from "./cards.browser.mjs";
 import { verifyData } from "./data.browser.mjs";
+import { verifyDesk } from "./desk.browser.mjs";
 import { verifyEquipment } from "./equipment.browser.mjs";
 import { verifyExplorer } from "./explorer.browser.mjs";
 import { verifyFeedback } from "./feedback.browser.mjs";
@@ -401,6 +402,7 @@ export async function verifyGuide(browser, packageDir) {
       await verifyFeedback(page, origin, javaScriptEnabled);
       await verifySelection(page, origin, javaScriptEnabled);
       await verifyRounds(page, origin, javaScriptEnabled);
+      await verifyDesk(page, origin, javaScriptEnabled);
       await verifyNavigation(page, origin, javaScriptEnabled);
       await verifyData(page, origin, javaScriptEnabled);
       await verifyShell(page, origin, javaScriptEnabled);

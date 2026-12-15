@@ -35,6 +35,7 @@ export const pages = {
   chips: "Removable chips",
   "date-time": "Date and time",
   reorder: "Reorder items",
+  "guided-forms": "Guided forms",
   switches: "Switches",
   quantities: "Quantities",
   files: "Files",
@@ -48,9 +49,11 @@ export const pages = {
   drawers: "Drawers",
   tooltips: "Tooltips",
   popovers: "Popovers",
+  menus: "Command menus",
   metrics: "Metrics and details",
   tables: "Tables",
   records: "Sorting and paging",
+  filters: "Collection filters",
   "data-states": "Data states",
   shells: "Application shells",
   navigation: "Navigation and tools",
@@ -119,6 +122,7 @@ export const compositions = {
   ...Object.fromEntries(Object.values(profiles).map(({ slug, name }) => [slug, name])),
   panel: "Control panel",
   rounds: "Station rounds",
+  desk: "Report desk",
 };
 
 const read = (file) => readFile(join("docs", file), "utf8");
@@ -181,6 +185,9 @@ const segmented = ["choice", "segmented", "button"];
 const dates = ["date-time", "field", "button"];
 const reorder = ["reorder", "button", "icon"];
 const notifications = ["toast", "notice", "button", "link"];
+const menus = ["button", "icon", "popover", "menu", "choice", "status"];
+const guided = ["steps", "choice", "field", "button", "status"];
+const filters = ["field", "chip", "choice", "button", "pagination", "status", "disclosure"];
 const components = {
   start: ["button"],
   buttons: ["button", "icon", "popover"],
@@ -195,6 +202,10 @@ const components = {
   reorder,
   notifications: [...notifications, "choice"],
   rounds: [...dates, ...reorder, ...notifications, "status"],
+  menus,
+  "guided-forms": guided,
+  filters,
+  desk: [...filters, ...menus, ...guided, "link"],
   switches: ["switch", "button"],
   quantities: ["quantity", "field", "button"],
   files: ["file", "field", "button"],
@@ -355,6 +366,9 @@ const patterns = {
   desktop: ["shell", "workspace", "plan", "directory"],
 };
 const interactive = new Set([
+  "menus",
+  "filters",
+  "guided-forms",
   "notifications",
   "date-time",
   "reorder",
@@ -488,6 +502,9 @@ export async function guideFiles(packageDir) {
   const activity = (await read("examples/activity.html")).trim();
   const picker = (await read("examples/station-picker.html")).trim();
   const reportStatus = (await read("examples/report-status.html")).trim();
+  const selectionActions = (await read("examples/selection-actions.html")).trim();
+  const stationFilters = (await read("examples/station-filters.html")).trim();
+  const reportForm = (await read("examples/report-form.html")).trim();
   const departure = (await read("examples/departure.html")).trim();
   const visitOrder = (await read("examples/visit-order.html")).trim();
   const settings = (await read("examples/reading-settings.html")).trim();
@@ -566,6 +583,10 @@ export async function guideFiles(packageDir) {
       .replace("<!-- memory plan -->", () => memory)
       .replace("<!-- station picker -->", () => stationPicker(picker, id))
       .replace("<!-- report status -->", () => reportStatus)
+      .replace("<!-- station filters -->", () => stationFilters)
+      .replace("<!-- collection actions -->", () => (id === "desk" ? selectionActions : ""))
+      .replace("<!-- selection actions -->", () => selectionActions)
+      .replace("<!-- report form -->", () => reportForm)
       .replace("<!-- departure -->", () =>
         departure.replace("{{check}}", id === "rounds" ? "Preview round" : "Check departure"),
       )
@@ -587,7 +608,9 @@ export async function guideFiles(packageDir) {
       .replace("<!-- report history -->", () => reportHistory);
     const guide = equipment(practice(directories(html)), id === "equipment");
     const publication = publicationExamples(destinations(journeys(guide, profile), profile));
-    return lessons(figures(content(resources(environmentExamples(stationExamples(publication))))));
+    return lessons(
+      figures(content(resources(environmentExamples(stationExamples(publication, id))))),
+    );
   };
   for (const [id, title] of Object.entries(pages)) {
     const sample = await example(id);
@@ -642,6 +665,7 @@ export async function guideFiles(packageDir) {
     if (id === "desktop") add("example-desktop.js", await read("examples/desktop.js"));
     const scripts = {
       rounds: ["date-time", "reorder", "notifications", "rounds"],
+      desk: ["filters", "menus", "guided-forms"],
       desktop: [
         "shells",
         "desktop",
