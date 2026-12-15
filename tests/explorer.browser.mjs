@@ -129,10 +129,14 @@ async function inspect(page, enhanced) {
   assert.ok(await dialog.isVisible());
   assert.ok(await copy.isDisabled());
   await dialog.locator("[data-cancel]").click();
+  assert.equal(await count.textContent(), "0 selected");
+  assert.ok(await link.isHidden());
+  await box.check();
   await page.getByRole("button", { name: "Reset", exact: true }).click();
-  await page.waitForFunction(
-    () => document.querySelector("[data-count]").textContent === "0 selected",
-  );
+  // The hidden record returns only after both the form and the filter have reset.
+  await link.waitFor({ state: "visible" });
+  assert.equal(await count.textContent(), "0 selected");
+  assert.ok(!(await box.isChecked()));
   assert.equal(await search.inputValue(), "");
   assert.ok(await build.isVisible());
   assert.doesNotMatch(await page.locator(".source code").textContent(), /Runner <demo>/);
