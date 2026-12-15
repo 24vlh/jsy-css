@@ -36,6 +36,7 @@ The host chooses when to require a modal, whether to allow multiple open disclos
 | `components/file.css`           | Native file inputs, selection lists, sizes and per-file errors                  |
 | `components/status.css`         | Status indicators and badges for categories or counts                           |
 | `components/progress.css`       | Native progress bars, spinners and skeleton placeholders                        |
+| `components/outcomes.css`       | Responsive lists of named results with optional progress indicators             |
 | `components/notice.css`         | Inline information, success, warning and error messages                         |
 | `components/disclosure.css`     | Native details and summaries, standalone or grouped into accordions             |
 | `components/tabs.css`           | Horizontal and vertical tab lists, selection, disabled states and panels        |
@@ -249,6 +250,8 @@ The [trend example](scripts/trends.mjs) renders one series as a sparkline, a lab
 
 Use an ordered `.jsy-timeline` for significant events and a named, focusable `.jsy-log` for individual messages. Set `--jsy-log-height` on the log to a CSS length for its maximum height, 18em by default. A `.jsy-log__entry` places the time, source and message on a single row when space permits. The example [filters](docs/examples/history.js) operate on a local snapshot. Applications own collection, retention, access and any live updates.
 
+The [live log](docs/examples/live-logs.js) keeps the latest 60 messages in sequence order. A held view references a separate snapshot, including the end of its time range. Incoming messages cannot disturb a text selection. Copy uses the same filtered lines as the visible view. The example uses simulated time and starts a fresh stream on a machine switch. The host chooses the transport, scope, retention and clipboard policy.
+
 ### Reviewing changes
 
 Use a `.jsy-comparison` to compare saved, current and proposed values for each field. Label differences explicitly and add `.jsy-comparison__row--conflict` when the host reports a conflict. The values stack below 22em. At 43em the field label moves alongside them. Nested `.jsy-dependencies__children` lists describe the items that need a provider.
@@ -257,6 +260,8 @@ A `.jsy-plan` groups the proposal and its prerequisites. At 48em of available sp
 
 The [optional example script](docs/examples/plan.js) reviews a single fictional setting. It rechecks the proposal at confirmation and keeps the simulated write separate from the last verified reading. A failed write preserves the proposal for another review. A lost response leaves the outcome unknown. The [session timeline](docs/examples/activity.js) records a pending attempt. Inspection reads the setting once and updates the same entry by review number, preserving its original time. The examples share [one template](docs/examples/operation.html) and store no changes beyond the document. Applications supply their own permission checks, dependency rules, revision checks, duplicate handling, execution and verification.
 
+The [connection example](docs/examples/review-context.js) supplies one fictional machine, workspace and permission state to both review dialogs. A change expires every open review. Restoring access starts a new session. Pending inspections remain bound to the original target and attempt. These checks illustrate interface states. Real applications must enforce access and revisions at the point of execution.
+
 ### Exploring resources
 
 Use a native `.jsy-collection` list. Place a `.jsy-collection--branch` list inside a disclosure for each folder. A `.jsy-collection__row` can contain a checkbox label with `.jsy-collection__mark` and a separate link with `.jsy-collection__item`. Mark the inspected link with `aria-current="true"`. Checking an item changes its background independently. A trailing `small` element can show the revision.
@@ -264,6 +269,12 @@ Use a native `.jsy-collection` list. Place a `.jsy-collection--branch` list insi
 The [resource explorer](docs/examples/resources.html) places a collection beside a record in the existing split workspace. Use `.jsy-comparison__values--pair` with `.jsy-comparison__values` for two revisions. At 22em the two values sit side by side. Keep explicit labels for unknown values. The [example records](scripts/resources.mjs) describe an earlier capture and remain independent of live settings.
 
 The [simulation](docs/examples/explorer.js) keeps the selection across filters and folded folders. Review includes hidden selections. It checks a draft against one destination and requires an explicit decision for a name conflict. The example compares trimmed, case-insensitive names in Unicode NFC form and records copies in memory until reload. These are sample choices. Applications supply their own naming, access, revision, conflict and storage rules. Verify those conditions at the point of writing.
+
+### Transfer recovery
+
+Use a list with `.jsy-outcomes` and an optional `.jsy-outcomes__progress` beside each message. At 29em of available space the message and indicator share a row. Include the outcome in text. A full batch progress bar counts processed items, including failures.
+
+In the [example](docs/examples/explorer.js), each item is checked against the reviewed connection, revision and inventory before the simulated write. A lost response requires inspection by transfer ID, source, revision and destination name. Only a verified item leaves the source selection automatically. The retry list is independent of that selection. A retry reviews only the chosen failures against the same destination and references the earlier transfer. Activity updates the same entry during progress and inspection. The host owns the storage, retry policy and lifetime of the receipts.
 
 ### Application layout
 

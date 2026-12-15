@@ -17,6 +17,7 @@ const components = [
   "file",
   "status",
   "progress",
+  "outcomes",
   "notice",
   "disclosure",
   "tabs",
@@ -93,6 +94,7 @@ const controls = `
   </div>
 `;
 const feedback = `
+  <ul class="jsy-outcomes"><li><span>Transfer</span><div class="jsy-outcomes__progress"><span>1 of 2</span></div></li></ul>
   <div class="jsy-date-time"><input type="date" class="jsy-text-input" aria-label="Day"><input type="time" class="jsy-text-input" aria-label="Time"></div>
   <ol class="jsy-reorder"><li><span class="jsy-reorder__handle" aria-hidden="true">⠿</span><strong class="jsy-reorder__label">North basin</strong></li></ol>
   <section class="jsy-toast-region" aria-label="Notifications"><div class="jsy-toast-region__stack"><div>Updated</div></div></section>
@@ -506,6 +508,7 @@ async function checkOrder(browser, files, entries, touch = false) {
       regular,
       compact,
       menu,
+      outcomes: await measured(page, "#feedback .jsy-outcomes *"),
       states,
       open,
       data,

@@ -95,6 +95,12 @@ By default the browser uses system fonts. To use IBM Plex Sans, copy `fonts.css`
 
 See the [foundation reference](FOUNDATIONS.md) for surface controls and layout classes, and the [architecture](ARCHITECTURE.md) for package imports and boundaries.
 
+## Try interrupted operations
+
+In [Live logs](http://127.0.0.1:4201/live-logs.html), start the simulated feed, select a line, then filter and copy the paused messages. Resume to see what arrived. The [desktop manager](http://127.0.0.1:4201/desktop.html#live-log) and [control panel](http://127.0.0.1:4201/panel.html#live-log) also record session events on the first machine.
+
+In [Transfer recovery](http://127.0.0.1:4201/transfers.html), confirm the four selected snapshots. Inspect the missing response and retry one of the two failed items. Try switching workspaces during a review. Restoring the connection requires a fresh review. All transfers stay in the page.
+
 ## Verify a checkout
 
 After installing the locked tools, run the browser setup and checks from the repository root.

@@ -1,0 +1,58 @@
+<section class="jsy-stack" id="live-log" tabindex="-1" aria-labelledby="feed-heading">
+  <div class="jsy-cluster">
+    <h2 id="feed-heading">Live log</h2>
+    <span class="jsy-badge jsy-badge--subtle">Simulation</span>
+    <span class="jsy-status" data-connection>Sample at 10:30</span>
+  </div>
+  <form class="jsy-stack" data-feed hidden autocomplete="off">
+    <div class="jsy-cluster">
+      <button class="jsy-button jsy-button--primary" type="button" data-stream>Start feed</button>
+      <button class="jsy-button" type="button" data-batch>Add batch</button>
+      <button class="jsy-button" type="button" data-hold>Pause view</button>
+      <button class="jsy-button" type="button" data-copy-lines>Copy matches</button>
+    </div>
+    <div class="jsy-grid" style="--jsy-column-min:11em">
+      <label class="jsy-field">
+        <span class="jsy-field__label">Machine</span>
+        <select class="jsy-select" name="machine"><option>{{machine}} 01</option><option>{{machine}} 02</option></select>
+      </label>
+      <label class="jsy-field">
+        <span class="jsy-field__label">Find text</span>
+        <input type="search" class="jsy-text-input" name="query" placeholder="Search messages">
+      </label>
+      <label class="jsy-field">
+        <span class="jsy-field__label">Log source</span>
+        <select class="jsy-select" name="source">
+          <option value="">All sources</option><option>Monitor</option><option>Archive</option><option>Review</option>
+        </select>
+      </label>
+      <label class="jsy-field">
+        <span class="jsy-field__label">Time range</span>
+        <select class="jsy-select" name="seconds">
+          <option value="0">All retained</option><option value="60">Last minute</option><option value="20">Last 20 seconds</option>
+        </select>
+      </label>
+    </div>
+    <div class="jsy-cluster" style="justify-content:space-between">
+      <span data-log-count></span>
+      <button type="button" class="jsy-button jsy-button--quiet" data-clear-log>Clear log filters</button>
+    </div>
+  </form>
+  <div class="jsy-cluster" hidden data-hold-state>
+    <strong class="jsy-status jsy-status--warning">View paused</strong>
+    <span data-waiting></span>
+  </div>
+  <p data-log-empty hidden>No messages match. Change or clear the filters.</p>
+  <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: Allow keyboard scrolling through retained messages. -->
+  <section class="jsy-log" aria-label="Machine messages" tabindex="0" style="--jsy-log-height:21em">
+    <div class="jsy-log__entry"><time>10:29:50</time><strong>Monitor</strong><span>{{machine}} 01 connected</span></div>
+    <div class="jsy-log__entry"><time>10:29:55</time><strong>Archive</strong><span>{{machine}} 01 inventory ready</span></div>
+    <div class="jsy-log__entry"><time>10:30:00</time><strong>Monitor</strong><span>{{machine}} 01 sample received</span></div>
+  </section>
+  <small>Simulated time · oldest first · latest 60 messages. Scroll up or select text to pause the view.</small>
+  <p role="status" data-copied hidden></p>
+  <label class="jsy-field" hidden>
+    <span class="jsy-field__label">Copy these matches manually</span>
+    <textarea readonly rows="5" class="jsy-textarea"></textarea>
+  </label>
+</section>

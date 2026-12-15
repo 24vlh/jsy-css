@@ -1,0 +1,12 @@
+<div class="notes">
+  <p>Four snapshots are selected for <strong>Handoff</strong>. Choose <strong>Review destination</strong>, then <strong>Confirm copy</strong>. Watch the first copy succeed, two fail and the last lose its response. Everything runs in this page.</p>
+</div>
+<!-- example -->
+<div class="notes">
+  <h2>Inspect before retrying</h2>
+  <p>Choose <strong>Inspect this transfer</strong> to read back the missing result. Select either failed item, choose <strong>Review retry</strong> and confirm. The other failure remains available. The destination stays fixed during a retry. Each retry gets a new number that references the original transfer.</p>
+  <p>Change the simulated outcome in each row to try other combinations. A machine, workspace or permission change expires the review. Restore the original connection and refresh before copying. A switch during a transfer leaves verified copies intact and stops further writes.</p>
+  <p>Use <code>.jsy-outcomes</code> on a list and <code>.jsy-outcomes__progress</code> beside each message. A labelled progress bar shows the copy and verification stages. The overall count includes processed failures. The text identifies which copies were verified.</p>
+  <p>Load the <a href="./example-review-context.js" download>connection example</a> before the <a href="./example-explorer.js" download>explorer script</a>. Without scripts, the records and a static result remain readable. Applications own identity, checks, durable receipts and retry rules.</p>
+  <p>Try a batch in <a href="./desktop.html#snapshots">Snapshots</a> or the <a href="./panel.html#reports">report archive</a>. Activity preserves the attempt number, destination, names, versions and outcomes.</p>
+</div>

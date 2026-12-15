@@ -16,7 +16,8 @@
       else link.removeAttribute("aria-current");
     }
     skip.hash = links[index].hash;
-    if (focus && !target?.matches("article")) views[index].focus();
+    if (focus && !target?.matches("article"))
+      (target?.matches("#copy-title") ? target : views[index]).focus();
   }
   window.addEventListener("hashchange", () => route(true));
   route(false);

@@ -190,7 +190,7 @@ async function panel(page, enhanced) {
   if (enhanced) {
     await page.getByRole("searchbox", { name: "Search entries" }).fill("Harbour");
     assert.equal(await page.getByRole("searchbox", { name: "Find a resource" }).inputValue(), "");
-    assert.equal(await page.locator(".jsy-log__entry:visible").count(), 2);
+    assert.equal(await page.locator("#report-log .jsy-log__entry:visible").count(), 2);
   }
 }
 

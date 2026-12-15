@@ -115,6 +115,7 @@ async function inspect(page, enhanced) {
     );
   });
   await copy.click();
+  await page.locator('[data-copy-result][aria-busy="false"]').waitFor();
   const receipt = await page.evaluate(() => window.receipt);
   assert.equal(receipt.destination, "Working archive");
   assert.deepEqual(
@@ -181,6 +182,7 @@ async function desktop(page, origin) {
     el.click();
     el.click();
   });
+  await page.locator('[data-copy-result][aria-busy="false"]').waitFor();
   assert.match(await page.locator("[data-copy-result]").innerText(), /v3 replaced v2/);
   assert.ok(await page.getByLabel("Select Data tools").isChecked());
   assert.equal(await page.locator("[data-count]").textContent(), "1 selected");
@@ -240,6 +242,7 @@ async function navigation(page, origin, enhanced) {
   await explorer.locator("[data-action]").first().selectOption("rename");
   await explorer.locator("dialog input").first().fill("Runner archive <demo>");
   await explorer.locator("[data-copy]").click();
+  await explorer.locator('[data-copy-result][aria-busy="false"]').waitFor();
   await search.fill("doc");
   await page.locator('#snapshots [href="#activity"]').click();
   await page.getByRole("searchbox", { name: "Search activity" }).fill("Runner archive");
@@ -261,6 +264,7 @@ async function navigation(page, origin, enhanced) {
   await page.getByLabel("Select Data tools").check();
   await explorer.locator("[data-destination]").click();
   await explorer.locator("[data-copy]").click();
+  await explorer.locator('[data-copy-result][aria-busy="false"]').waitFor();
   await page.locator('#snapshots [href="#activity"]').click();
   await page.locator("#activity").waitFor();
   assert.equal(await entry.count(), 2);
@@ -291,6 +295,7 @@ async function panel(page, origin) {
   const fits = (el) => el.scrollWidth <= el.clientWidth;
   assert.ok(await root.locator("dialog").evaluate(fits));
   await root.locator("[data-copy]").click();
+  await root.locator('[data-copy-result][aria-busy="false"]').waitFor();
   assert.match(
     await root.locator("[data-copy-result]").innerText(),
     /North basin as North basin \(v3\)/,

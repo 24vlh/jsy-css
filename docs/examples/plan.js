@@ -1,6 +1,8 @@
 // The only writable setting in these examples is a value in the current document.
 for (const plan of document.querySelectorAll(".jsy-plan[data-simulation]")) {
   const find = (selector) => plan.querySelector(selector);
+  const context = find("[data-context]");
+  const connected = () => context.dataset.allowed === "true";
   const form = find("form");
   const select = find("select");
   const current = find("[data-current]");
@@ -61,6 +63,7 @@ for (const plan of document.querySelectorAll(".jsy-plan[data-simulation]")) {
     check(find("[data-version]"), conflict && "Current value changed", "Saved value is current");
     refresh.hidden = !conflict;
     const block =
+      (!connected() && "Restore the original connection to review this target.") ||
       plan.dataset.blocked ||
       (locked.checked && "Clear read-only access in Simulation options.") ||
       (conflict && "Check the new value before updating the baseline.") ||
@@ -89,6 +92,15 @@ for (const plan of document.querySelectorAll(".jsy-plan[data-simulation]")) {
   form.addEventListener("submit", (event) => event.preventDefault());
   form.addEventListener("change", changed);
   plan.addEventListener("prerequisites", changed);
+  context.addEventListener("contextchange", ({ detail }) => {
+    changed();
+    edit.disabled = Boolean(unverified && !connected());
+    if (!detail.local) return;
+    if (!connected())
+      (dialog.open ? dialog : context).querySelector("[data-restore-target]").focus();
+    else if (dialog.open) cancel.focus();
+    else (form.hidden ? edit : select).focus();
+  });
   refresh.addEventListener("click", () => {
     saved.textContent = setting.textContent;
     changed();
@@ -100,6 +112,8 @@ for (const plan of document.querySelectorAll(".jsy-plan[data-simulation]")) {
     if (review.disabled || dialog.open || form.hidden) return;
     pending = {
       id: ++revision,
+      epoch: context.dataset.epoch,
+      connection: context.dataset.targetName,
       before: setting.textContent,
       after: select.value,
       attempt: attempt.value,
@@ -123,7 +137,8 @@ for (const plan of document.querySelectorAll(".jsy-plan[data-simulation]")) {
     pending = null;
     dialog.close();
     step(0);
-    if (!refresh.hidden) refresh.focus();
+    if (!connected()) context.querySelector("[data-restore-target]").focus();
+    else if (!refresh.hidden) refresh.focus();
     else if (review.disabled) select.focus();
     else review.focus();
   }
@@ -158,12 +173,14 @@ for (const plan of document.querySelectorAll(".jsy-plan[data-simulation]")) {
   }
 
   function report(ticket, observed) {
-    const { id, before, after } = ticket;
+    const { id, before, after, connection } = ticket;
     if (note) {
       note.hidden = observed !== null;
       note.textContent = note.hidden ? "" : ` (last verified) · Review ${id} pending`;
     }
-    plan.dispatchEvent(new CustomEvent("result", { detail: { id, before, after, observed } }));
+    plan.dispatchEvent(
+      new CustomEvent("result", { detail: { id, before, after, observed, connection } }),
+    );
   }
 
   function inspect(ticket) {
@@ -196,6 +213,8 @@ for (const plan of document.querySelectorAll(".jsy-plan[data-simulation]")) {
     update();
     if (
       review.disabled ||
+      ticket.epoch !== context.dataset.epoch ||
+      ticket.connection !== context.dataset.targetName ||
       setting.textContent !== ticket.before ||
       select.value !== ticket.after ||
       attempt.value !== ticket.attempt
@@ -211,6 +230,7 @@ for (const plan of document.querySelectorAll(".jsy-plan[data-simulation]")) {
     form.hidden = true;
     step(2);
     find("[data-receipt]").textContent = String(ticket.id);
+    find("[data-connection-name]").textContent = ticket.connection;
     find("[data-request]").textContent = `${ticket.before} → ${ticket.after}`;
     if (ticket.attempt === "lost") {
       unverified = ticket;
@@ -234,6 +254,7 @@ for (const plan of document.querySelectorAll(".jsy-plan[data-simulation]")) {
 
   edit.addEventListener("click", () => {
     if (unverified) {
+      if (!connected() || unverified.connection !== context.dataset.targetName) return;
       const ticket = unverified;
       unverified = null;
       inspect(ticket);
@@ -251,6 +272,7 @@ for (const plan of document.querySelectorAll(".jsy-plan[data-simulation]")) {
     revision = 0;
     queueMicrotask(start);
   });
+  if (!context.dataset.epoch) continue;
   find("[data-preview]").hidden = true;
   select.closest("label").hidden = false;
   find("details").hidden = false;

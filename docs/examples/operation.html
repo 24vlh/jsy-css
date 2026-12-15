@@ -3,6 +3,7 @@
     <h3 id="plan-heading" tabindex="-1">{{target}} · {{setting}}</h3>
     <span class="jsy-badge jsy-badge--subtle">Simulation</span>
   </header>
+  <!-- review context -->
   <ol class="jsy-steps" aria-label="Change progress">
     <li aria-current="step"><span class="jsy-steps__number">1</span>Plan</li>
     <li><span class="jsy-steps__number">2</span>Review</li>
@@ -60,6 +61,7 @@
     </header>
     <div class="jsy-dialog__body jsy-stack">
       <strong>{{target}} · {{setting}}</strong>
+      <!-- context check -->
       <div class="jsy-stack" data-review-body>
         <dl class="jsy-facts">
           <div><dt>Current</dt><dd data-before></dd></div>
@@ -86,6 +88,7 @@
     </div>
     <dl class="jsy-facts">
       <div><dt>Target</dt><dd>{{target}} · {{setting}}</dd></div>
+      <div><dt>Connection</dt><dd data-connection-name></dd></div>
       <div><dt>Review</dt><dd data-receipt></dd></div>
       <div><dt>Requested</dt><dd data-request></dd></div>
       <div><dt>Read back</dt><dd data-verified></dd></div>

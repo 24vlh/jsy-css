@@ -62,12 +62,14 @@ export const pages = {
   capacity: "Capacity",
   trends: "Trends and sparklines",
   history: "Activity and logs",
+  "live-logs": "Live logs",
   changes: "Change comparison",
   dependencies: "Dependencies",
   plan: "Guided operations",
   collection: "Collections",
   versions: "Version history",
   explorer: "Resource explorer",
+  transfers: "Transfer recovery",
   cards: "Cards",
   directory: "Searchable directory",
   carousel: "Card carousel",
@@ -131,6 +133,7 @@ const escapeHtml = (text) =>
 const workspace = ["field", "data", "link", "status"];
 const trends = ["trend", "field", "button", "table", "disclosure", "status"];
 const history = ["timeline", "log", "field", "button"];
+const liveLogs = ["log", "field", "button", "status"];
 const plan = [
   "comparison",
   "dependencies",
@@ -147,6 +150,8 @@ const plan = [
 const collection = ["collection", "choice", "disclosure"];
 const versions = ["data", "timeline", "comparison", "status", "disclosure"];
 const explorer = [
+  "progress",
+  "outcomes",
   ...collection,
   ...versions,
   "icon",
@@ -229,12 +234,14 @@ const components = {
   capacity: ["data", "meter", "status"],
   trends,
   history,
+  "live-logs": liveLogs,
   changes: ["comparison", "status", "notice"],
   dependencies: ["dependencies", "status", "disclosure", "link"],
   plan,
   collection,
   versions,
   explorer,
+  transfers: explorer,
   cards: [...cards, "popover"],
   directory,
   carousel,
@@ -280,6 +287,7 @@ const components = {
   profile: profileComponents,
   "video-profile": [...profileComponents, ...video],
   desktop: [
+    ...liveLogs,
     ...directory,
     ...explorer,
     ...plan,
@@ -301,6 +309,7 @@ const components = {
   technical: [...website, ...navigation, ...code, ...trends, ...stories],
   gallery: [...website, ...directory, ...images, ...video, "contents"],
   panel: [
+    ...liveLogs,
     ...pickerStyles,
     ...segmented,
     "chip",
@@ -325,6 +334,7 @@ const patterns = {
   workspace: ["workspace"],
   plan: ["plan"],
   explorer: ["workspace"],
+  transfers: ["workspace"],
   directory: ["directory"],
   carousel: ["carousel"],
   images: ["gallery"],
@@ -387,6 +397,7 @@ const interactive = new Set([
   "workspace",
   "trends",
   "history",
+  "live-logs",
   "plan",
   "explorer",
   "directory",
@@ -500,6 +511,10 @@ export async function guideFiles(packageDir) {
   const resources = resourceExamples((await read("examples/resources.html")).trim());
   const reportHistory = (await read("examples/report-history.html")).trim();
   const activity = (await read("examples/activity.html")).trim();
+  const liveFeed = (await read("examples/live-feed.html")).trim();
+  const context = (await read("examples/review-context.html")).trim();
+  const contextCheck = (await read("examples/context-check.html")).trim();
+  add("example-review-context.js", await read("examples/review-context.js"));
   const picker = (await read("examples/station-picker.html")).trim();
   const reportStatus = (await read("examples/report-status.html")).trim();
   const selectionActions = (await read("examples/selection-actions.html")).trim();
@@ -596,6 +611,9 @@ export async function guideFiles(packageDir) {
         '<div class="jsy-notice__actions"><button type="button" class="jsy-button" data-dismiss hidden>Dismiss</button></div>',
       )
       .replace("<!-- schedule plan -->", () => schedule)
+      .replace("<!-- live feed -->", () =>
+        liveFeed.replaceAll("{{machine}}", id === "desktop" ? "Workstation" : "Gateway"),
+      )
       .replace("<!-- session activity -->", () =>
         activity.replace(
           "<!-- activity actions -->",
@@ -608,9 +626,10 @@ export async function guideFiles(packageDir) {
       .replace("<!-- report history -->", () => reportHistory);
     const guide = equipment(practice(directories(html)), id === "equipment");
     const publication = publicationExamples(destinations(journeys(guide, profile), profile));
-    return lessons(
-      figures(content(resources(environmentExamples(stationExamples(publication, id))))),
-    );
+    const expanded = resources(environmentExamples(stationExamples(publication, id)))
+      .replaceAll("<!-- review context -->", () => context)
+      .replaceAll("<!-- context check -->", () => contextCheck);
+    return lessons(figures(content(expanded)));
   };
   for (const [id, title] of Object.entries(pages)) {
     const sample = await example(id);
@@ -623,10 +642,17 @@ export async function guideFiles(packageDir) {
         "multiple-choice": "questions",
         "searchable-selection": "selection",
         chips: "selection",
+        transfers: "explorer",
       }[id] ?? id;
     const script = interactive.has(behaviourId) ? `example-${behaviourId}.js` : "";
     if (script && !files.has(script)) add(script, await read(`examples/${behaviourId}.js`));
-    const behaviour = script ? `<script defer data-example src="./${script}"></script>` : "";
+    const scripts = ["explorer", "plan"].includes(behaviourId)
+      ? ["example-review-context.js", script]
+      : [script];
+    const behaviour = scripts
+      .filter(Boolean)
+      .map((name) => `<script defer data-example src="./${name}"></script>`)
+      .join("\n");
     const source = [importsFor(id), style, behaviour].filter(Boolean).join("\n");
     const standalone = `example-${id}.html`;
     add(standalone, documentPage(id, title, style + behaviour, `<body>\n${sample}\n</body>`));
@@ -667,12 +693,14 @@ export async function guideFiles(packageDir) {
       rounds: ["date-time", "reorder", "notifications", "rounds"],
       desk: ["filters", "menus", "guided-forms"],
       desktop: [
+        "review-context",
         "shells",
         "desktop",
         "workspace",
         "trends",
         "history",
         "activity",
+        "live-logs",
         "plan",
         "explorer",
         "directory",
@@ -692,7 +720,17 @@ export async function guideFiles(packageDir) {
       article: ["masthead", "carousel", "images", "video", "document"],
       technical: ["masthead", "trends", "document", "code"],
       gallery: ["masthead", "directory", "images", "video"],
-      panel: ["selection", "panel", "trends", "history", "activity", "plan", "explorer"],
+      panel: [
+        "selection",
+        "panel",
+        "trends",
+        "history",
+        "activity",
+        "live-logs",
+        "review-context",
+        "plan",
+        "explorer",
+      ],
     };
     const entry = profiles[id] ? (profiles[id].lesson ? "video-profile" : "profile") : id;
     for (const name of scripts[entry] ?? [])

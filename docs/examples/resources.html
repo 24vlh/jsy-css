@@ -3,6 +3,7 @@
     <span class="jsy-badge jsy-badge--subtle">Simulation</span>
     <small>Morning archive · 10:30 · Copies last until reload</small>
   </div>
+  <!-- review context -->
   <form class="jsy-toolbar" data-tools hidden>
     <label class="jsy-field" style="flex:1 1 13em">
       <span class="jsy-sr-only">Find a resource</span>
@@ -14,10 +15,26 @@
       <button class="jsy-button jsy-button--primary" type="button" data-destination aria-haspopup="dialog" disabled>Review destination</button>
     </div>
   </form>
-  <section class="jsy-notice jsy-notice--success" data-copy-result aria-labelledby="copy-title" hidden>
-    <div class="jsy-notice__content">
+  <section class="jsy-notice" data-copy-result aria-labelledby="copy-title" hidden>
+    <div class="jsy-notice__content jsy-stack">
       <h3 id="copy-title" class="jsy-notice__title" tabindex="-1">Copy result</h3>
-      <ul></ul>
+      <small data-transfer></small>
+      <div class="jsy-stack" style="gap:var(--jsy-gap-inline)">
+        <progress class="jsy-progress" data-total aria-label="Items processed"></progress>
+        <output data-total-label></output>
+      </div>
+      <ul class="jsy-outcomes"></ul>
+      <div><button class="jsy-button" type="button" data-inspect hidden>Inspect this transfer</button></div>
+      <div class="jsy-stack" data-recovery hidden>
+        <fieldset class="jsy-choices">
+          <legend>Select failed items to retry</legend>
+          <div data-failed></div>
+        </fieldset>
+        <div class="jsy-cluster">
+          <button type="button" class="jsy-button jsy-button--primary" data-retry disabled>Review retry</button>
+          <button type="button" class="jsy-button" data-finish>Finish without retrying</button>
+        </div>
+      </div>
     </div>
   </section>
   <div class="jsy-workspace">
@@ -39,6 +56,8 @@
       <button type="button" class="jsy-button" data-cancel>Cancel</button>
     </header>
     <div class="jsy-dialog__body jsy-stack">
+      <!-- context check -->
+      <p data-retry-note hidden></p>
       <label class="jsy-field">
         <span class="jsy-field__label">Destination</span>
         <select class="jsy-select" data-target autocomplete="off"><option>Working archive</option><option>Handoff</option></select>
@@ -58,6 +77,14 @@
               <span class="jsy-field__label">New name</span>
               <input class="jsy-text-input" type="text" autocomplete="off" maxlength="64">
               <span class="jsy-field__error"></span>
+            </label>
+            <label class="jsy-field">
+              <span class="jsy-field__label">Simulate</span>
+              <select class="jsy-select" data-scenario>
+                <option value="verify">Copy and verify</option>
+                <option value="fail">Fail before copying</option>
+                <option value="lost">Lose the response</option>
+              </select>
             </label>
           </div>
         </fieldset>

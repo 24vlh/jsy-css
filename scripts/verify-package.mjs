@@ -33,6 +33,7 @@ const exports = [
   "components/file.css",
   "components/status.css",
   "components/progress.css",
+  "components/outcomes.css",
   "components/notice.css",
   "components/disclosure.css",
   "components/tabs.css",

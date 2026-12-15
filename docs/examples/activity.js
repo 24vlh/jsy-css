@@ -36,7 +36,7 @@
   });
 
   plan.addEventListener("result", ({ detail }) => {
-    const { id, before, after, observed } = detail;
+    const { id, before, after, observed, connection } = detail;
     const target = plan.querySelector("#plan-heading").textContent;
     const outcome =
       observed === null
@@ -57,14 +57,25 @@
       line.append(link(memory ? "#memory" : "#schedule", "Inspect this attempt"));
     else line.append(`Read back ${observed}`);
     entry.append(line);
+    const machine = document.createElement("small");
+    machine.textContent = connection;
+    entry.append(machine);
   });
 
-  document.addEventListener("filed", ({ detail }) => {
-    const entry = record("Copy", detail.title);
+  function transfer({ detail }) {
+    const previous = events.querySelector(`[data-transfer-id="${detail.id}"]`);
+    const entry = record("Copy", detail.title, previous);
+    entry.dataset.transferId = detail.id;
+    const reference = document.createElement("small");
+    reference.textContent = detail.reference;
+    entry.append(reference);
     for (const item of detail.items) {
       const line = document.createElement("div");
       line.append(link(`#${item.id}`, item.source), item.outcome);
       entry.append(line);
     }
-  });
+    if (detail.pending) entry.append(link("#copy-title", "View transfer"));
+  }
+  document.addEventListener("transferprogress", transfer);
+  document.addEventListener("filed", transfer);
 })();
