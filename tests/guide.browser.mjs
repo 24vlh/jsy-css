@@ -198,6 +198,7 @@ async function checkControls(page, origin) {
     ).searchParams;
     assert.equal(state.get("theme"), "blue");
     assert.equal(state.get("appearance"), "dark");
+    assert.equal(state.get("density"), "compact");
     assert.equal(state.get("scale"), "150");
     assert.equal(state.get("weight"), "600");
   }
@@ -220,6 +221,9 @@ async function checkControls(page, origin) {
     await page.locator(".source code").textContent(),
   );
   await page.getByRole("link", { name: "Spacing", exact: true }).click();
+  // The deferred preview script applies the selected density after the HTML is parsed.
+  await page.waitForURL("**/spacing.html*", { waitUntil: "domcontentloaded" });
+  assert.equal(await page.locator("#sample").getAttribute("data-jsy-density"), "compact");
   assert.deepEqual(
     await page
       .locator("#sample select")
