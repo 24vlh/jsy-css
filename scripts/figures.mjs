@@ -1,5 +1,5 @@
 import { scene } from "./scenes.mjs";
-import { stations } from "./stations.mjs";
+import { stationSlug, stations } from "./stations.mjs";
 
 const views = {
   "North basin": ["A red and white lighthouse on a rocky point.", "18%"],
@@ -11,7 +11,7 @@ const views = {
 };
 const prints = stations.map(({ name }, index) => {
   const [alt, focus] = views[name];
-  const path = `images/${name.toLowerCase().replaceAll(" ", "-")}.svg`;
+  const path = `images/${stationSlug(name)}.svg`;
   return { name, alt, focus, path, plate: index + 1 };
 });
 

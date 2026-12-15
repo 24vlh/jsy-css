@@ -1,5 +1,5 @@
 import { scene } from "./scenes.mjs";
-import { stations } from "./stations.mjs";
+import { stationSlug, stations } from "./stations.mjs";
 
 // The gallery, related reading and component examples all refer to the same six plots.
 const curves = {
@@ -34,13 +34,13 @@ const curves = {
     d: "M0 97C80 100 66 8 155 12S272 109 335 108S443 63 480 69S539 108 600 105",
   },
 };
-const plots = stations.map(({ name }, index) => ({
+export const plots = stations.map(({ name }, index) => ({
   name,
   id: `plot-${index + 1}`,
   ...curves[name],
 }));
 
-function chart({ d }) {
+export function chart({ d }) {
   return `<svg viewBox="0 0 600 130" aria-hidden="true" style="display:block;width:100%;color:var(--jsy-color-action)">
           <path d="M0 37H600M0 86H600" stroke="var(--jsy-color-border)" stroke-dasharray="6 6"/>
           <path d="${d}V130H0Z" fill="currentColor" opacity=".12"/>
@@ -64,7 +64,7 @@ function plotCard(plot) {
       <div class="jsy-card__media" style="padding:var(--jsy-gap)">${chart(plot)}</div>
       <figcaption class="jsy-card__body">
         <span class="jsy-card__meta">${plot.shape}</span>
-        <strong class="jsy-card__title">${plot.name}</strong>
+        <strong class="jsy-card__title"><a class="jsy-link" href="./${stationSlug(plot.name)}.html">${plot.name}</a></strong>
         <span data-description>${plot.desc}</span>
       </figcaption>
     </figure>`;
@@ -133,10 +133,10 @@ function toolCard({ name, id, shape, desc, path }) {
     </article>`;
 }
 
-function directory(template, items, render, label, filter) {
-  const values = new Set(items.map((item) => item.shape));
+export function directory(template, items, render, label, filter, category = (item) => item.shape) {
+  const values = new Set(items.map(category));
   const options = Array.from(values, (name) => `<option>${name}</option>`).join("");
-  const entries = items.map((item) => `<li data-category="${item.shape}">${render(item)}</li>`);
+  const entries = items.map((item) => `<li data-category="${category(item)}">${render(item)}</li>`);
   return template
     .replaceAll("{{label}}", label)
     .replace("{{filter}}", filter)

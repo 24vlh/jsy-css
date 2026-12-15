@@ -97,7 +97,7 @@
       flex-wrap: wrap;
       align-items: center;
       flex-basis: auto;
-      gap: var(--jsy-gap-inline) var(--jsy-inset);
+      gap: var(--jsy-gap-inline) min(var(--jsy-inset), 2cqi);
     }
     :where(.jsy .jsy-masthead__links > *) {
       border-block-start: 0;

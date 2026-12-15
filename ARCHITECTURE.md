@@ -59,6 +59,7 @@ The host chooses when to require a modal, whether to allow multiple open disclos
 | `components/link-groups.css`  | Responsive columns of named destinations with optional descriptions             |
 | `components/story.css`        | Story title, summary, optional media and publication metadata                   |
 | `components/article-list.css` | Summary lists with separators or responsive columns                             |
+| `components/overview.css`     | Linked summaries with optional thumbnails and current page                      |
 | `patterns/shell.css`          | Application header, optional sidebar, content and footer                        |
 | `patterns/workspace.css`      | Responsive record list, properties pane and optional resize handle              |
 | `patterns/plan.css`           | Proposal, checks and actions arranged by available width                        |
@@ -71,6 +72,7 @@ The host chooses when to require a modal, whether to allow multiple open disclos
 | `patterns/footer.css`         | Site introduction, grouped links and utility row                                |
 | `patterns/cover.css`          | Split and panoramic publication covers                                          |
 | `patterns/featured.css`       | Lead feature and supporting stories                                             |
+| `patterns/place.css`          | Place name, introduction, optional media and structured details                 |
 | `fonts.css`                   | Optional local font faces, with relative asset URLs and the font licence        |
 
 Use either the complete stylesheet or the selective route. Both come from the same sources. For a selective build, load the foundation once and add the components used in the markup. Font files remain optional for both routes. A system font stack keeps text usable without them.
@@ -144,6 +146,14 @@ A cover introduces the page. Put its heading and introduction in `.jsy-cover__co
 Give each `.jsy-story` one heading link, an optional description and the metadata that helps a reader choose. Use a semantic `time` for publication dates. The [issue catalogue](scripts/publications.mjs) supplies the fictional dates, descriptions, media and destinations at build time. The page author chooses which stories to feature or recommend. The package does no ranking, tracking or data fetching.
 
 Use `.jsy-story--row` inside an article list to place a thumbnail beside the summary when both fit. Omit the media wrapper for a text-only entry. The [featured selection](docs/examples/journal-selection.html) pairs one lead with a supporting list from 44em and stacks them below that width. For [related reading](docs/examples/related.html), use the same list with `.jsy-article-list--grid`. Set `--jsy-article-column` to change the preferred minimum column width. Keep related links separate from an ordered reading sequence.
+
+### Places and collections
+
+Use the [place summary](docs/pages/place.html) to introduce a destination. The optional media sits above the text until the container reaches 46em. Keep the full image when its edges matter. The example uses an explicit crop with a focal point and a link to the original print. A `.jsy-facts--grid` description list groups terms with values. Its preferred column width is `--jsy-fact-column`, initially 10em.
+
+Use [at-a-glance navigation](docs/pages/overview.html) for a short set of destinations. The preferred minimum column width is `--jsy-overview-column`, initially 18em. Use a single link around the image and label. Mark the current page with a visible description and `aria-current="page"`. For a larger [collection](docs/pages/place-collections.html), use the existing directory and cards.
+
+The [guide builder](scripts/places.mjs) joins fictional station readings, illustrations, charts and lessons at build time. It generates one static [profile](docs/examples/profile.html) per station. The page supplies related destinations and the reading order. Changing the directory sort only reorders the current view. With scripts disabled every destination remains a normal link.
 
 ### Data presentation
 

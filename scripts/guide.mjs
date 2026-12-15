@@ -7,6 +7,7 @@ import { figureExamples, printFiles } from "./figures.mjs";
 import films from "./films.json" with { type: "json" };
 import fonts from "./fonts.json" with { type: "json" };
 import { videoExamples } from "./lessons.mjs";
+import { placeExamples, profiles } from "./places.mjs";
 import { assertPublicFile } from "./privacy.mjs";
 import { publicationExamples } from "./publications.mjs";
 import { resourceExamples } from "./resources.mjs";
@@ -71,6 +72,9 @@ export const pages = {
   featured: "Featured content",
   articles: "Article lists",
   related: "Related reading",
+  place: "Place summaries",
+  overview: "At a glance",
+  "place-collections": "Place collections",
 };
 export const compositions = {
   desktop: "Desktop manager",
@@ -80,6 +84,8 @@ export const compositions = {
   article: "Article",
   technical: "Technical guide",
   gallery: "Gallery",
+  coast: "Six stations along the coast",
+  ...Object.fromEntries(Object.values(profiles).map(({ slug, name }) => [slug, name])),
   panel: "Control panel",
 };
 
@@ -129,6 +135,8 @@ const masthead = [...identity, "button", "icon"];
 const website = [...masthead, "navigation", "link", "prose"];
 const siteLayout = ["masthead", "footer"];
 const stories = [...reading, "figure", "story", "article-list"];
+const place = [...reading, "figure", "data"];
+const profileComponents = [...website, ...place, "contents", "overview"];
 const components = {
   start: ["button"],
   buttons: ["button", "icon", "popover"],
@@ -182,6 +190,12 @@ const components = {
   featured: stories,
   articles: stories,
   related: stories,
+  place,
+  overview: ["overview"],
+  "place-collections": directory,
+  coast: [...website, ...directory],
+  profile: profileComponents,
+  "video-profile": [...profileComponents, ...video],
   desktop: [
     ...directory,
     ...explorer,
@@ -234,6 +248,11 @@ const patterns = {
   footer: ["footer"],
   cover: ["cover"],
   featured: ["featured"],
+  place: ["place"],
+  "place-collections": ["directory"],
+  coast: [...siteLayout, "directory"],
+  profile: [...siteLayout, "place"],
+  "video-profile": [...siteLayout, "place"],
   site: [...siteLayout, "cover", "featured"],
   journal: [...siteLayout, "cover"],
   essay: [...siteLayout, "cover"],
@@ -330,10 +349,9 @@ export async function guideFiles(packageDir) {
   for (const path of Object.keys(films)) add(path, await readFile(join("docs", path)));
   const lessons = videoExamples((await read("examples/tide-playlist.html")).trim());
   const figures = figureExamples((await read("examples/viewer.html")).trim());
-  const content = cardExamples(
-    (await read("examples/directory-layout.html")).trim(),
-    (await read("examples/station-carousel.html")).trim(),
-  );
+  const layout = (await read("examples/directory-layout.html")).trim();
+  const content = cardExamples(layout, (await read("examples/station-carousel.html")).trim());
+  const destinations = placeExamples(layout);
   const resources = resourceExamples((await read("examples/resources.html")).trim());
   const reportHistory = (await read("examples/report-history.html")).trim();
   const settings = (await read("examples/reading-settings.html")).trim();
@@ -365,13 +383,16 @@ export async function guideFiles(packageDir) {
       "Only future reports from North basin use the new interval. The morning report and its readings stay unchanged.",
   });
   const example = async (id) => {
+    const profile = profiles[id];
     const active = `href="./${id}.html"`;
     const currentPage = (fragment) => fragment.replace(active, `${active} aria-current="page"`);
-    const html = (await read(`examples/${id}.html`))
+    const section = profile ? "coast" : id === "essay" ? "journal" : "";
+    const sectionLink = `href="./${section}.html"`;
+    const html = (await read(`examples/${profile ? "profile" : id}.html`))
       .trim()
       .replace("<!-- site header -->", () =>
-        id === "essay"
-          ? header.replace('href="./journal.html"', 'href="./journal.html" aria-current="true"')
+        section
+          ? header.replace(sectionLink, `${sectionLink} aria-current="true"`)
           : currentPage(header),
       )
       .replace("<!-- site footer -->", () => currentPage(footer))
@@ -380,13 +401,13 @@ export async function guideFiles(packageDir) {
       .replace("<!-- schedule plan -->", () => schedule)
       .replace("<!-- reading settings -->", () => settings)
       .replace("<!-- report history -->", () => reportHistory);
-    const publication = publicationExamples(html);
+    const publication = publicationExamples(destinations(html, profile));
     return lessons(figures(content(resources(environmentExamples(stationExamples(publication))))));
   };
   for (const [id, title] of Object.entries(pages)) {
     const sample = await example(id);
     const style = id === "index" ? `<style>\n${await read("examples/overview.css")}</style>` : "";
-    const behaviourId = id === "playlist" ? "video" : id;
+    const behaviourId = { playlist: "video", "place-collections": "directory" }[id] ?? id;
     const script = interactive.has(behaviourId) ? `example-${behaviourId}.js` : "";
     if (script && !files.has(script)) add(script, await read(`examples/${behaviourId}.js`));
     const behaviour = script ? `<script defer data-example src="./${script}"></script>` : "";
@@ -434,15 +455,19 @@ export async function guideFiles(packageDir) {
       ],
       site: ["masthead"],
       journal: ["masthead"],
+      coast: ["masthead", "directory"],
+      profile: ["masthead"],
+      "video-profile": ["masthead", "video"],
       essay: ["masthead"],
       article: ["masthead", "carousel", "images", "video", "document"],
       technical: ["masthead", "trends", "document", "code"],
       gallery: ["masthead", "directory", "images", "video"],
       panel: ["trends", "history", "plan", "explorer"],
     };
-    for (const name of scripts[id] ?? [])
+    const entry = profiles[id] ? (profiles[id].lesson ? "video-profile" : "profile") : id;
+    for (const name of scripts[entry] ?? [])
       head += `<script defer src="./example-${name}.js"></script>`;
-    add(`${id}.html`, documentPage(id, title, head, await example(id)));
+    add(`${id}.html`, documentPage(entry, title, head, await example(id)));
   }
   return files;
 }

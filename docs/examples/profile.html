@@ -1,0 +1,49 @@
+<body id="sample" class="jsy" data-jsy-appearance="light" style="--jsy-container-max:74rem">
+  <a class="jsy-skip jsy-sr-only jsy-button" href="#main-content">Skip to content</a>
+  <!-- site header -->
+  <main id="main-content" tabindex="-1" class="jsy-wrap">
+    <nav class="jsy-breadcrumbs" aria-label="Breadcrumb" style="padding-block:var(--jsy-gap-inline)">
+      <ol>
+        <li><a href="./site.html">Home</a></li>
+        <li><a href="./coast.html">Places</a></li>
+        <li><span aria-current="page">{{station}}</span></li>
+      </ol>
+    </nav>
+    <article>
+      <header style="padding-block-start:var(--jsy-gap)">
+        <!-- place summary -->
+      </header>
+      <div class="jsy-section jsy-grid" style="--jsy-column-min:26em;gap:var(--jsy-section-space)">
+        <section class="jsy-stack">
+          <h2 tabindex="-1" id="tide">A day at {{station}}</h2>
+          <figure class="jsy-figure">
+            <div class="jsy-media" style="padding:var(--jsy-gap)">
+              <!-- station chart -->
+            </div>
+            <figcaption class="jsy-figure__caption">{{curve}}</figcaption>
+          </figure>
+          <p>{{detail}}</p>
+          <div class="jsy-cluster">
+            <a class="jsy-link jsy-link--action" href="./gallery.html#{{chart}}">Compare charts</a>
+            <a class="jsy-link jsy-link--action" href="./article.html">How to read a tide chart</a>
+          </div>
+        </section>
+        <!-- further study -->
+      </div>
+    </article>
+    <nav class="jsy-stack" aria-labelledby="stations" style="padding-block:var(--jsy-inset);border-block-start:1px solid var(--jsy-color-border)">
+      <div class="jsy-cluster" style="justify-content:space-between">
+        <h2 id="stations">Along the coast</h2>
+        <a class="jsy-link jsy-link--action" href="./coast.html">All places →</a>
+      </div>
+      <ol class="jsy-overview">
+        <!-- station overview -->
+      </ol>
+    </nav>
+    <nav class="jsy-sequence" aria-label="Station sequence" style="margin-block-end:var(--jsy-section-space)">
+      <!-- previous station -->
+      <!-- next station -->
+    </nav>
+  </main>
+  <!-- site footer -->
+</body>

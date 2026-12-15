@@ -38,6 +38,7 @@
 @import "./components/link-groups.css";
 @import "./components/story.css";
 @import "./components/article-list.css";
+@import "./components/overview.css";
 @import "./patterns/shell.css";
 @import "./patterns/workspace.css";
 @import "./patterns/plan.css";
@@ -50,3 +51,4 @@
 @import "./patterns/footer.css";
 @import "./patterns/cover.css";
 @import "./patterns/featured.css";
+@import "./patterns/place.css";

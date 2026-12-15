@@ -45,6 +45,8 @@ Explore [site headers](http://127.0.0.1:4201/masthead.html), [breadcrumbs](http:
 
 Browse [publication covers](http://127.0.0.1:4201/cover.html), [featured content](http://127.0.0.1:4201/featured.html), [article lists](http://127.0.0.1:4201/articles.html) and [related reading](http://127.0.0.1:4201/related.html). In the [Coastal journal](http://127.0.0.1:4201/journal.html), choose **In this issue** and open [How big is the bay?](http://127.0.0.1:4201/essay.html). Compare the three illustrations, then follow **Coastal studies** to the full collection. This reading path works with scripts disabled.
 
+Explore [place summaries](http://127.0.0.1:4201/place.html), [at-a-glance navigation](http://127.0.0.1:4201/overview.html) and [place collections](http://127.0.0.1:4201/place-collections.html). In [Six stations along the coast](http://127.0.0.1:4201/coast.html), filter by **Waterfront** and open **Harbour entrance**. Compare its tide with the film at North basin or follow **Next station** to South quay. Each station has its own HTML page. The collection, profiles and media work from the exported guide with the network disconnected.
+
 To reuse a scripted demonstration, save the example script linked below the sample beside the HTML. For these examples, View HTML keeps the original markup with your preview settings. The CSS package contains no scripts.
 
 ## Try it in HTML

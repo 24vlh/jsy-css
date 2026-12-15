@@ -1,5 +1,7 @@
 import { trend } from "./trends.mjs";
 
+export const stationSlug = (name) => name.toLowerCase().replaceAll(" ", "-");
+
 // One fictional 10:30 snapshot for the guide, the standalone examples and the panel.
 export const stations = [
   ["North basin", "10:30", 1.6],

@@ -50,10 +50,15 @@
     margin: 0;
     font-weight: 600;
   }
-  :where(.jsy .jsy-facts--stacked > div) {
+  :where(.jsy .jsy-facts--grid) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--jsy-fact-column, 10em)), 1fr));
+    column-gap: var(--jsy-gap);
+  }
+  :where(.jsy :is(.jsy-facts--stacked, .jsy-facts--grid) > div) {
     flex-direction: column;
   }
-  :where(.jsy .jsy-facts--stacked > div > :is(dt, dd)) {
+  :where(.jsy :is(.jsy-facts--stacked, .jsy-facts--grid) > div > :is(dt, dd)) {
     flex: none;
   }
 }

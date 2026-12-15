@@ -92,6 +92,11 @@ function player({ id, station, topic, description, duration, cues }, index) {
   </section>`;
 }
 
+export function stationLesson(name) {
+  const lesson = lessons.find(({ station }) => station === name);
+  return lesson ? player(lesson, 0) : "";
+}
+
 function entry({ id, station, topic, duration }) {
   return `<li>
       <a class="jsy-playlist__entry" href="#film-${id}">
