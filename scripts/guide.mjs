@@ -11,7 +11,7 @@ import fonts from "./fonts.json" with { type: "json" };
 import { journeyExamples } from "./journeys.mjs";
 import { filmInvitation, videoExamples } from "./lessons.mjs";
 import { guideDirectory, pageDirectories } from "./page-directory.mjs";
-import { placeExamples, profiles } from "./places.mjs";
+import { detailLinks, detailPanel, placeExamples, profiles } from "./places.mjs";
 import { practiceExamples } from "./practice.mjs";
 import { assertPublicFile } from "./privacy.mjs";
 import { publicationExamples } from "./publications.mjs";
@@ -94,6 +94,14 @@ const components = {
   icons: ["icon"],
   fields: ["field", "button"],
   choices: ["choice", "field", "button"],
+  "choice-single": ["choice"],
+  "choice-multiple": ["choice"],
+  "choice-cards": ["choice"],
+  "choice-disabled": ["choice", "field"],
+  "choice-validation": ["choice", "field", "button"],
+  "detail-reading": ["figure", "link"],
+  "detail-film": ["figure", "video", "disclosure"],
+  "detail-pages": [...place, "video", "disclosure"],
   "searchable-selection": pickerStyles,
   segmented,
   chips: [...pickerStyles, "chip"],
@@ -243,6 +251,7 @@ const patterns = {
   cover: ["cover"],
   featured: ["featured"],
   place: ["place"],
+  "detail-pages": ["place"],
   "place-collections": ["directory"],
   coast: [...siteLayout, "directory"],
   itinerary: ["itinerary"],
@@ -342,7 +351,7 @@ function importsFor(id) {
     .join("\n");
 }
 
-function documentPage(id, title, head, body) {
+function documentPage(id, title, head, body, preview = true) {
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -350,9 +359,7 @@ function documentPage(id, title, head, body) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${title} · JSY CSS</title>
   <link rel="icon" href="data:,">
-  ${importsFor(id)}
-  <script defer src="./preview.js"></script>
-  ${head}
+  ${[importsFor(id).replaceAll("\n", "\n  "), preview && '<script defer src="./preview.js"></script>', head].filter(Boolean).join("\n  ")}
 </head>
 ${body}
 </html>\n`;
@@ -400,6 +407,8 @@ export async function guideFiles(packageDir) {
       <script defer src="./guide-search.js"></script>
       <script defer src="./guide-navigation.js"></script>`;
   const shell = await read("guide.html");
+  const sourceTemplate = await read("guide-source.html");
+  const demoTemplate = await read("guide-demo.html");
   const directory = guideDirectory();
   function workspacePage(
     id,
@@ -562,6 +571,51 @@ export async function guideFiles(packageDir) {
       .replaceAll("<!-- context check -->", () => contextCheck);
     return lessons(figures(content(expanded)));
   };
+  // Put the editable sample inside a complete, portable document. Only the
+  // guide uses the preview script, copy controls and navigation.
+  function demo(id, title, sample, standalone = "", optional = "") {
+    const source = documentPage(
+      id,
+      title,
+      "",
+      `<body>\n{{markup}}\n${optional ? `${optional}\n` : ""}</body>`,
+      false,
+    );
+    return demoTemplate
+      .replaceAll("{{title}}", title)
+      .replace("{{kind}}", standalone ? "source" : "snippet")
+      .replace("{{open}}", standalone ? `<a href="./${standalone}">Open example ↗</a>` : "")
+      .replace("{{source}}", () =>
+        escapeHtml(source).replace("{{markup}}", () => `<span>${escapeHtml(sample)}</span>`),
+      )
+      .replace("{{sample}}", () => sample)
+      .replace("{{optional}}", () => optional);
+  }
+  const variants = {
+    "choice-single": "Single selection",
+    "choice-multiple": "Multiple selection",
+    "choice-cards": "Choice cards",
+    "choice-disabled": "Disabled choices",
+    "choice-validation": "Validation",
+    "detail-reading": "Chart and reading",
+    "detail-film": "Chart and video",
+  };
+  async function variant(id) {
+    if (!Object.hasOwn(variants, id)) throw new Error(`Unknown guide example: ${id}`);
+    const place = {
+      "detail-reading": profiles["harbour-entrance"],
+      "detail-film": profiles["north-basin"],
+    }[id];
+    const sample = place
+      ? `<div class="jsy" data-jsy-appearance="light">\n${detailPanel(place)}\n</div>`
+      : await example(id);
+    let optional = "";
+    if (id === "choice-validation") {
+      add("example-choice-validation.js", await read("examples/choice-validation.js"));
+      optional = '<script defer src="./example-choice-validation.js"></script>';
+    }
+    return demo(id, variants[id], sample, "", optional);
+  }
   for (const [id, title] of Object.entries(pages)) {
     const sample = await example(id);
     const style = id === "index" ? `<style>\n${await read("examples/overview.css")}</style>` : "";
@@ -588,17 +642,32 @@ export async function guideFiles(packageDir) {
     const source = [importsFor(id), style, behaviour].filter(Boolean).join("\n");
     const standalone = `example-${id}.html`;
     add(standalone, documentPage(id, title, style + behaviour, `<body>\n${sample}\n</body>`));
-    const guide = (await read(`pages/${id}.html`)).split("<!-- example -->");
+    let article = await read(`pages/${id}.html`);
+    const hasDemos = article.includes("<!-- demo ");
+    for (const [marker, key] of article.matchAll(/<!-- demo ([\w-]+) -->/g)) {
+      const rendered = await variant(key);
+      article = article.replace(marker, () => rendered);
+    }
+    const guide = article
+      .replace("<!-- reading links -->", () => detailLinks(false))
+      .replace("<!-- film links -->", () => detailLinks(true))
+      .split("<!-- example -->");
     if (guide.length !== 2) throw new Error(`Expected one example in ${id}`);
-    index[`${id}.html`] = searchEntry(title, guide.join(" "), sample);
+    index[`${id}.html`] = searchEntry(title, guide.join(" "), hasDemos ? article + sample : sample);
+    const rendered = hasDemos
+      ? demo(id, title, sample, standalone)
+      : `${sample}\n${sourceTemplate
+          .replace("{{standalone}}", standalone)
+          .replace(
+            "{{source}}",
+            () => `${escapeHtml(source)}\n<span>${escapeHtml(sample)}</span>`,
+          )}`;
     const body = shell
       .replace("{{directory}}", () => (id === "index" ? directory : ""))
       .replace("{{title}}", title)
-      .replace("{{intro}}", guide[0])
-      .replace("{{notes}}", guide[1])
-      .replace("{{example}}", standalone)
-      .replace("{{source}}", () => `${escapeHtml(source)}\n<span>${escapeHtml(sample)}</span>`)
-      .replace("{{sample}}", () => sample);
+      .replace("{{intro}}", () => guide[0])
+      .replace("{{notes}}", () => guide[1])
+      .replace("{{example}}", () => rendered);
     add(
       `${id}.html`,
       documentPage(

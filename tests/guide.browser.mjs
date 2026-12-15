@@ -9,7 +9,9 @@ import { verifyDesk } from "./desk.browser.mjs";
 import { verifyEquipment } from "./equipment.browser.mjs";
 import { verifyExplorer } from "./explorer.browser.mjs";
 import { verifyFeedback } from "./feedback.browser.mjs";
+import { verifyGuideDemos } from "./guide-demos.browser.mjs";
 import { verifyGuideHeader } from "./guide-header.browser.mjs";
+import { presentation } from "./guide-presentation.mjs";
 import { verifyImages } from "./images.browser.mjs";
 import { verifyInvitations } from "./invitations.browser.mjs";
 import { verifyJourneys } from "./journeys.browser.mjs";
@@ -47,41 +49,6 @@ async function fits(page) {
   assert.equal(overflow, 0, `Horizontal overflow on ${page.url()}`);
 }
 
-// Compare the same widths so container queries have the same inputs.
-async function presentation(page, width) {
-  // Sample settled colours without waiting on the continuous progress indicator.
-  await page.evaluate(() =>
-    Promise.all(
-      document
-        .getAnimations()
-        .filter((animation) => animation instanceof CSSTransition)
-        .map((animation) => animation.finished),
-    ),
-  );
-  return page.locator("#sample").evaluate((root, inlineSize) => {
-    if (inlineSize) root.style.inlineSize = inlineSize;
-    const elements = [root, ...root.querySelectorAll("*")];
-    const properties = [
-      "display",
-      "fontFamily",
-      "fontSize",
-      "fontWeight",
-      "lineHeight",
-      "color",
-      "backgroundColor",
-      "gap",
-      "padding",
-      "borderRadius",
-      "minBlockSize",
-      "textDecorationLine",
-    ];
-    return elements.map((el) => {
-      const css = getComputedStyle(el);
-      return [el.localName, ...properties.map((key) => css[key])];
-    });
-  }, width);
-}
-
 async function checkExamples(page, origin) {
   const separate = await page.context().newPage();
   for (const [id, title] of Object.entries(pages)) {
@@ -111,19 +78,18 @@ async function checkExamples(page, origin) {
     assert.match(markup, /data-jsy-scale="125"/);
     assert.doesNotMatch(markup, /(?:file|https?):\/\//, "Examples must keep relative paths");
     // Exercise the exact copyable source without the guide or preview scripts.
-    await separate.setContent(
-      `<!doctype html><html lang="en"><title>Consumer</title>${markup}</html>`,
-    );
+    const document = markup.startsWith("<!doctype html>")
+      ? markup
+      : `<!doctype html><html lang="en"><title>Consumer</title>${markup}</html>`;
+    await separate.setContent(document);
     await separate.evaluate(() => document.fonts.ready);
     assert.deepEqual(await presentation(separate, width), combined, `Copied HTML differs on ${id}`);
     if (markup.includes("./components/")) {
-      const full = markup
+      const full = document
         .replace("./foundation.css", "./all.css")
         .replaceAll(/<link rel="stylesheet" href="\.\/(?:components|patterns)\/[\w-]+\.css">/g, "");
       assert.doesNotMatch(full, /\.\/(?:components|patterns)\//);
-      await separate.setContent(
-        `<!doctype html><html lang="en"><title>Consumer</title>${full}</html>`,
-      );
+      await separate.setContent(full);
       await separate.evaluate(() => document.fonts.ready);
       assert.deepEqual(
         await presentation(separate, width),
@@ -407,6 +373,7 @@ export async function verifyGuide(browser, packageDir) {
           "grid",
         );
       }
+      await verifyGuideDemos(page, origin, javaScriptEnabled);
       await checkComponentExamples(page, origin, javaScriptEnabled);
       await verifyFeedback(page, origin, javaScriptEnabled);
       await verifySelection(page, origin, javaScriptEnabled);

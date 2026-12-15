@@ -1,12 +1,48 @@
+<div class="guide-intro">
+  <p>Let people compare a short list before they choose. Use radio buttons for one answer and checkboxes for any number. For a single yes or no, one checkbox is enough.</p>
+  <a href="#combined">Jump to the complete form ↓</a>
+</div>
+<div class="guide-examples">
+  <section id="single">
+    <h2>Single selection</h2>
+    <p>Choose Oldest first. The other radio clears because both inputs share a name.</p>
+    <!-- demo choice-single -->
+  </section>
+  <section id="multiple">
+    <h2>Multiple selection</h2>
+    <p>Turn on Data labels. Leave both boxes checked or clear them independently.</p>
+    <!-- demo choice-multiple -->
+  </section>
+  <section id="cards">
+    <h2>Choice cards</h2>
+    <p>Use a card when a short label needs context. Tap the description to move the selection.</p>
+    <!-- demo choice-cards -->
+  </section>
+  <section id="disabled">
+    <h2>Disabled choices</h2>
+    <p>Try the shared folder. It stays unavailable while the other choice still works.</p>
+    <!-- demo choice-disabled -->
+  </section>
+  <section id="validation">
+    <h2>Validation</h2>
+    <p>Press Check format with neither option selected. The browser focuses the missing choice. Select a format and try again.</p>
+    <!-- demo choice-validation -->
+    <p>The browser enforces <code>required</code>. Save the <a href="./example-choice-validation.js" download>optional script</a> beside the HTML to report a valid choice in place. Without it, a valid submission reloads this page with the format in the URL.</p>
+  </section>
+</div>
 <div class="notes">
-  <p>Click a label or use Tab to enter a group. Arrow keys move between radio options. Space changes a checkbox. Try restoring the defaults after changing several choices.</p>
+  <h2>Keyboard and touch</h2>
+  <p>Tab into a group, move between radios with the arrow keys and press Space to toggle a checkbox. Tab skips disabled inputs. Keep the focus outline visible and wrap each input and its text in one label so the whole row responds to a tap.</p>
+  <h2>Handle missing choices and errors</h2>
+  <p>While options load, explain the wait and disable the fieldset. If none are available, say why and offer a next step. A disabled input contributes no value when the form is submitted.</p>
+  <p>After a failed submission, keep the selections. Point the affected inputs to a visible correction with <code>aria-describedby</code>, set <code>aria-invalid="true"</code> and focus the first error. Clear the error when corrected. The application decides which values it accepts and saves.</p>
+  <h2 id="combined" tabindex="-1">Build the complete form</h2>
+  <p>Start with <code>foundation.css</code> and <code>components/choice.css</code>. Add <code>components/field.css</code> for hints and <code>components/button.css</code> for reset. The last link, <code>fonts.css</code>, needs <code>assets/fonts/</code> and is optional. You can replace the foundation and component links with <code>all.css</code>.</p>
+  <p>Group each question in a <code>fieldset</code> with a <code>legend</code>. Give each radio group a different name and each option a value. Keep hint IDs unique across the page. Add <code>jsy-choice--card</code> to the label to frame it.</p>
+  <p>Try changing the report format, contents and time independently. Restore defaults resets all three groups without JavaScript. With scripts enabled, Copy makes your current selections the starting values in your own HTML file. Without scripts, View code shows the original defaults.</p>
 </div>
 <!-- example -->
 <div class="notes">
-  <h2>Keep the native input</h2>
-  <p>Use a <code>fieldset</code> with <code>.jsy-choices</code> and a <code>legend</code> to name a group. Add <code>.jsy-choice</code> to each wrapping label and <code>.jsy-checkbox</code> or <code>.jsy-radio</code> to the matching input. The entire label is clickable.</p>
-  <p>Checkboxes are independent. Give radio buttons in a group the same <code>name</code> and distinct values. Use a separate name for the next group. Add <code>.jsy-choice--card</code> to a label for an outlined option with a description.</p>
-  <h2>Describe exceptions</h2>
-  <p>Disable one input or the whole fieldset. Explain any unavailable option in text. For an error, reference a visible message with <code>aria-describedby</code> and mark the affected inputs with <code>aria-invalid="true"</code>. Keep the focus outline visible as people correct the problem.</p>
-  <a href="./searchable-selection.html">Find a station by name →</a>
+  <h2>Related examples</h2>
+  <p>For a long list, try <a href="./searchable-selection.html">searchable selection</a>. See how <a href="./filters.html">filters</a> narrow a list in the <a href="./desk.html">report desk</a>.</p>
 </div>

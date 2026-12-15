@@ -61,4 +61,16 @@
   :where(.jsy :is(.jsy-facts--stacked, .jsy-facts--grid) > div > :is(dt, dd)) {
     flex: none;
   }
+
+  /* The following disclosure supplies the closing line. Draw separators above
+     each row and clip the first one so auto-fit needs no column count. */
+  :where(.jsy .jsy-facts:has(+ :is(.jsy-disclosure, .jsy-accordion):not([hidden]))) {
+    overflow: visible clip;
+    row-gap: 1px;
+  }
+  :where(.jsy .jsy-facts:has(+ :is(.jsy-disclosure, .jsy-accordion):not([hidden])) > div) {
+    border-block-end: 0;
+    border-block-start: 1px solid var(--jsy-color-border);
+    margin-block-start: -1px;
+  }
 }

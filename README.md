@@ -19,6 +19,8 @@ Use the sidebar or **Browse** on small screens to choose a topic. [All pages](ht
 
 **View HTML** shows a component’s stylesheets and current markup. **Open example** loads that sample on its own. Full examples such as the [website](http://127.0.0.1:4201/site.html), [desktop manager](http://127.0.0.1:4201/desktop.html) and [control panel](http://127.0.0.1:4201/panel.html) open inside the guide. Choose **Standalone** for the [full-width control panel](http://127.0.0.1:4201/example-panel.html). Links to other full examples stay in that view. Use browser Back to retrace your steps.
 
+In [Choices](http://127.0.0.1:4201/choices.html) and [Detail pages](http://127.0.0.1:4201/detail-pages.html), each example has its own **View code** and **Copy** controls. Save the copied document beside the stylesheets, preserve the relative folders and download any media or optional script listed with the example. Choose **Open example** for the complete form or detail page in isolation.
+
 Open **Search guide** or press **Ctrl+K** or **Cmd+K** outside a text field. Try `answer cards` or `.jsy-answer-card`. Filter by guide pages or examples. Use the arrow keys to move through results, Enter to open a page and Escape to close search. **Clear** resets the query and filter. Search runs locally, including from the exported guide.
 
 Explore [page directories](http://127.0.0.1:4201/page-directory.html) and browse the [field guide directory](http://127.0.0.1:4201/contents.html) by topic. The directories and the guide menu work without scripts.

@@ -4,8 +4,8 @@ function topic(id, title, icon, label = title) {
   return { id, title, icon, label };
 }
 
-function group(name, entries) {
-  return { name, anchor: `topic-${name.toLowerCase().replaceAll(" ", "-")}`, entries };
+function group(name, entries, anchor = `topic-${name.toLowerCase().replaceAll(" ", "-")}`) {
+  return { name, anchor, entries };
 }
 
 // Stable file names are independent of the labels readers see in the guide.
@@ -176,6 +176,7 @@ const reference = [
     topic("related", "Related reading", "M3 4h18M3 9h8v8H3zM14 9h7v8h-7zM3 20h6m5 0h5"),
   ]),
   group("Places and routes", [
+    topic("detail-pages", "Detail pages", "M3 3h18v18H3zM3 12h18M12 12v9M7 7h5"),
     topic(
       "place",
       "Place summaries",
@@ -288,7 +289,7 @@ const examples = [
     topic("desk", "Report desk", "M5 3h10l4 4v14H5zM14 3v6h5M9 12h6m-6 4h6"),
   ]),
   group(
-    "Detail pages",
+    "Detail examples",
     Object.values(profiles).map(({ slug, name, lesson }) =>
       topic(
         slug,
@@ -297,6 +298,7 @@ const examples = [
         `${lesson ? "Video" : "Chart"} · ${name}`,
       ),
     ),
+    "topic-detail-pages",
   ),
 ];
 
@@ -318,7 +320,7 @@ const variants = [
   ["site", "journal"],
   ["article", "technical", "essay"],
   ["panel", "rounds", "desk"],
-  Object.keys(profiles),
+  ["detail-pages", ...Object.keys(profiles)],
 ];
 
 function icon(path) {

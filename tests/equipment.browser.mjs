@@ -31,9 +31,59 @@ async function checkFacts(page) {
   assert.equal(new Set(styles).size, 1);
 }
 
+async function checkDividers(summary) {
+  const facts = summary.locator(".jsy-facts");
+  const disclosure = summary.locator(".jsy-disclosure");
+  assert.equal(
+    await disclosure.evaluate((el) => getComputedStyle(el).borderBlockStartWidth),
+    "1px",
+  );
+  for (const [columns, count] of [
+    [1, 6],
+    [2, 6],
+    [2, 5],
+    [3, 5],
+  ]) {
+    const rows = await facts.evaluate(
+      (list, { columns, count }) => {
+        list.style.setProperty(
+          "--jsy-fact-column",
+          `calc((100% - ${columns - 1} * var(--jsy-gap)) / ${columns})`,
+        );
+        while (list.childElementCount > count) list.lastElementChild.remove();
+        const cells = [...list.children];
+        const last = cells.at(-1).offsetTop;
+        return {
+          rows: new Set(cells.map((el) => el.offsetTop)).size,
+          bottom: cells
+            .filter((el) => el.offsetTop === last)
+            .map((el) => getComputedStyle(el).borderBlockEndWidth),
+          separator: getComputedStyle(cells[columns]).borderBlockStartWidth,
+        };
+      },
+      { columns, count },
+    );
+    assert.equal(rows.rows, Math.ceil(count / columns));
+    assert.deepEqual(rows.bottom, Array(count % columns || columns).fill("0px"));
+    assert.equal(rows.separator, "1px");
+  }
+  await disclosure.evaluate((el) => {
+    el.hidden = true;
+  });
+  assert.equal(
+    await facts
+      .locator("div")
+      .last()
+      .evaluate((el) => getComputedStyle(el).borderBlockEndWidth),
+    "1px",
+  );
+}
+
 export async function verifyEquipment(page, origin, scripts) {
   const wide = { width: 1280, height: 800 };
   await page.setViewportSize(wide);
+  await page.goto(`${origin}/specifications.html?theme=blue`);
+  await checkDividers(page.locator("#sample .jsy-setup__summary"));
   await page.goto(`${origin}/reading-room.html?theme=teal`);
   await page.getByRole("link", { name: /Explore the field recording kit/ }).press("Enter");
   await page.waitForURL("**/equipment.html*");

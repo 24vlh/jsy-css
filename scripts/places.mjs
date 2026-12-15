@@ -72,9 +72,8 @@ function facts({ landmark, plot, time, height }) {
   </dl>`;
 }
 
-function summary(place, full) {
+function summary(place, full, heading = full ? "h1" : "h2") {
   const { name, area, plate, path, alt, intro, slug, focus } = place;
-  const heading = full ? "h1" : "h2";
   const action = full
     ? '<a class="jsy-link jsy-link--action" href="#tide">Study the tide ↓</a>'
     : `<a class="jsy-link jsy-link--action" href="./${slug}.html">Explore ${name} →</a>`;
@@ -95,6 +94,37 @@ function summary(place, full) {
       </div>
     </div>
   </div>`;
+}
+
+// The guide compares just the part of the article that changes between layouts.
+export function detailPanel(place, complete = false) {
+  const title = complete ? '<h3 id="tide" tabindex="-1">A day at ' : "<h3>";
+  const extra = place.lesson
+    ? stationLesson(place.name, { nativeOnly: true })
+    : `<div class="jsy-stack">
+      <p>${place.detail}</p>
+      <a class="jsy-link jsy-link--action" href="./article.html">How to read a tide chart</a>
+      <a class="jsy-link jsy-link--action" href="./gallery.html#${place.plot.id}">Compare charts</a>
+    </div>`;
+  return `<div class="${complete ? "jsy-grid" : "jsy-stack"}">
+    <section class="jsy-stack">
+      ${title}${place.name}</h3>
+      <figure class="jsy-figure">
+        <div class="jsy-media" style="padding:var(--jsy-gap)">
+          ${chart(place.plot)}
+        </div>
+        <figcaption class="jsy-figure__caption">${place.plot.desc}</figcaption>
+      </figure>
+    </section>
+    ${extra}
+  </div>`;
+}
+
+export function detailLinks(video) {
+  return places
+    .filter((place) => Boolean(place.lesson) === video)
+    .map(({ slug, name }) => `<a href="./${slug}.html">${name}</a>`)
+    .join("\n");
 }
 
 function card({ name, area, path, intro, slug, plate }) {
@@ -147,6 +177,8 @@ export function placeExamples(layout) {
   return (html, place) => {
     if (!place) {
       return html
+        .replace("<!-- detail header -->", () => summary(profiles["south-quay"], true, "h2"))
+        .replace("<!-- detail body -->", () => detailPanel(profiles["south-quay"], true))
         .replace("<!-- place directory -->", () => collection)
         .replace("<!-- place summary -->", () => summary(places[0], false))
         .replace("<!-- station overview -->", () => overview());

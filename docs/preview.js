@@ -1,5 +1,6 @@
 // The same optional controls apply to a standalone example and the example in the guide.
 const preview = document.getElementById("sample");
+const previews = document.querySelectorAll("#sample, .guide-demo > .jsy");
 // Keep copyable examples portable, including when reading the guide from disk.
 const localLinks = Array.from(
   document.querySelectorAll('a[href^="./"]:not([download])'),
@@ -22,7 +23,7 @@ function renderPreview(params) {
     const value = params.get(key);
     const setting = values.includes(value) ? value : values[0];
     if (values.includes(value)) search.set(key, value);
-    preview.setAttribute(`data-jsy-${key}`, setting);
+    for (const root of previews) root.setAttribute(`data-jsy-${key}`, setting);
     if (key !== "scale" && document.body.classList.contains("jsy")) {
       document.body.setAttribute(`data-jsy-${key}`, setting);
     }

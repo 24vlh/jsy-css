@@ -1,0 +1,21 @@
+<div class="jsy" data-jsy-appearance="light">
+  <form class="jsy-stack" id="export-format" action="#export-format">
+    <fieldset class="jsy-choices" aria-describedby="format-help">
+      <legend>File format (required)</legend>
+      <p class="jsy-field__hint" id="format-help">Choose one format for the export.</p>
+      <div class="jsy-cluster">
+        <label class="jsy-choice">
+          <input class="jsy-radio" type="radio" name="file" value="pdf" required> PDF
+        </label>
+        <label class="jsy-choice">
+          <input class="jsy-radio" type="radio" name="file" value="csv" required> CSV
+        </label>
+      </div>
+    </fieldset>
+    <div class="jsy-cluster">
+      <button class="jsy-button" type="submit">Check format</button>
+      <button class="jsy-button" type="reset">Clear</button>
+      <output></output>
+    </div>
+  </form>
+</div>

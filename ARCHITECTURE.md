@@ -339,7 +339,15 @@ The [catalogue](scripts/catalogue.mjs) supplies the order, sections, file names,
 
 The generator indexes guide text, example content and CSS class names in a relative script so [search](docs/guide-search.js) also works from disk. Search matches all query words and prioritises exact titles, labels and file names. A CSS selector such as `.jsy-answer-card` restricts results to examples using that class prefix. Queries stay in the open page. Without scripts the sidebar and directory still link to every destination.
 
-[Guide navigation](docs/guide-navigation.js) uses native links and history. Each history entry remembers its open groups and sidebar scroll position. Session storage carries those settings and the pending focus destination across a page load. When storage is unavailable, the current section opens from the generated HTML.
+[Guide navigation](docs/guide-navigation.js) uses native links and history. Each history entry remembers its open groups and sidebar scroll position. Session storage carries those settings and the method of activation across a page load. Keyboard activation moves focus to the new topic heading. Mouse and touch navigation leave the heading unfocused. When storage is unavailable, the current section opens from the generated HTML.
+
+### Document a family of examples
+
+Start with the decision the reader needs to make. Show when a simpler control is enough. Give each variant a heading, a specific action to try and the expected result. Compare the differences in place and link to full examples. Explain keyboard and touch behaviour, unavailable data, errors and recovery. Finish with the minimum imports in order, markup, assets, optional scripts, application responsibilities and a complete example.
+
+Follow [Choices](docs/pages/choices.html) for independent controls and [Detail pages](docs/pages/detail-pages.html) for layouts that share content. Place a `<!-- demo choice-single -->` marker beside the corresponding instruction. Register the example name, title and required styles in [the generator](scripts/guide.mjs). Supply one root with class `jsy` in the matching example file or render it from shared data. Keep IDs and radio group names distinct across the document. Reserve `id="sample"` and the `<!-- example -->` marker for the final example.
+
+The [demo template](docs/guide-demo.html) pairs each preview with a copyable document built from the same markup. Keep behaviour optional and link any extra files for download. The [browser checks](tests/guide-demos.browser.mjs) load each copy with selective imports and with the full stylesheet, verify accessible references and compare rendered styles. Extend these checks when adding a family.
 
 ### Add a guide page
 

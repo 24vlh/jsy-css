@@ -11,7 +11,7 @@
 body:not([data-jsy-appearance="contrast"]) .contrast-note {
   display: none;
 }
-:where(.masthead, .sidebar, .guide-location, .page-title, #options, .source) {
+:where(.masthead, .sidebar, .guide-location, .page-title, #options, .source, .snippet) {
   & a,
   & button,
   & summary,
@@ -445,7 +445,7 @@ body > .jsy-sr-only:focus {
     font-weight: 400;
   }
 }
-.source {
+.source:where(:not(.guide-code)) {
   position: relative;
   border-block: 1px solid var(--jsy-color-border);
   margin-block: 1.8rem;
@@ -486,6 +486,110 @@ body > .jsy-sr-only:focus {
     font-weight: 600;
   }
 }
+.guide-intro {
+  max-inline-size: 65ch;
+  font-size: 1.125rem;
+  & > a {
+    display: inline-block;
+    font-weight: 600;
+    font-size: 1rem;
+    padding-block: 0.4rem;
+  }
+}
+.guide-examples {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: 2rem;
+  margin-block: 2rem;
+  & > :where(section) {
+    min-width: 0;
+    & > h2 {
+      margin: 0;
+      font-size: 1.375rem;
+      letter-spacing: -0.02em;
+    }
+    & > p {
+      max-width: 64ch;
+      margin-block: 0.5rem 1rem;
+      color: var(--jsy-color-text-muted);
+    }
+    & > :where(nav) {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem 1rem;
+      & a {
+        padding-block: 0.5rem;
+      }
+    }
+  }
+  & > section:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+.guide-demo {
+  min-width: 0;
+  border: 1px solid var(--jsy-color-border);
+  border-radius: var(--jsy-radius-panel);
+  padding: clamp(0.75rem, 2vw, 1.5rem);
+  margin-block-end: 1rem;
+  padding-block-end: 0;
+}
+.guide-code {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  position: relative;
+  margin-block-start: 1.25rem;
+  border-block-start: 1px solid var(--jsy-color-border);
+  font-size: 0.9375rem;
+  & details {
+    grid-area: 1 / 1 / 2 / -1;
+    min-width: 0;
+  }
+  & summary,
+  & button,
+  & a {
+    cursor: pointer;
+    min-height: 3rem;
+    color: var(--jsy-color-action);
+    font-weight: 600;
+    width: fit-content;
+  }
+  & summary {
+    list-style: none;
+  }
+  & summary::-webkit-details-marker {
+    display: none;
+  }
+  & details[open] summary {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+  & .copy {
+    grid-area: 1 / 2;
+    align-self: start;
+    position: relative;
+  }
+  & output:not(:empty) {
+    grid-column: 1 / -1;
+    text-align: end;
+    padding-block-end: 0.5rem;
+  }
+  & pre {
+    background: var(--jsy-color-surface-soft);
+    padding: 1rem;
+    font-size: 0.875rem;
+    max-height: 28rem;
+    white-space: pre-wrap;
+    border-radius: var(--jsy-radius-default);
+    margin-block: 0 1rem;
+  }
+  & a {
+    grid-column: 1 / -1;
+    border-top: 1px solid var(--jsy-color-border);
+    width: 100%;
+  }
+}
 .notes {
   max-inline-size: 75ch;
   margin-block: 1.8rem;
@@ -516,7 +620,7 @@ body > .jsy-sr-only:focus {
   }
 }
 @media (min-width: 84rem) {
-  .source {
+  .source:where(:not(.guide-code)) {
     font-size: 1.125rem;
   }
 }
@@ -541,15 +645,15 @@ body > .jsy-sr-only:focus {
   }
 }
 @media (max-width: 29rem) {
-  .source {
+  .source:where(:not(.guide-code)) {
     font-size: 0.875rem;
   }
 }
 @media (max-width: 21rem) {
-  .source summary svg:last-child {
+  .source:where(:not(.guide-code)) summary svg:last-child {
     display: none;
   }
-  .source a {
+  .source:where(:not(.guide-code)) a {
     position: static;
     min-height: 2.5rem;
   }

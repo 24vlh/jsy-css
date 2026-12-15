@@ -77,6 +77,11 @@ export async function verifyCatalogue(page, origin, scripts) {
   const location = page.locator(".guide-location");
   const search = page.locator("#guide-search");
   const query = scripts ? "?theme=teal" : "";
+  async function checkPointerDestination() {
+    await page.evaluate(() => document.fonts.ready);
+    assert.equal(await page.locator(":focus-visible").count(), 0, page.url());
+    assert.equal(await page.locator("#guide-topic-title:focus").count(), 0);
+  }
   const urls = page.context().pages().length;
   await page.goto(`${origin}/figures.html${query}`);
   const scrollPosition = () =>
@@ -97,7 +102,7 @@ export async function verifyCatalogue(page, origin, scripts) {
   assert.equal(await current.innerText(), "Control panel");
   assert.ok(await page.locator(".guide-pane #sample .jsy-shell").isVisible());
   if (scripts) {
-    await page.locator("#guide-topic-title:focus").waitFor();
+    await page.locator("#guide-topic-title:focus-visible").waitFor();
     assert.ok(await section("cards-and-media").evaluate((el) => el.open));
     await verifyPosition();
     const dialog = page.getByRole("dialog", { name: "Reading guide" });
@@ -147,6 +152,19 @@ export async function verifyCatalogue(page, origin, scripts) {
   await page.goBack();
   await page.goBack();
   await page.locator(".guide-pane #intervals:target").waitFor();
+  if (scripts) {
+    await page.goto(`${origin}/figures.html${query}`);
+    await link("images").click();
+    await page.waitForURL(`${origin}/images.html${query}`);
+    await checkPointerDestination();
+    if (!(await section("app-examples").evaluate((el) => el.open)))
+      await section("app-examples").locator("summary").click();
+    await link("panel").click();
+    await page.waitForURL(`${origin}/panel.html${query}`);
+    await checkPointerDestination();
+    await page.keyboard.press("Tab");
+    assert.ok(await page.locator(".jsy-sr-only:focus-visible").isVisible());
+  }
   await page.setViewportSize({ width: 375, height: 740 });
   const browse = page.locator(".guide-browse");
   if (scripts) {
@@ -159,9 +177,13 @@ export async function verifyCatalogue(page, origin, scripts) {
   }
   await nav.locator(".guide-all").click();
   await page.waitForURL(`${origin}/index.html${query}#catalogue`);
+  if (scripts) {
+    await checkPointerDestination();
+    assert.ok(await page.locator("#catalogue:target").isVisible());
+  }
   await page.locator('.guide-directory a[href^="./choices.html"]').click();
   await page.waitForURL(`${origin}/choices.html${query}`);
-  if (scripts) await page.locator("#guide-topic-title:focus").waitFor();
+  if (scripts) await checkPointerDestination();
   assert.equal(page.context().pages().length, urls);
   await page.setViewportSize(size);
 }

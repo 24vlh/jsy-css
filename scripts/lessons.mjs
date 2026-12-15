@@ -46,7 +46,10 @@ const lessons = [
 const clock = (seconds) => `0:${String(seconds).padStart(2, "0")}`;
 const stamp = (seconds) => `00:00:${seconds.toFixed(3).padStart(6, "0")}`;
 
-function player({ id, station, topic, description, duration, cues }, index) {
+function player(
+  { id, station, topic, description, duration, cues },
+  { index = 0, nativeOnly = false } = {},
+) {
   // At an exact seek boundary some players show both cues if the endpoints coincide.
   const track = cues
     .map(([start, text], i) => {
@@ -71,17 +74,21 @@ function player({ id, station, topic, description, duration, cues }, index) {
     </div>
     <div class="jsy-video__heading">
       <h3 class="jsy-video__title" id="${id}-title">${station} · ${topic}</h3>
-      <span class="jsy-video__state" role="status"></span>
+      ${nativeOnly ? "" : '<span class="jsy-video__state" role="status"></span>'}
       <time class="jsy-video__duration" datetime="PT${duration}S" dir="ltr">${clock(duration)}</time>
     </div>
-    <div class="jsy-notice jsy-notice--error" role="alert" hidden data-failure>
+    ${
+      nativeOnly
+        ? ""
+        : `<div class="jsy-notice jsy-notice--error" role="alert" hidden data-failure>
       <div class="jsy-notice__content">
         <strong class="jsy-notice__title">Video unavailable</strong>
         <p class="jsy-notice__message">Try loading the clip again or read the transcript below.</p>
         <button type="button" class="jsy-button" data-retry>Retry video</button>
       </div>
     </div>
-    <p class="jsy-video__description" data-caption-error hidden>Captions unavailable. Read the transcript below.</p>
+    <p class="jsy-video__description" data-caption-error hidden>Captions unavailable. Read the transcript below.</p>`
+    }
     <p class="jsy-video__description">${description}</p>
     <details class="jsy-disclosure">
       <summary>Transcript</summary>
@@ -108,9 +115,9 @@ export function filmInvitation(template) {
     .replace("<!-- film choices -->", () => choices);
 }
 
-export function stationLesson(name) {
+export function stationLesson(name, options) {
   const lesson = lessons.find(({ station }) => station === name);
-  return lesson ? player(lesson, 0) : "";
+  return lesson ? player(lesson, options) : "";
 }
 
 function entry({ id, station, topic, duration }) {
@@ -126,7 +133,7 @@ function entry({ id, station, topic, duration }) {
 }
 
 export function videoExamples(template) {
-  const players = lessons.map(player);
+  const players = lessons.map((lesson, index) => player(lesson, { index }));
   const playlist = template
     .replace("<!-- clips -->", () => players.join("\n    "))
     .replace("<!-- queue -->", () => lessons.map(entry).join("\n        "));

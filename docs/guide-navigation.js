@@ -93,15 +93,18 @@
       if (variants) variants.open = false;
       return;
     }
+    // Keyboard and assistive activation have no click count. Only those
+    // readers need the next Tab to continue from the new topic heading.
+    const fromGuide = link.closest(
+      ".sidebar, .guide-location, .guide-directory, .guide-search, .masthead",
+    );
     try {
       sessionStorage.setItem(
         key,
         JSON.stringify({
           ...saved,
           to: link.pathname,
-          focus: !!link.closest(
-            ".sidebar, .guide-location, .guide-directory, .guide-search, .masthead",
-          ),
+          activation: fromGuide ? (event.detail === 0 ? "keyboard" : "pointer") : null,
         }),
       );
     } catch {
@@ -139,8 +142,23 @@
   remember();
   sidebar.addEventListener("toggle", remember, true);
   sidebar.addEventListener("scrollend", remember);
-  if (incoming?.focus && !returning && !location.hash) {
+  if (incoming?.activation === "keyboard" && !returning && !location.hash) {
     document.getElementById("guide-topic-title").focus({ preventScroll: true });
+  }
+  if (incoming?.activation === "pointer" && !returning && location.hash) {
+    // Let the browser scroll to All pages or its section without focusing
+    // a static heading during cross-document fragment navigation.
+    const heading = document.getElementById(location.hash.slice(1));
+    if (heading?.matches(".guide-directory :is(h2,h3)[tabindex='-1']")) {
+      heading.removeAttribute("tabindex");
+      window.addEventListener(
+        "keydown",
+        () => {
+          heading.tabIndex = -1;
+        },
+        { once: true },
+      );
+    }
   }
   window.addEventListener("pageshow", ({ persisted }) => {
     if (persisted) {
