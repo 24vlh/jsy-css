@@ -95,7 +95,7 @@ body > .jsy-sr-only:focus {
   & :where(.repo) svg {
     width: 0.95em;
   }
-  & button[type="reset"]::before {
+  & .guide-reset::before {
     content: "";
     height: 1.5rem;
     border-left: 1px solid var(--jsy-color-border);
@@ -387,7 +387,7 @@ body > .jsy-sr-only:focus {
   .masthead {
     gap: 0 1rem;
   }
-  .masthead button[type="reset"]::before {
+  .masthead .guide-reset::before {
     display: none;
   }
 }
@@ -705,7 +705,7 @@ body#sample .jsy-document__index {
     gap: 0.4rem;
     font-size: 1rem;
   }
-  .masthead button[type="reset"] {
+  .masthead .guide-reset {
     flex-shrink: 0;
   }
 }

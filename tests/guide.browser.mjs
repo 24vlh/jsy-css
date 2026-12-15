@@ -272,7 +272,7 @@ async function checkComponentExamples(page, origin, javaScriptEnabled) {
     await page.getByRole("radio", { name: "Compact", exact: true }).click();
     assert.deepEqual(await visibleHeights(), [38, 38]);
     await page.getByRole("button", { name: "Reset" }).click();
-    await page.waitForFunction(() => !document.querySelector("#sample details").open);
+    assert.equal(await comparison.getAttribute("open"), null);
     assert.deepEqual(await visibleHeights(), [46]);
   }
 

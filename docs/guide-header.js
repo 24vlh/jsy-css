@@ -40,7 +40,12 @@
     }
   });
 
-  form.addEventListener("reset", () => requestAnimationFrame(apply));
+  // The native reset event fires before the fields return to their defaults.
+  // Read them after reset() returns, in the same turn as the sample reset.
+  header.querySelector(".guide-reset").addEventListener("click", () => {
+    form.reset();
+    apply();
+  });
   for (const weight of preview.querySelectorAll('input[name="weight"]')) {
     weight.addEventListener("change", apply);
   }
