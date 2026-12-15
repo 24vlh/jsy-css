@@ -10,6 +10,7 @@ import fonts from "./fonts.json" with { type: "json" };
 import { journeyExamples } from "./journeys.mjs";
 import { filmInvitation, videoExamples } from "./lessons.mjs";
 import { placeExamples, profiles } from "./places.mjs";
+import { practiceExamples } from "./practice.mjs";
 import { assertPublicFile } from "./privacy.mjs";
 import { publicationExamples } from "./publications.mjs";
 import { resourceExamples } from "./resources.mjs";
@@ -88,6 +89,9 @@ export const pages = {
   specifications: "Specifications",
   comparisons: "Model comparison",
   kits: "Kit builder",
+  "single-choice": "Single choice",
+  "multiple-choice": "Multiple choice",
+  "answer-cards": "Answer cards",
 };
 export const compositions = {
   desktop: "Desktop manager",
@@ -102,6 +106,7 @@ export const compositions = {
   logbook: "Coastal logbook",
   "reading-room": "The reading room",
   equipment: "Field recording kit",
+  practice: "Tide chart practice",
   ...Object.fromEntries(Object.values(profiles).map(({ slug, name }) => [slug, name])),
   panel: "Control panel",
 };
@@ -160,6 +165,7 @@ const products = [...actions, "data", "prose"];
 const specifications = ["features", "data", "disclosure"];
 const comparisons = ["choice", "comparison", "link"];
 const kits = [...actions, "choice", "data"];
+const questions = [...actions, "choice", "disclosure", "figure", "notice", "prose"];
 const components = {
   start: ["button"],
   buttons: ["button", "icon", "popover"],
@@ -229,6 +235,10 @@ const components = {
   comparisons,
   kits,
   equipment: [...website, ...products, ...specifications, ...comparisons, ...kits],
+  "single-choice": questions,
+  "multiple-choice": questions,
+  "answer-cards": ["answer-card"],
+  practice: [...website, ...questions, "answer-card", "progress"],
   coast: [...website, ...directory, "data"],
   route: [...website, "figure", "visits"],
   logbook: [...website, "figure"],
@@ -299,6 +309,9 @@ const patterns = {
   specifications: ["setup"],
   kits: ["setup"],
   equipment: [...siteLayout, "cover", "setup", "invitation"],
+  "single-choice": ["question"],
+  "multiple-choice": ["question"],
+  practice: [...siteLayout, "question"],
   route: [...siteLayout, "cover", "itinerary"],
   logbook: siteLayout,
   profile: [...siteLayout, "place"],
@@ -340,6 +353,7 @@ const interactive = new Set([
   "contributions",
   "comparisons",
   "kits",
+  "questions",
 ]);
 
 // Only these fictional settings are editable. Generate the same plan in every view.
@@ -419,6 +433,8 @@ export async function guideFiles(packageDir) {
   const film = filmInvitation((await read("examples/film-invitation.html")).trim());
   const readerOptions = (await read("examples/reader-options.html")).trim();
   const exercise = (await read("examples/note-exercise.html")).trim();
+  const practice = practiceExamples((await read("examples/practice-question.html")).trim());
+  const review = (await read("examples/review-cards.html")).trim();
   const equipment = equipmentExamples({
     cover: (await read("examples/recorder-cover.html")).trim(),
     illustration: (await read("examples/recorder.html")).trim(),
@@ -460,7 +476,9 @@ export async function guideFiles(packageDir) {
         ? "coast"
         : id === "essay" || id === "reading-room" || id === "equipment"
           ? "journal"
-          : "";
+          : id === "practice"
+            ? "article"
+            : "";
     const sectionLink = `href="./${section}.html"`;
     const html = (await read(`examples/${profile ? "profile" : id}.html`))
       .trim()
@@ -475,18 +493,25 @@ export async function guideFiles(packageDir) {
       .replace("<!-- film invitation -->", () => film)
       .replace("<!-- reader options -->", () => readerOptions)
       .replace("<!-- note exercise -->", () => exercise)
+      .replace("<!-- review cards -->", () => review)
       .replace("<!-- memory plan -->", () => memory)
       .replace("<!-- schedule plan -->", () => schedule)
       .replace("<!-- reading settings -->", () => settings)
       .replace("<!-- report history -->", () => reportHistory);
-    const guide = equipment(html, id === "equipment");
+    const guide = equipment(practice(html), id === "equipment");
     const publication = publicationExamples(destinations(journeys(guide, profile), profile));
     return lessons(figures(content(resources(environmentExamples(stationExamples(publication))))));
   };
   for (const [id, title] of Object.entries(pages)) {
     const sample = await example(id);
     const style = id === "index" ? `<style>\n${await read("examples/overview.css")}</style>` : "";
-    const behaviourId = { playlist: "video", "place-collections": "directory" }[id] ?? id;
+    const behaviourId =
+      {
+        playlist: "video",
+        "place-collections": "directory",
+        "single-choice": "questions",
+        "multiple-choice": "questions",
+      }[id] ?? id;
     const script = interactive.has(behaviourId) ? `example-${behaviourId}.js` : "";
     if (script && !files.has(script)) add(script, await read(`examples/${behaviourId}.js`));
     const behaviour = script ? `<script defer data-example src="./${script}"></script>` : "";
@@ -539,6 +564,7 @@ export async function guideFiles(packageDir) {
       logbook: ["masthead"],
       "reading-room": ["masthead", "subscriptions", "contributions"],
       equipment: ["masthead", "comparisons", "kits"],
+      practice: ["masthead", "questions"],
       profile: ["masthead"],
       "video-profile": ["masthead", "video"],
       essay: ["masthead"],

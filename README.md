@@ -53,6 +53,8 @@ Open [the reading room](http://127.0.0.1:4201/reading-room.html) to watch a tide
 
 Try the [field recording kit](http://127.0.0.1:4201/equipment.html). Read the [product summary](http://127.0.0.1:4201/products.html) and [specifications](http://127.0.0.1:4201/specifications.html), [compare three fictional recorders](http://127.0.0.1:4201/comparisons.html), then [pack a kit](http://127.0.0.1:4201/kits.html). Choose a different recorder or add headphones to see the total weight change. The comparison and checklist work offline. Scripts add filtering and arithmetic.
 
+Open [tide chart practice](http://127.0.0.1:4201/practice.html) and check an interval, compare two crests and describe a slope. Try the [single choice](http://127.0.0.1:4201/single-choice.html), [multiple choice](http://127.0.0.1:4201/multiple-choice.html) and [answer card](http://127.0.0.1:4201/answer-cards.html) examples. Each chart has a written description. Without scripts, reveal an explanation to check your own work.
+
 To reuse a scripted demonstration, save the example script linked below the sample beside the HTML. For these examples, View HTML keeps the original markup with your preview settings. The CSS package contains no scripts.
 
 ## Try it in HTML

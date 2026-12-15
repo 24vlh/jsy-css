@@ -63,6 +63,7 @@ The host chooses when to require a modal, whether to allow multiple open disclos
 | `components/visits.css`       | Responsive list of dated links to individual entries                            |
 | `components/actions.css`      | Primary and secondary links or buttons that wrap and stack in narrow spaces     |
 | `components/features.css`     | Ordered feature descriptions with native numbering and separators               |
+| `components/answer-card.css`  | Question and answer tickets using native disclosures in two layouts             |
 | `patterns/shell.css`          | Application header, optional sidebar, content and footer                        |
 | `patterns/workspace.css`      | Responsive record list, properties pane and optional resize handle              |
 | `patterns/plan.css`           | Proposal, checks and actions arranged by available width                        |
@@ -79,6 +80,7 @@ The host chooses when to require a modal, whether to allow multiple open disclos
 | `patterns/itinerary.css`      | Numbered stops, connecting line, stop details and fragment targets              |
 | `patterns/invitation.css`     | Invitation copy with optional media, duration, image strip or adjacent actions  |
 | `patterns/setup.css`          | Feature or selection area with an optional summary alongside or below it        |
+| `patterns/question.css`       | Responsive prompts, choices, optional context and explicit result labels        |
 | `fonts.css`                   | Optional local font faces, with relative asset URLs and the font licence        |
 
 Use either the complete stylesheet or the selective route. Both come from the same sources. For a selective build, load the foundation once and add the components used in the markup. Font files remain optional for both routes. A system font stack keeps text usable without them.
@@ -184,6 +186,14 @@ The [field recording guide](docs/examples/equipment.html) uses a publication cov
 For two or three alternatives, add `.jsy-comparison--options` to `.jsy-comparison`. All values receive the same emphasis. Keep each label beside its value in the markup so it remains clear when the row wraps. Use `.jsy-comparison__values--pair` for two alternatives and a native table for larger matrices.
 
 The [guide data](scripts/equipment.mjs) supplies the figures, equal rows and example choices. The [filter](docs/examples/comparisons.js) hides shared rows on request. The [kit example](docs/examples/kits.js) adds the selected weights. With scripts disabled, every specification and labelled choice remains available. The host decides equivalence, units, defaults, compatibility, suppliers and transactions.
+
+### Questions and answer cards
+
+Use native `details` and `summary` for an [answer card](docs/examples/review-cards.html). The prompt remains visible while the answer is open. The compact card moves the action to the side from 20em of card width. Both layouts keep the same focus target with and without scripts.
+
+Inside `.jsy-question`, the optional context and the form share a row at 46em. Each form adapts to its own width. Keep a fieldset and legend around related choices. Use radio buttons for one answer and checkboxes for a set. Pair the correct, incorrect and missed modifiers with explicit text inside the label. [The example](docs/examples/practice-question.html) also uses a status region to announce an explanation.
+
+The [practice material](scripts/practice.mjs) uses the station gallery's curves and prints. The [example script](docs/examples/questions.js) checks a public answer key only when requested. An edit clears feedback for that question. A retry also clears its choices. Progress counts checked questions, regardless of outcome. The host owns validation, scoring, progression and persistence. Anyone with the HTML can inspect the practice answers.
 
 ### Data presentation
 

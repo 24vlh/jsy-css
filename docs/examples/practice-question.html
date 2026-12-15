@@ -1,0 +1,47 @@
+<section class="jsy-question" id="{{slug}}" tabindex="-1" aria-labelledby="{{slug}}-title">
+  <div class="jsy-question__layout">
+    <figure class="jsy-question__context jsy-figure">
+      <div class="jsy-media">
+        <img src="./{{path}}" alt="" width="1800" height="830">
+        <div style="padding:var(--jsy-gap)">
+          <!-- practice chart -->
+        </div>
+      </div>
+      <figcaption class="jsy-figure__caption">
+        <details class="jsy-disclosure">
+          <summary>Chart in words</summary>
+          <div class="jsy-disclosure__body" id="{{slug}}-description">{{description}}</div>
+        </details>
+      </figcaption>
+    </figure>
+    <form class="jsy-question__body" data-question autocomplete="off">
+      <h2 class="jsy-prose__meta" id="{{slug}}-title">{{station}} · One day</h2>
+      <fieldset class="jsy-choices" aria-describedby="{{slug}}-hint {{slug}}-description">
+        <legend class="jsy-question__prompt">{{prompt}}</legend>
+        <span id="{{slug}}-hint">{{instruction}}</span>
+        <div class="jsy-question__options">
+          <!-- answer options -->
+        </div>
+      </fieldset>
+      <div class="jsy-actions">
+        <button class="jsy-button jsy-button--primary" type="submit" disabled hidden>Check answer</button>
+        <button class="jsy-button" type="reset">Clear choices</button>
+      </div>
+      <div>
+        <div role="status" aria-atomic="true">
+          <div class="jsy-notice" hidden>
+            <div class="jsy-notice__content">
+              <strong class="jsy-notice__title"></strong>
+              <p class="jsy-notice__message"></p>
+            </div>
+          </div>
+        </div>
+        <details class="jsy-disclosure" data-explanation>
+          <summary>Answer and explanation</summary>
+          <div class="jsy-disclosure__body">{{explanation}}</div>
+        </details>
+        <a class="jsy-link jsy-link--action" href="{{link}}">{{reading}} →</a>
+      </div>
+    </form>
+  </div>
+</section>

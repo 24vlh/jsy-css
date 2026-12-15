@@ -14,6 +14,7 @@ import { verifyNavigation } from "./navigation.browser.mjs";
 import { verifyOperations } from "./operations.browser.mjs";
 import { verifyPlaces } from "./places.browser.mjs";
 import { verifyPlans } from "./plans.browser.mjs";
+import { verifyPractice } from "./practice.browser.mjs";
 import { verifyPublications } from "./publications.browser.mjs";
 import { verifyReading } from "./reading.browser.mjs";
 import { verifyShell } from "./shell.browser.mjs";
@@ -407,6 +408,7 @@ export async function verifyGuide(browser, packageDir) {
       await verifyJourneys(page, origin, javaScriptEnabled);
       await verifyInvitations(page, origin, javaScriptEnabled);
       await verifyEquipment(page, origin, javaScriptEnabled);
+      await verifyPractice(page, origin, javaScriptEnabled);
       await checkCompositions(page, origin);
       await page.setViewportSize({ width: 320, height: 740 });
       for (const [id, title] of Object.entries({ ...pages, ...compositions })) {

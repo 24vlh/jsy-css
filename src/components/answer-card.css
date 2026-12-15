@@ -1,0 +1,129 @@
+@layer jsy.tokens, jsy.base, jsy.layout, jsy.components, jsy.patterns, jsy.utilities;
+
+@layer jsy.components {
+  :where(.jsy details.jsy-answer-card) {
+    container: jsy-answer-card / inline-size;
+    min-inline-size: 0;
+    align-self: start;
+    color: var(--jsy-color-text);
+    background-color: var(--jsy-color-surface-soft);
+    border-radius: var(--jsy-radius-panel);
+    break-inside: avoid;
+  }
+  :where(.jsy .jsy-answer-card > summary) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    list-style: none;
+    min-block-size: 10em;
+    grid-template-rows: 1fr auto;
+    border-radius: var(--jsy-radius-panel);
+    background-color: var(--jsy-color-action-soft);
+    color: var(--jsy-color-text);
+  }
+  :where(.jsy .jsy-answer-card > summary)::-webkit-details-marker {
+    display: none;
+  }
+  :where(.jsy .jsy-answer-card__prompt) {
+    display: grid;
+    align-items: center;
+    padding: var(--jsy-inset);
+    min-inline-size: 0;
+    font-size: var(--jsy-type-heading);
+    font-weight: 600;
+    line-height: 1.25;
+    text-wrap: balance;
+    background-image: repeating-radial-gradient(
+      ellipse at 105% 110%,
+      transparent 0 0.6em,
+      color-mix(in srgb, var(--jsy-color-action) 6%, transparent) 0.625em 0.675em,
+      transparent 0.7em 1em
+    );
+    border-start-start-radius: var(--jsy-radius-panel);
+    border-start-end-radius: var(--jsy-radius-panel);
+  }
+  :where(.jsy .jsy-answer-card__stub) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--jsy-gap-inline);
+    padding: var(--jsy-gap-inline) var(--jsy-inset);
+    background-color: var(--jsy-color-action);
+    color: var(--jsy-color-on-action);
+    font-size: var(--jsy-type-small);
+    font-weight: 600;
+    border-block-start: 1px dashed currentColor;
+    border-end-start-radius: var(--jsy-radius-panel);
+    border-end-end-radius: var(--jsy-radius-panel);
+  }
+  :where(.jsy .jsy-answer-card__mark) {
+    display: grid;
+    place-items: center;
+    flex: none;
+    inline-size: 1.625em;
+    block-size: 1.625em;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    line-height: 1;
+    transition: transform var(--jsy-motion-duration) var(--jsy-motion-easing);
+  }
+  :where(.jsy .jsy-answer-card[open] .jsy-answer-card__mark) {
+    transform: rotate(45deg);
+  }
+  :where(
+    .jsy .jsy-answer-card[open] .jsy-answer-card__reveal,
+    .jsy .jsy-answer-card:not([open]) .jsy-answer-card__hide
+  ) {
+    display: none;
+  }
+  :where(
+    .jsy
+      .jsy-answer-card
+      > summary:is(:hover, :focus-visible)
+      :is(.jsy-answer-card__hide, .jsy-answer-card__reveal)
+  ) {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  :where(.jsy .jsy-answer-card__body) {
+    padding: var(--jsy-inset);
+  }
+  :where(.jsy .jsy-answer-card__body > :last-child) {
+    margin-block-end: 0;
+  }
+  :where(.jsy .jsy-answer-card--compact > summary) {
+    min-block-size: var(--jsy-control-target);
+  }
+  :where(.jsy .jsy-answer-card--compact .jsy-answer-card__prompt) {
+    font-size: 1em;
+    padding: var(--jsy-gap);
+  }
+  @container jsy-answer-card (min-width: 20em) {
+    :where(.jsy .jsy-answer-card--compact > summary) {
+      grid-template-columns: minmax(0, 1fr) minmax(6em, 28%);
+      grid-template-rows: auto;
+    }
+    :where(.jsy .jsy-answer-card--compact .jsy-answer-card__prompt) {
+      border-start-end-radius: 0;
+      border-end-start-radius: var(--jsy-radius-panel);
+    }
+    :where(.jsy .jsy-answer-card--compact .jsy-answer-card__stub) {
+      flex-direction: column-reverse;
+      justify-content: center;
+      padding: var(--jsy-gap-inline);
+      text-align: center;
+      border-block-start: 0;
+      border-inline-start: 1px dashed currentColor;
+      border-end-start-radius: 0;
+      border-start-end-radius: var(--jsy-radius-panel);
+    }
+  }
+  @media (forced-colors: active) {
+    :where(.jsy .jsy-answer-card__stub) {
+      background-color: ButtonFace;
+      color: ButtonText;
+    }
+    :where(.jsy .jsy-answer-card > summary) {
+      border: 1px solid ButtonText;
+    }
+  }
+}

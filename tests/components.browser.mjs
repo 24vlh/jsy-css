@@ -44,6 +44,7 @@ const components = [
   "visits",
   "actions",
   "features",
+  "answer-card",
 ].map((name) => `components/${name}.css`);
 const patterns = [
   "shell",
@@ -62,6 +63,7 @@ const patterns = [
   "itinerary",
   "invitation",
   "setup",
+  "question",
 ].map((name) => `patterns/${name}.css`);
 const selective = ["foundation.css", ...components, ...patterns];
 const controls = `
@@ -255,6 +257,24 @@ const feedback = `
             <span class="jsy-visits__direction">→</span>
           </a></li></ol>
         </div>
+        <section class="jsy-question">
+          <div class="jsy-question__layout">
+            <div class="jsy-question__context">One day</div>
+            <div class="jsy-question__body">
+              <strong class="jsy-question__prompt">Time from peak to peak?</strong>
+              <div class="jsy-question__options">
+                <label class="jsy-choice jsy-choice--card jsy-question__option--correct">
+                  <input type="radio" class="jsy-radio" checked>
+                  <span>12 hours<small class="jsy-question__result">Correct</small></span>
+                </label>
+              </div>
+            </div>
+          </div>
+          <details class="jsy-answer-card jsy-answer-card--compact" open>
+            <summary><span class="jsy-answer-card__prompt">Crest?</span><span class="jsy-answer-card__stub">Hide</span></summary>
+            <div class="jsy-answer-card__body">A high point.</div>
+          </details>
+        </section>
         <div class="jsy-setup">
           <div class="jsy-setup__layout">
             <ol class="jsy-features"><li><strong>Channels</strong><p>Stereo</p></li><li>Weight</li></ol>
@@ -335,7 +355,7 @@ async function checkOrder(browser, files, entries, touch = false) {
   try {
     await page.setContent(fixture);
     const groups =
-      "aside :is(.jsy-gallery, .jsy-playlist, .jsy-document, .site, .publication, .places, .journey, .jsy-invitation, .jsy-setup)";
+      "aside :is(.jsy-gallery, .jsy-playlist, .jsy-document, .site, .publication, .places, .journey, .jsy-invitation, .jsy-setup, .jsy-question)";
     const unscoped = `aside > *, ${groups}, ${groups} *`;
     const outside = await measured(page, unscoped);
     for (const entry of entries) await page.addStyleTag({ path: files.get(`/${entry}`) });
@@ -364,6 +384,12 @@ async function checkOrder(browser, files, entries, touch = false) {
         .locator("#feedback .jsy-setup__layout")
         .evaluate((el) => getComputedStyle(el).display),
       "grid",
+    );
+    assert.equal(
+      await page
+        .locator("#feedback .jsy-question__body")
+        .evaluate((el) => getComputedStyle(el).containerType),
+      "inline-size",
     );
     const rowControls = (id) =>
       measured(page, `#${id} > :not(.jsy-quantity), #${id} .jsy-quantity > *`);
@@ -436,6 +462,7 @@ async function checkOrder(browser, files, entries, touch = false) {
       journey: await measured(page, "#feedback .journey, #feedback .journey *"),
       invitation: await measured(page, "#feedback .jsy-invitation, #feedback .jsy-invitation *"),
       setup: await measured(page, "#feedback .jsy-setup, #feedback .jsy-setup *"),
+      question: await measured(page, "#feedback .jsy-question, #feedback .jsy-question *"),
     };
   } finally {
     await page.close();
@@ -467,6 +494,7 @@ async function checkStates(page) {
   assert.equal(await styles("#feedback .jsy-visits a", "display"), "grid");
   assert.equal(await styles("#feedback .jsy-actions", "display"), "flex");
   assert.equal(await styles("#feedback .jsy-features", "listStyleType"), "decimal-leading-zero");
+  assert.equal(await styles("#feedback .jsy-answer-card summary", "display"), "grid");
   await page.emulateMedia({ reducedMotion: "reduce" });
   assert.equal(await styles("#feedback .jsy-spinner", "animationName"), "none");
   assert.equal(await styles("#feedback .jsy-skeleton", "animationName"), "none");

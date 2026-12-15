@@ -123,7 +123,10 @@ export async function verifyVideo(page, origin, enhanced) {
   await recovery(page, origin);
   await page.goto(`${origin}/article.html#watch`);
   await playback(page, "film-north-basin");
-  await page.locator("#watch a.jsy-link").click();
+  await page
+    .locator("#watch")
+    .getByRole("link", { name: /Compare all three tide lessons/ })
+    .click();
   await page.waitForURL("**/gallery.html*#lessons");
   await links.last().click();
   await page.reload();

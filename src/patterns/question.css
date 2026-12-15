@@ -1,0 +1,82 @@
+@layer jsy.tokens, jsy.base, jsy.layout, jsy.components, jsy.patterns, jsy.utilities;
+
+@layer jsy.patterns {
+  :where(.jsy .jsy-question) {
+    container: jsy-question / inline-size;
+    min-inline-size: 0;
+    scroll-margin-block-start: var(--jsy-gap);
+  }
+  :where(.jsy .jsy-question__layout) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: var(--jsy-inset);
+  }
+  :where(.jsy .jsy-question__context) {
+    min-inline-size: 0;
+    margin: 0;
+  }
+  :where(.jsy .jsy-question__body) {
+    container: jsy-question-body / inline-size;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    min-inline-size: 0;
+    gap: var(--jsy-gap);
+  }
+  :where(.jsy .jsy-question__body > *) {
+    margin: 0;
+    min-inline-size: 0;
+  }
+  :where(.jsy .jsy-question__prompt) {
+    font-size: clamp(1.25em, 5cqi, 1.875em);
+    line-height: 1.2;
+    font-weight: 600;
+    text-wrap: balance;
+  }
+  :where(.jsy .jsy-question__options) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--jsy-gap-inline);
+    margin-block-start: var(--jsy-gap-inline);
+  }
+  :where(.jsy .jsy-question__result) {
+    font-size: var(--jsy-type-small);
+    font-weight: 600;
+    color: var(--_jsy-answer-ink, var(--jsy-color-text));
+  }
+  :where(.jsy .jsy-question__option--correct) {
+    --_jsy-answer-ink: var(--jsy-color-positive);
+    --_jsy-answer-fill: var(--jsy-color-positive-soft);
+  }
+  :where(.jsy .jsy-question__option--incorrect) {
+    --_jsy-answer-ink: var(--jsy-color-negative);
+    --_jsy-answer-fill: var(--jsy-color-negative-soft);
+  }
+  :where(.jsy .jsy-question__option--missed) {
+    --_jsy-answer-ink: var(--jsy-color-warning);
+    --_jsy-answer-fill: var(--jsy-color-warning-soft);
+    border-style: dashed;
+  }
+  :where(
+    .jsy
+      :is(
+        .jsy-question__option--correct,
+        .jsy-question__option--incorrect,
+        .jsy-question__option--missed
+      )
+  ) {
+    background-color: var(--_jsy-answer-fill);
+    border-color: var(--_jsy-answer-ink);
+  }
+  @container jsy-question-body (min-width: 24em) {
+    :where(.jsy .jsy-question__options) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @container jsy-question (min-width: 46em) {
+    :where(.jsy .jsy-question__layout:has(> .jsy-question__context)) {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      gap: 4cqi;
+    }
+  }
+}
