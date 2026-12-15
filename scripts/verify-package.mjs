@@ -42,8 +42,12 @@ const exports = [
   "components/trend.css",
   "components/timeline.css",
   "components/log.css",
+  "components/comparison.css",
+  "components/dependencies.css",
+  "components/steps.css",
   "patterns/shell.css",
   "patterns/workspace.css",
+  "patterns/plan.css",
 ];
 const expected = ["package.json", ...exports, ...Object.keys(fonts)];
 

@@ -26,8 +26,11 @@ const components = [
   "trend",
   "timeline",
   "log",
+  "comparison",
+  "dependencies",
+  "steps",
 ].map((name) => `components/${name}.css`);
-const patterns = ["patterns/shell.css", "patterns/workspace.css"];
+const patterns = ["patterns/shell.css", "patterns/workspace.css", "patterns/plan.css"];
 const selective = ["foundation.css", ...components, ...patterns];
 const controls = `
   <button type="button" class="jsy-button jsy-button--primary">Review</button>
@@ -85,6 +88,18 @@ const feedback = `
         <div class="jsy-toolbar">
           <div class="jsy-toolbar__group">
             <button type="button" class="jsy-button jsy-button--primary">Review</button>
+          </div>
+        </div>
+        <div class="jsy-plan">
+          <ol class="jsy-steps"><li aria-current="step"><span class="jsy-steps__number">1</span>Plan</li></ol>
+          <div class="jsy-plan__layout">
+            <div class="jsy-comparison">
+              <div class="jsy-comparison__row jsy-comparison__row--conflict">
+                <strong class="jsy-comparison__field">Limit</strong>
+                <dl class="jsy-comparison__values"><div><dt>Saved</dt><dd>4</dd></div><div><dt>Current</dt><dd>6</dd></div><div><dt>Proposed</dt><dd>8</dd></div></dl>
+              </div>
+            </div>
+            <div class="jsy-plan__checks"><ul class="jsy-dependencies"><li>Service<ul class="jsy-dependencies__children"><li>Ready</li></ul></li></ul></div>
           </div>
         </div>
         <div class="jsy-workspace">

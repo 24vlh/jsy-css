@@ -29,6 +29,8 @@ Try [application shells](http://127.0.0.1:4201/shells.html), [navigation and too
 
 Compare [health and connection](http://127.0.0.1:4201/health.html) with the [capacity](http://127.0.0.1:4201/capacity.html) report. Open [trends and sparklines](http://127.0.0.1:4201/trends.html), inspect the missing 09:20 reading and choose **Show peak**. In [activity and logs](http://127.0.0.1:4201/history.html), search for **channel** and choose **Report** as the source. The [control panel history](http://127.0.0.1:4201/panel.html#report-history) shows the same events. In [desktop storage](http://127.0.0.1:4201/desktop.html#storage), compare the five virtual disks with their combined usage.
 
+Explore [change comparison](http://127.0.0.1:4201/changes.html), [dependencies](http://127.0.0.1:4201/dependencies.html) and [guided operations](http://127.0.0.1:4201/plan.html). In the [memory plan](http://127.0.0.1:4201/desktop.html#memory), choose **Review change** and **Simulate external edit**. Return to the plan to see the conflicting values. In the [report schedule](http://127.0.0.1:4201/panel.html#schedule), open **Simulation options** and select **Fail the next write**. After the failure, review the proposal again. Reloading restores the original values.
+
 To reuse a scripted demonstration, save the example script linked below the sample beside the HTML. For these examples, View HTML keeps the original markup with your preview settings. The CSS package contains no scripts.
 
 ## Try it in HTML

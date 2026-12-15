@@ -24,5 +24,9 @@
 @import "./components/trend.css";
 @import "./components/timeline.css";
 @import "./components/log.css";
+@import "./components/comparison.css";
+@import "./components/dependencies.css";
+@import "./components/steps.css";
 @import "./patterns/shell.css";
 @import "./patterns/workspace.css";
+@import "./patterns/plan.css";

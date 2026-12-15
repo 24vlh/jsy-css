@@ -1,0 +1,95 @@
+<section class="jsy-plan jsy-stack" aria-labelledby="plan-heading" data-simulation>
+  <header class="jsy-cluster" style="justify-content:space-between">
+    <h3 id="plan-heading" tabindex="-1">{{target}} · {{setting}}</h3>
+    <span class="jsy-badge jsy-badge--subtle">Simulation</span>
+  </header>
+  <ol class="jsy-steps" aria-label="Change progress">
+    <li aria-current="step"><span class="jsy-steps__number">1</span>Plan</li>
+    <li><span class="jsy-steps__number">2</span>Review</li>
+    <li><span class="jsy-steps__number">3</span>Result</li>
+  </ol>
+  <form class="jsy-plan__layout" autocomplete="off">
+    <div class="jsy-stack">
+      <label class="jsy-field" hidden>
+        <span class="jsy-field__label">Proposed value</span>
+        <select class="jsy-select" style="max-inline-size:16em">{{choices}}</select>
+      </label>
+      <div class="jsy-comparison">
+        <div class="jsy-comparison__row">
+          <div class="jsy-comparison__field"><strong>{{setting}}</strong><span class="jsy-badge jsy-badge--subtle" data-kind>Changed</span></div>
+          <dl class="jsy-comparison__values" aria-label="{{setting}}">
+            <div><dt>Saved</dt><dd data-saved>{{current}}</dd></div>
+            <div><dt>Current</dt><dd data-current>{{current}}</dd></div>
+            <div><dt>Proposed</dt><dd data-proposed>{{proposed}}</dd></div>
+          </dl>
+        </div>
+      </div>
+      <p>{{effect}}</p>
+      <details class="jsy-disclosure" hidden>
+        <summary>Simulation options</summary>
+        <div class="jsy-disclosure__body">
+          <label class="jsy-choice"><input type="checkbox" class="jsy-checkbox" data-locked> Use read-only access</label>
+          <fieldset class="jsy-choices">
+            <legend>Next attempt</legend>
+            <label class="jsy-choice"><input type="radio" name="attempt" class="jsy-radio" value="normal" checked> Write and verify</label>
+            <label class="jsy-choice"><input type="radio" name="attempt" class="jsy-radio" value="fail" data-failure> Fail the next write</label>
+            <label class="jsy-choice"><input type="radio" name="attempt" class="jsy-radio" value="lost"> Lose the response</label>
+          </fieldset>
+        </div>
+      </details>
+    </div>
+    <section class="jsy-plan__checks jsy-stack" aria-label="Prerequisites">
+      <h4>Prerequisites</h4>
+      <ul class="jsy-dependencies">
+        <li><span class="jsy-status jsy-status--positive" data-provider>{{provider}}</span></li>
+        <li><span class="jsy-status jsy-status--positive" data-access>Write access available</span></li>
+        <li><span class="jsy-status jsy-status--positive" data-version>Saved value is current</span></li>
+      </ul>
+    </section>
+    <div class="jsy-plan__actions" hidden>
+      <button type="button" class="jsy-button jsy-button--primary" aria-haspopup="dialog" aria-describedby="plan-reason" data-review>Review change</button>
+      <button type="button" class="jsy-button" data-refresh hidden>Use latest value as baseline</button>
+      <output id="plan-reason"></output>
+    </div>
+  </form>
+  <p data-preview>Preview only. The optional example script enables editing and review.</p>
+  <dialog class="jsy-dialog" aria-labelledby="review-title">
+    <header class="jsy-dialog__header">
+      <h3 class="jsy-dialog__title" id="review-title" tabindex="-1">Review change</h3>
+      <span class="jsy-badge jsy-badge--outlined" data-revision></span>
+    </header>
+    <div class="jsy-dialog__body jsy-stack">
+      <strong>{{target}} · {{setting}}</strong>
+      <div class="jsy-stack" data-review-body>
+        <dl class="jsy-facts">
+          <div><dt>Current</dt><dd data-before></dd></div>
+          <div><dt>Proposed</dt><dd data-after></dd></div>
+        </dl>
+        <p>{{effect}}</p>
+        <small>Only this page will change. Reloading restores the sample.</small>
+        <strong data-warning hidden></strong>
+        <div><button type="button" class="jsy-button jsy-button--quiet" data-external>Simulate external edit</button></div>
+      </div>
+      <p role="alert" data-expired hidden></p>
+    </div>
+    <footer class="jsy-dialog__footer">
+      <button type="button" class="jsy-button" data-cancel>Cancel</button>
+      <button type="button" class="jsy-button jsy-button--primary" data-apply>Apply change</button>
+    </footer>
+  </dialog>
+  <section class="jsy-stack" data-result hidden>
+    <div class="jsy-notice">
+      <div class="jsy-notice__content">
+        <h4 tabindex="-1" class="jsy-notice__title">Change result</h4>
+        <p class="jsy-notice__message"></p>
+      </div>
+    </div>
+    <dl class="jsy-facts">
+      <div><dt>Target</dt><dd>{{target}} · {{setting}}</dd></div>
+      <div><dt>Review</dt><dd data-receipt></dd></div>
+      <div><dt>Requested</dt><dd data-request></dd></div>
+      <div><dt>Read back</dt><dd data-verified></dd></div>
+    </dl>
+    <div><button class="jsy-button" type="button" data-edit>Plan another change</button></div>
+  </section>
+</section>

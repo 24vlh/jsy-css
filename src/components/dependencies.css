@@ -1,0 +1,43 @@
+@layer jsy.tokens, jsy.base, jsy.layout, jsy.components, jsy.patterns, jsy.utilities;
+
+@layer jsy.components {
+  :where(.jsy .jsy-dependencies, .jsy .jsy-dependencies__children) {
+    list-style-type: "";
+    padding: 0;
+    margin: 0;
+  }
+  :where(.jsy .jsy-dependencies > li) {
+    padding-block: var(--jsy-row-padding);
+    border-block-start: 1px solid var(--jsy-color-border);
+    margin: 0;
+  }
+  :where(.jsy .jsy-dependencies__children) {
+    padding-inline-start: 0.5em;
+    margin-block-start: var(--jsy-gap-inline);
+  }
+  :where(.jsy .jsy-dependencies__children > li) {
+    position: relative;
+    margin: 0;
+    padding-inline-start: 1.5em;
+    padding-block-end: var(--jsy-gap-inline);
+  }
+  :where(.jsy .jsy-dependencies__children > li:last-child) {
+    padding-block-end: 0;
+  }
+  :where(.jsy .jsy-dependencies__children > li)::before,
+  :where(.jsy .jsy-dependencies__children > li:not(:last-child))::after {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block-start: 0;
+    block-size: 0.8em;
+    inline-size: 1em;
+    border-inline-start: 1px solid var(--jsy-color-border-strong);
+    border-block-end: 1px solid var(--jsy-color-border-strong);
+  }
+  :where(.jsy .jsy-dependencies__children > li:not(:last-child))::after {
+    inset-block: 0.8em 0;
+    block-size: auto;
+    border-block-end: 0;
+  }
+}

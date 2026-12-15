@@ -16,38 +16,42 @@ The host chooses when to require a modal, whether to allow multiple open disclos
 
 ## One package with two ways to load it
 
-| Export from `@24vlh/jsy-css` | Purpose                                                                         |
-| ---------------------------- | ------------------------------------------------------------------------------- |
-| `all.css`                    | Foundation and all components                                                   |
-| `foundation.css`             | Layer order, tokens, typography, base elements, layouts and accessibility rules |
-| `components/button.css`      | Buttons and anchors with button styling, including busy and pressed states      |
-| `components/link.css`        | Text, quiet, action and round links                                             |
-| `components/icon.css`        | Inline SVG sizing and paint using the current text colour                       |
-| `components/field.css`       | Labels, hints, errors, text inputs, textareas, selects and ranges               |
-| `components/choice.css`      | Grouped choices, checkboxes, radios and selectable cards                        |
-| `components/switch.css`      | On and off settings with native checkbox state and a moving thumb               |
-| `components/quantity.css`    | Editable quantities and optional step buttons                                   |
-| `components/file.css`        | Native file inputs, selection lists, sizes and per-file errors                  |
-| `components/status.css`      | Status indicators and badges for categories or counts                           |
-| `components/progress.css`    | Native progress bars, spinners and skeleton placeholders                        |
-| `components/notice.css`      | Inline information, success, warning and error messages                         |
-| `components/disclosure.css`  | Native details and summaries, standalone or grouped into accordions             |
-| `components/tabs.css`        | Horizontal and vertical tab lists, selection, disabled states and panels        |
-| `components/dialog.css`      | Native dialogs, backdrops and drawers at either inline edge                     |
-| `components/tooltip.css`     | Inline descriptions and floating text hints                                     |
-| `components/popover.css`     | Native popovers with anchor positioning and a centred fallback                  |
-| `components/data.css`        | Metric cards and responsive term and value pairs                                |
-| `components/table.css`       | Native tables, scroll areas, sticky headings, pinned row headers and selection  |
-| `components/pagination.css`  | Page navigation, current page and page number controls                          |
-| `components/navigation.css`  | Named destinations, labelled rails and breadcrumb trails                        |
-| `components/toolbar.css`     | Wrapping groups of commands and contextual actions                              |
-| `components/meter.css`       | Native capacity meters with optional warning and negative tones                 |
-| `components/trend.css`       | SVG line charts, sparklines, external axis labels and an inspection marker      |
-| `components/timeline.css`    | Ordered events with timestamps and an optional current step                     |
-| `components/log.css`         | Scrollable log entries with time, source and wrapping messages                  |
-| `patterns/shell.css`         | Application header, optional sidebar, content and footer                        |
-| `patterns/workspace.css`     | Responsive record list, properties pane and optional resize handle              |
-| `fonts.css`                  | Optional local font faces, with relative asset URLs and the font licence        |
+| Export from `@24vlh/jsy-css`  | Purpose                                                                         |
+| ----------------------------- | ------------------------------------------------------------------------------- |
+| `all.css`                     | Foundation and all components                                                   |
+| `foundation.css`              | Layer order, tokens, typography, base elements, layouts and accessibility rules |
+| `components/button.css`       | Buttons and anchors with button styling, including busy and pressed states      |
+| `components/link.css`         | Text, quiet, action and round links                                             |
+| `components/icon.css`         | Inline SVG sizing and paint using the current text colour                       |
+| `components/field.css`        | Labels, hints, errors, text inputs, textareas, selects and ranges               |
+| `components/choice.css`       | Grouped choices, checkboxes, radios and selectable cards                        |
+| `components/switch.css`       | On and off settings with native checkbox state and a moving thumb               |
+| `components/quantity.css`     | Editable quantities and optional step buttons                                   |
+| `components/file.css`         | Native file inputs, selection lists, sizes and per-file errors                  |
+| `components/status.css`       | Status indicators and badges for categories or counts                           |
+| `components/progress.css`     | Native progress bars, spinners and skeleton placeholders                        |
+| `components/notice.css`       | Inline information, success, warning and error messages                         |
+| `components/disclosure.css`   | Native details and summaries, standalone or grouped into accordions             |
+| `components/tabs.css`         | Horizontal and vertical tab lists, selection, disabled states and panels        |
+| `components/dialog.css`       | Native dialogs, backdrops and drawers at either inline edge                     |
+| `components/tooltip.css`      | Inline descriptions and floating text hints                                     |
+| `components/popover.css`      | Native popovers with anchor positioning and a centred fallback                  |
+| `components/data.css`         | Metric cards and responsive term and value pairs                                |
+| `components/table.css`        | Native tables, scroll areas, sticky headings, pinned row headers and selection  |
+| `components/pagination.css`   | Page navigation, current page and page number controls                          |
+| `components/navigation.css`   | Named destinations, labelled rails and breadcrumb trails                        |
+| `components/toolbar.css`      | Wrapping groups of commands and contextual actions                              |
+| `components/meter.css`        | Native capacity meters with optional warning and negative tones                 |
+| `components/trend.css`        | SVG line charts, sparklines, external axis labels and an inspection marker      |
+| `components/timeline.css`     | Ordered events with timestamps and an optional current step                     |
+| `components/log.css`          | Scrollable log entries with time, source and wrapping messages                  |
+| `components/comparison.css`   | Saved, current and proposed values with a conflict treatment                    |
+| `components/dependencies.css` | Providers and dependent items in nested lists                                   |
+| `components/steps.css`        | Ordered stages with a numbered current step                                     |
+| `patterns/shell.css`          | Application header, optional sidebar, content and footer                        |
+| `patterns/workspace.css`      | Responsive record list, properties pane and optional resize handle              |
+| `patterns/plan.css`           | Proposal, checks and actions arranged by available width                        |
+| `fonts.css`                   | Optional local font faces, with relative asset URLs and the font licence        |
 
 Use either the complete stylesheet or the selective route. Both come from the same sources. For a selective build, load the foundation once and add the components used in the markup. Font files remain optional for both routes. A system font stack keeps text usable without them.
 
@@ -75,9 +79,17 @@ The [trend example](scripts/trends.mjs) renders one series as a sparkline, a lab
 
 Use an ordered `.jsy-timeline` for significant events and a named, focusable `.jsy-log` for individual messages. Set `--jsy-log-height` on the log to a CSS length for its maximum height, 18em by default. A `.jsy-log__entry` places the time, source and message on a single row when space permits. The example [filters](docs/examples/history.js) operate on a local snapshot. Applications own collection, retention, access and any live updates.
 
+### Reviewing changes
+
+Use a `.jsy-comparison` to compare saved, current and proposed values for each field. Label differences explicitly and add `.jsy-comparison__row--conflict` when the host reports a conflict. The values stack below 22em. At 43em the field label moves alongside them. Nested `.jsy-dependencies__children` lists describe the items that need a provider.
+
+A `.jsy-plan` groups the proposal and its prerequisites. At 48em of available space, `.jsy-plan__layout` places `.jsy-plan__checks` alongside the proposal. Actions follow both. Use `.jsy-steps` for the ordered stages and mark the active item with `aria-current="step"`. The list communicates progress. The host chooses how to move between stages.
+
+The [optional example script](docs/examples/plan.js) reviews a single fictional setting. It compares the proposal with the current value, invalidates a stale review, handles cancellation and reads the result from the page. A failed write preserves the proposal for another review. A lost response leaves the outcome unknown until the user inspects the same attempt. The examples share [one template](docs/examples/operation.html) and store no changes beyond the document. Applications supply their own permission checks, dependency rules, revision checks, duplicate handling, execution and verification.
+
 ### Application layout
 
-The two pattern stylesheets use the foundation and can be loaded independently. Add only the components that the host places inside them. A shell does not require an account, connectivity state, router or command handler. The [desktop example](docs/examples/desktop.html) uses local page fragments and simulated state. The [control panel](docs/examples/panel.html) uses native links and a collapsible navigation rail. Both keep scrolling on the document.
+The pattern stylesheets use the foundation and can be loaded independently. Add only the components that the host places inside them. A shell does not require an account, connectivity state, router or command handler. The [desktop example](docs/examples/desktop.html) uses local page fragments and simulated state. The [control panel](docs/examples/panel.html) uses native links and a collapsible navigation rail. Both keep scrolling on the document.
 
 The shell and the workspace respond to their own available widths. At 44em the sidebar sits beside the content. Set `--jsy-sidebar-size` on the sidebar to a CSS length, 14em by default. Within a workspace, the property pane sits next to the list from 42em. Set `--jsy-workspace-list` on the panes to a percentage, 36% by default. The [example handler](docs/examples/workspace.js) limits its adjustable range to 28–60% and returns focus to the current record if the resizing controls disappear. The host chooses appropriate limits for its content.
 

@@ -1,7 +1,7 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { stylesheets } from "./build.mjs";
-import { environmentExamples } from "./environments.mjs";
+import { buildRunner, environmentExamples } from "./environments.mjs";
 import fonts from "./fonts.json" with { type: "json" };
 import { assertPublicFile } from "./privacy.mjs";
 import { stationExamples } from "./stations.mjs";
@@ -42,6 +42,9 @@ export const pages = {
   capacity: "Capacity",
   trends: "Trends and sparklines",
   history: "Activity and logs",
+  changes: "Change comparison",
+  dependencies: "Dependencies",
+  plan: "Guided operations",
 };
 export const compositions = {
   desktop: "Desktop manager",
@@ -56,6 +59,19 @@ const escapeHtml = (text) =>
 const workspace = ["field", "data", "link", "status"];
 const trends = ["trend", "field", "button", "table", "disclosure", "status"];
 const history = ["timeline", "log", "field", "button"];
+const plan = [
+  "comparison",
+  "dependencies",
+  "steps",
+  "dialog",
+  "data",
+  "field",
+  "choice",
+  "button",
+  "status",
+  "notice",
+  "disclosure",
+];
 const components = {
   start: ["button"],
   buttons: ["button", "icon", "popover"],
@@ -86,7 +102,11 @@ const components = {
   capacity: ["data", "meter", "status"],
   trends,
   history,
+  changes: ["comparison", "status", "notice"],
+  dependencies: ["dependencies", "status", "disclosure", "link"],
+  plan,
   desktop: [
+    ...plan,
     ...workspace,
     ...trends,
     "icon",
@@ -101,6 +121,7 @@ const components = {
   article: ["link"],
   gallery: ["link"],
   panel: [
+    ...plan,
     ...trends,
     ...history,
     "icon",
@@ -118,8 +139,9 @@ const components = {
 const patterns = {
   shells: ["shell"],
   workspace: ["workspace"],
-  panel: ["shell"],
-  desktop: ["shell", "workspace"],
+  plan: ["plan"],
+  panel: ["shell", "plan"],
+  desktop: ["shell", "workspace", "plan"],
 };
 const interactive = new Set([
   "quantities",
@@ -136,7 +158,25 @@ const interactive = new Set([
   "workspace",
   "trends",
   "history",
+  "plan",
 ]);
+
+// Only these fictional settings are editable. Generate the same plan in every view.
+function operation(template, { target, setting, current, choices, provider, effect }) {
+  const values = {
+    target,
+    setting,
+    current,
+    provider,
+    effect,
+    proposed: choices[0],
+    choices: choices.map((value) => `<option>${value}</option>`).join(""),
+  };
+  return template.replaceAll(/{{(\w+)}}/g, (_, key) => {
+    if (!Object.hasOwn(values, key)) throw new Error(`Unknown plan field: ${key}`);
+    return values[key];
+  });
+}
 
 function importsFor(id) {
   const entries = Array.from(new Set(components[id] ?? []), (name) => `components/${name}.css`);
@@ -179,9 +219,30 @@ export async function guideFiles(packageDir) {
   for (const name of ["guide.css", "guide.js", "preview.js"]) add(name, await read(name));
   const shell = await read("guide.html");
   const reportHistory = (await read("examples/report-history.html")).trim();
+  const template = (await read("examples/operation.html")).trim();
+  const memory = operation(template, {
+    target: buildRunner.name,
+    setting: "Memory limit",
+    current: buildRunner.memory,
+    choices: ["8 GB", "4 GB", buildRunner.memory, "12 GB"],
+    provider: "Build runner stopped",
+    effect:
+      "The new limit applies the next time the sample starts. All other environments keep their limits.",
+  });
+  const schedule = operation(template, {
+    target: "North basin",
+    setting: "Reporting interval",
+    current: "10 min",
+    choices: ["5 min", "10 min", "15 min", "30 min"],
+    provider: "Gateway connected",
+    effect:
+      "Only future reports from North basin use the new interval. The morning report and its readings stay unchanged.",
+  });
   const example = async (id) => {
     const html = (await read(`examples/${id}.html`))
       .trim()
+      .replace("<!-- memory plan -->", () => memory)
+      .replace("<!-- schedule plan -->", () => schedule)
       .replace("<!-- report history -->", () => reportHistory);
     return environmentExamples(stationExamples(html));
   };
@@ -221,8 +282,8 @@ export async function guideFiles(packageDir) {
     let head = id === "panel" ? `<style>\n${await read("examples/panel.css")}</style>` : "";
     if (id === "desktop") add("example-desktop.js", await read("examples/desktop.js"));
     const scripts = {
-      desktop: ["shells", "workspace", "desktop", "trends", "history"],
-      panel: ["trends", "history"],
+      desktop: ["shells", "workspace", "desktop", "trends", "history", "plan"],
+      panel: ["trends", "history", "plan"],
     };
     for (const name of scripts[id] ?? [])
       head += `<script defer src="./example-${name}.js"></script>`;

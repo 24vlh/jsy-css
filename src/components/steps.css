@@ -1,0 +1,43 @@
+@layer jsy.tokens, jsy.base, jsy.layout, jsy.components, jsy.patterns, jsy.utilities;
+
+@layer jsy.components {
+  :where(.jsy .jsy-steps) {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0;
+    padding: 0;
+    list-style-type: "";
+    gap: var(--jsy-gap-inline);
+    font-weight: 600;
+  }
+  :where(.jsy .jsy-steps > li) {
+    display: flex;
+    flex: 1 1 6em;
+    align-items: center;
+    gap: 0.5em;
+    padding-block: var(--jsy-row-padding);
+    margin: 0;
+    min-inline-size: 0;
+    border-block-end: 0.1875em solid var(--jsy-color-border);
+    color: var(--jsy-color-text-muted);
+  }
+  :where(.jsy .jsy-steps__number) {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    min-inline-size: 1.75em;
+    block-size: 1.75em;
+    border-radius: 1em;
+    border: 1px solid currentColor;
+    font-variant-numeric: tabular-nums;
+  }
+  :where(.jsy .jsy-steps > li[aria-current="step"]) {
+    color: var(--jsy-color-action);
+    border-color: currentColor;
+  }
+  :where(.jsy .jsy-steps > li[aria-current="step"] > .jsy-steps__number) {
+    background: var(--jsy-color-action);
+    color: var(--jsy-color-on-action);
+    border-color: transparent;
+  }
+}

@@ -23,6 +23,26 @@
   const items = Array.from(document.querySelectorAll(".jsy-workspace__item"));
   const count = document.getElementById("running");
   const events = document.getElementById("events");
+  const plan = document.querySelector("#memory .jsy-plan");
+  function recordActivity(source, text) {
+    const entry = document.createElement("li");
+    const time = document.createElement("time");
+    const now = new Date();
+    time.dateTime = now.toISOString();
+    time.textContent = now.toLocaleTimeString();
+    entry.dataset.source = source;
+    const message = document.createElement("strong");
+    message.textContent = text;
+    entry.append(time, " ", message);
+    events.prepend(entry);
+    events.hidden = false;
+    document.getElementById("activity-empty").hidden = true;
+    document.getElementById("event").textContent = text;
+  }
+  plan.addEventListener("result", ({ detail }) => {
+    const action = detail.verified ? "Memory limit verified" : "Memory change failed";
+    recordActivity("Memory", `${action} · Build runner · ${detail.observed}.`);
+  });
   function summary() {
     const active = items.filter((item) => item.querySelector(".jsy-status--positive")).length;
     count.textContent = `${active} of ${items.length} running`;
@@ -39,19 +59,14 @@
         status.textContent = running ? "Running" : "Stopped";
       }
       action.textContent = running ? "Stop sample" : "Start sample";
-      const entry = document.createElement("li");
-      const time = document.createElement("time");
-      const now = new Date();
-      time.dateTime = now.toISOString();
-      time.textContent = now.toLocaleTimeString();
-      entry.dataset.source = running ? "Started" : "Stopped";
-      const message = document.createElement("strong");
-      message.textContent = `${entry.dataset.source} ${name}.`;
-      entry.append(time, " ", message);
-      events.prepend(entry);
-      events.hidden = false;
-      document.getElementById("activity-empty").hidden = true;
-      document.getElementById("event").textContent = message.textContent;
+      if (record.id === "env-build") {
+        plan.dataset.blocked = running
+          ? "Stop Build runner in Environments before changing its limit."
+          : "";
+        plan.dispatchEvent(new Event("prerequisites"));
+      }
+      const source = running ? "Started" : "Stopped";
+      recordActivity(source, `${source} ${name}.`);
       summary();
     });
     action.hidden = false;

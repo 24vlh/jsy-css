@@ -1,0 +1,32 @@
+<div id="sample" class="jsy jsy-stack" data-jsy-appearance="light">
+  <div class="jsy-cluster" style="justify-content:space-between">
+    <h3>Publish the morning report</h3>
+    <span class="jsy-status jsy-status--warning">Waiting for readings</span>
+  </div>
+  <p>This sample requires current readings from both gauges before it can publish a complete report.</p>
+  <ul class="jsy-dependencies">
+    <li class="jsy-stack">
+      <div class="jsy-cluster"><strong>Station gateway</strong><span class="jsy-status jsy-status--positive">Connected</span></div>
+      <ul class="jsy-dependencies__children">
+        <li><div class="jsy-cluster"><strong>North basin</strong><span class="jsy-status jsy-status--positive">Current</span></div>Last reading at <time>10:30</time>.</li>
+        <li>
+          <div class="jsy-cluster"><strong>East channel</strong><span class="jsy-status jsy-status--warning">Stale</span></div>
+          <details class="jsy-disclosure" open>
+            <summary>Why is publication blocked?</summary>
+            <div class="jsy-disclosure__body jsy-stack">
+              <p>The last reading arrived at <time>09:45</time>. The complete report needs a reading from the last 15 minutes. A partial report can still show the older value with its timestamp.</p>
+              <div><a class="jsy-link" href="./panel.html#report-history">Inspect the station log</a></div>
+            </div>
+          </details>
+        </li>
+      </ul>
+    </li>
+    <li>
+      <div class="jsy-cluster"><strong>Report storage</strong><span class="jsy-status jsy-status--positive">Available</span></div>
+      <ul class="jsy-dependencies__children">
+        <li>Reading archive</li>
+        <li>Report history</li>
+      </ul>
+    </li>
+  </ul>
+</div>

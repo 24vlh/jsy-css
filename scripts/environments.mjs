@@ -57,6 +57,8 @@ const environments = [
   description,
 }));
 
+export const buildRunner = environments.find((item) => item.id === "build");
+
 function status(state) {
   return `<span class="jsy-status${state === "Running" ? " jsy-status--positive" : ""}">${state}</span>`;
 }
@@ -68,6 +70,7 @@ function item({ id, name, state }) {
 }
 
 function properties({ id, name, state, system, memory, disk, description }, desktop) {
+  const editable = desktop && id === buildRunner.id;
   const button = desktop
     ? `<button hidden type="button" class="jsy-button jsy-button--primary" data-power>${state === "Running" ? "Stop" : "Start"} sample</button>`
     : "";
@@ -79,12 +82,13 @@ function properties({ id, name, state, system, memory, disk, description }, desk
             <p>${description}</p>
             <dl class="jsy-facts">
               <div><dt>Distribution</dt><dd>${system}</dd></div>
-              <div><dt>Memory limit</dt><dd>${memory}</dd></div>
+              <div><dt>Memory limit</dt><dd${editable ? " data-plan-value" : ""}>${memory}</dd></div>
               <div><dt>Disk in use</dt><dd>${disk} GB</dd></div>
               <div><dt>Storage format</dt><dd>Virtual disk</dd></div>
             </dl>
             <div class="jsy-cluster">
               ${button}
+              ${editable ? '<a class="jsy-button" href="#memory">Change memory</a>' : ""}
               <a class="jsy-link jsy-link--action" href="#environment-list">Back to list</a>
             </div>
           </article>`;

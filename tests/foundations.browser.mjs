@@ -101,6 +101,8 @@ async function checkContrast(page) {
           pair(role, "surface-soft");
           for (const fg of [role, "text", "action", "action-hover"]) pair(fg, `${role}-soft`);
         }
+        // A conflict row keeps muted labels on the warning surface.
+        pair("text-muted", "warning-soft");
         // Selected rows can contain links, status text, checkboxes and focus outlines.
         for (const role of ["text", "action", "action-hover", "positive", "warning"])
           pair(role, "action-soft");
