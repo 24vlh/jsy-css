@@ -117,6 +117,8 @@ body > .jsy-sr-only:focus {
   align-self: start;
   block-size: calc(100dvh - var(--guide-height));
   overflow: auto;
+  /* The guide restores this scroll position. A font swap must not move it again. */
+  overflow-anchor: none;
   overscroll-behavior: contain;
   scrollbar-width: thin;
   background: var(--jsy-color-canvas);

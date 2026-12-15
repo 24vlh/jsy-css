@@ -79,9 +79,19 @@ export async function verifyCatalogue(page, origin, scripts) {
   const query = scripts ? "?theme=teal" : "";
   const urls = page.context().pages().length;
   await page.goto(`${origin}/figures.html${query}`);
+  const scrollPosition = () =>
+    nav.evaluate(async (el) => {
+      await document.fonts.ready;
+      return el.scrollTop;
+    });
+  await page.evaluate(() => document.fonts.ready);
   await section("app-examples").locator("summary").click();
   await link("panel").evaluate((el) => el.scrollIntoView({ block: "center" }));
-  const top = await nav.evaluate((el) => el.scrollTop);
+  const top = await scrollPosition();
+  const verifyPosition = async () => {
+    const restored = await scrollPosition();
+    assert.ok(Math.abs(restored - top) < 2, `Expected sidebar at ${top}, got ${restored}`);
+  };
   await link("panel").press("Enter");
   await page.waitForURL(`${origin}/panel.html${query}`);
   assert.equal(await current.innerText(), "Control panel");
@@ -89,7 +99,7 @@ export async function verifyCatalogue(page, origin, scripts) {
   if (scripts) {
     await page.locator("#guide-topic-title:focus").waitFor();
     assert.ok(await section("cards-and-media").evaluate((el) => el.open));
-    assert.ok(Math.abs((await nav.evaluate((el) => el.scrollTop)) - top) < 2);
+    await verifyPosition();
     const dialog = page.getByRole("dialog", { name: "Reading guide" });
     await page.getByRole("button", { name: "Reading guide" }).click();
     await dialog.waitFor();
@@ -115,10 +125,11 @@ export async function verifyCatalogue(page, origin, scripts) {
     await page.goBack();
     assert.equal(page.url(), `${origin}/figures.html${query}`);
     assert.ok(await section("app-examples").evaluate((el) => el.open));
-    assert.ok(Math.abs((await nav.evaluate((el) => el.scrollTop)) - top) < 2);
+    await verifyPosition();
     await page.goForward();
     assert.equal(page.url(), `${origin}/panel.html${query}`);
     assert.ok(await section("cards-and-media").evaluate((el) => el.open));
+    await verifyPosition();
   }
 
   await location.locator("summary").click();

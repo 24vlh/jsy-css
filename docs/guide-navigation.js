@@ -117,12 +117,20 @@
     // The static catalogue still opens the current section.
   }
   const returning = history.state?.guide;
-  restore(returning ?? incoming);
+  const saved = returning ?? incoming;
+  restore(saved);
+  if (!returning) active.closest("details").open = true;
   showMenu(false);
-  if (!returning) {
-    active.closest("details").open = true;
-    if (!sidebar.hidden) reveal();
-  }
+  if (!returning && !sidebar.hidden) reveal();
+  // The fallback font can wrap a different number of rows or limit scrollTop.
+  // Reapply the requested offset once, provided the reader has not moved on.
+  const initial = sidebar.scrollTop;
+  document.fonts.ready.then(() => {
+    if (sidebar.hidden || sidebar.scrollTop !== initial) return;
+    if (saved) sidebar.scrollTop = saved.scroll;
+    if (!returning) reveal();
+    remember();
+  });
   // Keep history entries independent. Back and Forward should restore even
   // a section the reader deliberately collapsed or scrolled out of view.
   function remember() {
