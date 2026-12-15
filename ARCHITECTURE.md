@@ -28,6 +28,9 @@ The host chooses when to require a modal, whether to allow multiple open disclos
 | `components/combobox.css`       | Editable selection, anchored or inline listbox and highlighted options          |
 | `components/segmented.css`      | Wrapping groups of single-choice radio labels                                   |
 | `components/chip.css`           | Fixed labels and removable selections                                           |
+| `components/date-time.css`      | Responsive pairing of native date and time fields                               |
+| `components/reorder.css`        | Ordered rows, drag handles, insertion marks and move actions                    |
+| `components/toast.css`          | Bounded notification regions in the document or at a viewport edge              |
 | `components/switch.css`         | On and off settings with native checkbox state and a moving thumb               |
 | `components/quantity.css`       | Editable quantities and optional step buttons                                   |
 | `components/file.css`           | Native file inputs, selection lists, sizes and per-file errors                  |
@@ -106,6 +109,16 @@ The [station picker](docs/examples/station-picker.html) starts with a native sel
 Use native radios inside `.jsy-segmented` for one choice from a short list. Use a button with `.jsy-chip` and an accessible removal label for each removable value. A span with the same class represents a fixed label. After removal the example focuses the next chip, the previous chip or the search field, in that order.
 
 The [control panel](docs/examples/panel.js) applies station filters to both the list and the comparison table. The status radios and table switch continue to work without scripts. The readings and totals stay independent of these local filters.
+
+### Planning a station round
+
+The [round planner](docs/examples/rounds.html) combines three independent controls. Its [page script](docs/examples/rounds.js) previews the six stations in the chosen order. Editing the departure or moving a station invalidates the preview. Dismissing its notification leaves the preview available. Reloading restores the sample.
+
+Pair native date and time inputs inside `.jsy-date-time`. The [date example](docs/examples/date-time.js) checks a visit date with an optional clock reading or a pair of dates. It uses UTC solely to format the calendar and clock fields without shifting their values. The host chooses the locale, time zone interpretation, scheduling limits and policy for unavailable times.
+
+Use an ordered `.jsy-reorder` list with one handle and two named move buttons per row. The [example](docs/examples/reorder.js) offers a cancellable move before changing the document order. It updates positions, announces the result and keeps focus with the moved item. Only the handle captures pointer movement. The host decides whether to accept or persist a move.
+
+Place notices in a `.jsy-toast-region__stack` inside a named `.jsy-toast-region`. The stack scrolls beyond `--jsy-toast-limit` and places actions beside the message from 36em. Add `.jsy-toast-region--viewport` for fixed placement. The optional `--top`, `--start` and `--center` modifiers change its edge or alignment. The [example queue](docs/examples/notifications.js) owns timing, overflow, announcements and dismissal. Critical problems stay available outside the queue.
 
 ### Cards and directories
 

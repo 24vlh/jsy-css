@@ -33,12 +33,15 @@ export const pages = {
   "searchable-selection": "Searchable selection",
   segmented: "Segmented selection",
   chips: "Removable chips",
+  "date-time": "Date and time",
+  reorder: "Reorder items",
   switches: "Switches",
   quantities: "Quantities",
   files: "Files",
   status: "Status and badges",
   progress: "Progress and loading",
   notices: "Notices",
+  notifications: "Notifications",
   disclosures: "Disclosures",
   tabs: "Tabs",
   dialogs: "Dialogs",
@@ -115,6 +118,7 @@ export const compositions = {
   practice: "Tide chart practice",
   ...Object.fromEntries(Object.values(profiles).map(({ slug, name }) => [slug, name])),
   panel: "Control panel",
+  rounds: "Station rounds",
 };
 
 const read = (file) => readFile(join("docs", file), "utf8");
@@ -174,6 +178,9 @@ const kits = [...actions, "choice", "data"];
 const questions = [...actions, "choice", "disclosure", "figure", "notice", "prose"];
 const pickerStyles = ["field", "combobox", "button", "icon"];
 const segmented = ["choice", "segmented", "button"];
+const dates = ["date-time", "field", "button"];
+const reorder = ["reorder", "button", "icon"];
+const notifications = ["toast", "notice", "button", "link"];
 const components = {
   start: ["button"],
   buttons: ["button", "icon", "popover"],
@@ -184,6 +191,10 @@ const components = {
   "searchable-selection": pickerStyles,
   segmented,
   chips: [...pickerStyles, "chip"],
+  "date-time": dates,
+  reorder,
+  notifications: [...notifications, "choice"],
+  rounds: [...dates, ...reorder, ...notifications, "status"],
   switches: ["switch", "button"],
   quantities: ["quantity", "field", "button"],
   files: ["file", "field", "button"],
@@ -344,6 +355,9 @@ const patterns = {
   desktop: ["shell", "workspace", "plan", "directory"],
 };
 const interactive = new Set([
+  "notifications",
+  "date-time",
+  "reorder",
   "selection",
   "quantities",
   "files",
@@ -474,6 +488,8 @@ export async function guideFiles(packageDir) {
   const activity = (await read("examples/activity.html")).trim();
   const picker = (await read("examples/station-picker.html")).trim();
   const reportStatus = (await read("examples/report-status.html")).trim();
+  const departure = (await read("examples/departure.html")).trim();
+  const visitOrder = (await read("examples/visit-order.html")).trim();
   const settings = (await read("examples/reading-settings.html")).trim();
   const mark = (await read("examples/site-identity.html")).trim();
   const selection = (await read("examples/journal-selection.html")).trim();
@@ -550,6 +566,14 @@ export async function guideFiles(packageDir) {
       .replace("<!-- memory plan -->", () => memory)
       .replace("<!-- station picker -->", () => stationPicker(picker, id))
       .replace("<!-- report status -->", () => reportStatus)
+      .replace("<!-- departure -->", () =>
+        departure.replace("{{check}}", id === "rounds" ? "Preview round" : "Check departure"),
+      )
+      .replace("<!-- visit order -->", () => visitOrder)
+      .replaceAll(
+        "<!-- dismiss -->",
+        '<div class="jsy-notice__actions"><button type="button" class="jsy-button" data-dismiss hidden>Dismiss</button></div>',
+      )
       .replace("<!-- schedule plan -->", () => schedule)
       .replace("<!-- session activity -->", () =>
         activity.replace(
@@ -610,12 +634,14 @@ export async function guideFiles(packageDir) {
   }
   add("example-activity.js", await read("examples/activity.js"));
   add("example-panel.js", await read("examples/panel.js"));
+  add("example-rounds.js", await read("examples/rounds.js"));
   for (const [id, title] of Object.entries(compositions)) {
     let head = ["panel", "site", "route"].includes(id)
       ? `<style>\n${await read(`examples/${id}.css`)}</style>`
       : "";
     if (id === "desktop") add("example-desktop.js", await read("examples/desktop.js"));
     const scripts = {
+      rounds: ["date-time", "reorder", "notifications", "rounds"],
       desktop: [
         "shells",
         "desktop",

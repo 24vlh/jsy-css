@@ -9,6 +9,9 @@ const components = [
   "combobox",
   "segmented",
   "chip",
+  "date-time",
+  "reorder",
+  "toast",
   "switch",
   "quantity",
   "file",
@@ -89,6 +92,9 @@ const controls = `
   </div>
 `;
 const feedback = `
+  <div class="jsy-date-time"><input type="date" class="jsy-text-input" aria-label="Day"><input type="time" class="jsy-text-input" aria-label="Time"></div>
+  <ol class="jsy-reorder"><li><span class="jsy-reorder__handle" aria-hidden="true">⠿</span><strong class="jsy-reorder__label">North basin</strong></li></ol>
+  <section class="jsy-toast-region" aria-label="Notifications"><div class="jsy-toast-region__stack"><div>Updated</div></div></section>
   <div class="jsy-segmented"><label><input type="radio" name="sample" checked>All</label><label><input type="radio" name="sample">Online</label></div>
   <div class="jsy-combobox"><ul class="jsy-combobox__list" role="listbox" aria-label="Stations"><li role="option" aria-selected="true">North basin</li></ul></div>
   <input class="jsy-file" type="file" aria-label="Attachments">
@@ -435,6 +441,19 @@ async function checkOrder(browser, files, entries, touch = false) {
       touch ? "44px" : "38px",
     );
     const drawer = page.locator("#feedback dialog");
+    for (const control of await measured(
+      page,
+      "#feedback .jsy-date-time input, #feedback .jsy-reorder__handle",
+    )) {
+      assert.ok(control.height >= (touch ? 44 : 38));
+      assert.ok(control.width >= (touch ? 44 : 38));
+    }
+    assert.equal(
+      await page
+        .locator("#feedback .jsy-toast-region__stack")
+        .evaluate((el) => getComputedStyle(el).overflowY),
+      "auto",
+    );
     for (const control of await measured(
       page,
       "#feedback .jsy-segmented label, #feedback [role=option]",

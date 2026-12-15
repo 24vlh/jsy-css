@@ -18,6 +18,7 @@ import { verifyPlans } from "./plans.browser.mjs";
 import { verifyPractice } from "./practice.browser.mjs";
 import { verifyPublications } from "./publications.browser.mjs";
 import { verifyReading } from "./reading.browser.mjs";
+import { verifyRounds } from "./rounds.browser.mjs";
 import { verifySelection } from "./selection.browser.mjs";
 import { verifyShell } from "./shell.browser.mjs";
 import { verifySite } from "./site.browser.mjs";
@@ -399,6 +400,7 @@ export async function verifyGuide(browser, packageDir) {
       await checkComponentExamples(page, origin, javaScriptEnabled);
       await verifyFeedback(page, origin, javaScriptEnabled);
       await verifySelection(page, origin, javaScriptEnabled);
+      await verifyRounds(page, origin, javaScriptEnabled);
       await verifyNavigation(page, origin, javaScriptEnabled);
       await verifyData(page, origin, javaScriptEnabled);
       await verifyShell(page, origin, javaScriptEnabled);

@@ -1,0 +1,56 @@
+@layer jsy.tokens, jsy.base, jsy.layout, jsy.components, jsy.patterns, jsy.utilities;
+
+@layer jsy.components {
+  :where(.jsy .jsy-toast-region) {
+    display: grid;
+    gap: var(--jsy-gap-inline);
+    grid-template-columns: minmax(0, 1fr);
+    min-inline-size: 0;
+  }
+  :where(.jsy .jsy-toast-region__stack) {
+    container: jsy-toast-stack / inline-size;
+    display: grid;
+    gap: var(--jsy-gap-inline);
+    grid-template-columns: minmax(0, 1fr);
+    max-block-size: var(--jsy-toast-limit, 45dvb);
+    overflow: auto;
+    overscroll-behavior: contain;
+    scroll-padding-block: var(--jsy-gap-inline);
+  }
+  @container jsy-toast-stack (min-width: 36em) {
+    :where(.jsy .jsy-toast-region__stack .jsy-notice__content) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      column-gap: var(--jsy-gap-inline);
+    }
+    :where(.jsy .jsy-toast-region__stack .jsy-notice__actions) {
+      grid-area: 1 / 2 / 3;
+      align-self: center;
+      max-inline-size: 15em;
+    }
+  }
+  :where(.jsy .jsy-toast-region__stack:not(:has(> :not([hidden])))) {
+    display: none;
+  }
+  :where(.jsy .jsy-toast-region--viewport) {
+    position: fixed;
+    z-index: var(--jsy-layer-toast);
+    inset-block-end: var(--jsy-gap-inline);
+    inset-inline-end: var(--jsy-gap-inline);
+    inline-size: min(26rem, 100% - 2 * var(--jsy-gap-inline));
+    max-block-size: calc(100dvb - 2 * var(--jsy-gap-inline));
+    overflow: auto;
+    border-radius: var(--jsy-radius-default);
+    box-shadow: var(--jsy-shadow-overlay);
+  }
+  :where(.jsy .jsy-toast-region--top) {
+    inset-block: var(--jsy-gap-inline) auto;
+  }
+  :where(.jsy .jsy-toast-region--start) {
+    inset-inline: var(--jsy-gap-inline) auto;
+  }
+  :where(.jsy .jsy-toast-region--center) {
+    inset-inline: 0;
+    margin-inline: auto;
+  }
+}

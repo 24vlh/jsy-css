@@ -1,0 +1,43 @@
+<div id="sample" class="jsy jsy-stack" data-jsy-appearance="light">
+  <div class="jsy-grid" style="--jsy-column-min:24em">
+    <section class="jsy-stack">
+      <h3>Departure</h3>
+      <!-- departure -->
+    </section>
+    <section class="jsy-stack">
+      <h3>Report period</h3>
+      <form class="jsy-stack" data-date-time aria-label="Report period" autocomplete="off">
+        <div class="jsy-date-time">
+          <label class="jsy-field">
+            <span class="jsy-field__label">First day</span>
+            <input class="jsy-text-input" name="start" type="date" required aria-describedby="period-hint period-error">
+          </label>
+          <label class="jsy-field">
+            <span class="jsy-field__label">Last day</span>
+            <input class="jsy-text-input" name="end" type="date" required aria-describedby="period-hint period-error">
+          </label>
+        </div>
+        <small id="period-hint">The report includes both dates. Use the same date twice for one day.</small>
+        <p class="jsy-field__error" id="period-error" role="alert"></p>
+        <div class="jsy-cluster">
+          <button class="jsy-button jsy-button--primary" type="button" data-check hidden>Check period</button>
+          <button class="jsy-button" type="reset">Clear period</button>
+        </div>
+        <output></output>
+      </form>
+    </section>
+  </div>
+  <section class="jsy-stack">
+    <h3>Unavailable fields</h3>
+    <div class="jsy-date-time">
+      <label class="jsy-field"><span class="jsy-field__label">Report date</span>
+        <input type="date" class="jsy-text-input" value="2026-03-16" readonly>
+        <span class="jsy-field__hint">Published reports keep their original date.</span>
+      </label>
+      <label class="jsy-field"><span class="jsy-field__label">Delivery time</span>
+        <input type="time" class="jsy-text-input" disabled>
+        <span class="jsy-field__hint">Delivery is off for this report.</span>
+      </label>
+    </div>
+  </section>
+</div>

@@ -1,0 +1,60 @@
+<div id="sample" class="jsy jsy-stack" data-jsy-appearance="light">
+  <form class="jsy-stack" aria-label="Sample events" data-posts hidden>
+    <div class="jsy-cluster">
+      <button type="button" class="jsy-button jsy-button--primary" data-post="reading">New reading</button>
+      <button type="button" class="jsy-button" data-post="saved">Save report</button>
+      <button type="button" class="jsy-button" data-post="late">Late stations</button>
+      <button type="button" class="jsy-button" data-post="failed">Failed export</button>
+    </div>
+    <div class="jsy-cluster">
+      <label class="jsy-choice"><input class="jsy-checkbox" type="checkbox" data-pause> Pause timers</label>
+      <button type="reset" class="jsy-button jsy-button--quiet">Clear notifications</button>
+    </div>
+  </form>
+  <section class="jsy-toast-region" aria-label="Report notifications">
+    <div class="jsy-toast-region__stack">
+      <div class="jsy-notice" id="reading" data-timeout="8000">
+        <div class="jsy-notice__content">
+          <strong class="jsy-notice__title">New reading</strong>
+          <p class="jsy-notice__message">North basin reported 1.6 m at 10:30.</p>
+          <!-- dismiss -->
+        </div>
+      </div>
+      <div class="jsy-notice jsy-notice--success" id="saved" data-timeout="8000">
+        <div class="jsy-notice__content">
+          <strong class="jsy-notice__title">Report saved</strong>
+          <p class="jsy-notice__message">Six station readings are in the sample report.</p>
+          <!-- dismiss -->
+        </div>
+      </div>
+      <div class="jsy-notice jsy-notice--warning" id="late">
+        <div class="jsy-notice__content">
+          <strong class="jsy-notice__title">Two readings are late</strong>
+          <p class="jsy-notice__message">Check Harbour entrance and East channel.</p>
+          <div class="jsy-notice__actions">
+            <a class="jsy-link jsy-link--action" href="./panel.html#station-filters">Review stations</a>
+            <button type="button" class="jsy-button" data-dismiss hidden>Dismiss</button>
+          </div>
+        </div>
+      </div>
+      <div class="jsy-notice jsy-notice--error" id="failed" data-urgent>
+        <div class="jsy-notice__content">
+          <strong class="jsy-notice__title">Export failed</strong>
+          <p class="jsy-notice__message">The sample report needs a visit date.</p>
+          <div class="jsy-notice__actions">
+            <a class="jsy-link jsy-link--action" href="#export-issue">Review problem</a>
+            <button type="button" class="jsy-button" data-dismiss hidden>Dismiss</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <small data-overflow hidden></small>
+    <span class="jsy-sr-only" role="status" aria-atomic="true"></span>
+    <span class="jsy-sr-only" role="alert" aria-atomic="true"></span>
+  </section>
+  <p data-empty hidden>Choose a sample event to show a notification.</p>
+  <section class="jsy-stack" data-problem>
+    <h3 id="export-issue" tabindex="-1">Missing visit date</h3>
+    <p>The sample export stopped before creating a file. Choose a visit date in <a class="jsy-link" href="./rounds.html">Station rounds</a> to preview a complete plan.</p>
+  </section>
+</div>

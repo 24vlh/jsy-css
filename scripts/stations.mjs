@@ -148,8 +148,29 @@ export function stationPicker(template, page) {
     .replace("<!-- station options -->", options.join("\n    "));
 }
 
+function visitRow({ name, time }, index) {
+  const action = (
+    direction,
+    path,
+  ) => `<button type="button" class="jsy-button jsy-button--icon" data-move="${direction}" aria-label="Move ${name} ${direction}" title="Move ${direction}">
+          <svg class="jsy-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="${path}"/></svg>
+        </button>`;
+  return `<li data-visit="${stationSlug(name)}">
+      <span class="jsy-reorder__handle" aria-hidden="true" hidden>
+        <svg class="jsy-icon" viewBox="0 0 24 24"><path d="M9 6h.25m5.75 0h.25M9 12h.25m5.75 0h.25M9 18h.25m5.75 0h.25" stroke-width="3"/></svg>
+      </span>
+      <span class="jsy-reorder__position" aria-hidden="true">${index + 1}</span>
+      <div class="jsy-reorder__label"><strong>${name}</strong><br><small>Last report ${time}</small></div>
+      <div class="jsy-reorder__actions" hidden>
+        ${action("up", "M12 19V5m-6 6 6-6 6 6")}
+        ${action("down", "M12 5v14m-6-6 6 6 6-6")}
+      </div>
+    </li>`;
+}
+
 export function stationExamples(html) {
   return html
+    .replace("<!-- visit rows -->", () => stations.map(visitRow).join("\n    "))
     .replace("<!-- delayed facts -->", delayedFacts)
     .replace("<!-- delayed timeline -->", delayedTimeline)
     .replace("<!-- station trend -->", stationTrend)

@@ -1,0 +1,19 @@
+@layer jsy.tokens, jsy.base, jsy.layout, jsy.components, jsy.patterns, jsy.utilities;
+
+@layer jsy.components {
+  :where(.jsy .jsy-date-time) {
+    display: grid;
+    gap: var(--jsy-gap);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12em), 1fr));
+    align-items: start;
+    min-inline-size: 0;
+  }
+  :where(.jsy .jsy-date-time :is(input[type="date"], input[type="time"])) {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    font-variant-numeric: tabular-nums;
+  }
+  :where(.jsy .jsy-date-time :is(input[type="date"], input[type="time"]):read-only:enabled) {
+    cursor: default;
+  }
+}

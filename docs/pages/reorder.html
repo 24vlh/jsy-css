@@ -1,0 +1,11 @@
+<div class="notes">
+  <p>Move East channel up with its arrow button. Use Enter or Space to keep moving the same station. Try dragging the dotted handle and releasing it over another station.</p>
+</div>
+<!-- example -->
+<div class="notes">
+  <h2>Offer the same move without dragging</h2>
+  <p>Use <code>.jsy-reorder</code> on an ordered list. Each item has a visible position, a label and buttons named for the item and direction. Only the handle takes over touch gestures, leaving the rest of the row available for scrolling.</p>
+  <p>The <a href="./example-reorder.js" download>example script</a> moves the original row, announces its new position and keeps focus on a usable button in that row. Escape or releasing outside the list cancels the drag. Without scripts the original list stays readable.</p>
+  <p>The host can cancel the <code>reorder</code> event before the example moves a row. Its detail includes a stable ID and zero-based <code>from</code> and <code>to</code> positions. The <code>reordered</code> event follows an accepted move. Saving the order belongs to the application.</p>
+  <a href="./rounds.html">Plan a station round →</a>
+</div>

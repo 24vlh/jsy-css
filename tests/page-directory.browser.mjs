@@ -108,7 +108,7 @@ export async function verifyPageDirectory(page, origin, scripts) {
   await page.waitForURL("**/contents.html*");
   const site = page.getByRole("navigation", { name: "Field guide pages" });
   assert.equal(await site.getByRole("heading").count(), 5);
-  const { desktop, panel, ...coastalPages } = compositions;
+  const { desktop, panel, rounds, ...coastalPages } = compositions;
   assert.deepEqual(await destinations(site.getByRole("link")), paths(coastalPages));
   assert.deepEqual(
     await destinations(site.locator("section").last().locator("a")),

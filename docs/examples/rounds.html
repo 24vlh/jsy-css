@@ -1,0 +1,53 @@
+<body id="sample" class="jsy" data-jsy-appearance="light" style="--jsy-container-max:73rem">
+  <a class="jsy-sr-only" href="#round">Skip to round</a>
+  <header style="border-block-end:1px solid var(--jsy-color-border);background:var(--jsy-color-surface-soft)">
+    <div class="jsy-wrap jsy-cluster" style="justify-content:space-between;padding-block:var(--jsy-gap-inline)">
+      <a class="jsy-link jsy-link--action jsy-cluster" href="./panel.html"><svg class="jsy-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 19h20M6 16v-6h12v6M4 10l8-6 8 6M10 19v-5h4v5"/></svg>Control panel</a>
+      <nav class="jsy-cluster" aria-label="Examples">
+        <a class="jsy-link jsy-link--action" href="./reorder.html">Reorder items</a>
+        <a class="jsy-link jsy-link--action" href="./date-time.html">Date and time</a>
+        <a class="jsy-link jsy-link--action" href="./index.html">JSY CSS</a>
+      </nav>
+    </div>
+  </header>
+  <main id="round" tabindex="-1" class="jsy-wrap jsy-stack" style="padding-block:var(--jsy-inset)">
+    <div class="jsy-cluster">
+      <h1>Station rounds</h1>
+      <span class="jsy-badge jsy-badge--subtle">Simulation</span>
+    </div>
+    <p>Set the visit order and departure for a round of six stations. The preview stays on this page. No visits are scheduled.</p>
+    <noscript>Enable scripts to change the order and preview the round.</noscript>
+    <div class="jsy-grid" style="--jsy-column-min:27em;align-items:start;gap:var(--jsy-inset)">
+      <section class="jsy-stack">
+        <h2>Visit order</h2>
+        <!-- visit order -->
+      </section>
+      <div class="jsy-stack">
+        <section class="jsy-stack" style="padding:var(--jsy-inset);background-color:var(--jsy-color-surface-soft);border-radius:var(--jsy-radius-panel)">
+          <h2>Departure</h2>
+          <!-- departure -->
+        </section>
+        <section class="jsy-toast-region" aria-label="Round notifications">
+          <div class="jsy-toast-region__stack">
+            <div class="jsy-notice jsy-notice--success" id="ready" hidden>
+              <div class="jsy-notice__content">
+                <strong class="jsy-notice__title">Preview ready</strong>
+                <p class="jsy-notice__message"></p>
+                <div class="jsy-notice__actions">
+                  <a class="jsy-link jsy-link--action" href="#round-summary">Review round</a>
+                  <button type="button" class="jsy-button" data-dismiss hidden>Dismiss</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <span class="jsy-sr-only" role="status" aria-atomic="true"></span>
+        </section>
+        <section class="jsy-stack" data-preview hidden>
+          <h2 id="round-summary" tabindex="-1">Round preview</h2>
+          <strong></strong>
+          <ol></ol>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>

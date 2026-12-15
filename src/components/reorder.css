@@ -1,0 +1,74 @@
+@layer jsy.tokens, jsy.base, jsy.layout, jsy.components, jsy.patterns, jsy.utilities;
+
+@layer jsy.components {
+  :where(.jsy .jsy-reorder) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    list-style-type: "";
+    padding: 0;
+    margin: 0;
+    border-block-start: 1px solid var(--jsy-color-border);
+  }
+  :where(.jsy .jsy-reorder > li) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--jsy-gap-inline);
+    align-items: center;
+    margin: 0;
+    padding-block: var(--jsy-row-padding);
+    border-block-end: 1px solid var(--jsy-color-border);
+  }
+  :where(.jsy .jsy-reorder__position) {
+    color: var(--jsy-color-text-muted);
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    min-inline-size: 1.5em;
+  }
+  :where(.jsy .jsy-reorder__label) {
+    flex: 1 1 9em;
+    min-inline-size: min(100%, 5em);
+    overflow-wrap: anywhere;
+  }
+  :where(.jsy .jsy-reorder__actions) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--jsy-gap-inline);
+    margin-inline-start: auto;
+  }
+  :where(.jsy .jsy-reorder__handle) {
+    display: grid;
+    place-items: center;
+    inline-size: var(--jsy-control-target);
+    min-block-size: var(--jsy-control-target);
+    border-radius: var(--jsy-radius-default);
+    color: var(--jsy-color-text-muted);
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+  }
+  :where(.jsy .jsy-reorder__handle:hover, .jsy .jsy-reorder__moving) {
+    background-color: var(--jsy-color-action-soft);
+    color: var(--jsy-color-text);
+  }
+  :where(.jsy .jsy-reorder__moving .jsy-reorder__handle) {
+    cursor: grabbing;
+  }
+  :where(.jsy .jsy-reorder__before) {
+    box-shadow: inset 0 3px var(--jsy-color-action);
+  }
+  :where(.jsy .jsy-reorder__after) {
+    box-shadow: inset 0 -3px var(--jsy-color-action);
+  }
+  @media (forced-colors: active) {
+    :where(.jsy .jsy-reorder__moving) {
+      outline: 1px dashed Highlight;
+      outline-offset: -1px;
+    }
+    :where(.jsy .jsy-reorder__before) {
+      border-block-start: 3px solid Highlight;
+    }
+    :where(.jsy .jsy-reorder__after) {
+      border-block-end: 3px solid Highlight;
+    }
+  }
+}
