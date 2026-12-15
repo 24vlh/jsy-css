@@ -82,7 +82,7 @@ function properties({ id, name, state, system, memory, disk, description }, desk
             <p>${description}</p>
             <dl class="jsy-facts">
               <div><dt>Distribution</dt><dd>${system}</dd></div>
-              <div><dt>Memory limit</dt><dd${editable ? " data-plan-value" : ""}>${memory}</dd></div>
+              <div><dt>Memory limit</dt><dd>${editable ? `<span data-plan-value>${memory}</span><small data-plan-pending hidden></small>` : memory}</dd></div>
               <div><dt>Disk in use</dt><dd>${disk} GB</dd></div>
               <div><dt>Storage format</dt><dd>Virtual disk</dd></div>
             </dl>

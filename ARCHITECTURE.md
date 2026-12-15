@@ -222,7 +222,7 @@ Use a `.jsy-comparison` to compare saved, current and proposed values for each f
 
 A `.jsy-plan` groups the proposal and its prerequisites. At 48em of available space, `.jsy-plan__layout` places `.jsy-plan__checks` alongside the proposal. Actions follow both. Use `.jsy-steps` for the ordered stages and mark the active item with `aria-current="step"`. The list communicates progress. The host chooses how to move between stages.
 
-The [optional example script](docs/examples/plan.js) reviews a single fictional setting. It compares the proposal with the current value, invalidates a stale review, handles cancellation and reads the result from the page. A failed write preserves the proposal for another review. A lost response leaves the outcome unknown until the user inspects the same attempt. The examples share [one template](docs/examples/operation.html) and store no changes beyond the document. Applications supply their own permission checks, dependency rules, revision checks, duplicate handling, execution and verification.
+The [optional example script](docs/examples/plan.js) reviews a single fictional setting. It rechecks the proposal at confirmation and keeps the simulated write separate from the last verified reading. A failed write preserves the proposal for another review. A lost response leaves the outcome unknown. The [session timeline](docs/examples/activity.js) records a pending attempt. Inspection reads the setting once and updates the same entry by review number, preserving its original time. The examples share [one template](docs/examples/operation.html) and store no changes beyond the document. Applications supply their own permission checks, dependency rules, revision checks, duplicate handling, execution and verification.
 
 ### Exploring resources
 
@@ -233,6 +233,8 @@ The [resource explorer](docs/examples/resources.html) places a collection beside
 The [simulation](docs/examples/explorer.js) keeps the selection across filters and folded folders. Review includes hidden selections. It checks a draft against one destination and requires an explicit decision for a name conflict. The example compares trimmed, case-insensitive names in Unicode NFC form and records copies in memory until reload. These are sample choices. Applications supply their own naming, access, revision, conflict and storage rules. Verify those conditions at the point of writing.
 
 ### Application layout
+
+The desktop and panel share a copy receipt between the explorer and session activity. Each line links the source record to its revision, destination name and outcome. Following a record fragment opens the containing view and folder, clearing a filter only when it hides the target. Opening a record never selects it for copying.
 
 The pattern stylesheets use the foundation and can be loaded independently. Add only the components that the host places inside them. A shell does not require an account, connectivity state, router or command handler. The [desktop example](docs/examples/desktop.html) uses local page fragments and simulated state. The [control panel](docs/examples/panel.html) uses native links and a collapsible navigation rail. Both keep scrolling on the document.
 

@@ -105,7 +105,25 @@ async function inspect(page, enhanced) {
   assert.equal(await action.inputValue(), "");
   await action.selectOption("rename");
   await input.fill("Runner <demo>");
+  await page.evaluate(() => {
+    document.addEventListener(
+      "filed",
+      (event) => {
+        window.receipt = event.detail;
+      },
+      { once: true },
+    );
+  });
   await copy.click();
+  const receipt = await page.evaluate(() => window.receipt);
+  assert.equal(receipt.destination, "Working archive");
+  assert.deepEqual(
+    receipt.items.map(({ id, name, version, action }) => [id, name, version, action]),
+    [
+      ["resource-build", "Runner <demo>", "v3", "rename"],
+      ["resource-docs", "Documentation", "v3", "copy"],
+    ],
+  );
   await focused(page.locator("#copy-title"));
   const result = page.locator("[data-copy-result]");
   assert.equal(await result.locator("li").count(), 2);
@@ -177,7 +195,80 @@ async function desktop(page, origin) {
   await page.locator('#snapshots [href="#activity"]').click();
   const entries = page.locator("#events li");
   assert.equal(await entries.count(), 1);
-  assert.match(await entries.first().innerText(), /Copied to Working archive · Build runner/);
+  assert.match(await entries.innerText(), /Copied to Working archive · 1 of 2/);
+  assert.match(await entries.innerText(), /Build runner · v3 replaced v2/);
+  assert.match(await entries.innerText(), /Data tools · v3 skipped/);
+  assert.deepEqual(
+    await entries.locator("div").allTextContents(),
+    await page.locator("[data-copy-result] li").allTextContents(),
+  );
+}
+
+async function navigation(page, origin, enhanced) {
+  await page.goto(`${origin}/desktop.html#resource-docs`);
+  const docs = page.locator("#resource-docs");
+  await docs.waitFor();
+  if (!enhanced) {
+    assert.equal(await page.locator("[data-explorer] article:visible").count(), 5);
+    return;
+  }
+  const current = page.locator('.jsy-navigation [aria-current="location"]');
+  assert.equal(await current.getAttribute("href"), "#snapshots");
+  assert.equal(
+    await page.getByRole("link", { name: "Skip to workspace" }).evaluate((el) => el.hash),
+    "#snapshots",
+  );
+  const build = page.locator("#resource-build");
+  const explorer = page.locator("[data-explorer]");
+  const search = explorer.getByRole("searchbox");
+  await explorer.locator('[href="#resource-build"]').press("Enter");
+  assert.equal(new URL(page.url()).hash, "#resource-build");
+  await page.getByLabel("Select Build runner").check();
+  await search.fill("build");
+  await page.goBack();
+  await docs.waitFor();
+  await focused(docs);
+  assert.equal(await search.inputValue(), "");
+  await page.locator("#folder-0").press("Space");
+  await page.goForward();
+  await build.waitFor();
+  await focused(build);
+  assert.ok(await page.getByLabel("Select Build runner").isChecked());
+  assert.ok(await explorer.locator('[href="#resource-build"]').isVisible());
+  await page.getByLabel("Select Documentation").check();
+  await explorer.locator("[data-destination]").click();
+  await explorer.locator("[data-action]").first().selectOption("rename");
+  await explorer.locator("dialog input").first().fill("Runner archive <demo>");
+  await explorer.locator("[data-copy]").click();
+  await search.fill("doc");
+  await page.locator('#snapshots [href="#activity"]').click();
+  await page.getByRole("searchbox", { name: "Search activity" }).fill("Runner archive");
+  const entry = page.locator("#events li:visible");
+  assert.match(await entry.innerText(), /Build runner as Runner archive <demo> · v3 added/);
+  assert.match(await entry.innerText(), /Documentation · v3 added/);
+  assert.equal(await entry.locator("demo").count(), 0);
+  await entry.getByRole("link", { name: "Build runner" }).press("Enter");
+  await build.waitFor();
+  await focused(build);
+  assert.equal(await search.inputValue(), "");
+  assert.equal(await current.getAttribute("href"), "#snapshots");
+  await page.goBack();
+  await entry.waitFor();
+  assert.equal(await page.locator("#activity input").inputValue(), "Runner archive");
+  await page.goForward();
+  await build.waitFor();
+  await page.getByLabel("Select Build runner").check();
+  await page.getByLabel("Select Data tools").check();
+  await explorer.locator("[data-destination]").click();
+  await explorer.locator("[data-copy]").click();
+  await page.locator('#snapshots [href="#activity"]').click();
+  await page.locator("#activity").waitFor();
+  assert.equal(await entry.count(), 2);
+  assert.match(
+    await entry.first().innerText(),
+    /Build runner · v3 skipped \(already copied as Runner archive <demo>\)/,
+  );
+  assert.match(await entry.first().innerText(), /Data tools · v3 added/);
 }
 
 async function panel(page, origin) {
@@ -205,9 +296,16 @@ async function panel(page, origin) {
     /North basin as North basin \(v3\)/,
   );
   assert.ok(await page.locator("html").evaluate(fits));
+  const entry = page.locator('#events li[data-source="Copy"]');
+  assert.match(await entry.innerText(), /North basin as North basin \(v3\) · v3 added/);
+  await page.locator("#activity select").selectOption("Copy");
+  await entry.getByRole("link", { name: "North basin" }).press("Enter");
+  await focused(root.locator("#resource-station-1"));
   await page.emulateMedia({ forcedColors: "none" });
   await page.reload();
   assert.ok(await root.locator("[data-copy-result]").isHidden());
+  assert.equal(await entry.count(), 0);
+  assert.ok(await root.locator("#resource-station-1").isVisible());
 }
 
 export async function verifyExplorer(page, origin, enhanced) {
@@ -216,6 +314,7 @@ export async function verifyExplorer(page, origin, enhanced) {
   await page.goto(`${origin}/explorer.html`);
   await inspect(page, enhanced);
   await page.setViewportSize({ width: 1320, height: 940 });
+  await navigation(page, origin, enhanced);
   if (!enhanced) return;
   await desktop(page, origin);
   await panel(page, origin);

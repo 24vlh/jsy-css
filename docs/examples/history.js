@@ -27,6 +27,6 @@ for (const form of document.querySelectorAll("form[data-history]")) {
   form.addEventListener("submit", (event) => event.preventDefault());
   form.addEventListener("input", filter);
   form.addEventListener("reset", () => requestAnimationFrame(filter));
-  new MutationObserver(filter).observe(list, { childList: true });
+  new MutationObserver(filter).observe(list, { childList: true, subtree: true });
   filter();
 }

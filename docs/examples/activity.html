@@ -1,0 +1,20 @@
+<p id="activity-empty">No changes in this session.</p>
+<form class="jsy-stack" data-history="events" data-empty="activity-empty" aria-label="Filter activity" hidden>
+  <div class="jsy-cluster" style="align-items:end">
+    <label class="jsy-field" style="flex:1 1 14em">
+      <span class="jsy-field__label">Search activity</span>
+      <input type="search" class="jsy-text-input" autocomplete="off" placeholder="Name, version or destination">
+    </label>
+    <label class="jsy-field">
+      <span class="jsy-field__label">Action</span>
+      <select class="jsy-select" data-source>
+        <option value="">All actions</option>
+        <!-- activity actions -->
+        <option>Copy</option>
+      </select>
+    </label>
+    <button type="reset" class="jsy-button">Clear filters</button>
+  </div>
+  <div class="jsy-cluster"><output></output><small>Local time · newest first</small></div>
+</form>
+<ol id="events" class="jsy-timeline" hidden></ol>

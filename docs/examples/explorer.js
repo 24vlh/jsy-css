@@ -21,7 +21,7 @@ for (const root of document.querySelectorAll("[data-explorer]")) {
   }));
   const selected = () => records.filter((item) => item.box.checked);
   const visible = (item) => !item.row.hidden && item.folder.open;
-  let current = records.find((item) => item.link.hash === location.hash) ?? records[0];
+  let current = records[0];
 
   function inspect(item) {
     current = item;
@@ -54,6 +54,16 @@ for (const root of document.querySelectorAll("[data-explorer]")) {
     updateCount();
   }
 
+  function followRecord() {
+    const item = records.find((record) => record.link.hash === location.hash);
+    if (!item) return;
+    if (item.row.hidden) search.value = "";
+    item.folder.open = true;
+    current = item;
+    filter();
+    item.article.focus();
+  }
+  window.addEventListener("hashchange", followRecord);
   for (const folder of folders) folder.addEventListener("toggle", updateCount);
   for (const item of records) {
     item.box.addEventListener("change", updateCount);
@@ -61,6 +71,7 @@ for (const root of document.querySelectorAll("[data-explorer]")) {
     item.link.addEventListener("click", (event) => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
+      if (location.hash !== item.link.hash) history.pushState(null, "", item.link.hash);
       inspect(item);
       item.article.focus({ preventScroll: true });
       if (item.article.getBoundingClientRect().top >= list.getBoundingClientRect().bottom)
@@ -96,6 +107,7 @@ for (const root of document.querySelectorAll("[data-explorer]")) {
     search.focus();
   });
   filter();
+  followRecord();
 
   // A review is bound to the selected IDs and one version of a destination.
   const dialog = find("dialog");
@@ -141,7 +153,7 @@ for (const root of document.querySelectorAll("[data-explorer]")) {
     action.add(new Option("Skip", "skip"));
     action.disabled = Boolean(filed);
     entries.append(group);
-    return { record, action, input, error, conflict };
+    return { record, action, input, error, conflict, filed };
   }
 
   function prepare() {
@@ -254,27 +266,47 @@ for (const root of document.querySelectorAll("[data-explorer]")) {
     if (!changes) return;
     const { target, inventory } = draft;
     const next = inventory.filter((item) => !changes.some((change) => change.replace === item));
-    const details = [];
-    for (const { record, name, replace } of changes) {
+    for (const { record, name } of changes) {
       next.push({ id: record.id, version: record.version, name });
-      const line = document.createElement("li");
-      const label = record.name === name ? name : `${record.name} as ${name}`;
-      line.textContent = `${label} · ${record.version}${replace ? ` replaced ${replace.version}` : " added"}`;
-      details.push(line);
     }
+    const items = draft.rows.map(({ record, action, filed }) => {
+      const { id, name: source, version } = record;
+      const change = changes.find((item) => item.record === record);
+      const name = change?.name ?? filed?.name ?? null;
+      const replaced = change?.replace?.version ?? null;
+      const alias = change?.rename ? ` as ${name}` : "";
+      let result = "added";
+      if (!change) result = filed ? `skipped (already copied as ${name})` : "skipped";
+      else if (replaced) result = `replaced ${replaced}`;
+      return {
+        id,
+        source,
+        version,
+        name,
+        action: action.value,
+        replaced,
+        outcome: `${alias} · ${version} ${result}`,
+      };
+    });
     archives.set(target, next);
     dialog.close();
     for (const { record } of changes) record.box.checked = false;
     updateCount();
     const title = find("#copy-title");
     title.textContent = `Copied to ${target} · ${changes.length} of ${draft.rows.length}`;
-    receipt.querySelector("ul").replaceChildren(...details);
+    receipt.querySelector("ul").replaceChildren(
+      ...items.map(({ source, outcome }) => {
+        const line = document.createElement("li");
+        line.textContent = source + outcome;
+        return line;
+      }),
+    );
     receipt.hidden = false;
     title.focus();
     root.dispatchEvent(
       new CustomEvent("filed", {
         bubbles: true,
-        detail: { destination: target, names: changes.map((item) => item.record.name) },
+        detail: { destination: target, title: title.textContent, items },
       }),
     );
   });

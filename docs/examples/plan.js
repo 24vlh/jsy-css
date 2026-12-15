@@ -7,6 +7,7 @@ for (const plan of document.querySelectorAll(".jsy-plan[data-simulation]")) {
   const saved = find("[data-saved]");
   const initial = current.textContent;
   const setting = plan.closest("#sample")?.querySelector("[data-plan-value]") ?? current;
+  const note = setting.parentElement.querySelector("[data-plan-pending]");
   const provider = find("[data-provider]");
   const ready = provider.textContent;
   const locked = find("[data-locked]");
@@ -28,6 +29,8 @@ for (const plan of document.querySelectorAll(".jsy-plan[data-simulation]")) {
   let revision = 0;
   let pending = null;
   let unverified = null;
+  // The simulator can change before the page receives a confirmed reading.
+  let simulatedValue = initial;
 
   function step(index) {
     for (const [i, item] of plan.querySelectorAll(".jsy-steps li").entries()) {
@@ -139,7 +142,7 @@ for (const plan of document.querySelectorAll(".jsy-plan[data-simulation]")) {
     const other = Array.from(select.options).find(
       (option) => ![pending.before, pending.after].includes(option.value),
     );
-    setting.textContent = other.value;
+    simulatedValue = setting.textContent = other.value;
     changed();
   });
 
@@ -154,8 +157,18 @@ for (const plan of document.querySelectorAll(".jsy-plan[data-simulation]")) {
     heading.focus();
   }
 
+  function report(ticket, observed) {
+    const { id, before, after } = ticket;
+    if (note) {
+      note.hidden = observed !== null;
+      note.textContent = note.hidden ? "" : ` (last verified) · Review ${id} pending`;
+    }
+    plan.dispatchEvent(new CustomEvent("result", { detail: { id, before, after, observed } }));
+  }
+
   function inspect(ticket) {
-    const observed = setting.textContent;
+    const observed = simulatedValue;
+    setting.textContent = current.textContent = observed;
     const verified = observed === ticket.after;
     find("[data-verified]").textContent = observed;
     if (verified) {
@@ -174,7 +187,7 @@ for (const plan of document.querySelectorAll(".jsy-plan[data-simulation]")) {
         "Return to plan",
       );
     }
-    plan.dispatchEvent(new CustomEvent("result", { detail: { verified, observed } }));
+    report(ticket, observed);
   }
 
   apply.addEventListener("click", () => {
@@ -192,7 +205,7 @@ for (const plan of document.querySelectorAll(".jsy-plan[data-simulation]")) {
     }
     // Consume this review before any observer can trigger a second submission.
     pending = null;
-    if (ticket.attempt !== "fail") setting.textContent = ticket.after;
+    simulatedValue = ticket.attempt === "fail" ? ticket.before : ticket.after;
     attempt.value = "normal";
     dialog.close();
     form.hidden = true;
@@ -205,9 +218,10 @@ for (const plan of document.querySelectorAll(".jsy-plan[data-simulation]")) {
       showResult(
         "warning",
         "Response lost",
-        "The change may have taken effect. Check the original attempt before starting another.",
+        `The last verified value was ${ticket.before}. Inspect this attempt before starting another.`,
         "Inspect result",
       );
+      report(ticket, null);
     } else inspect(ticket);
   });
 
@@ -232,7 +246,8 @@ for (const plan of document.querySelectorAll(".jsy-plan[data-simulation]")) {
     pending = null;
     unverified = null;
     dialog.close();
-    saved.textContent = setting.textContent = initial;
+    simulatedValue = saved.textContent = setting.textContent = initial;
+    if (note) note.hidden = true;
     revision = 0;
     queueMicrotask(start);
   });

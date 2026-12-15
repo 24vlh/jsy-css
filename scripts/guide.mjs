@@ -459,6 +459,7 @@ export async function guideFiles(packageDir) {
   );
   const resources = resourceExamples((await read("examples/resources.html")).trim());
   const reportHistory = (await read("examples/report-history.html")).trim();
+  const activity = (await read("examples/activity.html")).trim();
   const settings = (await read("examples/reading-settings.html")).trim();
   const mark = (await read("examples/site-identity.html")).trim();
   const selection = (await read("examples/journal-selection.html")).trim();
@@ -534,6 +535,14 @@ export async function guideFiles(packageDir) {
       .replace("<!-- quick cards -->", () => quickCards)
       .replace("<!-- memory plan -->", () => memory)
       .replace("<!-- schedule plan -->", () => schedule)
+      .replace("<!-- session activity -->", () =>
+        activity.replace(
+          "<!-- activity actions -->",
+          id === "desktop"
+            ? "<option>Started</option><option>Stopped</option><option>Memory</option>"
+            : "<option>Schedule</option>",
+        ),
+      )
       .replace("<!-- reading settings -->", () => settings)
       .replace("<!-- report history -->", () => reportHistory);
     const guide = equipment(practice(directories(html)), id === "equipment");
@@ -581,6 +590,7 @@ export async function guideFiles(packageDir) {
       ),
     );
   }
+  add("example-activity.js", await read("examples/activity.js"));
   for (const [id, title] of Object.entries(compositions)) {
     let head = ["panel", "site", "route"].includes(id)
       ? `<style>\n${await read(`examples/${id}.css`)}</style>`
@@ -589,10 +599,11 @@ export async function guideFiles(packageDir) {
     const scripts = {
       desktop: [
         "shells",
-        "workspace",
         "desktop",
+        "workspace",
         "trends",
         "history",
+        "activity",
         "plan",
         "explorer",
         "directory",
@@ -612,7 +623,7 @@ export async function guideFiles(packageDir) {
       article: ["masthead", "carousel", "images", "video", "document"],
       technical: ["masthead", "trends", "document", "code"],
       gallery: ["masthead", "directory", "images", "video"],
-      panel: ["trends", "history", "plan", "explorer"],
+      panel: ["trends", "history", "activity", "plan", "explorer"],
     };
     const entry = profiles[id] ? (profiles[id].lesson ? "video-profile" : "profile") : id;
     for (const name of scripts[entry] ?? [])

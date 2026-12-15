@@ -5,9 +5,10 @@
   const views = links.map((link) => document.getElementById(link.hash.slice(1)));
   const skip = document.querySelector('a[href="#desktop-content"]');
   function route(focus) {
+    const target = document.getElementById(location.hash.slice(1));
     const index = Math.max(
       0,
-      links.findIndex((link) => link.hash === location.hash),
+      views.findIndex((view) => view.contains(target)),
     );
     for (const [n, link] of links.entries()) {
       views[n].hidden = n !== index;
@@ -15,36 +16,17 @@
       else link.removeAttribute("aria-current");
     }
     skip.hash = links[index].hash;
-    if (focus) views[index].focus();
+    if (focus && !target?.matches("article")) views[index].focus();
   }
   window.addEventListener("hashchange", () => route(true));
   route(false);
 
   const items = Array.from(document.querySelectorAll(".jsy-workspace__item"));
   const count = document.getElementById("running");
-  const events = document.getElementById("events");
   const plan = document.querySelector("#memory .jsy-plan");
-  function recordActivity(source, text) {
-    const entry = document.createElement("li");
-    const time = document.createElement("time");
-    const now = new Date();
-    time.dateTime = now.toISOString();
-    time.textContent = now.toLocaleTimeString();
-    entry.dataset.source = source;
-    const message = document.createElement("strong");
-    message.textContent = text;
-    entry.append(time, " ", message);
-    events.prepend(entry);
-    events.hidden = false;
-    document.getElementById("activity-empty").hidden = true;
-    document.getElementById("event").textContent = text;
-  }
-  document.querySelector("#snapshots").addEventListener("filed", ({ detail }) => {
-    recordActivity("Copy", `Copied to ${detail.destination} · ${detail.names.join(", ")}.`);
-  });
+  const memoryAction = document.querySelector('#env-build [href="#memory"]');
   plan.addEventListener("result", ({ detail }) => {
-    const action = detail.verified ? "Memory limit verified" : "Memory change failed";
-    recordActivity("Memory", `${action} · Build runner · ${detail.observed}.`);
+    memoryAction.textContent = detail.observed === null ? "Inspect memory change" : "Change memory";
   });
   function summary() {
     const active = items.filter((item) => item.querySelector(".jsy-status--positive")).length;
@@ -69,7 +51,7 @@
         plan.dispatchEvent(new Event("prerequisites"));
       }
       const source = running ? "Started" : "Stopped";
-      recordActivity(source, `${source} ${name}.`);
+      record.dispatchEvent(new CustomEvent("power", { bubbles: true, detail: { source, name } }));
       summary();
     });
     action.hidden = false;

@@ -12,7 +12,7 @@ for (const workspace of document.querySelectorAll(
   const items = Array.from(list.querySelectorAll(".jsy-workspace__item"));
   const regions = items.map((item) => document.getElementById(item.hash.slice(1)));
   const live = list.querySelector("output");
-  let current = items.find((item) => item.hash === location.hash) ?? items[0];
+  let current = items[0];
 
   function show(item) {
     current = item;
@@ -32,6 +32,7 @@ for (const workspace of document.querySelectorAll(
     link.addEventListener("click", (event) => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
+      if (location.hash !== link.hash) history.pushState(null, "", link.hash);
       show(link);
       if (!divider.getClientRects().length) {
         regions[index].focus({ preventScroll: true });
@@ -52,6 +53,15 @@ for (const workspace of document.querySelectorAll(
     show(current && !current.hidden ? current : items.find((item) => !item.hidden));
   }
   search.form.addEventListener("submit", (event) => event.preventDefault());
+  function followRecord() {
+    const index = items.findIndex((link) => link.hash === location.hash);
+    if (index === -1) return;
+    current = items[index];
+    if (current.hidden) search.value = "";
+    filter();
+    regions[index].focus();
+  }
+  window.addEventListener("hashchange", followRecord);
   search.addEventListener("input", filter);
   search.form.hidden = false;
 
@@ -135,4 +145,5 @@ for (const workspace of document.querySelectorAll(
   });
   setWidth(initial);
   filter();
+  followRecord();
 }

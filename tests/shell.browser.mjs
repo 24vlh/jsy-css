@@ -212,6 +212,23 @@ async function desktop(page, enhanced) {
   await page.reload();
   assert.equal(await page.locator("#events li").count(), 0);
   assert.equal(await build.locator(".jsy-status").textContent(), "Stopped");
+  await build.press("Enter");
+  await page.reload();
+  await power.waitFor();
+  assert.equal(new URL(page.url()).hash, "#env-build");
+  await page.locator('[href="#env-web"]').click();
+  await page.locator("#environment-search").fill("web");
+  await storage.click();
+  await page.goBack();
+  await page.locator("#env-web").waitFor();
+  await page.goBack();
+  await power.waitFor();
+  await focused(page.locator("#env-build"));
+  assert.equal(await page.locator("#environment-search").inputValue(), "");
+  assert.equal(await build.getAttribute("aria-current"), "true");
+  await page.goForward();
+  await page.locator("#env-web").waitFor();
+  await focused(page.locator("#env-web"));
 }
 
 export async function verifyShell(page, origin, enhanced) {
