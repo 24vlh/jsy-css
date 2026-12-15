@@ -41,6 +41,7 @@ const components = [
   "story",
   "article-list",
   "overview",
+  "visits",
 ].map((name) => `components/${name}.css`);
 const patterns = [
   "shell",
@@ -56,6 +57,7 @@ const patterns = [
   "cover",
   "featured",
   "place",
+  "itinerary",
 ].map((name) => `patterns/${name}.css`);
 const selective = ["foundation.css", ...components, ...patterns];
 const controls = `
@@ -236,6 +238,19 @@ const feedback = `
             <li><a href="#pier"><span class="jsy-overview__label">Pier</span></a></li>
           </ul>
         </div>
+        <div class="journey">
+          <ol class="jsy-itinerary">
+            <li aria-current="step"><span class="jsy-itinerary__number">1</span>
+              <div class="jsy-itinerary__body"><span class="jsy-itinerary__meta">Day 1</span>North basin</div>
+            </li>
+            <li><span class="jsy-itinerary__number">2</span><div class="jsy-itinerary__body">Harbour entrance</div></li>
+          </ol>
+          <ol class="jsy-visits"><li><a href="#target">
+            <time datetime="2025-09-01">1 Sep 2025</time>
+            <span class="jsy-visits__entry"><strong>First light</strong>North basin</span>
+            <span class="jsy-visits__direction">→</span>
+          </a></li></ol>
+        </div>
         <div class="jsy-workspace">
           <div class="jsy-workspace__panes">
             <div class="jsy-workspace__list"><a class="jsy-workspace__item" href="#target">Station</a></div>
@@ -295,7 +310,7 @@ async function checkOrder(browser, files, entries, touch = false) {
   try {
     await page.setContent(fixture);
     const groups =
-      "aside :is(.jsy-gallery, .jsy-playlist, .jsy-document, .site, .publication, .places)";
+      "aside :is(.jsy-gallery, .jsy-playlist, .jsy-document, .site, .publication, .places, .journey)";
     const unscoped = `aside > *, ${groups}, ${groups} *`;
     const outside = await measured(page, unscoped);
     for (const entry of entries) await page.addStyleTag({ path: files.get(`/${entry}`) });
@@ -305,6 +320,13 @@ async function checkOrder(browser, files, entries, touch = false) {
         .locator("#feedback .jsy-place")
         .evaluate((el) => getComputedStyle(el).containerType),
       "inline-size",
+    );
+    assert.equal(
+      await page
+        .locator("#feedback .jsy-itinerary > li")
+        .first()
+        .evaluate((el) => getComputedStyle(el).display),
+      "grid",
     );
     const rowControls = (id) =>
       measured(page, `#${id} > :not(.jsy-quantity), #${id} .jsy-quantity > *`);
@@ -374,6 +396,7 @@ async function checkOrder(browser, files, entries, touch = false) {
       site: await measured(page, "#feedback .site, #feedback .site *"),
       publication: await measured(page, "#feedback .publication, #feedback .publication *"),
       places: await measured(page, "#feedback .places, #feedback .places *"),
+      journey: await measured(page, "#feedback .journey, #feedback .journey *"),
     };
   } finally {
     await page.close();
@@ -402,6 +425,7 @@ async function checkStates(page) {
   assert.equal(await styles("#feedback .jsy-facts--stacked > div", "flexDirection"), "column");
   assert.equal(await styles("#feedback .jsy-facts--grid", "display"), "grid");
   assert.equal(await styles("#feedback .jsy-overview", "display"), "grid");
+  assert.equal(await styles("#feedback .jsy-visits a", "display"), "grid");
   await page.emulateMedia({ reducedMotion: "reduce" });
   assert.equal(await styles("#feedback .jsy-spinner", "animationName"), "none");
   assert.equal(await styles("#feedback .jsy-skeleton", "animationName"), "none");
@@ -419,6 +443,16 @@ async function checkStates(page) {
   assert.equal(await styles("#form > button:first-child", "textDecorationLine"), "underline");
   await page.mouse.up();
   await page.emulateMedia({ forcedColors: "active" });
+  // Forced colours can add a Canvas backplate immediately behind each glyph.
+  const canvas = await styles("main", "backgroundColor");
+  for (const selector of [
+    "#form button.jsy-button--primary",
+    "#form a.jsy-button--primary",
+    "#feedback .jsy-steps__number",
+  ]) {
+    assert.notEqual(await styles(selector, "color"), canvas, selector);
+  }
+  assert.notEqual(await styles("#feedback .jsy-file", "color", "::file-selector-button"), canvas);
   assert.equal(await styles("#target textarea", "borderStyle"), "dashed");
   assert.equal(await styles("[aria-pressed]", "borderStyle"), "double");
   assert.equal(await styles("#feedback .jsy-notice", "borderStyle"), "solid");

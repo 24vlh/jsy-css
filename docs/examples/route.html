@@ -1,0 +1,50 @@
+<body id="sample" class="jsy" data-jsy-appearance="light" style="--jsy-container-max:74rem">
+  <a class="jsy-skip jsy-sr-only jsy-button" href="#main-content">Skip to content</a>
+  <!-- site header -->
+  <main id="main-content" tabindex="-1" class="jsy-wrap">
+    <nav class="jsy-breadcrumbs" aria-label="Breadcrumb" style="padding-block:var(--jsy-gap-inline)">
+      <ol>
+        <li><a href="./site.html">Home</a></li>
+        <li><a href="./coast.html">Places</a></li>
+        <li><span aria-current="page">Coastal route</span></li>
+      </ol>
+    </nav>
+    <header class="jsy-cover" style="padding-block:var(--jsy-inset) var(--jsy-section-space)">
+      <div class="jsy-cover__layout">
+        <div class="jsy-cover__copy">
+          <p class="jsy-prose__meta">Coastal route · {{days}} days · {{stops}} stops</p>
+          <h1 class="jsy-cover__title">From lighthouse to bridge</h1>
+          <p class="jsy-prose__lead">Start at {{first}} and follow the shoreline to {{last}}. Each day pairs a morning stop with an evening visit.</p>
+          <div class="jsy-cluster">
+            <a class="jsy-button jsy-button--primary" href="#stops">See all stops</a>
+            <a class="jsy-link jsy-link--action" href="#visits">Visit history</a>
+          </div>
+        </div>
+        <figure class="jsy-cover__media jsy-figure">
+          <!-- route map -->
+          <figcaption class="jsy-figure__credit">Match the numbers to the stops below. Distances are illustrative.</figcaption>
+        </figure>
+      </div>
+    </header>
+    <div class="jsy-grid" style="--jsy-column-min:26em;gap:var(--jsy-section-space);padding-block:var(--jsy-inset) var(--jsy-section-space);border-block-start:1px solid var(--jsy-color-border)">
+      <section class="jsy-stack" aria-labelledby="stops">
+        <h2 id="stops" tabindex="-1">Itinerary</h2>
+        <ol class="jsy-itinerary">
+          <!-- itinerary -->
+        </ol>
+      </section>
+      <nav class="jsy-stack" aria-labelledby="visits">
+        <h2 id="visits" tabindex="-1">Visit history</h2>
+        <ol class="jsy-visits">
+          <!-- visit history -->
+        </ol>
+        <div><a class="jsy-link jsy-link--action" href="./logbook.html">Read the full logbook →</a></div>
+      </nav>
+    </div>
+    <div class="jsy-cluster" style="justify-content:space-between;margin-block-end:var(--jsy-inset)">
+      <a class="jsy-link jsy-link--action" href="./coast.html">All places</a>
+      <a class="jsy-link jsy-link--action" href="#sample">Back to the map ↑</a>
+    </div>
+  </main>
+  <!-- site footer -->
+</body>

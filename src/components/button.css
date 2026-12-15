@@ -96,8 +96,16 @@
     }
   }
   @media (forced-colors: active) {
+    /* A browser can paint a Canvas backplate behind text, even on a filled control. */
     :where(.jsy .jsy-button) {
+      background-color: ButtonFace;
+      color: ButtonText;
       border-color: ButtonText;
+    }
+    :where(.jsy a.jsy-button) {
+      background-color: Canvas;
+      color: LinkText;
+      border-color: LinkText;
     }
     :where(.jsy button.jsy-button[aria-pressed="true"]) {
       border: 3px double ButtonText;

@@ -60,6 +60,7 @@ The host chooses when to require a modal, whether to allow multiple open disclos
 | `components/story.css`        | Story title, summary, optional media and publication metadata                   |
 | `components/article-list.css` | Summary lists with separators or responsive columns                             |
 | `components/overview.css`     | Linked summaries with optional thumbnails and current page                      |
+| `components/visits.css`       | Responsive list of dated links to individual entries                            |
 | `patterns/shell.css`          | Application header, optional sidebar, content and footer                        |
 | `patterns/workspace.css`      | Responsive record list, properties pane and optional resize handle              |
 | `patterns/plan.css`           | Proposal, checks and actions arranged by available width                        |
@@ -73,6 +74,7 @@ The host chooses when to require a modal, whether to allow multiple open disclos
 | `patterns/cover.css`          | Split and panoramic publication covers                                          |
 | `patterns/featured.css`       | Lead feature and supporting stories                                             |
 | `patterns/place.css`          | Place name, introduction, optional media and structured details                 |
+| `patterns/itinerary.css`      | Numbered stops, connecting line, stop details and fragment targets              |
 | `fonts.css`                   | Optional local font faces, with relative asset URLs and the font licence        |
 
 Use either the complete stylesheet or the selective route. Both come from the same sources. For a selective build, load the foundation once and add the components used in the markup. Font files remain optional for both routes. A system font stack keeps text usable without them.
@@ -154,6 +156,14 @@ Use the [place summary](docs/pages/place.html) to introduce a destination. The o
 Use [at-a-glance navigation](docs/pages/overview.html) for a short set of destinations. The preferred minimum column width is `--jsy-overview-column`, initially 18em. Use a single link around the image and label. Mark the current page with a visible description and `aria-current="page"`. For a larger [collection](docs/pages/place-collections.html), use the existing directory and cards.
 
 The [guide builder](scripts/places.mjs) joins fictional station readings, illustrations, charts and lessons at build time. It generates one static [profile](docs/examples/profile.html) per station. The page supplies related destinations and the reading order. Changing the directory sort only reorders the current view. With scripts disabled every destination remains a normal link.
+
+### Routes and visits
+
+The [route card](docs/examples/route-card.html) combines a horizontal card and a facts grid. The [full route](docs/examples/route.html) pairs a publication cover with a diagram and an ordered `.jsy-itinerary`. Put the number in the HTML and use a stable ID on each stop. A fragment target highlights its number. Only set `aria-current="step"` when the product has a current step. Set `--jsy-stop-size` on the list to adjust the space reserved for numbers.
+
+The [illustration](docs/examples/coast-map.html) and [marker positioning](docs/examples/route.css) belong to the demonstration. The [guide builder](scripts/journeys.mjs) uses a single set of fictional points for the line, numbers and links. On narrow surfaces the diagram shows plain numbers so the controls cannot overlap. Every destination is also available in the ordered list, including when a reader skips the drawing.
+
+Use `.jsy-visits` for dated entries. Each row links to one visit and includes a machine-readable date and time. The date moves above the title below 24em of list width. Use separate fragment IDs for the [logbook](docs/examples/logbook.html) and the stops so readers can follow a dated entry back to the route. The host supplies the sequence, times, destinations and media.
 
 ### Data presentation
 

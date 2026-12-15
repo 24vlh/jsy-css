@@ -51,6 +51,13 @@
     color: var(--jsy-color-text-muted);
     border-color: var(--jsy-color-border);
   }
+  @media (forced-colors: active) {
+    :where(.jsy .jsy-file:enabled)::file-selector-button {
+      background: ButtonFace;
+      color: ButtonText;
+      border-color: ButtonText;
+    }
+  }
   :where(.jsy .jsy-file-list) {
     list-style: none;
     padding: 0;

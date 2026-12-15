@@ -40,4 +40,11 @@
     color: var(--jsy-color-on-action);
     border-color: transparent;
   }
+  @media (forced-colors: active) {
+    :where(.jsy .jsy-steps > li[aria-current="step"] > .jsy-steps__number) {
+      background: Canvas;
+      color: CanvasText;
+      border-color: Highlight;
+    }
+  }
 }

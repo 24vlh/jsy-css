@@ -109,6 +109,10 @@
     }
   }
   @media (forced-colors: active) {
+    :where(.jsy .jsy-playlist__duration) {
+      background-color: Canvas;
+      color: CanvasText;
+    }
     :where(.jsy .jsy-playlist__entry[aria-current="true"]) {
       border: 3px double Highlight;
     }

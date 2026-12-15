@@ -65,6 +65,11 @@
     cursor: not-allowed;
   }
   @media (forced-colors: active) {
+    :where(.jsy .jsy-quantity__step:enabled:active) {
+      background: ButtonFace;
+      color: ButtonText;
+      outline: 1px solid Highlight;
+    }
     :where(.jsy .jsy-quantity__step[aria-disabled="true"]) {
       border-color: GrayText;
       color: GrayText;

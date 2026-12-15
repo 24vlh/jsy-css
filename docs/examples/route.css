@@ -1,0 +1,55 @@
+/* This diagram belongs to the fictional coast. Keep the artwork and link positions together. */
+#stops,
+#visits {
+  scroll-margin-block-start: var(--jsy-gap);
+}
+.coast-map {
+  position: relative;
+  container: coast-map / inline-size;
+}
+.coast-map > svg {
+  display: block;
+  inline-size: 100%;
+  border-radius: var(--jsy-radius-panel);
+}
+.coast-numbers {
+  display: none;
+}
+.coast-map a {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  inline-size: max(var(--jsy-control-target), 2.25em);
+  aspect-ratio: 1;
+  background: var(--jsy-color-action);
+  border: 0.1875rem solid var(--jsy-color-canvas);
+  box-shadow: var(--jsy-shadow-raised);
+  border-radius: 50%;
+  color: var(--jsy-color-on-action);
+  font-weight: 700;
+  text-decoration: none;
+}
+.coast-map a:is(:hover, :focus-visible) {
+  background: var(--jsy-color-action-hover);
+  color: var(--jsy-color-on-action);
+  text-decoration: underline;
+  outline: 0.1875rem solid var(--jsy-color-text);
+  outline-offset: 0.125rem;
+}
+@container coast-map (width < max(17rem, 14em)) {
+  .coast-numbers {
+    display: block;
+  }
+  .coast-map nav {
+    display: none;
+  }
+}
+@media (forced-colors: active) {
+  .coast-map a,
+  .coast-map a:is(:hover, :focus-visible) {
+    background: Canvas;
+    color: LinkText;
+    border-color: LinkText;
+  }
+}

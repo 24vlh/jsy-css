@@ -47,6 +47,8 @@ Browse [publication covers](http://127.0.0.1:4201/cover.html), [featured content
 
 Explore [place summaries](http://127.0.0.1:4201/place.html), [at-a-glance navigation](http://127.0.0.1:4201/overview.html) and [place collections](http://127.0.0.1:4201/place-collections.html). In [Six stations along the coast](http://127.0.0.1:4201/coast.html), filter by **Waterfront** and open **Harbour entrance**. Compare its tide with the film at North basin or follow **Next station** to South quay. Each station has its own HTML page. The collection, profiles and media work from the exported guide with the network disconnected.
 
+Try the [route card](http://127.0.0.1:4201/route-cards.html), [numbered stops](http://127.0.0.1:4201/itinerary.html) and [visit history](http://127.0.0.1:4201/visits.html). Open [From lighthouse to bridge](http://127.0.0.1:4201/route.html) and choose stop 4. Follow **Outer pier** to its profile, open the dated visit, then return to the same stop from the [logbook](http://127.0.0.1:4201/logbook.html). The illustrated route, station links and six entries work offline without scripts.
+
 To reuse a scripted demonstration, save the example script linked below the sample beside the HTML. For these examples, View HTML keeps the original markup with your preview settings. The CSS package contains no scripts.
 
 ## Try it in HTML

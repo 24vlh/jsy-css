@@ -1,0 +1,69 @@
+@layer jsy.tokens, jsy.base, jsy.layout, jsy.components, jsy.patterns, jsy.utilities;
+
+@layer jsy.patterns {
+  :where(.jsy .jsy-itinerary) {
+    min-inline-size: 0;
+    padding: 0;
+    margin: 0;
+    list-style-type: "";
+    --jsy-stop-size: 2.25em;
+  }
+  :where(.jsy .jsy-itinerary > li) {
+    display: grid;
+    grid-template-columns: var(--jsy-stop-size) minmax(0, 1fr);
+    gap: var(--jsy-gap-inline);
+    position: relative;
+    margin: 0;
+    padding-block: var(--jsy-gap-inline) var(--jsy-gap);
+    scroll-margin-block-start: var(--jsy-gap);
+    break-inside: avoid;
+  }
+  :where(.jsy .jsy-itinerary > li:has(~ li:not([hidden])))::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: calc(var(--jsy-stop-size) / 2 - 1px);
+    inset-block: calc(var(--jsy-gap-inline) + var(--jsy-stop-size)) calc(-1 * var(--jsy-gap-inline));
+    border-inline-start: 2px solid var(--jsy-color-border-strong);
+  }
+  :where(.jsy .jsy-itinerary__number) {
+    display: grid;
+    place-items: center;
+    align-self: start;
+    min-block-size: var(--jsy-stop-size);
+    padding: 0.125em;
+    border-radius: var(--jsy-stop-size);
+    border: 2px solid var(--jsy-color-action);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--jsy-color-action);
+    background-color: var(--jsy-color-canvas);
+  }
+  :where(.jsy .jsy-itinerary > li:is(:target, [aria-current="step"]) > .jsy-itinerary__number) {
+    background-color: var(--jsy-color-action);
+    color: var(--jsy-color-on-action);
+    outline: 1px solid var(--jsy-color-action);
+    outline-offset: 0.15em;
+  }
+  :where(.jsy .jsy-itinerary__body) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.375em;
+    align-content: start;
+  }
+  :where(.jsy .jsy-itinerary__body > *) {
+    margin: 0;
+    min-inline-size: 0;
+  }
+  :where(.jsy .jsy-itinerary__meta) {
+    font-size: var(--jsy-type-small);
+    color: var(--jsy-color-text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  @media (forced-colors: active) {
+    :where(.jsy .jsy-itinerary > li:is(:target, [aria-current="step"]) > .jsy-itinerary__number) {
+      background-color: Canvas;
+      color: CanvasText;
+      outline-color: Highlight;
+    }
+  }
+}

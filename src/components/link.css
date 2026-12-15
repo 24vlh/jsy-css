@@ -47,6 +47,10 @@
     text-decoration: none;
   }
   @media (forced-colors: active) {
+    :where(.jsy a.jsy-link--round) {
+      background-color: Canvas;
+      color: LinkText;
+    }
     :where(.jsy a.jsy-link[aria-disabled="true"]) {
       color: GrayText;
     }

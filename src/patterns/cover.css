@@ -23,7 +23,8 @@
     margin: 0;
   }
   :where(.jsy .jsy-cover__title) {
-    font-size: clamp(2.25em, 6cqi, 4.5em);
+    /* Leave room for longer words when enlarged text has less than 12em available. */
+    font-size: clamp(clamp(1.75em, 19cqi, 2.25em), 6cqi, 4.5em);
     line-height: 1.03;
     max-inline-size: var(--jsy-cover-measure, 16ch);
     text-wrap: balance;

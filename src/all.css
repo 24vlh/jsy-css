@@ -39,6 +39,7 @@
 @import "./components/story.css";
 @import "./components/article-list.css";
 @import "./components/overview.css";
+@import "./components/visits.css";
 @import "./patterns/shell.css";
 @import "./patterns/workspace.css";
 @import "./patterns/plan.css";
@@ -52,3 +53,4 @@
 @import "./patterns/cover.css";
 @import "./patterns/featured.css";
 @import "./patterns/place.css";
+@import "./patterns/itinerary.css";

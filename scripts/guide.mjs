@@ -6,6 +6,7 @@ import { buildRunner, environmentExamples } from "./environments.mjs";
 import { figureExamples, printFiles } from "./figures.mjs";
 import films from "./films.json" with { type: "json" };
 import fonts from "./fonts.json" with { type: "json" };
+import { journeyExamples } from "./journeys.mjs";
 import { videoExamples } from "./lessons.mjs";
 import { placeExamples, profiles } from "./places.mjs";
 import { assertPublicFile } from "./privacy.mjs";
@@ -75,6 +76,9 @@ export const pages = {
   place: "Place summaries",
   overview: "At a glance",
   "place-collections": "Place collections",
+  "route-cards": "Route cards",
+  itinerary: "Numbered stops",
+  visits: "Visit history",
 };
 export const compositions = {
   desktop: "Desktop manager",
@@ -85,6 +89,8 @@ export const compositions = {
   technical: "Technical guide",
   gallery: "Gallery",
   coast: "Six stations along the coast",
+  route: "From lighthouse to bridge",
+  logbook: "Coastal logbook",
   ...Object.fromEntries(Object.values(profiles).map(({ slug, name }) => [slug, name])),
   panel: "Control panel",
 };
@@ -193,7 +199,12 @@ const components = {
   place,
   overview: ["overview"],
   "place-collections": directory,
-  coast: [...website, ...directory],
+  "route-cards": ["card", "link", "data"],
+  itinerary: ["link"],
+  visits: ["visits", "icon"],
+  coast: [...website, ...directory, "data"],
+  route: [...website, "figure", "visits"],
+  logbook: [...website, "figure"],
   profile: profileComponents,
   "video-profile": [...profileComponents, ...video],
   desktop: [
@@ -251,6 +262,9 @@ const patterns = {
   place: ["place"],
   "place-collections": ["directory"],
   coast: [...siteLayout, "directory"],
+  itinerary: ["itinerary"],
+  route: [...siteLayout, "cover", "itinerary"],
+  logbook: siteLayout,
   profile: [...siteLayout, "place"],
   "video-profile": [...siteLayout, "place"],
   site: [...siteLayout, "cover", "featured"],
@@ -352,6 +366,10 @@ export async function guideFiles(packageDir) {
   const layout = (await read("examples/directory-layout.html")).trim();
   const content = cardExamples(layout, (await read("examples/station-carousel.html")).trim());
   const destinations = placeExamples(layout);
+  const journeys = journeyExamples(
+    (await read("examples/coast-map.html")).trim(),
+    (await read("examples/route-card.html")).trim(),
+  );
   const resources = resourceExamples((await read("examples/resources.html")).trim());
   const reportHistory = (await read("examples/report-history.html")).trim();
   const settings = (await read("examples/reading-settings.html")).trim();
@@ -386,7 +404,8 @@ export async function guideFiles(packageDir) {
     const profile = profiles[id];
     const active = `href="./${id}.html"`;
     const currentPage = (fragment) => fragment.replace(active, `${active} aria-current="page"`);
-    const section = profile ? "coast" : id === "essay" ? "journal" : "";
+    const section =
+      profile || id === "route" || id === "logbook" ? "coast" : id === "essay" ? "journal" : "";
     const sectionLink = `href="./${section}.html"`;
     const html = (await read(`examples/${profile ? "profile" : id}.html`))
       .trim()
@@ -401,7 +420,7 @@ export async function guideFiles(packageDir) {
       .replace("<!-- schedule plan -->", () => schedule)
       .replace("<!-- reading settings -->", () => settings)
       .replace("<!-- report history -->", () => reportHistory);
-    const publication = publicationExamples(destinations(html, profile));
+    const publication = publicationExamples(destinations(journeys(html, profile), profile));
     return lessons(figures(content(resources(environmentExamples(stationExamples(publication))))));
   };
   for (const [id, title] of Object.entries(pages)) {
@@ -438,7 +457,7 @@ export async function guideFiles(packageDir) {
     );
   }
   for (const [id, title] of Object.entries(compositions)) {
-    let head = ["panel", "site"].includes(id)
+    let head = ["panel", "site", "route"].includes(id)
       ? `<style>\n${await read(`examples/${id}.css`)}</style>`
       : "";
     if (id === "desktop") add("example-desktop.js", await read("examples/desktop.js"));
@@ -456,6 +475,8 @@ export async function guideFiles(packageDir) {
       site: ["masthead"],
       journal: ["masthead"],
       coast: ["masthead", "directory"],
+      route: ["masthead"],
+      logbook: ["masthead"],
       profile: ["masthead"],
       "video-profile": ["masthead", "video"],
       essay: ["masthead"],

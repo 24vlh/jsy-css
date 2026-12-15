@@ -7,6 +7,7 @@ import { verifyData } from "./data.browser.mjs";
 import { verifyExplorer } from "./explorer.browser.mjs";
 import { verifyFeedback } from "./feedback.browser.mjs";
 import { verifyImages } from "./images.browser.mjs";
+import { verifyJourneys } from "./journeys.browser.mjs";
 import { verifyNavigation } from "./navigation.browser.mjs";
 import { verifyOperations } from "./operations.browser.mjs";
 import { verifyPlaces } from "./places.browser.mjs";
@@ -401,6 +402,7 @@ export async function verifyGuide(browser, packageDir) {
       await verifySite(page, origin, javaScriptEnabled);
       await verifyPublications(page, origin, javaScriptEnabled);
       await verifyPlaces(page, origin, javaScriptEnabled);
+      await verifyJourneys(page, origin, javaScriptEnabled);
       await checkCompositions(page, origin);
       await page.setViewportSize({ width: 320, height: 740 });
       for (const [id, title] of Object.entries({ ...pages, ...compositions })) {
