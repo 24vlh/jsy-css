@@ -22,6 +22,12 @@ const exports = [
   "components/link.css",
   "components/field.css",
   "components/choice.css",
+  "components/switch.css",
+  "components/quantity.css",
+  "components/file.css",
+  "components/status.css",
+  "components/progress.css",
+  "components/notice.css",
 ];
 const expected = ["package.json", ...exports, ...Object.keys(fonts)];
 

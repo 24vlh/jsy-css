@@ -1,10 +1,13 @@
 // The same optional controls apply to a standalone example and the example in the guide.
 const preview = document.getElementById("sample");
 // Keep copyable examples portable, including when reading the guide from disk.
-const localLinks = Array.from(document.querySelectorAll('a[href^="./"]'), (link) => {
-  const [path, fragment] = link.getAttribute("href").split("#");
-  return { link, path, hash: fragment ? `#${fragment}` : "" };
-});
+const localLinks = Array.from(
+  document.querySelectorAll('a[href^="./"]:not([download])'),
+  (link) => {
+    const [path, fragment] = link.getAttribute("href").split("#");
+    return { link, path, hash: fragment ? `#${fragment}` : "" };
+  },
+);
 const systemDark = matchMedia("(prefers-color-scheme: dark)");
 const forced = matchMedia("(forced-colors: active)");
 const options = {

@@ -6,6 +6,9 @@
   & summary {
     line-height: max(var(--jsy-control-target), 1.55em);
   }
+  & .jsy-status {
+    margin-inline-start: var(--jsy-gap-inline);
+  }
   & .jsy-cluster {
     padding-block: var(--jsy-row-padding);
     gap: var(--jsy-gap);

@@ -4,3 +4,9 @@
 @import "./components/link.css";
 @import "./components/field.css";
 @import "./components/choice.css";
+@import "./components/switch.css";
+@import "./components/quantity.css";
+@import "./components/file.css";
+@import "./components/status.css";
+@import "./components/progress.css";
+@import "./components/notice.css";

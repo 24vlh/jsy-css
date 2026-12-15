@@ -1,0 +1,117 @@
+@layer jsy.tokens, jsy.base, jsy.layout, jsy.components, jsy.patterns, jsy.utilities;
+
+@layer jsy.components {
+  :where(.jsy progress.jsy-progress) {
+    display: block;
+    inline-size: 100%;
+    min-inline-size: 0;
+    block-size: 0.625em;
+    border: 1px solid var(--jsy-color-border-strong);
+    appearance: none;
+    background: var(--jsy-color-surface);
+    color: var(--jsy-color-action);
+    border-radius: 1em;
+    overflow: hidden;
+  }
+  :where(.jsy .jsy-progress)::-webkit-progress-bar {
+    background: transparent;
+  }
+  :where(.jsy .jsy-progress)::-webkit-progress-value {
+    background: var(--jsy-color-action);
+    border-radius: inherit;
+  }
+  :where(.jsy .jsy-progress)::-moz-progress-bar {
+    background: var(--jsy-color-action);
+    border-radius: inherit;
+  }
+  /* Unknown totals have no filled section or simulated completion percentage. */
+  :where(.jsy progress.jsy-progress:indeterminate) {
+    border: 1px dashed var(--jsy-color-action);
+    background: var(--jsy-color-action-soft);
+  }
+  :where(.jsy .jsy-progress:indeterminate)::-webkit-progress-inner-element {
+    display: none;
+  }
+  :where(.jsy .jsy-progress:indeterminate)::-moz-progress-bar {
+    background: transparent;
+  }
+  :where(.jsy .jsy-spinner) {
+    display: inline-block;
+    flex: none;
+    inline-size: 1em;
+    block-size: 1em;
+    vertical-align: -0.125em;
+    color: var(--jsy-color-action);
+    border: 0.125em solid currentColor;
+    border-inline-end-color: transparent;
+    border-radius: 50%;
+    animation: jsy-spin 0.9s linear infinite;
+  }
+  :where(.jsy .jsy-spinner--large) {
+    inline-size: 1.5em;
+    block-size: 1.5em;
+  }
+  :where(.jsy .jsy-spinner--inherit) {
+    color: inherit;
+  }
+  :where(.jsy .jsy-spinner--paused) {
+    animation-play-state: paused;
+  }
+  @keyframes jsy-spin {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+  :where(.jsy .jsy-skeleton) {
+    display: block;
+    border-radius: var(--jsy-radius-default);
+    max-inline-size: 100%;
+    block-size: 0.875em;
+    background: var(--jsy-color-border);
+  }
+  :where(.jsy .jsy-skeleton--circle) {
+    inline-size: 2.75em;
+    block-size: 2.75em;
+    border-radius: 50%;
+    flex: none;
+  }
+  :where(.jsy .jsy-skeleton--block) {
+    block-size: 6em;
+    border-radius: var(--jsy-radius-panel);
+  }
+  @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    :where(.jsy .jsy-skeleton--pulse) {
+      animation: jsy-pulse 1.6s ease-in-out infinite alternate;
+    }
+  }
+  @keyframes jsy-pulse {
+    to {
+      opacity: 0.5;
+    }
+  }
+  @media (forced-colors: active) {
+    :where(.jsy progress.jsy-progress) {
+      forced-color-adjust: none;
+      color: CanvasText;
+      border: 1px solid CanvasText;
+      background: Canvas;
+    }
+    :where(.jsy progress.jsy-progress:indeterminate) {
+      border-style: dashed;
+    }
+    :where(.jsy .jsy-progress[value])::-webkit-progress-value {
+      background: CanvasText;
+    }
+    :where(.jsy .jsy-progress[value])::-moz-progress-bar {
+      background: CanvasText;
+    }
+    :where(.jsy .jsy-spinner) {
+      forced-color-adjust: none;
+      color: CanvasText;
+      animation: none;
+    }
+    :where(.jsy .jsy-skeleton) {
+      border: 1px dashed CanvasText;
+    }
+  }
+}

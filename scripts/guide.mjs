@@ -17,6 +17,12 @@ export const pages = {
   icons: "Icons",
   fields: "Fields",
   choices: "Choices",
+  switches: "Switches",
+  quantities: "Quantities",
+  files: "Files",
+  status: "Status and badges",
+  progress: "Progress and loading",
+  notices: "Notices",
 };
 export const compositions = {
   article: "Article",
@@ -34,12 +40,19 @@ const components = {
   icons: ["icon"],
   fields: ["field", "button"],
   choices: ["choice", "field", "button"],
+  switches: ["switch", "button"],
+  quantities: ["quantity", "field", "button"],
+  files: ["file", "field", "button"],
+  status: ["status", "link"],
+  progress: ["progress", "button"],
+  notices: ["notice", "icon", "button", "link"],
   spacing: ["field", "choice"],
   accessibility: ["choice"],
   article: ["link"],
   gallery: ["link"],
-  panel: ["button", "choice", "link"],
+  panel: ["button", "choice", "link", "status", "progress", "notice"],
 };
+const interactive = new Set(["quantities", "files", "progress", "notices"]);
 
 function importsFor(id) {
   const entries = (components[id] ?? []).map((name) => `components/${name}.css`);
@@ -83,9 +96,12 @@ export async function guideFiles(packageDir) {
   for (const [id, title] of Object.entries(pages)) {
     const sample = (await read(`examples/${id}.html`)).trim();
     const style = id === "index" ? `<style>\n${await read("examples/overview.css")}</style>` : "";
-    const source = [importsFor(id), style].filter(Boolean).join("\n");
+    const script = interactive.has(id) ? `example-${id}.js` : "";
+    if (script) add(script, await read(`examples/${id}.js`));
+    const behaviour = script ? `<script defer data-example src="./${script}"></script>` : "";
+    const source = [importsFor(id), style, behaviour].filter(Boolean).join("\n");
     const example = `example-${id}.html`;
-    add(example, documentPage(id, title, style, `<body>\n${sample}\n</body>`));
+    add(example, documentPage(id, title, style + behaviour, `<body>\n${sample}\n</body>`));
     const guide = (await read(`pages/${id}.html`)).split("<!-- example -->");
     if (guide.length !== 2) throw new Error(`Expected one example in ${id}`);
     const body = shell
@@ -103,7 +119,8 @@ export async function guideFiles(packageDir) {
         title,
         `${style}
       <link rel="stylesheet" href="./guide.css">
-      <script defer src="./guide.js"></script>`,
+      <script defer src="./guide.js"></script>
+      ${behaviour}`,
         body,
       ),
     );

@@ -2,7 +2,7 @@
 
 JSY CSS gives ordinary HTML a shared visual foundation for websites, control panels and desktop web views. It has no runtime dependencies.
 
-**Preview.** The build includes typography, colour, density, responsive layouts and accessibility rules, plus buttons, links, inline icons and native form controls. The preview archive is for testing and cannot be published.
+**Preview.** The build includes typography, colour, density, responsive layouts and accessibility rules, plus buttons, links, inline icons and native form controls. It also covers switches, quantities, file selection, status indicators, badges, progress, loading placeholders and notices. The preview archive is for testing and cannot be published.
 
 ## Run the HTML guide
 
@@ -18,6 +18,8 @@ Open [the local guide](http://127.0.0.1:4201/). Choose an appearance, theme, den
 The server watches `src/`, `assets/` and `docs/`. Refresh after a successful rebuild. If a change fails, the server keeps the previous preview and prints the error. Restart after editing the build scripts. Set `PORT` to choose another loopback port.
 
 Run `pnpm build:docs` for a standalone copy in `dist/docs/`. Keep its files together. Navigation, examples and source disclosures work without JavaScript. The optional scripts control previews, carry settings between pages in the URL and enable copying.
+
+Try [quantities](http://127.0.0.1:4201/quantities.html), [file selection](http://127.0.0.1:4201/files.html), [progress](http://127.0.0.1:4201/progress.html) and [notices](http://127.0.0.1:4201/notices.html). To reuse their interactive demonstrations, save the example script linked below the sample beside the HTML. For these examples, View HTML keeps the original markup with your preview settings. File names and contents stay local. The CSS package contains no scripts.
 
 ## Try it in HTML
 

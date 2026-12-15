@@ -11,6 +11,12 @@ export const stylesheets = [
   "components/link.css",
   "components/field.css",
   "components/choice.css",
+  "components/switch.css",
+  "components/quantity.css",
+  "components/file.css",
+  "components/status.css",
+  "components/progress.css",
+  "components/notice.css",
 ];
 export async function buildPackage() {
   await mkdir(outdir, { recursive: true });

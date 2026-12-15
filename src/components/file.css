@@ -1,0 +1,83 @@
+@layer jsy.tokens, jsy.base, jsy.layout, jsy.components, jsy.patterns, jsy.utilities;
+
+@layer jsy.components {
+  :where(.jsy input.jsy-file[type="file"]) {
+    container: jsy-file / inline-size;
+    display: block;
+    inline-size: 100%;
+    min-inline-size: 0;
+    padding: var(--jsy-gap-inline);
+    border: 1px dashed var(--jsy-color-border-strong);
+    border-radius: var(--jsy-radius-panel);
+    background: var(--jsy-color-surface-soft);
+    color: var(--jsy-color-text);
+    text-overflow: ellipsis;
+    cursor: pointer;
+  }
+  :where(.jsy input.jsy-file[type="file"])::file-selector-button {
+    font: inherit;
+    font-weight: 600;
+    min-block-size: var(--jsy-control-target);
+    max-inline-size: 100%;
+    margin-inline-end: var(--jsy-gap-inline);
+    white-space: normal;
+    overflow-wrap: anywhere;
+    border: 1px solid transparent;
+    border-radius: var(--jsy-radius-default);
+    background: var(--jsy-color-action);
+    color: var(--jsy-color-on-action);
+    padding: 0.375em var(--jsy-gap-inline);
+    cursor: inherit;
+  }
+  @container jsy-file (width < 18em) {
+    :where(.jsy .jsy-file)::file-selector-button {
+      display: block;
+      margin-inline-end: 0;
+      margin-block-end: 0.25em;
+    }
+  }
+  :where(.jsy .jsy-file:enabled:hover)::file-selector-button {
+    background: var(--jsy-color-action-hover);
+  }
+  :where(.jsy .jsy-file:is([aria-invalid="true"], :user-invalid)) {
+    border: 2px solid var(--jsy-color-negative);
+  }
+  :where(.jsy .jsy-file:disabled) {
+    color: var(--jsy-color-text-muted);
+    cursor: not-allowed;
+  }
+  :where(.jsy .jsy-file:disabled)::file-selector-button {
+    background: var(--jsy-color-surface);
+    color: var(--jsy-color-text-muted);
+    border-color: var(--jsy-color-border);
+  }
+  :where(.jsy .jsy-file-list) {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    min-inline-size: 0;
+  }
+  :where(.jsy .jsy-file-list__item) {
+    display: flex;
+    gap: var(--jsy-gap-inline);
+    align-items: center;
+    flex-wrap: wrap;
+    padding-block: var(--jsy-row-padding);
+    border-block-start: 1px solid var(--jsy-color-border);
+    margin: 0;
+  }
+  :where(.jsy .jsy-file-list__details) {
+    flex: 1 1 12em;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+  :where(.jsy .jsy-file-list__size, .jsy .jsy-file-list__error) {
+    display: block;
+    font-size: var(--jsy-type-small);
+    color: var(--jsy-color-text-muted);
+  }
+  :where(.jsy .jsy-file-list__error) {
+    font-weight: 600;
+    color: var(--jsy-color-negative);
+  }
+}

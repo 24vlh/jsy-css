@@ -1,0 +1,75 @@
+@layer jsy.tokens, jsy.base, jsy.layout, jsy.components, jsy.patterns, jsy.utilities;
+
+@layer jsy.components {
+  :where(.jsy :is(.jsy-status, .jsy-badge)) {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45em;
+    max-inline-size: 100%;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+    font-size: var(--jsy-type-small);
+    font-weight: 600;
+    line-height: 1.45;
+    color: var(--jsy-color-text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  :where(.jsy .jsy-status)::before {
+    content: "";
+    flex: none;
+    inline-size: 0.625em;
+    block-size: 0.625em;
+    border: 0.125em solid currentColor;
+    border-radius: 50%;
+  }
+  :where(.jsy .jsy-status--positive)::before {
+    background: currentColor;
+  }
+  :where(.jsy .jsy-status--warning)::before {
+    border-radius: 0.08em;
+    transform: rotate(45deg);
+  }
+  :where(.jsy .jsy-status--negative)::before {
+    border-radius: 0.08em;
+    background: currentColor;
+  }
+  :where(.jsy .jsy-badge) {
+    padding: 0.125em 0.6em;
+    border-radius: var(--jsy-radius-default);
+    border: 1px solid transparent;
+    background: var(--jsy-color-action);
+    color: var(--jsy-color-on-action);
+  }
+  :where(.jsy .jsy-badge--outlined) {
+    border-color: var(--jsy-color-border-strong);
+    background: transparent;
+    color: var(--jsy-color-text);
+  }
+  :where(.jsy .jsy-badge--subtle) {
+    background: var(--jsy-color-surface);
+    color: var(--jsy-color-text-muted);
+  }
+  :where(.jsy .jsy-badge--positive) {
+    background: var(--jsy-color-positive-soft);
+  }
+  :where(.jsy .jsy-badge--warning) {
+    background: var(--jsy-color-warning-soft);
+  }
+  :where(.jsy .jsy-badge--negative) {
+    background: var(--jsy-color-negative-soft);
+  }
+  :where(.jsy :is(.jsy-status--positive, .jsy-badge--positive)) {
+    color: var(--jsy-color-positive);
+  }
+  :where(.jsy :is(.jsy-status--warning, .jsy-badge--warning)) {
+    color: var(--jsy-color-warning);
+  }
+  :where(.jsy :is(.jsy-status--negative, .jsy-badge--negative)) {
+    color: var(--jsy-color-negative);
+  }
+  @media (forced-colors: active) {
+    :where(.jsy .jsy-badge) {
+      border-color: CanvasText;
+    }
+  }
+}

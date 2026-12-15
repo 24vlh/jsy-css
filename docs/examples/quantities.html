@@ -1,0 +1,39 @@
+<div id="sample" class="jsy" data-jsy-appearance="light">
+  <form class="jsy-stack" aria-label="Report quantities">
+    <div class="jsy-grid" style="padding:var(--jsy-inset);background:var(--jsy-color-surface-soft);border-radius:var(--jsy-radius-panel)">
+      <div class="jsy-field">
+        <label class="jsy-field__label" for="reports">Reports per page</label>
+        <div class="jsy-quantity">
+          <button type="button" class="jsy-quantity__step" aria-controls="reports" aria-label="Decrease reports per page" hidden>−</button>
+          <input class="jsy-quantity__value" id="reports" type="number" value="5" min="1" max="10" step="1" required aria-describedby="reports-help">
+          <button type="button" class="jsy-quantity__step" aria-controls="reports" aria-label="Increase reports per page" hidden>+</button>
+        </div>
+        <span class="jsy-field__hint" id="reports-help">Choose a whole number from 1 to 10.</span>
+        <span class="jsy-sr-only" role="status"></span>
+      </div>
+      <div class="jsy-field">
+        <label class="jsy-field__label" for="interval">Interval in hours</label>
+        <div class="jsy-quantity">
+          <button type="button" class="jsy-quantity__step" aria-controls="interval" aria-label="Decrease interval" hidden>−</button>
+          <input class="jsy-quantity__value" id="interval" type="number" value="1.5" min="0.5" max="6" step="0.5" required aria-describedby="interval-help">
+          <button type="button" class="jsy-quantity__step" aria-controls="interval" aria-label="Increase interval" hidden>+</button>
+        </div>
+        <span class="jsy-field__hint" id="interval-help">Half-hour steps from 0.5 to 6 hours.</span>
+        <span class="jsy-sr-only" role="status"></span>
+      </div>
+    </div>
+    <div class="jsy-grid">
+      <div class="jsy-field">
+        <label class="jsy-field__label" for="capacity">Station capacity</label>
+        <div class="jsy-quantity"><input class="jsy-quantity__value" type="number" id="capacity" value="12" readonly></div>
+        <span class="jsy-field__hint">Read only</span>
+      </div>
+      <div class="jsy-field">
+        <label class="jsy-field__label" for="retries">Offline retries</label>
+        <div class="jsy-quantity"><input class="jsy-quantity__value" type="number" id="retries" value="0" disabled></div>
+        <span class="jsy-field__hint">Unavailable offline</span>
+      </div>
+    </div>
+    <div class="jsy-cluster"><button type="reset" class="jsy-button">Restore defaults</button></div>
+  </form>
+</div>

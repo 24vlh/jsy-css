@@ -1,0 +1,24 @@
+<!-- biome-ignore-all lint/a11y/useAriaPropsForRole: Native checkbox switches expose their live checked state. A static aria-checked would become stale. -->
+<div id="sample" class="jsy" data-jsy-appearance="light">
+  <form class="jsy-stack" aria-label="Report display">
+    <div class="jsy-grid">
+      <section class="jsy-stack" style="border:1px solid var(--jsy-color-border);border-radius:var(--jsy-radius-panel);padding:var(--jsy-inset)">
+        <h3>Report display</h3>
+        <div>
+          <label class="jsy-switch"><input type="checkbox" role="switch" checked> Show station names</label>
+          <label class="jsy-switch"><input type="checkbox" role="switch"> Show chart grid</label>
+          <label class="jsy-switch"><input type="checkbox" role="switch" disabled aria-describedby="offline"> Live readings</label>
+          <small id="offline">Live readings need a connection.</small>
+        </div>
+      </section>
+      <section class="jsy jsy-stack" data-jsy-density="compact" style="background:var(--jsy-color-surface-soft);border-radius:var(--jsy-radius-panel);padding:var(--jsy-inset)">
+        <h3>Compact toolbar</h3>
+        <div>
+          <label class="jsy-switch"><input type="checkbox" role="switch" checked> Show timestamps</label>
+          <label class="jsy-switch"><input type="checkbox" role="switch"> Highlight delayed reports</label>
+        </div>
+      </section>
+    </div>
+    <div class="jsy-cluster"><button class="jsy-button" type="reset">Restore defaults</button></div>
+  </form>
+</div>

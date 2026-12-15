@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { once } from "node:events";
 import { previewServer } from "../scripts/dev.mjs";
 import { compositions, guideFiles, pages } from "../scripts/guide.mjs";
+import { verifyFeedback } from "./feedback.browser.mjs";
 
 async function checkPage(page, url, title) {
   const response = await page.goto(url);
@@ -63,6 +64,13 @@ async function checkExamples(page, origin) {
     await checkPage(page, url, title);
     assert.equal(await page.locator("h1").textContent(), title);
     assert.equal(await page.locator(".sidebar nav [aria-current]").count(), 1);
+    assert.ok(
+      await page.locator(".sidebar nav [aria-current]").evaluate((el) => {
+        const { top, bottom } = el.getBoundingClientRect();
+        return top >= 0 && bottom <= innerHeight;
+      }),
+      `Current page off screen: ${id}`,
+    );
     const target = await page.locator(".source a").evaluate((el) => el.href);
     const width = await page.locator("#sample").evaluate((el) => getComputedStyle(el).inlineSize);
     const combined = await presentation(page);
@@ -365,6 +373,7 @@ export async function verifyGuide(browser, packageDir) {
         );
       }
       await checkComponentExamples(page, origin, javaScriptEnabled);
+      await verifyFeedback(page, origin, javaScriptEnabled);
       await checkCompositions(page, origin);
       await page.setViewportSize({ width: 320, height: 740 });
       for (const [id, title] of Object.entries({ ...pages, ...compositions })) {

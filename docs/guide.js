@@ -3,6 +3,17 @@ const menu = document.querySelector(".sidebar");
 const mobile = matchMedia("(max-width: 56rem)");
 function setMenu() {
   menu.open = !mobile.matches;
+  if (menu.open) {
+    const active = menu.querySelector("[aria-current]");
+    if (active.offsetTop + active.offsetHeight > menu.clientHeight) {
+      menu.scrollTop = active.offsetTop - menu.clientHeight / 2;
+      // Start on a full row, even when scrolling stops at the end of the list.
+      const top = [...menu.querySelectorAll("nav > *")].findLast(
+        (row) => row.offsetTop <= menu.scrollTop,
+      );
+      if (top) menu.scrollTop = top.offsetTop - 8;
+    }
+  }
 }
 setMenu();
 mobile.addEventListener("change", setMenu);
@@ -11,7 +22,17 @@ const code = document.querySelector(".source code");
 const displayedSample = code.querySelector("span");
 const status = document.querySelector(".source output");
 const sample = document.getElementById("sample");
+// Capture the original markup before the optional example script runs. User files,
+// generated rows and script-dependent buttons must never enter copied source.
+const original = document.querySelector("script[data-example]") ? sample.cloneNode(true) : null;
 function updateSource() {
+  if (original) {
+    const snapshot = sample.cloneNode(false);
+    snapshot.append(...original.cloneNode(true).childNodes);
+    displayedSample.textContent = snapshot.outerHTML;
+    status.textContent = "";
+    return;
+  }
   const snapshot = sample.cloneNode(true);
   for (const input of snapshot.querySelectorAll('input[type="radio"],input[type="checkbox"]')) {
     input.toggleAttribute("checked", input.checked);
@@ -70,7 +91,7 @@ form.addEventListener("reset", () => {
     apply();
   });
 });
-sample.addEventListener("change", apply);
+if (!original) sample.addEventListener("change", apply);
 sample.addEventListener("reset", () => requestAnimationFrame(updateSource));
 sample.addEventListener("toggle", updateSource, true);
 systemDark.addEventListener("change", updateSource);

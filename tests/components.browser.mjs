@@ -1,8 +1,18 @@
 import assert from "node:assert/strict";
 
-const components = ["icon", "button", "link", "field", "choice"].map(
-  (name) => `components/${name}.css`,
-);
+const components = [
+  "icon",
+  "button",
+  "link",
+  "field",
+  "choice",
+  "switch",
+  "quantity",
+  "file",
+  "status",
+  "progress",
+  "notice",
+].map((name) => `components/${name}.css`);
 const selective = ["foundation.css", ...components];
 const controls = `
   <button type="button" class="jsy-button jsy-button--primary">Review</button>
@@ -14,6 +24,21 @@ const controls = `
   <input class="jsy-text-input" aria-label="Title">
   <select class="jsy-select" aria-label="Interval"><option>Hourly</option></select>
   <label class="jsy-choice"><input type="checkbox" class="jsy-checkbox"> Include all</label>
+  <label class="jsy-switch"><input type="checkbox" role="switch" checked> Live</label>
+  <div class="jsy-quantity">
+    <button class="jsy-quantity__step" type="button" aria-label="Decrease">−</button>
+    <input class="jsy-quantity__value" type="number" aria-label="Count" value="4">
+    <button class="jsy-quantity__step" type="button" aria-label="Increase">+</button>
+  </div>
+`;
+const feedback = `
+  <input class="jsy-file" type="file" aria-label="Attachments">
+  <span class="jsy-status jsy-status--warning">Delayed</span>
+  <span class="jsy-badge jsy-badge--positive">Saved</span>
+  <progress class="jsy-progress" value="1" max="4" aria-label="Completed"></progress>
+  <span class="jsy-spinner" aria-hidden="true"></span>
+  <span class="jsy-skeleton jsy-skeleton--pulse" aria-hidden="true"></span>
+  <div class="jsy-notice jsy-notice--error"><strong class="jsy-notice__title">Error</strong></div>
 `;
 const fixture = `<!doctype html><html lang="en"><title>Control checks</title><body>
   <main class="jsy" data-jsy-appearance="light">
@@ -29,8 +54,9 @@ const fixture = `<!doctype html><html lang="en"><title>Control checks</title><bo
       <textarea class="jsy-textarea" aria-invalid="true" aria-label="Notes"></textarea>
     </div>
     <button class="jsy-button" type="button" id="long">AReallyLongLabelThatMustWrapWithoutClippingText</button>
+    <div id="feedback" class="jsy jsy-stack" data-jsy-density="compact">${feedback}</div>
   </main>
-  <aside>${controls}</aside>
+  <aside>${controls}${feedback}</aside>
 </body></html>`;
 
 async function measured(page, selector) {
@@ -54,14 +80,21 @@ async function measured(page, selector) {
 }
 
 async function checkOrder(browser, files, entries, touch = false) {
-  const page = await browser.newPage({ hasTouch: touch, viewport: { width: 1180, height: 840 } });
+  // Compare stationary geometry. The live spinner's bounding box changes as it turns.
+  const page = await browser.newPage({
+    hasTouch: touch,
+    reducedMotion: "reduce",
+    viewport: { width: 1180, height: 840 },
+  });
   try {
     await page.setContent(fixture);
     const outside = await measured(page, "aside > *");
     for (const entry of entries) await page.addStyleTag({ path: files.get(`/${entry}`) });
     assert.deepEqual(await measured(page, "aside > *"), outside);
-    const regular = await measured(page, "#form > *");
-    const compact = await measured(page, "#panel > *");
+    const rowControls = (id) =>
+      measured(page, `#${id} > :not(.jsy-quantity), #${id} .jsy-quantity > *`);
+    const regular = await rowControls("form");
+    const compact = await rowControls("panel");
     for (const [row, height] of [
       [regular, 46],
       [compact, touch ? 44 : 38],
@@ -77,13 +110,19 @@ async function checkOrder(browser, files, entries, touch = false) {
     assert.equal(regular[0].background, "rgb(184, 61, 36)");
     assert.equal(compact[0].background, "rgb(157, 207, 255)");
     assert.equal((await measured(page, "#form svg"))[0].width, 21);
+    assert.equal(
+      await page
+        .locator("#feedback input")
+        .evaluate((el) => getComputedStyle(el, "::file-selector-button").minBlockSize),
+      touch ? "44px" : "38px",
+    );
     await page.locator("#panel").evaluate((node) => (node.dataset.jsyDensity = "regular"));
     assert.equal((await measured(page, "#panel button"))[0].height, 46);
-    assert.deepEqual(await measured(page, "#form > *"), regular);
+    assert.deepEqual(await rowControls("form"), regular);
     const states = await measured(page, "#target button");
     assert.equal(states[0].cursor, "progress");
     assert.equal(states[2].cursor, "not-allowed");
-    return { regular, compact, states };
+    return { regular, compact, states, feedback: await measured(page, "#feedback > *") };
   } finally {
     await page.close();
   }
@@ -95,22 +134,34 @@ async function checkStates(page) {
       .locator(selector)
       .evaluate((el, [property, part]) => getComputedStyle(el, part)[property], [key, pseudo]);
   await page.keyboard.press("Tab");
-  assert.equal(await styles("#form button:first-child", "outlineStyle"), "solid");
+  assert.equal(await styles("#form > button:first-child", "outlineStyle"), "solid");
   assert.equal(await styles("#target textarea", "borderBottomWidth"), "3px");
   assert.equal(await styles("[aria-pressed]", "textDecorationLine"), "underline");
   assert.equal(await styles("[aria-busy]", "animationName", "::before"), "jsy-button-wait");
+  assert.equal(await styles("#feedback .jsy-spinner", "animationName"), "jsy-spin");
+  assert.equal(await styles("#feedback .jsy-skeleton", "animationName"), "jsy-pulse");
   await page.emulateMedia({ reducedMotion: "reduce" });
+  assert.equal(await styles("#feedback .jsy-spinner", "animationName"), "none");
+  assert.equal(await styles("#feedback .jsy-skeleton", "animationName"), "none");
+  const toggle = '#form [role="switch"]';
+  await page.locator(toggle).evaluate((el) => (el.dir = "rtl"));
+  assert.equal(await styles(toggle, "right", "::before"), "16px");
+  await page.locator(toggle).press("Space");
+  assert.equal(await styles(toggle, "right", "::before"), "0px");
   assert.equal(await styles("[aria-busy]", "animationName", "::before"), "none");
-  const button = page.locator("#form button:first-child");
-  const previous = await styles("#form button:first-child", "backgroundColor");
+  const button = page.locator("#form > button:first-child");
+  const previous = await styles("#form > button:first-child", "backgroundColor");
   await button.hover();
-  assert.notEqual(await styles("#form button:first-child", "backgroundColor"), previous);
+  assert.notEqual(await styles("#form > button:first-child", "backgroundColor"), previous);
   await page.mouse.down();
-  assert.equal(await styles("#form button:first-child", "textDecorationLine"), "underline");
+  assert.equal(await styles("#form > button:first-child", "textDecorationLine"), "underline");
   await page.mouse.up();
   await page.emulateMedia({ forcedColors: "active" });
   assert.equal(await styles("#target textarea", "borderStyle"), "dashed");
   assert.equal(await styles("[aria-pressed]", "borderStyle"), "double");
+  assert.equal(await styles("#feedback .jsy-notice", "borderStyle"), "solid");
+  assert.equal(await styles("#feedback progress", "borderStyle"), "solid");
+  assert.equal(await styles(toggle, "forcedColorAdjust"), "none");
   await page.setViewportSize({ width: 320, height: 740 });
   await page.locator("main").evaluate((el) => (el.dataset.jsyScale = "200"));
   assert.equal(await styles("#long", "fontSize"), "32px");
@@ -131,7 +182,7 @@ export async function verifyComponents(browser, files) {
     await page.addStyleTag({ path: files.get("/components/button.css") });
     const buttonsOnly = await measured(page, "#form > *");
     assert.equal(buttonsOnly[0].background, full.regular[0].background);
-    for (const i of [2, 4, 5, 6]) assert.deepEqual(buttonsOnly[i], plain[i]);
+    for (const i of [2, 4, 5, 6, 7, 8]) assert.deepEqual(buttonsOnly[i], plain[i]);
     for (const name of components.filter((n) => n !== "components/button.css")) {
       await page.addStyleTag({ path: files.get(`/${name}`) });
     }

@@ -1,0 +1,73 @@
+@layer jsy.tokens, jsy.base, jsy.layout, jsy.components, jsy.patterns, jsy.utilities;
+
+@layer jsy.components {
+  :where(.jsy .jsy-quantity) {
+    display: flex;
+    align-items: stretch;
+    gap: calc(var(--jsy-gap-inline) / 2);
+    inline-size: min(100%, 15em);
+    min-inline-size: 0;
+    font-variant-numeric: tabular-nums;
+  }
+  :where(.jsy .jsy-quantity__value[type="number"]) {
+    flex: 1;
+    inline-size: 100%;
+    min-inline-size: 0;
+    padding: 0.25em;
+    border: 1px solid var(--jsy-color-border-strong);
+    border-radius: var(--jsy-radius-default);
+    background: var(--jsy-color-canvas);
+    color: var(--jsy-color-text);
+    text-align: center;
+  }
+  :where(.jsy .jsy-quantity__step) {
+    flex: none;
+    inline-size: var(--jsy-control-target);
+    padding: 0;
+    font-weight: 600;
+    border: 1px solid var(--jsy-color-border-strong);
+    border-radius: var(--jsy-radius-default);
+    background: var(--jsy-color-surface-soft);
+    color: var(--jsy-color-action);
+  }
+  /* Preserve the native steppers until the host supplies working alternatives. */
+  :where(.jsy .jsy-quantity:has(.jsy-quantity__step:not([hidden])) > .jsy-quantity__value) {
+    appearance: textfield;
+  }
+  :where(
+    .jsy .jsy-quantity:has(.jsy-quantity__step:not([hidden])) > .jsy-quantity__value
+  )::-webkit-inner-spin-button {
+    appearance: none;
+  }
+  :where(.jsy .jsy-quantity__step:enabled:not([aria-disabled="true"]):hover) {
+    background: var(--jsy-color-action-soft);
+    border-color: currentColor;
+  }
+  :where(.jsy .jsy-quantity__step:enabled:not([aria-disabled="true"]):active) {
+    background: var(--jsy-color-action);
+    color: var(--jsy-color-on-action);
+  }
+  :where(.jsy .jsy-quantity__value[readonly]) {
+    background: var(--jsy-color-surface-soft);
+  }
+  :where(.jsy .jsy-quantity__value:is([aria-invalid="true"], :user-invalid)) {
+    border-color: var(--jsy-color-negative);
+    border-block-end-width: 3px;
+    background: var(--jsy-color-negative-soft);
+  }
+  :where(
+    .jsy .jsy-quantity__value:disabled,
+    .jsy .jsy-quantity__step:is(:disabled, [aria-disabled="true"])
+  ) {
+    border-color: var(--jsy-color-border);
+    background: var(--jsy-color-surface);
+    color: var(--jsy-color-text-muted);
+    cursor: not-allowed;
+  }
+  @media (forced-colors: active) {
+    :where(.jsy .jsy-quantity__step[aria-disabled="true"]) {
+      border-color: GrayText;
+      color: GrayText;
+    }
+  }
+}

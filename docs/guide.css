@@ -352,6 +352,16 @@ body:not([data-jsy-appearance="contrast"]) .contrast-note {
     padding-inline: 0.75rem;
   }
 }
+@media (width > 56rem) {
+  .sidebar {
+    position: sticky;
+    inset-block-start: 0;
+    align-self: start;
+    max-block-size: calc(100dvh - 4.25rem);
+    overflow: auto;
+    scrollbar-width: thin;
+  }
+}
 @media (max-width: 56rem) {
   .workspace {
     display: block;

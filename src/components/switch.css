@@ -1,0 +1,77 @@
+@layer jsy.tokens, jsy.base, jsy.layout, jsy.components, jsy.patterns, jsy.utilities;
+
+@layer jsy.components {
+  :where(.jsy label.jsy-switch) {
+    display: flex;
+    align-items: center;
+    gap: var(--jsy-gap-inline);
+    min-inline-size: 0;
+    min-block-size: var(--jsy-control-target);
+    cursor: pointer;
+  }
+  :where(.jsy .jsy-switch > input[type="checkbox"][role="switch"]) {
+    appearance: none;
+    flex: none;
+    inline-size: 2.375em;
+    block-size: 1.375em;
+    margin: 0;
+    padding: 0.1875em;
+    border: 0;
+    border-radius: 1em;
+    cursor: inherit;
+    background: var(--jsy-color-text-muted);
+    color: var(--jsy-color-canvas);
+    transition: background-color var(--jsy-motion-duration) var(--jsy-motion-easing);
+  }
+  :where(.jsy .jsy-switch > input[type="checkbox"][role="switch"])::before {
+    content: "";
+    display: block;
+    inline-size: 1em;
+    block-size: 1em;
+    border-radius: 50%;
+    background: currentColor;
+    position: relative;
+    inset-inline-start: 0;
+    transition: inset-inline-start var(--jsy-motion-duration) var(--jsy-motion-easing);
+  }
+  :where(.jsy .jsy-switch > input[role="switch"]:checked) {
+    background: var(--jsy-color-action);
+    color: var(--jsy-color-on-action);
+  }
+  :where(.jsy .jsy-switch > input[role="switch"]:checked)::before {
+    inset-inline-start: 1em;
+  }
+  :where(.jsy .jsy-switch > input[role="switch"]:enabled:hover) {
+    outline: 2px solid var(--jsy-color-border-strong);
+    outline-offset: 2px;
+  }
+  :where(.jsy .jsy-switch > input[role="switch"]:focus-visible) {
+    outline: var(--jsy-focus-width) solid var(--jsy-color-focus);
+    outline-offset: var(--jsy-focus-offset);
+  }
+  :where(.jsy .jsy-switch:has(> input:disabled)) {
+    cursor: not-allowed;
+    color: var(--jsy-color-text-muted);
+  }
+  :where(.jsy .jsy-switch > input[role="switch"]:disabled) {
+    background: var(--jsy-color-surface);
+    color: var(--jsy-color-text-muted);
+    outline: 1px dashed currentColor;
+  }
+  @media (forced-colors: active) {
+    :where(.jsy .jsy-switch > input[role="switch"]) {
+      forced-color-adjust: none;
+      background: ButtonText;
+      color: ButtonFace;
+      transition: none;
+    }
+    :where(.jsy .jsy-switch > input[role="switch"]:checked) {
+      background: Highlight;
+      color: HighlightText;
+    }
+    :where(.jsy .jsy-switch > input[role="switch"]:disabled) {
+      background: Canvas;
+      color: GrayText;
+    }
+  }
+}

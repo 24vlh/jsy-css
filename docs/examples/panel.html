@@ -16,6 +16,14 @@
         <div style="background:var(--jsy-color-surface-soft);padding:var(--jsy-inset);border-radius:var(--jsy-radius-panel)">Online<br><strong style="font-size:2em;color:var(--jsy-color-positive)">4</strong></div>
         <div style="background:var(--jsy-color-surface-soft);padding:var(--jsy-inset);border-radius:var(--jsy-radius-panel)">Delayed<br><strong style="font-size:2em;color:var(--jsy-color-warning)">2</strong></div>
       </div>
+      <label for="received">Current reports received · 4 of 6</label>
+      <progress id="received" class="jsy-progress" value="4" max="6">4 of 6</progress>
+      <div class="jsy-notice jsy-notice--warning">
+        <div class="jsy-notice__content">
+          <strong class="jsy-notice__title">Two readings are late</strong>
+          <p class="jsy-notice__message">Check the last report times at Harbour entrance and East channel before using their readings.</p>
+        </div>
+      </div>
       <form class="jsy-cluster" aria-label="Filter reports">
         <label class="jsy-choice">
           <input class="jsy-checkbox" id="delayed" type="checkbox"> Show delayed stations only
@@ -24,7 +32,7 @@
       </form>
       <div class="stations">
         <details data-status="online">
-          <summary>North basin · <strong style="color:var(--jsy-color-positive)">Online</strong></summary>
+          <summary>North basin <span class="jsy-status jsy-status--positive">Online</span></summary>
           <div class="jsy-cluster">
             <span>Last report 10:30</span>
             <span>Height 1.6 m</span>
@@ -32,7 +40,7 @@
           </div>
         </details>
         <details data-status="delayed">
-          <summary>Harbour entrance · <strong style="color:var(--jsy-color-warning)">Delayed</strong></summary>
+          <summary>Harbour entrance <span class="jsy-status jsy-status--warning">Delayed</span></summary>
           <div class="jsy-cluster">
             <span>Last report 09:50</span>
             <span>Height 1.2 m</span>
@@ -40,7 +48,7 @@
           </div>
         </details>
         <details data-status="online">
-          <summary>South quay · <strong style="color:var(--jsy-color-positive)">Online</strong></summary>
+          <summary>South quay <span class="jsy-status jsy-status--positive">Online</span></summary>
           <div class="jsy-cluster">
             <span>Last report 10:29</span>
             <span>Height 2.1 m</span>
@@ -48,7 +56,7 @@
           </div>
         </details>
         <details data-status="online">
-          <summary>Outer pier · <strong style="color:var(--jsy-color-positive)">Online</strong></summary>
+          <summary>Outer pier <span class="jsy-status jsy-status--positive">Online</span></summary>
           <div class="jsy-cluster">
             <span>Last report 10:30</span>
             <span>Height 2.9 m</span>
@@ -56,7 +64,7 @@
           </div>
         </details>
         <details data-status="online">
-          <summary>Western inlet · <strong style="color:var(--jsy-color-positive)">Online</strong></summary>
+          <summary>Western inlet <span class="jsy-status jsy-status--positive">Online</span></summary>
           <div class="jsy-cluster">
             <span>Last report 10:28</span>
             <span>Height 1.7 m</span>
@@ -64,7 +72,7 @@
           </div>
         </details>
         <details data-status="delayed">
-          <summary>East channel · <strong style="color:var(--jsy-color-warning)">Delayed</strong></summary>
+          <summary>East channel <span class="jsy-status jsy-status--warning">Delayed</span></summary>
           <div class="jsy-cluster">
             <span>Last report 09:45</span>
             <span>Height 1.4 m</span>

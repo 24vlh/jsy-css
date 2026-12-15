@@ -19,6 +19,12 @@ Use the native element that carries the meaning. A button performs an action and
 | `components/icon.css`        | Inline SVG sizing and paint using the current text colour                       |
 | `components/field.css`       | Labels, hints, errors, text inputs, textareas, selects and ranges               |
 | `components/choice.css`      | Grouped choices, checkboxes, radios and selectable cards                        |
+| `components/switch.css`      | On and off settings with native checkbox state and a moving thumb               |
+| `components/quantity.css`    | Editable quantities and optional step buttons                                   |
+| `components/file.css`        | Native file inputs, selection lists, sizes and per-file errors                  |
+| `components/status.css`      | Status indicators and badges for categories or counts                           |
+| `components/progress.css`    | Native progress bars, spinners and skeleton placeholders                        |
+| `components/notice.css`      | Inline information, success, warning and error messages                         |
 | `fonts.css`                  | Optional local font faces, with relative asset URLs and the font licence        |
 
 Use either the complete stylesheet or the selective route. Both come from the same sources. For a selective build, load the foundation once and add the components used in the markup. Font files remain optional for both routes. A system font stack keeps text usable without them.
@@ -74,7 +80,8 @@ Keep raw palette and scale values internal. Components use semantic roles for te
 2. Write `docs/pages/<name>.html` with a single `<!-- example -->` marker. Explain the contract, the states the page controls and a boundary case to try. Keep the explanation useful without scripts.
 3. Write the runnable fragment in `docs/examples/<name>.html` with `id="sample"` and `class="jsy"` on its root. The generator includes the actual imports and markup in the source disclosure. The preview controls change the outer surface. A nested surface can hold a setting constant for comparison.
 4. Keep navigation and control styling in `docs/guide.css`. Every example must work without that stylesheet. Include any example-specific presentation in the copyable source, as the overview does for its illustration. Shared visual rules belong in `src/`.
-5. Run `pnpm check`. The [guide checks](tests/guide.browser.mjs) compare presentation across the three renderings for every registered page. Add interaction checks for new behaviour. Inspect the result in a full-page composition where neighbouring elements can affect it.
+5. If an interaction requires a handler, register the page in `interactive` and supply an optional `docs/examples/<name>.js`. Link to the generated `example-<name>.js` with `download` in the notes. Leave the native example usable without it. Reveal extra buttons only after registering their handlers. The guide captures the initial markup before these scripts run, so local selections stay out of copies.
+6. Run `pnpm check`. The [guide checks](tests/guide.browser.mjs) compare presentation across the three renderings for every registered page. Add interaction checks for new behaviour. Inspect the result in a full-page composition where neighbouring elements can affect it.
 
 Guide scripts, charts and sample data stay outside the runtime archive. The article, gallery and control panel use native navigation and controls. The station data is fictional.
 

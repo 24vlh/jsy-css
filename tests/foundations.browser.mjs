@@ -96,7 +96,11 @@ async function checkContrast(page) {
           for (const role of ["text", "text-muted", "action", "action-hover"]) pair(role, bg);
           for (const role of ["focus", "border-strong"]) pair(role, bg, 3);
         }
-        for (const role of ["positive", "negative", "warning", "info"]) pair(role, `${role}-soft`);
+        for (const role of ["positive", "negative", "warning", "info"]) {
+          pair(role, "canvas");
+          pair(role, "surface-soft");
+          for (const fg of [role, "text", "action", "action-hover"]) pair(fg, `${role}-soft`);
+        }
         pair("text", "action-soft");
         pair("on-action", "action");
         pair("on-action", "action-hover");
