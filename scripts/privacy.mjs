@@ -43,7 +43,7 @@ export function assertPublicFile(name, bytes) {
     }
     return;
   }
-  // Only the six reviewed, generated illustrations may enter the HTML guide.
+  // Only reviewed, generated illustrations may enter the HTML guide.
   if (Object.hasOwn(prints, name)) {
     if (createHash("sha256").update(bytes).digest("hex") !== prints[name])
       throw new Error("Unreviewed illustration");

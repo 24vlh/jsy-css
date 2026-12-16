@@ -1,8 +1,7 @@
 for (const group of document.querySelectorAll("[data-share]")) {
   const address = group.querySelector("input");
   // Only the supplied public address goes to the device.
-  const url = new URL(`https://${address.defaultValue}`).href;
-  address.value = url;
+  address.value = new URL(`https://${address.defaultValue}`).href;
   const actions = group.querySelector(".jsy-actions");
   const share = actions.querySelector("[data-send]");
   const copy = actions.querySelector("[data-copy-link]");
@@ -11,15 +10,17 @@ for (const group of document.querySelectorAll("[data-share]")) {
     if (actions.hasAttribute("aria-busy")) return;
     actions.setAttribute("aria-busy", "true");
     message.textContent = "";
+    const url = address.value;
     try {
       if (action === share) {
         await navigator.share({ title: group.dataset.share, url });
-        message.textContent = "Share request handed to your device.";
+        if (address.value === url) message.textContent = "Share request handed to your device.";
       } else {
         await navigator.clipboard.writeText(url);
-        message.textContent = "Link copied.";
+        if (address.value === url) message.textContent = "Link copied.";
       }
     } catch (error) {
+      if (address.value !== url) return;
       if (action === share) {
         message.textContent =
           error.name === "AbortError"

@@ -186,6 +186,7 @@ const reference = [
   group("Reading", [
     topic("reading", "Long-form reading", "M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"),
     topic("document", "Document navigation", "M3 4h18v16H3zM9 4v16M12 8h6M12 12h6M12 16h3"),
+    topic("reading-journey", "Reading journey", "M3 4h12v16H3zM6 8h6M6 12h4M18 9l4 3-4 3z"),
     topic("code", "Code excerpts", "m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"),
   ]),
   group("Site navigation", [

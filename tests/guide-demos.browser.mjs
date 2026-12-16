@@ -50,6 +50,14 @@ async function checkDemos(page, consumer, scripts, count) {
     // Compare resting styles. The pointer can still be over a control after
     // opening the code or submitting the previous copy in the same viewport.
     await page.mouse.move(0, 0);
+    // Opening the code scrolls past a long article. Compare its initial reading
+    // position with the freshly loaded copy, including the active contents link.
+    if (scripts && (await live.locator(".jsy-document__layout").count())) {
+      await live.evaluate((root) => root.scrollIntoView({ block: "start" }));
+      await live.locator('.jsy-contents li:first-child a[aria-current="location"]').waitFor({
+        state: "attached",
+      });
+    }
     const width = await live.evaluate((el) => getComputedStyle(el).inlineSize);
     const expected = await presentation(page, null, live);
     const full = markup
@@ -178,6 +186,7 @@ export async function verifyGuideDemos(page, origin, scripts) {
     "activity-reports",
     "device-operations",
     "theatre",
+    "reading-journey",
   ]) {
     await page.goto(`${origin}/${id}.html${query}`);
     await checkDemos(page, consumer, scripts, 3);

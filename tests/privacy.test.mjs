@@ -23,7 +23,7 @@ import { assertPublicFile } from "../scripts/privacy.mjs";
 
 test("the guide accepts each reviewed print only at its matching path", () => {
   const files = printFiles();
-  assert.equal(files.length, 6);
+  assert.equal(files.length, 8);
   assert.deepEqual(
     files.map(([path]) => path),
     Object.keys(prints),

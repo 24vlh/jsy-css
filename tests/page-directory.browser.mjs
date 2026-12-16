@@ -42,9 +42,12 @@ async function verifySearch(page, all) {
 
   await scope.selectOption("guide");
   assert.deepEqual(await destinations(links), paths(pages));
-  await input.fill(".jsy-answer-card");
+  await input.fill(".jsy-answer-card__stub");
   assert.equal(await count.textContent(), "1 page");
   assert.equal(await links.getAttribute("aria-current"), null);
+  await input.fill(".jsy-answer-card");
+  assert.equal(await count.textContent(), "2 pages");
+  assert.deepEqual(await destinations(links), ["/answer-cards.html", "/reading-journey.html"]);
   await input.press("ArrowDown");
   assert.ok(await focused(dialog.getByRole("link", { name: "Answer cards" })));
   await page.keyboard.press("ArrowUp");

@@ -114,6 +114,7 @@ export function practiceExamples(template, quickTemplate) {
   return (html) =>
     html
       .replace("<!-- quick choices -->", () => cards.join("\n"))
+      .replace("<!-- crest check -->", () => cards[0])
       .replace("<!-- single question -->", () => items[0])
       .replace("<!-- multiple question -->", () => items[1])
       .replace("<!-- practice questions -->", () => items.join("\n"));

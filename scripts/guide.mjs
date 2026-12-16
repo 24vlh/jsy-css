@@ -240,6 +240,9 @@ const components = {
   "film-moment": ["video", "figure", "link", "icon"],
   reading,
   document: navigation,
+  "reading-journey": [...navigation, ...images, ...video, ...invitations, "answer-card"],
+  "passage-pair": reading,
+  "optional-invitation": invitations,
   code,
   masthead,
   "site-menu": [...masthead, "link", "dialog"],
@@ -346,6 +349,8 @@ const patterns = {
   playlist: ["playlist"],
   theatre: ["playlist", "carousel"],
   document: ["document"],
+  "reading-journey": ["cover", "document", "gallery", "question", "invitation"],
+  "optional-invitation": ["invitation"],
   masthead: ["masthead"],
   footer: ["footer"],
   contents: siteLayout,
@@ -383,6 +388,7 @@ const patterns = {
   desktop: ["shell", "workspace", "plan", "directory"],
 };
 const interactive = new Set([
+  "reading-journey",
   "theatre",
   "device-operations",
   "administration",
@@ -684,12 +690,26 @@ export async function guideFiles(packageDir) {
       .replace("<!-- reading settings -->", () => settings)
       .replace("<!-- gallery menu -->", () => galleryMenu)
       .replace("<!-- basin clip -->", () => stationLesson("North basin", { nativeOnly: true }))
+      .replace("<!-- reading clips -->", () =>
+        ["South quay", "North basin"]
+          .map(
+            (name) =>
+              `<template data-station="${name}">${stationLesson(name, { nativeOnly: true })}</template>`,
+          )
+          .join("\n"),
+      )
       .replace("<!-- share article -->", () => shareArticle)
       .replace("<!-- paired code -->", () => pairedCode)
       .replace("<!-- tool browser -->", () => toolBrowser)
       .replace("<!-- project help -->", () => projectHelp)
       .replace("<!-- report history -->", () => reportHistory);
-    const guide = equipment(practice(directories(html)), id === "equipment");
+    const indexed = html.replace("<!-- story contents -->", () =>
+      Array.from(
+        html.matchAll(/<h3 id="([\w-]+)" tabindex="-1" data-passage>([^<]+)<\/h3>/g),
+        ([, anchor, title]) => `<li><a href="#${anchor}">${title}</a></li>`,
+      ).join("\n"),
+    );
+    const guide = equipment(practice(directories(indexed)), id === "equipment");
     const publication = publicationExamples(destinations(journeys(guide, profile), profile));
     const expanded = resources(environmentExamples(stationExamples(publication, id)))
       .replaceAll("<!-- review context -->", () => context)
@@ -717,6 +737,8 @@ export async function guideFiles(packageDir) {
       .replace("{{optional}}", () => (standalone ? "" : optional));
   }
   const variants = {
+    "passage-pair": "Two excerpts with source links",
+    "optional-invitation": "An invitation with a direct exit",
     "film-feature": "Film poster and reading link",
     "film-moment": "Timed invitations in text and captions",
     "service-scope": "Retained and removed resources",
@@ -792,6 +814,14 @@ export async function guideFiles(packageDir) {
     if (script && !files.has(script)) {
       const modules = {
         theatre: ["carousel", "film-search", "theatre"],
+        "reading-journey": [
+          "document",
+          "images",
+          "answer-cards",
+          "sharing",
+          "reading-journey",
+          "participation",
+        ],
         "device-operations": ["gateway-model", "device-operations"],
         launcher: ["launcher", "reorder"],
         "record-inspector": ["record-inspector", "workspace-width"],
@@ -914,7 +944,7 @@ export async function guideFiles(packageDir) {
     index[`${id}.html`] = searchEntry(title, main, main, true);
     // Keep application links inside the chosen view, including without JavaScript.
     const standalone = body.replaceAll(/href="\.\/([\w-]+)\.html/g, (link, slug) =>
-      Object.hasOwn(compositions, slug) || slug === "theatre"
+      Object.hasOwn(compositions, slug) || ["theatre", "reading-journey"].includes(slug)
         ? `href="./example-${slug}.html`
         : link,
     );

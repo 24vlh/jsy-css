@@ -29,6 +29,7 @@ import { verifyPractice } from "./practice.browser.mjs";
 import { verifyPublications } from "./publications.browser.mjs";
 import { verifyPublishing } from "./publishing.browser.mjs";
 import { verifyReading } from "./reading.browser.mjs";
+import { verifyReadingJourney } from "./reading-journey.browser.mjs";
 import { verifyRecovery } from "./recovery.browser.mjs";
 import { verifyRounds } from "./rounds.browser.mjs";
 import { verifySelection } from "./selection.browser.mjs";
@@ -402,6 +403,7 @@ export async function verifyGuide(browser, packageDir) {
       await verifyVideo(page, origin, javaScriptEnabled);
       await verifyTheatre(page, origin, javaScriptEnabled);
       await verifyReading(page, origin, javaScriptEnabled);
+      await verifyReadingJourney(page, origin, javaScriptEnabled);
       await verifyPublishing(page, origin, javaScriptEnabled);
       await verifySite(page, origin, javaScriptEnabled);
       await verifyPublications(page, origin, javaScriptEnabled);

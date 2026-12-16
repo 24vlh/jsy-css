@@ -1,0 +1,239 @@
+<div id="sample" class="jsy jsy-stack" data-jsy-appearance="light" data-keep-state>
+  <header class="jsy-cover" id="feature" tabindex="-1">
+    <div class="jsy-cover__layout">
+      <div class="jsy-cover__copy">
+        <p class="jsy-prose__meta">Field supplement · South quay</p>
+        <h2 class="jsy-cover__title">The higher tide</h2>
+        <p class="jsy-prose__lead">In the morning the top step is dry. By supper a boat can float over it. What changed?</p>
+        <div class="jsy-cluster">
+          <a class="jsy-button jsy-button--primary" href="#morning">Start reading ↓</a>
+          <a class="jsy-link jsy-link--action" href="./journal.html#stories">Browse the issue</a>
+        </div>
+      </div>
+      <div class="jsy-cover__media jsy-media jsy-media--crop" style="--jsy-media-ratio:5/3">
+        <img src="./images/south-quay.svg" alt="A fishing boat off a row of red roofs." width="1800" height="830">
+      </div>
+    </div>
+  </header>
+  <div class="jsy-document" style="margin-block-start:var(--jsy-inset)">
+    <div class="jsy-document__layout">
+      <div class="jsy-document__index">
+        <details class="jsy-contents jsy-disclosure" data-responsive>
+          <summary id="passages">In this story</summary>
+          <nav aria-label="Story passages">
+            <label class="jsy-field" hidden>
+              <span class="jsy-field__label">Find a heading</span>
+              <input class="jsy-text-input" id="find-passage" type="search" autocomplete="off" placeholder="Try “evening”">
+              <small role="status"></small>
+            </label>
+            <ul><!-- story contents --></ul>
+          </nav>
+        </details>
+        <details id="places" class="jsy-disclosure" hidden>
+          <summary>Saved places</summary>
+          <div class="jsy-disclosure__body jsy-stack">
+            <small>Only for this visit. A saved place stays here when you clear history.</small>
+            <strong>Bookmarks</strong>
+            <div class="jsy-stack" id="bookmarks"></div>
+            <label class="jsy-choice"><input type="checkbox" class="jsy-checkbox" id="remember">Keep playback history</label>
+            <strong>Last playback</strong>
+            <div class="jsy-stack" id="recent"></div>
+            <button type="button" class="jsy-button" id="forget">Clear history</button>
+            <label class="jsy-field">Try a catalogue change
+              <select class="jsy-select" id="availability">
+                <option value="current">Available</option>
+                <option value="offline">Offline</option>
+                <option value="missing">Passage removed</option>
+                <option value="revised">Film revised</option>
+              </select>
+            </label>
+            <details class="jsy-disclosure">
+              <summary>Copy bookmarks</summary>
+              <div class="jsy-disclosure__body jsy-stack">
+                <p>Copy from this reader to the field club’s sample list. Both lists are fictional.</p>
+                <div id="club-list"></div>
+                <button class="jsy-button" type="button" id="review-copy">Preview copy</button>
+                <div id="copy-plan" class="jsy-stack" hidden>
+                  <span></span>
+                  <div class="jsy-cluster">
+                    <button class="jsy-button" type="button" id="confirm-copy">Copy places</button>
+                    <button class="jsy-button" type="button" id="cancel-copy">Cancel</button>
+                  </div>
+                </div>
+              </div>
+            </details>
+            <small id="places-status" role="status"></small>
+          </div>
+        </details>
+      </div>
+      <article class="jsy-document__body" aria-label="The higher tide">
+        <section class="jsy-prose">
+          <h3 id="morning" tabindex="-1" data-passage>Morning on the steps</h3>
+          <p>At six the boat is level with the second brass ring. Small waves lick the next step, but between waves you can still see the pale stone. The red roofs on the far bank are perfectly still in the water.</p>
+          <p>Look at the striped gauge beside the steps. The water meets the two-metre line. We write that down, along with the time <a class="jsy-link" id="first-citation" href="#source" aria-label="Field sheet, morning entry">[1]</a>.</p>
+          <p>Is that high water? A single glance can’t tell us. We stay until the ring is clear of the surface. The falling water gives the first reading its meaning.</p>
+          <p><a class="jsy-link" href="#morning-excerpt">Compare the morning entry ↓</a></p>
+        </section>
+        <section class="jsy-prose">
+          <h3 id="evening" tabindex="-1" data-passage>Evening on the steps</h3>
+          <p>By noon we can see a length of chain below the boat. Then the links disappear, one after another. At six in the evening even the top step is underwater.</p>
+          <p>The gauge reads three metres <a class="jsy-link" id="second-citation" href="#source" aria-label="Field sheet, evening entry">[1]</a>. It’s tempting to call that a rise of three metres. But the zero mark sits below both crests. To compare them, subtract the morning height from the evening height.</p>
+          <p>That leaves one metre. The difference tells us how much higher the boat sits at the second crest. The dip at noon tells a different story about how far the boat travelled in between.</p>
+          <p><a class="jsy-link" href="#evening-excerpt">Compare the evening entry ↓</a></p>
+        </section>
+        <section class="jsy-stack" data-images>
+          <h3 id="compare-crests" tabindex="-1" data-passage>Two views of the tide</h3>
+          <div class="jsy-grid" style="--jsy-column-min:14em">
+            <div class="jsy-prose">
+              <blockquote>“The water meets the two-metre line.”</blockquote>
+              <p><a class="jsy-link" id="morning-excerpt" href="#morning">Read the morning passage ↑</a></p>
+            </div>
+            <div class="jsy-prose">
+              <blockquote>“The gauge reads three metres. It’s tempting to call that a rise of three metres.”</blockquote>
+              <p><a class="jsy-link" id="evening-excerpt" href="#evening">Read the evening passage ↑</a></p>
+            </div>
+          </div>
+          <ul class="jsy-gallery" style="--jsy-gallery-column:14em" aria-label="Two readings of the same day">
+            <!-- gauge and curve -->
+          </ul>
+          <!-- image viewer -->
+          <p>Read up the gauge to find the difference in height. Read across the curve to find the twelve hours between the two peaks.</p>
+        </section>
+        <section class="jsy-stack">
+          <h3 id="crest" tabindex="-1" data-passage>Spot a crest</h3>
+          <!-- crest check -->
+          <div class="jsy-actions">
+            <a class="jsy-button" id="replay" data-clip="South quay" data-at="4" href="./theatre.html#watch-south-quay-4">Replay the morning crest · 0:04</a>
+            <a class="jsy-link jsy-link--action" data-clip="North basin" data-at="3" href="./theatre.html#watch-north-basin-3">Compare North basin · 0:03</a>
+          </div>
+          <p>At South quay the second chime is higher. At North basin both chimes sound alike. Each chime marks a turn from rising to falling water.</p>
+        </section>
+        <section class="jsy-prose">
+          <h3 id="source" tabindex="-1" data-passage>Field sheet</h3>
+          <p>[1] South quay, sheet 7. These fictional readings use the same zero throughout the day. The drawing connects the observations with a smooth curve. The intervening heights are illustrative.</p>
+          <ul>
+            <li>06:00 · 2 m · <a class="jsy-link" href="#first-citation">Return to the morning citation</a></li>
+            <li>18:00 · 3 m · <a class="jsy-link" href="#second-citation">Return to the evening citation</a></li>
+          </ul>
+        </section>
+        <section class="jsy-stack">
+          <h3 id="conclusion" tabindex="-1" data-passage>Back on the quay</h3>
+          <p>The tide came back twice. Only once did it cover the top step. To see the difference, we needed two turning points and the same measuring stick.</p>
+          <a class="jsy-link jsy-link--action" href="#finish">Skip invitations and finish ↓</a>
+          <aside class="jsy-invitation jsy-invitation--accent" aria-labelledby="letter-title">
+            <div class="jsy-invitation__layout">
+              <div class="jsy-invitation__body">
+                <h4 class="jsy-invitation__title" id="letter-title">Another day by the water?</h4>
+                <p>Preview a free monthly letter or explore the field club with a recurring monthly fee. No account, payment or email.</p>
+              </div>
+              <div class="jsy-invitation__aside jsy-actions">
+                <button class="jsy-button jsy-button--primary" id="offer" type="button" hidden>Compare options</button>
+                <a class="jsy-link jsy-link--action" href="#finish">Finish reading</a>
+              </div>
+            </div>
+          </aside>
+          <details class="jsy-disclosure" id="share-story" hidden>
+            <summary>Share a link</summary>
+            <div class="jsy-disclosure__body jsy-stack" data-share="The higher tide">
+              <label class="jsy-field">What to share
+                <select class="jsy-select" id="scope">
+                  <option value="article">Full article</option>
+                  <option value="passage">Selected passage</option>
+                  <option value="film" disabled>Choose a film in the player</option>
+                  <option value="moment" disabled>Choose a moment in the player</option>
+                  <option value="programme">Whole film programme</option>
+                </select>
+              </label>
+              <strong id="link-title"></strong>
+              <label class="jsy-field">Example public address
+                <input class="jsy-text-input" type="text" dir="ltr" readonly value="example.org/field-notes/higher-tide">
+              </label>
+              <div class="jsy-actions" hidden>
+                <button class="jsy-button" type="button" data-send>Share</button>
+                <button class="jsy-button" type="button" data-copy-link>Copy link</button>
+                <span role="status"></span>
+              </div>
+            </div>
+          </details>
+          <details class="jsy-disclosure" id="feedback" hidden>
+            <summary>Draft a field note</summary>
+            <div class="jsy-disclosure__body jsy-stack">
+              <small>Copy your draft before leaving. This page keeps no notes after reload.</small>
+              <label class="jsy-field">What did you notice?
+                <textarea class="jsy-textarea" id="note" rows="3" placeholder="Use a fictional observation"></textarea>
+              </label>
+              <label class="jsy-choice"><input type="checkbox" class="jsy-checkbox" id="lookup-failure">Try an unavailable reference</label>
+              <div><button class="jsy-button" type="button" id="preview-note">Preview note</button></div>
+              <div id="draft" class="jsy-stack" hidden>
+                <label class="jsy-field">Your draft
+                  <textarea class="jsy-textarea" rows="4" readonly></textarea>
+                </label>
+                <div><button type="button" class="jsy-button" id="copy-note">Copy draft</button></div>
+              </div>
+              <span id="note-status" role="status">Nothing is sent.</span>
+            </div>
+          </details>
+        </section>
+        <section class="jsy-stack">
+          <h3 id="finish" tabindex="-1" data-passage>End of the field supplement</h3>
+          <nav class="jsy-sequence" aria-label="Continue reading">
+            <a href="./article.html#read"><span class="jsy-sequence__direction">Related field guide</span>How to read a tide chart</a>
+            <a rel="next" href="./essay.html"><span class="jsy-sequence__direction">Next in the journal →</span>Read the essay</a>
+          </nav>
+          <div class="jsy-cluster">
+            <a class="jsy-link jsy-link--action" href="#crest">Back to your answer</a>
+            <a class="jsy-link jsy-link--action" href="#feature">Back to the cover ↑</a>
+          </div>
+        </section>
+      </article>
+    </div>
+  </div>
+  <!-- reading clips -->
+  <dialog class="jsy-dialog jsy-dialog--wide" id="clip" aria-labelledby="clip-title">
+    <div class="jsy-dialog__header">
+      <strong id="clip-title">Related film</strong>
+      <form method="dialog"><button class="jsy-button" type="submit">Back to reading</button></form>
+    </div>
+    <div class="jsy-dialog__body jsy-stack">
+      <div id="screen"></div>
+      <div class="jsy-cluster">
+        <button class="jsy-button" type="button" id="save-time" disabled>Save moment</button>
+        <button class="jsy-button" type="button" id="link-time" disabled>Prepare moment link</button>
+        <span id="clock" role="status"></span>
+      </div>
+      <div class="jsy-actions">
+        <button class="jsy-button" type="button" data-clip="South quay" data-at="4">South quay · 0:04</button>
+        <button class="jsy-button" type="button" data-clip="North basin" data-at="3">North basin · 0:03</button>
+      </div>
+    </div>
+  </dialog>
+  <dialog class="jsy-dialog" id="preferences" aria-labelledby="preferences-title">
+    <div class="jsy-dialog__header">
+      <strong id="preferences-title">Preview a monthly edition</strong>
+      <form method="dialog"><button class="jsy-button" type="submit">Cancel</button></form>
+    </div>
+    <div class="jsy-dialog__body jsy-stack">
+      <p>This exercise only changes the sample on this page.</p>
+      <label class="jsy-field">Edition
+        <select id="edition" class="jsy-select">
+          <option value="letter">Letter · Free</option>
+          <option value="club">Field club · €4 monthly</option>
+        </select>
+      </label>
+      <label class="jsy-field">Topic
+        <select id="topic" class="jsy-select">
+          <option>Coastal prints</option>
+          <option>Tide charts</option>
+        </select>
+      </label>
+      <div><button class="jsy-button" id="preview-edition" type="button">Preview edition</button></div>
+      <div class="jsy-stack" id="proposal" hidden>
+        <p class="jsy-prose__note"></p>
+        <label class="jsy-choice"><input type="checkbox" class="jsy-checkbox" id="fail-once">Fail the next request</label>
+        <button class="jsy-button jsy-button--primary" type="button" id="apply-edition">Apply to sample</button>
+      </div>
+      <span role="status" id="edition-status"></span>
+      <form method="dialog"><button class="jsy-button" type="submit">Back to the story</button></form>
+    </div>
+  </dialog>
+</div>
