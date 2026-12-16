@@ -132,6 +132,14 @@ const reference = [
     topic("setup-manager", "Setup and recovery", "M3 5h18v12H3zM12 17v4M7 21h10M8 11l3 3 5-6"),
     topic("project-disks", "Project disks", "M3 14l3-10h12l3 10v6H3zM3 14h18M6 17h1m3 0h1"),
   ]),
+  group("Administration", [
+    topic(
+      "administration",
+      "Workspace administration",
+      "M3 4h18v16H3zM3 9h18M10 9v11m3-7h5m-5 3h3",
+    ),
+    topic("activity-reports", "Activity reports", "M6 3h12v18H6zM9 7h6m-6 4h6m-6 4h3"),
+  ]),
   group("Monitoring", [
     topic("health", "Health and connection", "M2 12h5l3-9 4 18 3-9h5"),
     topic("capacity", "Capacity", "M3 7h18v10H3zM7 10v4m4-4v4m4-4v4"),

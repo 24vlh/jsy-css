@@ -92,6 +92,25 @@ const filters = ["field", "chip", "choice", "button", "pagination", "status", "d
 const readingStatus = ["status", "disclosure"];
 const manager = ["icon", "button", "field", "status", "comparison"];
 const components = {
+  administration: [
+    "icon",
+    "button",
+    "field",
+    "choice",
+    "table",
+    "pagination",
+    "dialog",
+    "data",
+    "status",
+    "outcomes",
+    "timeline",
+    "disclosure",
+  ],
+  "schedule-table": ["table", "status"],
+  "review-scope": ["status", "data"],
+  "activity-reports": ["button", "field", "log", "choice", "status", "code"],
+  "event-pair": ["log"],
+  "report-excerpt": ["code", "status"],
   launcher: ["icon", "button", "field", "dialog", "reorder"],
   "launcher-list": ["icon"],
   "routine-results": ["status"],
@@ -282,6 +301,8 @@ const components = {
   ],
 };
 const patterns = {
+  administration: ["plan"],
+  "review-scope": ["plan"],
   project: ["project"],
   launcher: ["launcher"],
   "launcher-list": ["launcher"],
@@ -339,6 +360,8 @@ const patterns = {
   desktop: ["shell", "workspace", "plan", "directory"],
 };
 const interactive = new Set([
+  "administration",
+  "activity-reports",
   "launcher",
   "record-inspector",
   "setup-manager",
@@ -667,6 +690,10 @@ export async function guideFiles(packageDir) {
       .replace("{{optional}}", () => (standalone ? "" : optional));
   }
   const variants = {
+    "schedule-table": "Schedules in a narrow table",
+    "review-scope": "Review with a fixed target",
+    "event-pair": "Two events in the same second",
+    "report-excerpt": "Reviewed excerpt",
     "launcher-list": "Compact launch links",
     "routine-results": "Routine outcomes",
     "record-pair": "Two versions of one message",

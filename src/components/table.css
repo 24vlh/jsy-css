@@ -123,6 +123,47 @@
       scroll-margin-inline-start: 13em;
     }
   }
+  /* Opt in for records that still make sense one at a time. Repeat the
+     column names in the cells so the visible labels can wrap independently. */
+  :where(.jsy .jsy-table__label) {
+    display: none;
+  }
+  @container jsy-table (inline-size < 34em) {
+    :where(.jsy .jsy-table--stacked > thead) {
+      position: absolute;
+      clip-path: inset(50%);
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+    }
+    :where(.jsy .jsy-table--stacked > tbody > tr) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.375em;
+      padding: var(--jsy-gap-inline);
+      overflow-wrap: anywhere;
+    }
+    :where(.jsy .jsy-table--stacked > tbody > tr:not([hidden]) ~ tr) {
+      border-block-start: 1px solid var(--jsy-color-border);
+    }
+    :where(.jsy .jsy-table--stacked > tbody > tr > :is(th, td)) {
+      padding: 0;
+      min-inline-size: 0;
+      border-block-end: 0;
+    }
+    :where(.jsy .jsy-table--stacked > tbody > tr > td) {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.125em var(--jsy-gap-inline);
+      justify-content: space-between;
+    }
+    :where(.jsy .jsy-table--stacked .jsy-table__label) {
+      display: inline;
+      font-size: var(--jsy-type-small);
+      color: var(--jsy-color-text-muted);
+    }
+  }
   @media (forced-colors: active) {
     :where(.jsy .jsy-table > tbody > tr:has(.jsy-table__select:checked)) {
       outline: 2px solid Highlight;

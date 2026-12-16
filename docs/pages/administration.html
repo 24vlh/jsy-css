@@ -1,0 +1,25 @@
+<div class="guide-intro">
+  <p>Change delivery for selected reports across pages. Open Review schedule and switch from Harbour to Lagoon and back. Review again, then follow the three different results in Activity.</p>
+</div>
+<!-- example -->
+<div class="guide-examples">
+  <section>
+    <h2>Compact records</h2>
+    <p>Keep a report name with its values as the table narrows. Last verified is the last observation, even if an update was requested later.</p>
+    <!-- demo schedule-table -->
+  </section>
+  <section>
+    <h2>Review scope</h2>
+    <p>Keep the original workspace, account, revision and consequences visible. A return to the same workspace still requires a fresh review.</p>
+    <!-- demo review-scope -->
+  </section>
+</div>
+<div class="notes">
+  <h2>Build a workspace review</h2>
+  <p>Use <code>all.css</code> or the individual files in View code. Save <a href="./example-administration.js" download>example-administration.js</a> beside the HTML to run the exercise. The table and scope examples work without scripts.</p>
+  <p>Wrap <code>.jsy-table--stacked</code> in <code>.jsy-table-scroll</code>. Use column and row headers. Repeat the column name in each data cell with <code>.jsy-table__label</code> and <code>aria-hidden="true"</code>. Below 34em of container width, each row reads as one record. Keep a wide comparison scrollable when readers need to compare columns directly.</p>
+  <p>Open a report name for details. The checkbox controls membership independently. Filtering and paging keep the checked set. Clear hidden checks narrows it to the current page. Switch accounts to try view-only access or an unconfirmed sign-out.</p>
+  <p>Place the frozen selection beside <code>.jsy-plan__checks</code>. Change the revision or expire the review to clear confirmation. Escape cancels before submission. After submission, use Activity to reopen the same receipt. Check availability before reviewing a retry. A missing reply requires a matching report and a separate verification.</p>
+  <p>This exercise holds fictional accounts and changes in memory until reset or reload. The application supplies authorisation, validation, deadlines, durable receipts and the evidence needed to update a verified value.</p>
+  <a href="./activity-reports.html">Review an excerpt from a changing report →</a>
+</div>

@@ -172,6 +172,8 @@ export async function verifyGuideDemos(page, origin, scripts) {
     "record-inspector",
     "setup-manager",
     "project-disks",
+    "administration",
+    "activity-reports",
   ]) {
     await page.goto(`${origin}/${id}.html${query}`);
     await checkDemos(page, consumer, scripts, 3);

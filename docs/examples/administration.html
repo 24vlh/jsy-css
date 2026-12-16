@@ -1,0 +1,142 @@
+<div id="sample" class="jsy jsy-stack" data-jsy-appearance="light" data-keep-state>
+  <p id="admin-help">Harbour has six daily reports. Enable JavaScript to practise reviewing three schedules and following a partial result. The examples below show the table and review without scripts.</p>
+  <div class="jsy-stack" id="admin-app" style="gap:var(--jsy-gap-inline)" hidden>
+    <div class="jsy-cluster" style="align-items:end">
+      <label class="jsy-field" style="flex:1 1 11em">
+        <span class="jsy-field__label">Workspace</span>
+        <select class="jsy-select" id="admin-space">
+          <option value="harbour">Harbour · H14</option>
+          <option value="lagoon">Lagoon · L28</option>
+        </select>
+      </label>
+      <label class="jsy-field" style="flex:1 1 12em">
+        <span class="jsy-field__label">Practice account</span>
+        <select class="jsy-select" id="admin-account">
+          <option value="editor">Rook · Administrator</option>
+          <option value="reader">Lark · Viewer</option>
+          <option value="offline">Sign out · Lost reply</option>
+        </select>
+      </label>
+      <button class="jsy-button jsy-button--quiet" type="button" id="restart-admin"><!-- glyph Retry --> Reset practice</button>
+    </div>
+    <p id="admin-notice" class="jsy-status" role="status"></p>
+    <div id="admin-tools" class="jsy-cluster">
+      <button id="schedules" type="button" class="jsy-button" aria-pressed="true"><!-- glyph Report --> Schedules</button>
+      <button id="activity" type="button" class="jsy-button" aria-pressed="false"><!-- glyph Revision --> Activity <span id="attempt-count"></span></button>
+    </div>
+    <section class="jsy-stack" id="reports" aria-label="Report schedules" style="gap:var(--jsy-gap-inline)">
+      <div class="jsy-cluster" style="align-items:end">
+        <label class="jsy-field" style="flex:1 1 12em">
+          <span class="jsy-field__label">Find a report</span>
+          <input type="search" class="jsy-text-input" id="find-report" placeholder="Name or ID" autocomplete="off">
+        </label>
+        <label class="jsy-field" style="flex:1 1 10em">
+          <span class="jsy-field__label">Team</span>
+          <select class="jsy-select" id="team">
+            <option value="">All teams</option>
+            <option>Field</option>
+            <option>Studio</option>
+          </select>
+        </label>
+        <button type="button" class="jsy-button" id="reset-filter">Clear filters</button>
+      </div>
+      <div class="jsy-table-scroll">
+        <table class="jsy-table jsy-table--stacked" aria-label="Report schedules">
+          <thead><tr><th scope="col">Report</th><th scope="col">Team</th><th scope="col">Last verified</th><th scope="col">Change</th></tr></thead>
+          <tbody id="report-rows"></tbody>
+        </table>
+      </div>
+      <div class="jsy-cluster" style="justify-content:space-between">
+        <small id="result-count" role="status"></small>
+        <nav class="jsy-pagination" aria-label="Report pages">
+          <button class="jsy-button" type="button" id="prev-page">Previous</button>
+          <button class="jsy-button" type="button" id="next-page">Next</button>
+        </nav>
+      </div>
+      <div class="jsy-plan__checks jsy-stack" id="batch" style="gap:var(--jsy-gap-inline)">
+        <div class="jsy-cluster" style="justify-content:space-between">
+          <strong id="admin-count" role="status"></strong>
+          <button class="jsy-button jsy-button--quiet" type="button" id="drop-hidden">Clear hidden checks</button>
+        </div>
+        <div class="jsy-cluster">
+          <span style="flex:1 1 13em">Change delivery from daily to weekly on Mondays.</span>
+          <button class="jsy-button jsy-button--primary" type="button" id="prepare">Review schedule</button>
+        </div>
+      </div>
+    </section>
+    <section id="schedule-review" class="jsy-plan jsy-stack" aria-labelledby="review-name" hidden>
+      <h3 id="review-name" tabindex="-1">Review weekly delivery</h3>
+      <div class="jsy-plan__layout">
+        <div class="jsy-stack">
+          <strong id="review-origin"></strong>
+          <ul id="review-items" class="jsy-outcomes"></ul>
+          <small>Only these reports change. Existing copies stay available. Resolve a failed item before trying it again.</small>
+        </div>
+        <div class="jsy-plan__checks jsy-stack">
+          <strong>Daily → Mondays</strong>
+          <small id="review-revision"></small>
+          <span id="review-state" role="status" class="jsy-status"></span>
+          <label class="jsy-field">
+            <span class="jsy-field__label" id="proof-label">Confirm change</span>
+            <input id="proof" class="jsy-text-input" type="text" autocomplete="off" spellcheck="false" aria-describedby="proof-error">
+            <span id="proof-error" class="jsy-field__error" role="alert"></span>
+          </label>
+          <button class="jsy-button jsy-button--primary" type="button" id="apply-schedule">Apply weekly schedule</button>
+        </div>
+      </div>
+      <div class="jsy-plan__actions">
+        <button id="cancel-review" class="jsy-button" type="button">Back to schedules</button>
+        <button id="refresh-review" class="jsy-button" type="button" hidden>Review again</button>
+        <button id="change-revision" class="jsy-button jsy-button--quiet" type="button">Simulate newer revision</button>
+        <button id="expire-review" class="jsy-button jsy-button--quiet" type="button">Expire review</button>
+      </div>
+    </section>
+    <section class="jsy-stack" id="activity-list" aria-labelledby="history-title" hidden>
+      <h3 id="history-title" tabindex="-1">Workspace activity</h3>
+      <p id="no-receipts">No changes submitted by this account in this workspace.</p>
+      <ol class="jsy-timeline" id="attempts"></ol>
+    </section>
+    <section class="jsy-stack" id="receipt" aria-labelledby="receipt-name" hidden>
+      <h3 id="receipt-name" tabindex="-1">Change receipt</h3>
+      <div id="receipt-summary" class="jsy-plan__checks jsy-stack">
+        <strong id="receipt-target"></strong>
+        <span id="receipt-count" role="status"></span>
+      </div>
+      <ul class="jsy-outcomes" id="receipt-items"></ul>
+      <small id="receipt-message" role="status"></small>
+      <div class="jsy-cluster">
+        <button id="results" class="jsy-button jsy-button--primary" type="button">Check results</button>
+        <button id="close-receipt" class="jsy-button" type="button">Back to activity</button>
+      </div>
+      <details class="jsy-disclosure" id="receipt-log">
+        <summary>Attempt history</summary>
+        <div class="jsy-disclosure__body"><ol class="jsy-timeline"></ol></div>
+      </details>
+    </section>
+  </div>
+  <template id="report-row">
+    <tr>
+      <th scope="row">
+        <div class="jsy-cluster">
+          <label class="jsy-choice"><input type="checkbox" class="jsy-checkbox jsy-table__select" aria-label="Select report"></label>
+          <button class="jsy-button jsy-button--quiet" type="button" aria-haspopup="dialog"><!-- glyph Inspect --><span>Report details</span></button>
+        </div>
+      </th>
+      <td><span class="jsy-table__label" aria-hidden="true">Team</span><span data-team></span></td>
+      <td><span class="jsy-table__label" aria-hidden="true">Last verified</span><span data-last></span></td>
+      <td><span class="jsy-table__label" aria-hidden="true">Change</span><span class="jsy-status"></span></td>
+    </tr>
+  </template>
+  <dialog class="jsy-dialog" id="report-detail" aria-labelledby="report-name">
+    <header class="jsy-dialog__header"><h3 class="jsy-dialog__title" id="report-name">Report details</h3></header>
+    <dl class="jsy-dialog__body jsy-facts">
+      <div><dt>Workspace</dt><dd></dd></div>
+      <div><dt>Last verified</dt><dd></dd></div>
+      <div><dt>Requested</dt><dd></dd></div>
+      <div><dt>Result</dt><dd></dd></div>
+    </dl>
+    <form method="dialog" class="jsy-dialog__footer">
+      <button class="jsy-button" type="submit">Close</button>
+    </form>
+  </dialog>
+</div>

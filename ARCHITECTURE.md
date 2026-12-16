@@ -314,6 +314,12 @@ Use the [launcher pattern](src/patterns/launcher.css) for a collection of named 
 
 The [record inspector](docs/examples/record-inspector.js) combines the resizable workspace and comparison rows. Treat the displayed record, filter, checked set and reviewed batch as separate state. The host chooses how to compare versions, verify a destination and retain originals. The [setup](docs/examples/setup-manager.js) and [disk](docs/examples/project-disks.js) examples keep practice results by target. A host must provide its own observations, validation and execution. All example behaviour lives in the guide.
 
+### Administration
+
+Use the [stacked table option](src/components/table.css) for short records whose fields make sense independently. On a table inside `.jsy-table-scroll`, add `.jsy-table--stacked`, keep the native headings and repeat each column label in a `.jsy-table__label` span with `aria-hidden="true"`. Below 34em of container width, the visible labels accompany each value. The [schedule table](docs/examples/schedule-table.html) demonstrates the markup. Keep the standard scrolling layout for cross-row comparisons and pinned columns.
+
+The [administration example](docs/examples/administration.js) composes the existing plan, outcomes and timeline. Keep workspace selection, the reviewed set and each submitted attempt independent. A review names the original target and expires on context changes. A retry gets a separate receipt. The [activity report](docs/examples/activity-reports.js) keeps checked event IDs across refreshes and copies only a reviewed excerpt. These are in-memory simulations. A host supplies permissions, storage, authoritative revisions and execution.
+
 ### Application layout
 
 The desktop and panel share a copy receipt between the explorer and session activity. Each line links the source record to its revision, destination name and outcome. Following a record fragment opens the containing view and folder, clearing a filter only when it hides the target. Opening a record never selects it for copying.

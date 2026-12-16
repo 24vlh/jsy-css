@@ -1,0 +1,39 @@
+<div id="sample" class="jsy jsy-stack" data-jsy-appearance="light" data-keep-state>
+  <p id="feed-help">Two Harbour events share a timestamp. The examples below show how their IDs keep them distinct. Enable JavaScript to practise reviewing and copying an excerpt.</p>
+  <div id="feed-tools" class="jsy-stack" hidden>
+    <div class="jsy-cluster">
+      <strong style="flex:1 1 11em">Harbour · H14</strong>
+      <span class="jsy-status" id="feed-status" role="status"></span>
+      <button id="pause-feed" type="button" class="jsy-button">Pause</button>
+      <button id="receive-event" type="button" class="jsy-button">Receive event</button>
+    </div>
+    <div class="jsy-cluster">
+      <label class="jsy-field" style="flex:1 1 12em">
+        <input type="search" class="jsy-text-input" id="search-events" placeholder="Find events by ID or message" aria-label="Find events">
+      </label>
+      <small id="matches" role="status"></small>
+    </div>
+    <ol class="jsy-log" aria-label="Latest four events" id="event-list"></ol>
+    <small>Practice feed · Receive event adds one entry. The list keeps the latest four. Checked events remain available for review.</small>
+    <div class="jsy-cluster">
+      <strong id="event-count" style="flex:1 1 12em" role="status"></strong>
+      <button class="jsy-button jsy-button--quiet" type="button" id="clear-excerpt">Clear selection</button>
+      <button class="jsy-button jsy-button--primary" type="button" id="preview-events">Review excerpt</button>
+    </div>
+    <figure class="jsy-code" id="excerpt" hidden>
+      <figcaption class="jsy-code__header">
+        <strong id="excerpt-version">Reviewed excerpt</strong>
+        <button type="button" class="jsy-button" id="copy-events">Copy excerpt</button>
+      </figcaption>
+      <pre class="jsy-code__source" dir="ltr"><code tabindex="-1"></code></pre>
+    </figure>
+    <small id="copy-result" role="status"></small>
+  </div>
+  <template id="event-row">
+    <li class="jsy-log__entry" style="align-items:center">
+      <time></time>
+      <label class="jsy-choice"><input type="checkbox" class="jsy-checkbox"><strong>Event</strong></label>
+      <span></span>
+    </li>
+  </template>
+</div>
