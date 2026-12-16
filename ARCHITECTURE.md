@@ -76,6 +76,7 @@ The host chooses when to require a modal, whether to allow multiple open disclos
 | `patterns/shell.css`            | Application header, optional sidebar, content and footer                        |
 | `patterns/workspace.css`        | Responsive record list, properties pane and optional resize handle              |
 | `patterns/project.css`          | Project header, section links, nested navigation, file rows and line changes    |
+| `patterns/launcher.css`         | Labelled launch links, optional adjacent controls and a compact list            |
 | `patterns/plan.css`             | Proposal, checks and actions arranged by available width                        |
 | `patterns/directory.css`        | Wrapping filters and a list of results in columns or compact rows               |
 | `patterns/carousel.css`         | Native horizontal list, snap positions and a header with optional controls      |
@@ -306,6 +307,12 @@ Use the [project pattern](src/patterns/project.css) inside a `.jsy` surface when
 Use ordinary links in `.jsy-project__tabs` for destinations and native details in `.jsy-project__tree` for branches. Set `aria-current` on the active destination. File tables with path, change and status columns can add `.jsy-project__files` inside `.jsy-table-scroll` to reflow each row below 32em. Give removed and added lines explicit signs and use `del` and `ins` inside `.jsy-project__diff`.
 
 The [installation manual](docs/examples/installation.html) and independent [tool reference](docs/examples/tool-reference.html) share the same [articles](docs/examples/tool-browser.html). The generator assembles only the example scripts needed on each page. The [browser example](docs/examples/project.js) keeps filters and the return action local to the page. The [draft example](docs/examples/installation.js) owns route choices, sample imports and review expiry. Only the section ID is added to the address. A host application decides what can be retained, when a check expires and whether any operation is permitted. Opening a reference, copying a command and recording a review have no execution authority.
+
+### Desktop tools
+
+Use the [launcher pattern](src/patterns/launcher.css) for a collection of named destinations. Each list item contains a link and can have a separate bookmark button. Set `--jsy-launcher-min` to change the preferred tile width from 15em. The `jsy-launcher--list` modifier uses the same elements and reading order in one column. The optional [launcher script](docs/examples/launcher.js) arranges a draft inside a dialog with the existing reorder controls. It remembers only example tool IDs and their order in session storage.
+
+The [record inspector](docs/examples/record-inspector.js) combines the resizable workspace and comparison rows. Treat the displayed record, filter, checked set and reviewed batch as separate state. The host chooses how to compare versions, verify a destination and retain originals. The [setup](docs/examples/setup-manager.js) and [disk](docs/examples/project-disks.js) examples keep practice results by target. A host must provide its own observations, validation and execution. All example behaviour lives in the guide.
 
 ### Application layout
 

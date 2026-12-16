@@ -1,0 +1,90 @@
+<div id="sample" class="jsy jsy-stack" data-jsy-appearance="light" data-keep-state>
+  <div class="jsy-cluster">
+    <!-- glyph Disk large -->
+    <div style="flex:1 1 12em">
+      <strong>Harbour · H14</strong><br>
+      <small>Practice storage · 25 GiB free on the host</small>
+    </div>
+    <button class="jsy-button jsy-button--quiet" id="reset-disks" type="button" hidden><!-- glyph Retry --> Reset practice</button>
+  </div>
+  <p id="disk-help">Enable JavaScript to plan fictional disks. Choosing an existing file preserves it. Only a new disk requires creation. Registration and connection are separate steps.</p>
+  <div class="jsy-stack" id="disk-flow" hidden>
+    <div class="jsy-cluster">
+      <button class="jsy-button" type="button" id="add-disk">Add disk</button>
+      <button class="jsy-button" type="button" id="import-pair">Import two-disk plan</button>
+      <button class="jsy-button" type="button" id="empty-plan">Use no disks</button>
+      <label class="jsy-field" style="flex:1 1 12em">
+        <input class="jsy-text-input" id="filter-disks" type="search" aria-label="Filter disks" placeholder="Filter by name or ID">
+      </label>
+    </div>
+    <div id="disk-rows" class="jsy-stack"></div>
+    <div class="jsy-stack" aria-live="polite">
+      <strong class="jsy-status" id="disk-count"></strong>
+      <small id="disk-hint"></small>
+    </div>
+    <div class="jsy-cluster">
+      <button class="jsy-button jsy-button--primary" type="button" id="disk-review" aria-haspopup="dialog">Review checked disks</button>
+      <button class="jsy-button" type="button" id="disk-details" aria-haspopup="dialog">Inspect one disk</button>
+    </div>
+    <small>Simulation only. Removing an entry changes the plan alone. A virtual limit reserves no host space.</small>
+  </div>
+  <template id="disk-row">
+    <div class="jsy-stack">
+      <div class="jsy-cluster">
+        <label class="jsy-choice">
+          <input type="checkbox" class="jsy-checkbox">
+          <strong>Project disk</strong>
+        </label>
+        <span class="jsy-status"></span>
+        <button class="jsy-button jsy-button--quiet" style="margin-inline-start:auto" type="button">Remove from plan</button>
+      </div>
+      <div class="jsy-grid" style="--jsy-column-min:13em">
+        <label class="jsy-field">
+          <span class="jsy-field__label">Disk source</span>
+          <select class="jsy-select" data-source>
+            <option value="new">Create new</option>
+            <option value="V17">Bay · V17</option>
+            <option value="V82">Dune · V82</option>
+          </select>
+        </label>
+        <label class="jsy-field">
+          <span class="jsy-field__label">Mount point</span>
+          <select class="jsy-select" data-mount>
+            <option>North</option>
+            <option>South</option>
+            <option>East</option>
+          </select>
+        </label>
+      </div>
+      <small></small>
+    </div>
+  </template>
+  <dialog class="jsy-dialog" id="disk-dialog" aria-labelledby="disk-title">
+    <header class="jsy-dialog__header"><h3 class="jsy-dialog__title" id="disk-title">Disk details</h3></header>
+    <div class="jsy-dialog__body jsy-stack">
+      <small>Practice session · Harbour · H14</small>
+      <ul></ul>
+      <div id="capacity" class="jsy-comparison">
+        <div class="jsy-comparison__row">
+          <strong class="jsy-comparison__field">Capacity</strong>
+          <dl class="jsy-comparison__values jsy-comparison__values--pair">
+            <div><dt>Virtual maximum</dt><dd></dd></div>
+            <div><dt>Allocated on host</dt><dd></dd></div>
+          </dl>
+        </div>
+        <div class="jsy-comparison__row">
+          <strong class="jsy-comparison__field">Space left</strong>
+          <dl class="jsy-comparison__values jsy-comparison__values--pair">
+            <div><dt>Host</dt><dd>25 GiB</dd></div>
+            <div><dt>Usable in project</dt><dd></dd></div>
+          </dl>
+        </div>
+      </div>
+      <output></output>
+    </div>
+    <div class="jsy-dialog__footer">
+      <button class="jsy-button" type="button" id="close-disk">Back to plan</button>
+      <button class="jsy-button jsy-button--primary" type="button" id="disk-action"></button>
+    </div>
+  </dialog>
+</div>

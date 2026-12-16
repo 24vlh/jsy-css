@@ -1,0 +1,90 @@
+<div id="sample" class="jsy jsy-stack" data-jsy-appearance="light" data-keep-state>
+  <div id="launcher-tools" class="jsy-cluster" hidden>
+    <label class="jsy-field" style="flex:1 1 12em">
+      <input id="find-tool" class="jsy-text-input" type="search" aria-label="Find a tool" placeholder="Find a tool">
+    </label>
+    <select class="jsy-select" style="inline-size:auto;max-inline-size:100%" id="tool-group" aria-label="Show tools">
+      <option value="all">All tools</option>
+      <option value="pins">Favourites</option>
+      <option value="recent">Recent</option>
+    </select>
+    <div class="jsy-cluster">
+      <button class="jsy-button" type="button" id="tiles" aria-pressed="true"><!-- glyph Launcher --> Tiles</button>
+      <button class="jsy-button" type="button" id="list" aria-pressed="false"><!-- glyph Contents --> List</button>
+    </div>
+    <button class="jsy-button" type="button" id="arrange" aria-haspopup="dialog"><!-- glyph Adjustments --> Arrange</button>
+  </div>
+  <ul id="tools" class="jsy-launcher" aria-label="Tools">
+    <li data-tool="project">
+      <a class="jsy-launcher__link" href="./project.html">
+        <span class="jsy-launcher__symbol"><!-- glyph Folder large --></span>
+        <span><strong>Project files</strong><small>Browse files and changes</small></span>
+      </a>
+      <button type="button" class="jsy-launcher__pin jsy-button jsy-button--icon jsy-button--quiet" aria-label="Favourite Project files" aria-pressed="false" title="Favourite Project files" hidden><!-- glyph Bookmark --></button>
+    </li>
+    <li data-tool="project-disks">
+      <a class="jsy-launcher__link" href="./project-disks.html">
+        <span class="jsy-launcher__symbol"><!-- glyph Disk large --></span>
+        <span><strong>Project disks</strong><small>Choose or create storage</small></span>
+      </a>
+      <button type="button" class="jsy-launcher__pin jsy-button jsy-button--icon jsy-button--quiet" aria-label="Favourite Project disks" aria-pressed="false" title="Favourite Project disks" hidden><!-- glyph Bookmark --></button>
+    </li>
+    <li data-tool="record-inspector">
+      <a class="jsy-launcher__link" href="./record-inspector.html">
+        <span class="jsy-launcher__symbol"><!-- glyph Inspect large --></span>
+        <span><strong>Record inspector</strong><small>Compare and recover logs</small></span>
+      </a>
+      <button type="button" class="jsy-launcher__pin jsy-button jsy-button--icon jsy-button--quiet" aria-label="Favourite Record inspector" aria-pressed="false" title="Favourite Record inspector" hidden><!-- glyph Bookmark --></button>
+    </li>
+    <li data-tool="setup-manager">
+      <a class="jsy-launcher__link" href="./setup-manager.html">
+        <span class="jsy-launcher__symbol"><!-- glyph Device large --></span>
+        <span><strong>Setup manager</strong><small>Check or resume setup</small></span>
+      </a>
+      <button type="button" class="jsy-launcher__pin jsy-button jsy-button--icon jsy-button--quiet" aria-label="Favourite Setup manager" aria-pressed="false" title="Favourite Setup manager" hidden><!-- glyph Bookmark --></button>
+    </li>
+    <li data-tool="transfers">
+      <a class="jsy-launcher__link" href="./transfers.html">
+        <span class="jsy-launcher__symbol"><!-- glyph Recovery large --></span>
+        <span><strong>Transfer recovery</strong><small>Resolve unfinished copies</small></span>
+      </a>
+      <button type="button" class="jsy-launcher__pin jsy-button jsy-button--icon jsy-button--quiet" aria-label="Favourite Transfer recovery" aria-pressed="false" title="Favourite Transfer recovery" hidden><!-- glyph Bookmark --></button>
+    </li>
+    <li data-tool="panel">
+      <a class="jsy-launcher__link" href="./panel.html">
+        <span class="jsy-launcher__symbol"><!-- glyph Adjustments large --></span>
+        <span><strong>Control panel</strong><small>Review device readings</small></span>
+      </a>
+      <button type="button" class="jsy-launcher__pin jsy-button jsy-button--icon jsy-button--quiet" aria-label="Favourite Control panel" aria-pressed="false" title="Favourite Control panel" hidden><!-- glyph Bookmark --></button>
+    </li>
+  </ul>
+  <small id="tool-count" role="status">Open a tool to visit its guide page.</small>
+  <dialog class="jsy-dialog" aria-labelledby="order-heading">
+    <form method="dialog" data-order>
+      <header class="jsy-dialog__header"><h3 class="jsy-dialog__title" id="order-heading">Arrange all tools</h3></header>
+      <div class="jsy-dialog__body jsy-stack">
+        <small data-instructions>Drag a handle or use Up and Down. Saving affects All tools and Favourites. Recent stays in launch order.</small>
+        <ol class="jsy-reorder" aria-label="Tool order"></ol>
+        <output aria-atomic="true"></output>
+      </div>
+      <footer class="jsy-dialog__footer">
+        <button class="jsy-button jsy-button--quiet" type="reset">Restore initial order</button>
+        <button type="submit" class="jsy-button" value="cancel">Cancel</button>
+        <button type="submit" class="jsy-button jsy-button--primary" value="save">Save order</button>
+      </footer>
+    </form>
+  </dialog>
+  <template id="tool-row">
+    <li>
+      <span class="jsy-reorder__handle" aria-hidden="true">
+        <svg class="jsy-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h.25m5.75 0h.25M9 12h.25m5.75 0h.25M9 18h.25m5.75 0h.25" stroke-width="3"/></svg>
+      </span>
+      <span class="jsy-reorder__position"></span>
+      <strong class="jsy-reorder__label"></strong>
+      <span class="jsy-reorder__actions">
+        <button type="button" class="jsy-button" data-move="up">Up</button>
+        <button type="button" class="jsy-button" data-move="down">Down</button>
+      </span>
+    </li>
+  </template>
+</div>

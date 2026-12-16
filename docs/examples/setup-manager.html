@@ -1,0 +1,50 @@
+<div id="sample" class="jsy jsy-stack" data-jsy-appearance="light" data-keep-state>
+  <div class="jsy-cluster">
+    <!-- glyph Device large -->
+    <div style="flex:1 1 12em">
+      <strong>Workspace manager</strong><br>
+      <small>Practice session · No changes to this device</small>
+    </div>
+    <button class="jsy-button jsy-button--quiet" type="button" id="restart-practice" hidden><!-- glyph Retry --> Reset practice</button>
+  </div>
+  <p id="setup-help">Harbour is already registered and stopped. Enable JavaScript to practise starting it, checking an interrupted setup or preparing a new workspace.</p>
+  <div class="jsy-stack" id="setup-flow" hidden>
+    <label class="jsy-field">
+      <span class="jsy-field__label">Target workspace</span>
+      <select class="jsy-select" id="target">
+        <option value="harbour">Harbour · H14 · Existing workspace</option>
+        <option value="workshop">Workshop · W28 · Interrupted setup</option>
+        <option value="outpost">Outpost · O36 · New workspace</option>
+      </select>
+    </label>
+    <ol class="jsy-steps" aria-label="Setup progress">
+      <li><span class="jsy-steps__number">1</span> Inspect</li>
+      <li><span class="jsy-steps__number">2</span> Review</li>
+      <li><span class="jsy-steps__number">3</span> Start</li>
+      <li><span class="jsy-steps__number">4</span> Verify</li>
+    </ol>
+    <strong class="jsy-status" id="setup-state" role="status"></strong>
+    <div class="jsy-comparison">
+      <div class="jsy-comparison__row">
+        <strong class="jsy-comparison__field">Identity</strong>
+        <dl class="jsy-comparison__values jsy-comparison__values--pair">
+          <div><dt>Requested</dt><dd id="requested"></dd></div>
+          <div><dt>Last observed</dt><dd id="observed"></dd></div>
+        </dl>
+      </div>
+      <div class="jsy-comparison__row">
+        <strong class="jsy-comparison__field">Access</strong>
+        <dl class="jsy-comparison__values jsy-comparison__values--pair">
+          <div><dt>State</dt><dd id="running"></dd></div>
+          <div><dt>Workspace check</dt><dd id="access"></dd></div>
+        </dl>
+      </div>
+    </div>
+    <p id="setup-detail" aria-live="polite"></p>
+    <div class="jsy-cluster">
+      <button class="jsy-button jsy-button--primary" type="button" id="advance"></button>
+      <button class="jsy-button" type="button" id="simulate"></button>
+      <button class="jsy-button jsy-button--quiet" type="button" id="cancel-review">Cancel review</button>
+    </div>
+  </div>
+</div>

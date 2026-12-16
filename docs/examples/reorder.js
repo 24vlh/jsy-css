@@ -1,4 +1,4 @@
-// The page decides whether to accept a move. No order is saved outside the document.
+// The host decides whether to accept a move and when to commit the result.
 document.querySelectorAll("[data-order]").forEach((form) => {
   const list = form.querySelector("ol");
   const original = Array.from(list.children);
@@ -86,8 +86,9 @@ document.querySelectorAll("[data-order]").forEach((form) => {
     cancel();
     list.replaceChildren(...original);
     refresh();
-    output.textContent = "Original visit order restored.";
+    output.textContent = "Original order restored.";
   });
+  form.addEventListener("orderloaded", refresh);
   form.querySelector("[data-instructions]").hidden = original.length < 2;
   form.querySelector('[type="reset"]').hidden = original.length < 2;
   refresh();

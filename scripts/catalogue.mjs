@@ -122,6 +122,16 @@ const reference = [
       "M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14M6 9h2m8 0h2",
     ),
   ]),
+  group("Desktop tools", [
+    topic("launcher", "App launcher", "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM17.5 14v7M14 17.5h7"),
+    topic(
+      "record-inspector",
+      "Record inspector",
+      "M3 4h18v16H3zM10 4v16M6 9h1m-1 4h1m6-4h5m-5 4h3",
+    ),
+    topic("setup-manager", "Setup and recovery", "M3 5h18v12H3zM12 17v4M7 21h10M8 11l3 3 5-6"),
+    topic("project-disks", "Project disks", "M3 14l3-10h12l3 10v6H3zM3 14h18M6 17h1m3 0h1"),
+  ]),
   group("Monitoring", [
     topic("health", "Health and connection", "M2 12h5l3-9 4 18 3-9h5"),
     topic("capacity", "Capacity", "M3 7h18v10H3zM7 10v4m4-4v4m4-4v4"),

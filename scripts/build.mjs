@@ -62,6 +62,7 @@ export const stylesheets = [
   "patterns/shell.css",
   "patterns/workspace.css",
   "patterns/project.css",
+  "patterns/launcher.css",
   "patterns/plan.css",
   "patterns/directory.css",
   "patterns/carousel.css",

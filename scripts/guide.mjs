@@ -90,7 +90,20 @@ const menus = ["button", "icon", "popover", "menu", "choice", "status"];
 const guided = ["steps", "choice", "field", "button", "status"];
 const filters = ["field", "chip", "choice", "button", "pagination", "status", "disclosure"];
 const readingStatus = ["status", "disclosure"];
+const manager = ["icon", "button", "field", "status", "comparison"];
 const components = {
+  launcher: ["icon", "button", "field", "dialog", "reorder"],
+  "launcher-list": ["icon"],
+  "routine-results": ["status"],
+  "record-inspector": [...manager, "choice", "dialog"],
+  "record-pair": ["comparison"],
+  "recovery-receipt": ["status"],
+  "setup-manager": [...manager, "steps"],
+  "setup-checks": ["status"],
+  "setup-target": ["comparison"],
+  "project-disks": [...manager, "choice", "dialog"],
+  "disk-capacity": ["comparison"],
+  "disk-selection": ["choice", "status"],
   layout: [...readingStatus, "icon", "table"],
   project: developer,
   "project-header": ["icon", "status", "link", "navigation"],
@@ -270,6 +283,9 @@ const components = {
 };
 const patterns = {
   project: ["project"],
+  launcher: ["launcher"],
+  "launcher-list": ["launcher"],
+  "record-inspector": ["workspace"],
   "project-header": ["project"],
   "project-diff": ["project"],
   installation: ["project"],
@@ -323,6 +339,10 @@ const patterns = {
   desktop: ["shell", "workspace", "plan", "directory"],
 };
 const interactive = new Set([
+  "launcher",
+  "record-inspector",
+  "setup-manager",
+  "project-disks",
   "project",
   "installation",
   "tool-reference",
@@ -647,6 +667,14 @@ export async function guideFiles(packageDir) {
       .replace("{{optional}}", () => (standalone ? "" : optional));
   }
   const variants = {
+    "launcher-list": "Compact launch links",
+    "routine-results": "Routine outcomes",
+    "record-pair": "Two versions of one message",
+    "recovery-receipt": "Copy and original",
+    "setup-checks": "Prerequisite results",
+    "setup-target": "Target identity check",
+    "disk-capacity": "Storage measurements",
+    "disk-selection": "Selection across a filter",
     "project-header": "Project identity and breadcrumbs",
     "project-diff": "Changed lines",
     "manual-requirements": "Prerequisites",
@@ -705,6 +733,8 @@ export async function guideFiles(packageDir) {
     const script = interactive.has(behaviourId) ? `example-${behaviourId}.js` : "";
     if (script && !files.has(script)) {
       const modules = {
+        launcher: ["launcher", "reorder"],
+        "record-inspector": ["record-inspector", "workspace-width"],
         workspace: ["workspace", "workspace-width"],
         inspection: ["inspection", "workspace-width"],
         installation: ["installation", "project", "code"],

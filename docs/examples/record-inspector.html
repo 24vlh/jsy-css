@@ -1,0 +1,97 @@
+<div id="sample" class="jsy jsy-stack" data-jsy-appearance="light" data-keep-state>
+  <p id="records-help">Enable JavaScript to inspect fictional logs and recover practice copies. The comparison below shows the first change in a log.</p>
+  <div class="jsy-workspace" hidden>
+    <div class="jsy-workspace__panes">
+      <section id="records" class="jsy-workspace__list jsy-stack" aria-label="Available records">
+        <label class="jsy-field">
+          <span class="jsy-field__label">Find records</span>
+          <input type="search" class="jsy-text-input" id="filter-records" placeholder="Name or ID">
+        </label>
+        <div>
+            <div class="jsy-cluster" data-record="B12">
+              <label class="jsy-choice"><input type="checkbox" class="jsy-checkbox" aria-label="Select Basin log B12"></label>
+              <button type="button" class="jsy-workspace__item" style="flex:1 1 7em"><strong>Basin log</strong> <small>B12</small></button>
+            </div>
+            <div class="jsy-cluster" data-record="B24">
+              <label class="jsy-choice"><input type="checkbox" class="jsy-checkbox" aria-label="Select Basin log B24"></label>
+              <button type="button" class="jsy-workspace__item" style="flex:1 1 7em"><strong>Basin log</strong> <small>B24</small></button>
+            </div>
+            <div class="jsy-cluster" data-record="P08">
+              <label class="jsy-choice"><input type="checkbox" class="jsy-checkbox" aria-label="Select Pier survey P08"></label>
+              <button type="button" class="jsy-workspace__item" style="flex:1 1 7em"><strong>Pier survey</strong> <small>P08</small></button>
+            </div>
+            <div class="jsy-cluster" data-record="R19">
+              <label class="jsy-choice"><input type="checkbox" class="jsy-checkbox" aria-label="Select Reef survey R19"></label>
+              <button type="button" class="jsy-workspace__item" style="flex:1 1 7em"><strong>Reef survey</strong> <small>R19</small></button>
+            </div>
+        </div>
+        <small id="selection" role="status"></small>
+        <button type="button" class="jsy-button jsy-button--primary" id="review-records" aria-haspopup="dialog">Review recovery</button>
+        <small>Only checked logs go to the recovery tray. Originals stay in the archive.</small>
+        <label class="jsy-workspace__sizing jsy-field">
+          <small>List width · <span></span></small>
+          <input type="range" class="jsy-range" min="28" max="54" value="36" aria-label="List width">
+        </label>
+      </section>
+      <div class="jsy-workspace__divider" data-label="Record list width"></div>
+      <section class="jsy-workspace__detail jsy-stack" aria-labelledby="inspected">
+        <div class="jsy-cluster">
+          <!-- glyph Inspect -->
+          <h3 id="inspected" tabindex="-1">Inspected record</h3>
+        </div>
+        <div class="jsy-grid" style="--jsy-column-min:11em">
+          <label class="jsy-field"><span class="jsy-field__label">Compare archive with</span>
+            <select id="revision" class="jsy-select">
+              <option value="latest">Working copy</option>
+              <option value="part">Incomplete copy</option>
+            </select>
+          </label>
+          <label class="jsy-field"><span class="jsy-field__label">Find a message</span>
+            <input id="find-message" type="search" class="jsy-text-input" placeholder="Try tide">
+          </label>
+        </div>
+        <div class="jsy-cluster">
+          <button type="button" class="jsy-button" id="previous">Previous</button>
+          <button type="button" class="jsy-button" id="next">Next</button>
+          <small id="occurrence" role="status"></small>
+        </div>
+        <div id="changes" class="jsy-comparison" aria-live="polite">
+          <div class="jsy-comparison__row">
+            <strong class="jsy-comparison__field"></strong>
+            <dl class="jsy-comparison__values jsy-comparison__values--pair">
+              <div><dt>Archive</dt><dd></dd></div>
+              <div><dt></dt><dd></dd></div>
+            </dl>
+          </div>
+        </div>
+        <small id="difference"></small>
+        <div class="jsy-cluster">
+          <button class="jsy-button" id="excerpt" type="button" aria-haspopup="dialog">Preview excerpt</button>
+          <button class="jsy-button" id="whole" type="button" aria-haspopup="dialog">Preview full log</button>
+        </div>
+        <button type="button" class="jsy-button jsy-button--quiet" id="back-to-list">Return to list</button>
+      </section>
+    </div>
+  </div>
+  <div id="tray" hidden>
+    <strong>Recovery tray · verified copies</strong>
+    <ul></ul>
+  </div>
+  <dialog class="jsy-dialog" aria-labelledby="preview-title" id="record-preview">
+    <header class="jsy-dialog__header"><h3 class="jsy-dialog__title" id="preview-title">Archive preview</h3></header>
+    <div class="jsy-dialog__body"><ol></ol></div>
+    <form method="dialog" class="jsy-dialog__footer"><button type="submit" class="jsy-button">Close preview</button></form>
+  </dialog>
+  <dialog class="jsy-dialog" aria-labelledby="recovery-title" id="record-review">
+    <header class="jsy-dialog__header"><h3 class="jsy-dialog__title" id="recovery-title">Archive → Recovery tray</h3></header>
+    <div class="jsy-dialog__body jsy-stack">
+      <small>Practice only. Each copy keeps the full archived log. A second transfer pauses so you can practise resuming it.</small>
+      <ul></ul>
+      <output></output>
+    </div>
+    <div class="jsy-dialog__footer">
+      <button type="button" class="jsy-button" id="leave-review">Back</button>
+      <button type="button" class="jsy-button jsy-button--primary" id="recover">Copy checked logs</button>
+    </div>
+  </dialog>
+</div>

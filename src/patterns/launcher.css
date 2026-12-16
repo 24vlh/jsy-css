@@ -1,0 +1,83 @@
+@import "../layers.css";
+
+@layer jsy.patterns {
+  :where(.jsy .jsy-launcher) {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--jsy-launcher-min, 15em)), 1fr));
+    gap: var(--jsy-gap);
+    padding: 0;
+    margin: 0;
+    list-style-type: "";
+    overflow-wrap: anywhere;
+  }
+  :where(.jsy .jsy-launcher > li) {
+    position: relative;
+    display: grid;
+    min-inline-size: 0;
+    margin: 0;
+  }
+  :where(.jsy .jsy-launcher__link) {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--jsy-gap);
+    padding: var(--jsy-inset);
+    min-inline-size: 0;
+    color: var(--jsy-color-text);
+    background-color: var(--jsy-color-canvas);
+    text-decoration: none;
+    border-radius: var(--jsy-radius-panel);
+    border: 1px solid var(--jsy-color-border);
+    line-height: 1.4;
+  }
+  :where(.jsy .jsy-launcher__link small) {
+    display: block;
+    margin-block-start: 0.25em;
+    color: var(--jsy-color-text-muted);
+  }
+  :where(.jsy .jsy-launcher__symbol) {
+    display: grid;
+    place-items: center;
+    flex: none;
+    padding: 0.625em;
+    border-radius: var(--jsy-radius-panel);
+    color: var(--jsy-color-action);
+    background: var(--jsy-color-action-soft);
+  }
+  :where(.jsy .jsy-launcher__link:is(:hover, :focus-visible)) {
+    border-color: var(--jsy-color-action);
+    background-color: var(--jsy-color-surface-soft);
+  }
+  :where(.jsy .jsy-launcher__link:is(:hover, :focus-visible) strong) {
+    text-decoration: underline;
+  }
+  :where(.jsy .jsy-launcher__pin) {
+    position: absolute;
+    inset-block-start: 0.5em;
+    inset-inline-end: 0.5em;
+    color: var(--jsy-color-text-muted);
+  }
+  :where(.jsy .jsy-launcher__pin[aria-pressed="true"]) {
+    color: var(--jsy-color-action);
+    background-color: var(--jsy-color-action-soft);
+  }
+  :where(.jsy .jsy-launcher--list) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--jsy-gap-inline);
+  }
+  :where(.jsy .jsy-launcher--list .jsy-launcher__link) {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: var(--jsy-gap-inline);
+  }
+  :where(.jsy .jsy-launcher--list .jsy-launcher__symbol) {
+    font-size: 0.625em;
+  }
+  :where(.jsy .jsy-launcher--list .jsy-launcher__link > :last-child) {
+    flex: 1 1 10em;
+  }
+  :where(.jsy .jsy-launcher--list .jsy-launcher__link:has(+ .jsy-launcher__pin)) {
+    padding-inline-end: calc(var(--jsy-control-target) + 1em);
+  }
+}
