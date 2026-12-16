@@ -1,7 +1,32 @@
-<div class="notes">
+<div class="guide-intro">
+  <p>Use independent choices when several statements may be true. Explain which parts of an answer still need attention.</p>
   <p>Select any combination of statements. Check a partial answer, change a selection and try again. Every option keeps its own label and native checkbox.</p>
 </div>
 <!-- example -->
+<div class="guide-examples">
+  <section>
+    <h2>Independent choices</h2>
+    <p>Check two units of time. The shared name allows a form to send both values.</p>
+    <template data-example="Independent choices" data-css="choice">
+      <fieldset class="jsy-choices">
+        <legend>Which units measure time?</legend>
+        <label class="jsy-choice"><input type="checkbox" class="jsy-checkbox" name="time-units" value="1"> Hours</label>
+        <label class="jsy-choice"><input type="checkbox" class="jsy-checkbox" name="time-units" value="2"> Minutes</label>
+      </fieldset>
+    </template>
+  </section>
+  <section>
+    <h2>Longer answers</h2>
+    <p>Click either label to select it. Checkboxes allow a reader to revise just one part of the answer.</p>
+    <template data-example="Longer answers" data-css="choice">
+      <fieldset class="jsy-choices">
+        <legend>What can a tide chart show?</legend>
+        <label class="jsy-choice jsy-choice--card"><input type="checkbox" class="jsy-checkbox" name="readings" value="1"> The time of the next high tide</label>
+        <label class="jsy-choice jsy-choice--card"><input type="checkbox" class="jsy-checkbox" name="readings" value="2"> The difference between high and low water</label>
+      </fieldset>
+    </template>
+  </section>
+</div>
 <div class="notes">
   <h2>Explain what changed</h2>
   <p>The practice example marks selected answers as correct or incorrect and names any missed answers. Read the text beside the options and the explanation below them. Changing a selection clears old feedback. Try again clears the group and returns keyboard focus to the first option.</p>

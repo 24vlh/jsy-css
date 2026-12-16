@@ -1,0 +1,132 @@
+import assert from "node:assert/strict";
+import { topics } from "../scripts/catalogue.mjs";
+import fonts from "../scripts/fonts.json" with { type: "json" };
+import { presentation } from "./guide-presentation.mjs";
+
+// Read the exported HTML in inert documents. No guide or example script can
+// supply a missing dependency or element to a copied document.
+function documents(html) {
+  const page = document.createElement("template");
+  page.innerHTML = html;
+  const blocks = page.content.querySelectorAll(".guide-demo");
+  return Array.from(blocks, (demo) => {
+    const source = demo.querySelector(".guide-code code").textContent;
+    const doc = new DOMParser().parseFromString(source, "text/html");
+    // The film player only mounts after a visitor chooses a clip.
+    for (const nested of doc.querySelectorAll("template")) nested.replaceWith(nested.content);
+    const ids = [...doc.querySelectorAll("[id]")].map((el) => el.id);
+    const broken = ids.filter((id, i) => ids.indexOf(id) !== i);
+    for (const attr of [
+      "for",
+      "aria-controls",
+      "aria-labelledby",
+      "aria-describedby",
+      "commandfor",
+      "popovertarget",
+      "list",
+    ]) {
+      for (const el of doc.querySelectorAll(`[${attr}]`)) {
+        for (const id of el.getAttribute(attr).split(/\s+/)) {
+          if (!ids.includes(id)) broken.push(`${attr}=${id}`);
+        }
+      }
+    }
+    const assets = new Set();
+    for (const node of doc.querySelectorAll("[src],[data-src],[poster],[href]")) {
+      for (const attr of ["src", "data-src", "poster", "href"]) {
+        const path = node.getAttribute(attr);
+        if (path?.startsWith("#") && !ids.includes(path.slice(1))) broken.push(path);
+        if (path?.startsWith("./") && !path.includes(".html")) assets.add(path.split("#")[0]);
+      }
+    }
+    const listed = [...demo.querySelectorAll(".guide-files a[download]")].map((a) =>
+      a.getAttribute("href"),
+    );
+    return {
+      label: demo.querySelector(".copy").getAttribute("aria-label"),
+      source,
+      assets: [...assets],
+      listed,
+      broken,
+      // checkExamples already compares the combined reference against its live rendering.
+      combined: Boolean(demo.querySelector(".source a")),
+    };
+  });
+}
+
+async function checkScopedCopy(page, consumer, origin) {
+  const query = "?appearance=dark&theme=blue&density=compact&scale=125";
+  await page.goto(`${origin}/fields.html${query}`);
+  const example = page.locator(".guide-demo").filter({ has: page.locator("#batch-size") });
+  await page.locator("#report-title").fill("Unpublished title");
+  await example.locator(".guide-files > summary").click();
+  assert.equal(await page.locator(".guide-files[open]").count(), 1);
+  await example.locator(".copy").click();
+  await example.locator("output").filter({ hasText: "Copied" }).waitFor();
+  const source = await page.evaluate(() => navigator.clipboard.readText());
+  assert.equal(source, await example.locator("code").textContent());
+  assert.doesNotMatch(source, /report-title|Unpublished title/);
+  assert.doesNotMatch(await page.locator(".source code").textContent(), /Unpublished title/);
+  await consumer.setContent(source);
+  assert.ok(await consumer.locator("#batch-help").isVisible());
+  await consumer.locator("#batch-size").fill("6");
+  assert.ok(await consumer.locator("#batch-help").isHidden());
+
+  await page.goto(`${origin}/reading-room.html${query}`);
+  const draft = page.locator("#sample textarea");
+  await draft.fill("Unpublished observation");
+  await page.locator(".guide-build > summary").click();
+  await page.locator(".source .copy").click();
+  await page.locator(".source output").filter({ hasText: "Copied" }).waitFor();
+  const html = await page.evaluate(() => navigator.clipboard.readText());
+  assert.doesNotMatch(html, /Unpublished observation|\?appearance=|preview\.js|guide\.js/);
+  assert.match(html, /data-jsy-scale="125"/);
+  assert.equal(await draft.inputValue(), "Unpublished observation");
+}
+
+export async function verifyPortable(page, origin, files) {
+  const consumer = await page.context().newPage();
+  const url = `${origin}/consumer.html`;
+  let html = "";
+  await consumer.route(url, (route) => route.fulfill({ contentType: "text/html", body: html }));
+  await consumer.goto(url);
+  await page.bringToFront();
+  await checkScopedCopy(page, consumer, origin);
+  async function render(source) {
+    // Give application scripts their own window. Static examples can reuse a blank page.
+    const reload = source.includes("<script") || html.includes("<script");
+    html = source;
+    if (reload) await consumer.goto(url);
+    else await consumer.setContent(source);
+    await consumer.evaluate(() => document.fonts.ready);
+    return presentation(consumer, null, consumer.locator("body.jsy,body > .jsy").first());
+  }
+  for (const { id } of topics) {
+    const blocks = await page.evaluate(documents, files.get(`${id}.html`).toString());
+    assert.ok(blocks.length, id);
+    for (const { label, source, assets, listed, broken, combined } of blocks) {
+      const name = `${id} / ${label}`;
+      assert.match(source, /^<!doctype html>/, name);
+      assert.doesNotMatch(
+        source,
+        /(?:guide\.css|guide\.js|preview\.js|\?appearance=|\{\{markup\}\})/,
+        name,
+      );
+      assert.deepEqual(broken, [], name);
+      const required = [...assets, "./all.css", ...Object.keys(fonts).map((file) => `./${file}`)];
+      assert.deepEqual([...listed].sort(), required.sort(), name);
+      for (const path of listed) assert.ok(files.has(path.slice(2)), `${name} missing ${path}`);
+      for (const suffix of [".css", ".js"]) {
+        const ordered = (paths) =>
+          paths.filter((path) => path.endsWith(suffix) && path !== "./all.css");
+        assert.deepEqual(ordered(listed), ordered(assets), name);
+      }
+      if (combined) continue;
+      const full = source
+        .replace("./foundation.css", "./all.css")
+        .replaceAll(/<link rel="stylesheet" href="\.\/(?:components|patterns)\/[\w-]+\.css">/g, "");
+      assert.deepEqual(await render(source), await render(full), name);
+    }
+  }
+  await consumer.close();
+}

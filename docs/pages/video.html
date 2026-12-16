@@ -1,11 +1,21 @@
-<div class="notes">
+<div class="guide-intro">
+  <p>Explain a change with one captioned clip. Keep the sequence available in text when the reader cannot hear or play it.</p>
   <p>Play the chart with or without sound. Open <strong>Transcript</strong> and choose a time to jump to a crest. Use <strong>Simulate load failure</strong> to try the retry action.</p>
 </div>
 <!-- example -->
+<div class="guide-examples">
+  <section>
+    <h2>Native player</h2>
+    <p>Use native controls and a transcript when readers only need to watch or read. The caption track travels with the HTML.</p>
+    <template data-example="Native player" data-css="figure video disclosure">
+      <!-- native clip -->
+    </template>
+  </section>
+</div>
 <div class="notes">
   <h2>Make the lesson work without sound</h2>
   <p>The moving marker represents one fictional day. A chime marks each high point. Select English captions in the browser’s video controls or read the same cues below the player.</p>
   <p>Place a <code>video</code> with <code>controls</code>, <code>playsinline</code> and the recording’s dimensions inside <code>.jsy-media</code>. Keep the poster at the same aspect ratio. The browser handles playback, volume, seeking, captions and full screen where available.</p>
-  <p>Save the <a href="./films/north-basin.webm" download>clip</a> and <a href="./films/north-basin.png" download>poster</a> in <code>films/</code> beside the HTML. The short WebVTT track travels inside the markup. Save <a href="./example-video.js" download>example-video.js</a> beside the HTML for time buttons, status and retry. Remove the simulation button in a product.</p>
+  <p>The short WebVTT track travels inside the markup. Save <a href="./example-video.js" download>example-video.js</a> beside the HTML for time buttons, status and retry. Remove the simulation button in a product.</p>
   <p>Compare the <a href="./article.html#watch">article</a> with the <a href="./playlist.html">three-part playlist</a>.</p>
 </div>

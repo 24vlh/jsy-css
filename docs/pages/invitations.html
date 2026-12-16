@@ -1,9 +1,35 @@
-<div class="notes">
-  <p>Give a reader a reason to watch, a duration and a written alternative. Open the list to choose another film. Each link leads to a captioned player with a transcript.</p>
+<div class="guide-intro">
+  <p>Offer a short related film without interrupting reading or starting playback automatically.</p>
+  <p>Open the list to choose another film. Each link leads to a captioned player with a transcript.</p>
 </div>
 <!-- example -->
+<div class="guide-examples">
+  <section>
+    <h2>Text invitation</h2>
+    <p>Use a short description and a duration when the artwork would repeat information.</p>
+    <template data-example="Text invitation" data-css="patterns/invitation button">
+      <aside class="jsy-invitation">
+        <div class="jsy-invitation__layout">
+          <div class="jsy-invitation__body">
+            <h3 class="jsy-invitation__title">One long high tide</h3>
+            <p>Watch the water level at Outer pier. Allow half a minute.</p>
+            <a class="jsy-button jsy-button--primary" href="./gallery.html#film-outer-pier">Watch the film</a>
+          </div>
+        </div>
+      </aside>
+    </template>
+  </section>
+  <section>
+    <h2>A reading alternative</h2>
+    <p>Keep a written account available for readers who want to skip playback.</p>
+    <template data-example="A reading alternative" data-css="link">
+      <p>Prefer to read? <a class="jsy-link" href="./logbook.html#visit-outer-pier">Read the Outer pier field note</a></p>
+    </template>
+  </section>
+</div>
 <div class="notes">
   <h2>Pair an image with an invitation</h2>
   <p>Place the media and body inside <code>.jsy-invitation__layout</code>. They sit side by side from 44em of available space. Use the same layout for an illustrated article or a product introduction. Omit the time badge when it adds nothing.</p>
-  <p>Save the <a href="./films/outer-pier.png" download>poster</a> under <code>films/</code> beside the example. Replace the destinations with your own. The poster loads as a still image. Playback starts only when a reader uses the player. The gallery handles film selection.</p>
+  <p>Replace the destinations with your own. The poster loads as a still image. Playback starts only when a reader uses the player. The gallery handles film selection.</p>
+  <a href="./reading-room.html">Explore the reading room →</a>
 </div>

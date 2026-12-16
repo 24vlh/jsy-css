@@ -1,7 +1,25 @@
-<div class="notes">
+<div class="guide-intro">
+  <p>Make a setting operable without a pointer and keep extra guidance available to assistive technology.</p>
   <p>Tab to the summary and press Enter to expand it. Continue to the checkbox and press Space. The visible label and hidden description give the setting a name and a purpose.</p>
 </div>
 <!-- example -->
+<div class="guide-examples">
+  <section>
+    <h2>Extra description</h2>
+    <p>Use a visible label as the name and a description for supporting context. Tab to the checkbox and press Space.</p>
+    <template data-example="Extra description" data-css="">
+      <label><input type="checkbox" aria-describedby="unit-help"> Show units</label>
+      <small id="unit-help">Append metres to the readings.</small>
+    </template>
+  </section>
+  <section>
+    <h2>Text for an icon</h2>
+    <p>Give an icon link a name that states its destination. Keep the SVG itself decorative.</p>
+    <template data-example="Text for an icon" data-css="link icon">
+      <div><a class="jsy-link jsy-link--round" href="./icons.html"><span class="jsy-sr-only">Browse the icon collection</span><svg aria-hidden="true" class="jsy-icon" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
+    </template>
+  </section>
+</div>
 <div class="notes">
   <h2>Test keyboard and display preferences</h2>
   <ul>

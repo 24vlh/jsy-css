@@ -1,7 +1,20 @@
-<div class="notes">
+<div class="guide-intro">
+  <p>Follow incoming events while leaving an older line in view for investigation. Use a static history for a completed run.</p>
   <p>Choose <strong>Start feed</strong> for a simulated batch every three seconds, or use <strong>Add batch</strong> to advance one batch at a time. Scroll up or select text while new messages arrive. The visible lines stay still until you resume.</p>
 </div>
 <!-- example -->
+<div class="guide-examples">
+  <section>
+    <h2>Follow state</h2>
+    <p>Keep the state of the view separate from the connection. A reader who pauses scrolling can still receive new records.</p>
+    <template data-example="Follow state" data-css="status">
+      <div class="jsy-cluster">
+        <span class="jsy-status jsy-status--positive">Receiving records</span>
+        <span class="jsy-badge jsy-badge--outlined">Auto-scroll paused</span>
+      </div>
+    </template>
+  </section>
+</div>
 <div class="notes">
   <h2>Read a stable set of messages</h2>
   <p>Pause keeps the visible messages and the end of the time range fixed. You can still search, change the source and copy the matching lines. Disconnect stops the simulated feed. Resume shows the latest messages. Switching machines starts a fresh sample and clears the previous filters.</p>

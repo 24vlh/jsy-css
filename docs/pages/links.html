@@ -1,7 +1,41 @@
-<div class="notes">
-  <p>Choose an anchor when the user has a destination. Each example below goes to a real page in this guide. Replace these paths with your own when copying.</p>
+<div class="guide-intro">
+  <p>Make a destination clear before someone follows it. Keep links in prose easy to distinguish from actions in a toolbar.</p>
+  <p>Each example below goes to a real page in this guide. Replace these paths with your own when copying.</p>
 </div>
 <!-- example -->
+<div class="guide-examples">
+  <section>
+    <h2>In a sentence</h2>
+    <p>Keep the underline where readers need to distinguish a link from ordinary text.</p>
+    <template data-example="In a sentence" data-css="link">
+      <p>Read the <a class="jsy-link" href="./article.html">field notes</a> before opening the chart.</p>
+    </template>
+  </section>
+  <section>
+    <h2>Action link</h2>
+    <p>Give a prominent destination a clear verb. The arrow is decorative.</p>
+    <template data-example="Action link" data-css="link icon">
+      <div><a class="jsy-link jsy-link--action" href="./gallery.html">See the gallery <svg aria-hidden="true" class="jsy-icon" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
+    </template>
+  </section>
+  <section>
+    <h2>Current page</h2>
+    <p>Use a quiet link for a secondary destination and indicate the current page programmatically.</p>
+    <template data-example="Current page" data-css="link">
+      <nav class="jsy-cluster" aria-label="Reference">
+        <a class="jsy-link jsy-link--quiet" href="./start.html">First page</a>
+        <a class="jsy-link" aria-current="page" href="./links.html">Link styles</a>
+      </nav>
+    </template>
+  </section>
+  <section>
+    <h2>Next page</h2>
+    <p>Use a round link for repeated navigation in a familiar layout. Supply text for assistive technology.</p>
+    <template data-example="Next page" data-css="link icon">
+      <div><a class="jsy-link jsy-link--round" href="./fields.html"><span class="jsy-sr-only">Next topic, fields</span><svg aria-hidden="true" class="jsy-icon" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
+    </template>
+  </section>
+</div>
 <div class="notes">
   <h2>Match the context</h2>
   <p>Use <code>.jsy-link</code> for underlined text in a paragraph. Add <code>.jsy-link--quiet</code> for a secondary reference. Long words can break across lines.</p>

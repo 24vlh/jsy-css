@@ -1,7 +1,32 @@
-<div class="notes">
+<div class="guide-intro">
+  <p>Explain an image with a caption and decide whether the reader needs the whole illustration, a crop or an enlarged view.</p>
   <p>Compare a full print with a crop that draws attention to the lighthouse. Then try the three <a href="#enlargement">image enlargement settings</a>.</p>
 </div>
 <!-- example -->
+<div class="guide-examples">
+  <section>
+    <h2>Entire illustration</h2>
+    <p>Use intrinsic dimensions when readers need both edges of the scene.</p>
+    <template data-example="Entire illustration" data-css="figure">
+      <figure class="jsy-figure">
+        <div class="jsy-media"><img src="./images/south-quay.svg" alt="A small boat below the red roofs of the quay." width="1800" height="830"></div>
+        <figcaption class="jsy-figure__caption">The boat and the quay</figcaption>
+      </figure>
+    </template>
+  </section>
+  <section>
+    <h2>Focused crop</h2>
+    <p>Set the crop position to keep the boat in the frame. Use a caption that describes the visible detail.</p>
+    <template data-example="Focused crop" data-css="figure">
+      <figure class="jsy-figure">
+        <div class="jsy-media jsy-media--crop" style="--jsy-media-ratio:4/3;--jsy-media-position:85% center">
+          <img src="./images/south-quay.svg" alt="A boat silhouetted against the setting sun." width="1800" height="830">
+        </div>
+        <figcaption class="jsy-figure__caption">Returning at sunset</figcaption>
+      </figure>
+    </template>
+  </section>
+</div>
 <div class="notes">
   <h2>Choose what the reader needs to see</h2>
   <p>Use a <code>figure</code> and <code>figcaption</code> when an image and its explanation belong together. Describe the relevant visual detail in <code>alt</code>. Use the caption to explain why it matters and give credit where it is due.</p>
@@ -12,5 +37,5 @@
   <p>Omit <code>data-jsy-expand</code> or use <code>"false"</code> for a zoom cursor over the whole picture. Use <code>"true"</code> on the link to reveal a corner button on hover or keyboard focus, or <code>"always"</code> to keep it visible. In either button mode, the image itself has a normal cursor and only the button opens the viewer. Touch-first devices always use a visible button.</p>
   <p>Diagonal arrows are the default. Set <code>data-jsy-expand-icon="magnifier"</code> on the link to select the magnifier from the example SVG. Either icon works with either button mode.</p>
   <p>Use <code>foundation.css</code>, <code>components/figure.css</code> and <code>components/icon.css</code> for the linked image. For the gallery and dialog, add <code>patterns/gallery.css</code>, <code>components/dialog.css</code>, <code>components/button.css</code> and <a href="./example-images.js" download>example-images.js</a>. Without the script each link opens the original print.</p>
-  <p>Save <a href="./images/north-basin.svg" download>North basin</a>, <a href="./images/harbour-entrance.svg" download>Harbour entrance</a> and <a href="./images/south-quay.svg" download>South quay</a> in <code>images/</code> beside your HTML or supply your own pictures. See all six prints in the <a href="./images.html">image gallery</a>.</p>
+  <p>See all six prints in the <a href="./images.html">image gallery</a>.</p>
 </div>

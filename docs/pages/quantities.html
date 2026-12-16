@@ -1,7 +1,30 @@
-<div class="notes">
+<div class="guide-intro">
+  <p>Collect a bounded amount with a visible unit. Let people type the exact value as well as adjust it in steps.</p>
   <p>Type a value or use the up and down arrow keys. Try 11 reports, then correct it to 10. The interval accepts half hours. The page supplies both limits and step sizes.</p>
 </div>
 <!-- example -->
+<div class="guide-examples">
+  <section>
+    <h2>Whole items</h2>
+    <p>Use an integer step for indivisible items. The browser enforces the lower and upper limits.</p>
+    <template data-example="Whole items" data-css="field">
+      <label class="jsy-field">
+        <span class="jsy-field__label">Number of charts</span>
+        <input type="number" class="jsy-text-input" value="3" min="1" max="8" step="1">
+      </label>
+    </template>
+  </section>
+  <section>
+    <h2>Fractional values</h2>
+    <p>Name the unit in the label. Use the arrow keys to adjust the amount in quarter-metre steps.</p>
+    <template data-example="Fractional values" data-css="field">
+      <label class="jsy-field">
+        <span class="jsy-field__label">Depth in metres</span>
+        <input type="number" class="jsy-text-input" value="1.25" min="0" step="0.25">
+      </label>
+    </template>
+  </section>
+</div>
 <div class="notes">
   <h2>Keep native number editing</h2>
   <p>Put a labelled number input with <code>.jsy-quantity__value</code> in <code>.jsy-quantity</code>. Set the native <code>min</code>, <code>max</code> and <code>step</code> on the input. Explain the permitted values in visible text.</p>

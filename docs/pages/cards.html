@@ -1,7 +1,36 @@
-<div class="notes">
+<div class="guide-intro">
+  <p>Offer a short preview of each destination. Give separate actions their own controls when a card does more than open a page.</p>
   <p>These cards offer a chart, a short guide and a report. Open <strong>About</strong> to check what the report covers before following its link.</p>
 </div>
 <!-- example -->
+<div class="guide-examples">
+  <section>
+    <h2>Text first</h2>
+    <p>Use a heading and one destination for a short reference. The rest of the card remains selectable text.</p>
+    <template data-example="Text first" data-css="card link">
+      <article class="jsy-card">
+        <div class="jsy-card__body">
+          <strong class="jsy-card__title">The higher tide</strong>
+          <p>Follow two readings through a day at the quay.</p>
+          <div class="jsy-card__actions"><a class="jsy-link jsy-link--action" href="./reading-journey.html">Read more about the higher tide</a></div>
+        </div>
+      </article>
+    </template>
+  </section>
+  <section>
+    <h2>Soft surface</h2>
+    <p>Separate a supporting item from the main destination with a quieter background.</p>
+    <template data-example="Soft surface" data-css="card link">
+      <article class="jsy-card jsy-card--soft">
+        <div class="jsy-card__body">
+          <strong class="jsy-card__title">The route</strong>
+          <p>Find out when the next visit starts.</p>
+          <div class="jsy-card__actions"><a class="jsy-link jsy-link--action" href="./itinerary.html">Read more about the route</a></div>
+        </div>
+      </article>
+    </template>
+  </section>
+</div>
 <div class="notes">
   <h2>Choose the parts that serve the content</h2>
   <p>A <code>.jsy-card</code> can contain media, a body and a group of actions. Place the metadata and an appropriately levelled heading inside <code>.jsy-card__body</code>. The action group aligns to the bottom when the card has spare space.</p>

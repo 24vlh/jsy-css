@@ -1,7 +1,21 @@
-<div class="notes">
+<div class="guide-intro">
+  <p>Give the operator a chance to check the destination, value and consequences before applying a change.</p>
   <p>Choose a memory limit and select Review change. Cancel to keep editing, or confirm to see the result. Open Simulation options to try a blocked or failed change.</p>
 </div>
 <!-- example -->
+<div class="guide-examples">
+  <section>
+    <h2>Review the target</h2>
+    <p>Give the destination and current value their own labels so the operator can verify them before deciding.</p>
+    <template data-example="Review the target" data-css="data">
+      <dl class="jsy-facts">
+        <div><dt>Target</dt><dd>Chart workspace</dd></div>
+        <div><dt>Current memory</dt><dd>4 GB</dd></div>
+        <div><dt>Requested memory</dt><dd>6 GB</dd></div>
+      </dl>
+    </template>
+  </section>
+</div>
 <div class="notes">
   <h2>Keep the decision with the user</h2>
   <p>Use <code>.jsy-steps</code> on an ordered list and mark the active step with <code>aria-current="step"</code>. A <code>.jsy-plan__layout</code> places the checks beside the proposal inside a wide <code>.jsy-plan</code>. Actions follow both in reading order.</p>

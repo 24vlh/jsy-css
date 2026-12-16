@@ -1,7 +1,20 @@
-<div class="notes">
+<div class="guide-intro">
+  <p>Let readers browse a short sequence while keeping the main page compact. Use a grid when seeing every item together matters.</p>
   <p>Swipe through the stations or focus the list and use the arrow keys. Follow a chart link to open the corresponding plot in the gallery.</p>
 </div>
 <!-- example -->
+<div class="guide-examples">
+  <section>
+    <h2>Side-by-side alternatives</h2>
+    <p>If readers compare two options, keep both visible. The grid stacks when the available width runs out.</p>
+    <template data-example="Side-by-side alternatives" data-css="link">
+      <nav class="jsy-grid" aria-label="Compare stations" style="--jsy-column-min:9em">
+        <a class="jsy-link jsy-link--action" href="./north-basin.html">Two equal peaks</a>
+        <a class="jsy-link jsy-link--action" href="./south-quay.html">Uneven peaks</a>
+      </nav>
+    </template>
+  </section>
+</div>
 <div class="notes">
   <h2>Keep every destination reachable</h2>
   <p>The <code>.jsy-carousel__track</code> is a native horizontal list. It fits one to four whole cards to the available space. Set <code>--jsy-carousel-limit</code> to an integer from 1 to 4 to limit how many cards appear together. The default is 4.</p>

@@ -1,7 +1,72 @@
-<div class="notes">
+<div class="guide-intro">
+  <p>Use a button to perform an action where the user is. Use a link to take them to another page.</p>
   <p>Open a report or the station list. Change the density and compare the same actions in the toolbar, which stays compact. The last two controls show disabled and busy states.</p>
 </div>
 <!-- example -->
+<div class="guide-examples">
+  <section>
+    <h2>Primary action</h2>
+    <p>Use one strong accent for the action that moves the task forward. Press Escape to dismiss the preview.</p>
+    <template data-example="Primary action" data-css="button popover">
+      <div>
+        <button type="button" class="jsy-button jsy-button--primary" popovertarget="run-sheet">Preview summary</button>
+        <div id="run-sheet" class="jsy-popover" popover>Two charts and a summary.</div>
+      </div>
+    </template>
+  </section>
+  <section>
+    <h2>Secondary action</h2>
+    <p>Keep a supporting action visible without giving it the strongest emphasis.</p>
+    <template data-example="Secondary action" data-css="button popover">
+      <div>
+        <button type="button" class="jsy-button" popovertarget="route-menu">View route</button>
+        <div id="route-menu" class="jsy-popover" popover>North basin to South quay.</div>
+      </div>
+    </template>
+  </section>
+  <section>
+    <h2>Quiet action</h2>
+    <p>Use text for a low-priority action that still needs a button’s keyboard behaviour.</p>
+    <template data-example="Quiet action" data-css="button popover">
+      <div>
+        <button type="button" class="jsy-button jsy-button--quiet" popovertarget="about-drafts">About drafts</button>
+        <div id="about-drafts" class="jsy-popover" popover>Drafts stay in this example.</div>
+      </div>
+    </template>
+  </section>
+  <section>
+    <h2>Neutral emphasis</h2>
+    <p>Use the ink fill when a strong action needs to remain independent of the theme colour.</p>
+    <template data-example="Neutral emphasis" data-css="button popover">
+      <div>
+        <button type="button" class="jsy-button jsy-button--ink" popovertarget="draft-info">Draft details</button>
+        <div id="draft-info" class="jsy-popover" popover>Drafts stay in this example.</div>
+      </div>
+    </template>
+  </section>
+  <section>
+    <h2>Icon only</h2>
+    <p>A small control needs a full accessible name. Press Enter to open the note.</p>
+    <template data-example="Icon only" data-css="button icon popover">
+      <div>
+        <button type="button" class="jsy-button jsy-button--icon" aria-label="About this chart" popovertarget="chart-info">
+          <svg class="jsy-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-5m0-4v1"/></svg>
+        </button>
+        <div id="chart-info" class="jsy-popover" popover>The daily chart uses local time.</div>
+      </div>
+    </template>
+  </section>
+  <section>
+    <h2>Unavailable or busy</h2>
+    <p>Both buttons prevent activation. Only the second describes work in progress.</p>
+    <template data-example="Unavailable or busy" data-css="button">
+      <div class="jsy-cluster">
+        <button class="jsy-button" type="button" disabled>Archive</button>
+        <button class="jsy-button" type="button" aria-busy="true" disabled>Saving…</button>
+      </div>
+    </template>
+  </section>
+</div>
 <div class="notes">
   <h2>Choose an action</h2>
   <p>Use a native button for an action. Set <code>type="button"</code> unless the action submits or resets a form. The browser handles the example popovers and their Escape key behaviour.</p>

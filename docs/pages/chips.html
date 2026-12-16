@@ -1,7 +1,21 @@
-<div class="notes">
+<div class="guide-intro">
+  <p>Show the active selections so people can remove one without reopening the picker.</p>
   <p>Remove Harbour entrance with Space or Enter. Focus moves to East channel. Remove the remaining stations and use the search field to add one back.</p>
 </div>
 <!-- example -->
+<div class="guide-examples">
+  <section>
+    <h2>Keep a short selection visible</h2>
+    <p>With only two choices, a checkbox group lets readers see every available option and clear either one directly.</p>
+    <template data-example="Keep a short selection visible" data-css="choice">
+      <fieldset class="jsy-choices">
+        <legend>Include in the report</legend>
+        <label class="jsy-choice"><input type="checkbox" class="jsy-checkbox" name="tables" checked> Tables</label>
+        <label class="jsy-choice"><input type="checkbox" class="jsy-checkbox" name="photos"> Illustrations</label>
+      </fieldset>
+    </template>
+  </section>
+</div>
 <div class="notes">
   <h2>Make each removal explicit</h2>
   <p>Use a <code>button</code> with <code>.jsy-chip</code> for a removable value. Name the action and its target, such as <strong>Remove North basin</strong>. A plain <code>span</code> with the same class displays a fixed label.</p>

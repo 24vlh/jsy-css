@@ -147,12 +147,12 @@ async function progress(page, enhanced) {
 }
 
 async function notices(page, enhanced) {
-  assert.equal(await page.locator(".jsy-notice:visible").count(), 4);
+  assert.equal(await page.locator("#sample .jsy-notice:visible").count(), 4);
   const dismiss = page.locator("#schedule button");
   assert.equal(await dismiss.isVisible(), enhanced);
   if (enhanced) {
     await dismiss.click();
-    assert.equal(await page.locator(".jsy-notice:visible").count(), 3);
+    assert.equal(await page.locator("#sample .jsy-notice:visible").count(), 3);
     const restore = page.getByRole("button", { name: "Show reporting schedule" });
     assert.ok(await restore.evaluate((el) => el === document.activeElement));
     await restore.press("Enter");

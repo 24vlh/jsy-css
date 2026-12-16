@@ -1,10 +1,31 @@
-<div class="notes">
+<div class="guide-intro">
+  <p>Let readers see the address they will pass on and keep it available when their device cannot share it directly.</p>
   <p>Copy a fictional article link or use Share on a device with a sharing menu. The journal, films and reading room open local examples.</p>
 </div>
 <!-- example -->
+<div class="guide-examples">
+  <section>
+    <h2>Address for manual copying</h2>
+    <p>Select the address with the keyboard. A read-only field still works without clipboard access.</p>
+    <template data-example="Address for manual copying" data-css="field">
+      <label class="jsy-field">
+        <span class="jsy-field__label">Public address</span>
+        <input class="jsy-text-input" type="url" readonly value="https://example.org/field-notes">
+      </label>
+    </template>
+  </section>
+  <section>
+    <h2>One related channel</h2>
+    <p>Offer a direct link when the reader only needs a destination.</p>
+    <template data-example="One related channel" data-css="link">
+      <a class="jsy-link jsy-link--action" href="./gallery.html">Browse the film gallery</a>
+    </template>
+  </section>
+</div>
 <div class="notes">
   <h2>Choose what leaves the page</h2>
   <p>Supply a public address and article title. The <a href="./article.html#share-title">article</a> uses an example domain. The local file path, preview address and theme options stay on this device.</p>
   <p>Save <a href="./example-sharing.js" download>example-sharing.js</a> beside the HTML to add the secure scheme and enable the buttons. Share opens the device menu only after a click. Cancelling leaves the clipboard unchanged. If sharing is unavailable, choose Copy link. If the browser blocks clipboard access, the example selects the address for manual copying.</p>
   <p>The address and channel links work without scripts. Choose destinations in your application and name each link for its purpose.</p>
+  <a href="./reading-journey.html">Explore reading journey →</a>
 </div>

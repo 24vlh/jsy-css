@@ -1,10 +1,34 @@
-<div class="notes">
+<div class="guide-intro">
+  <p>Let visitors narrow a directory by area or landmark before they open an individual page.</p>
   <p>Choose <strong>Waterfront</strong> and search for <strong>crane</strong>. Switch to the list and follow the station name to its profile.</p>
 </div>
 <!-- example -->
+<div class="guide-examples">
+  <section>
+    <h2>Browse a short list</h2>
+    <p>Skip filters when a reader can scan all the available places at once.</p>
+    <template data-example="Browse a short list" data-css="collection">
+      <ul class="jsy-collection">
+        <li><a class="jsy-collection__item" href="./north-basin.html">North basin <small>Lighthouse</small></a></li>
+        <li><a class="jsy-collection__item" href="./outer-pier.html">Outer pier <small>Wave marker</small></a></li>
+      </ul>
+    </template>
+  </section>
+  <section>
+    <h2>Highlight one place</h2>
+    <p>Give a single destination a short description when it needs more context than a list entry.</p>
+    <template data-example="Highlight one place" data-css="card link">
+      <article class="jsy-card">
+        <div class="jsy-card__body">
+          <span class="jsy-card__meta">Open coast · Watch for spray near high tide</span>
+          <h3 class="jsy-card__title"><a class="jsy-link" href="./outer-pier.html">Outer pier</a></h3>
+        </div>
+      </article>
+    </template>
+  </section>
+</div>
 <div class="notes">
   <h2>Start with a linked list</h2>
   <p>Use the <a href="./directory.html">directory</a> for a collection readers can narrow by area. Each card has one heading link. The <a href="./coast.html">full collection</a> and its profiles remain available without scripts.</p>
   <p>The optional <a href="./example-directory.js" download>example-directory.js</a> adds search, ordering and layout controls. Save it beside the HTML. Search reads the name and description. The area selector matches the category on each list item. Clear filters restores the original order and keeps the selected layout.</p>
-  <p>For a local copy, save the six prints in <code>images/</code> beside the HTML. Download <a href="./images/north-basin.svg" download>North basin</a>, <a href="./images/harbour-entrance.svg" download>Harbour entrance</a>, <a href="./images/south-quay.svg" download>South quay</a>, <a href="./images/outer-pier.svg" download>Outer pier</a>, <a href="./images/western-inlet.svg" download>Western inlet</a> and <a href="./images/east-channel.svg" download>East channel</a>. Replace the profile links with your own destinations.</p>
 </div>

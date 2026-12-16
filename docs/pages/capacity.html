@@ -1,7 +1,25 @@
-<div class="notes">
+<div class="guide-intro">
+  <p>Make the usable space and any reserve clear before someone adds more data.</p>
   <p>Compare the used space, the total and the reserve. Open <a href="./desktop.html#storage">Storage</a> to see which environments contribute to disk usage.</p>
 </div>
 <!-- example -->
+<div class="guide-examples">
+  <section>
+    <h2>Known limit</h2>
+    <p>Supply a real total and show the units next to the meter.</p>
+    <template data-example="Known limit" data-css="meter">
+      <label for="used-space">Storage · 6 of 10 GB used</label>
+      <meter class="jsy-meter" id="used-space" min="0" max="10" value="6">60%</meter>
+    </template>
+  </section>
+  <section>
+    <h2>Unreported limit</h2>
+    <p>Keep the known amount visible without inventing a percentage.</p>
+    <template data-example="Unreported limit" data-css="data">
+      <dl class="jsy-facts"><div><dt>Storage</dt><dd>6 GB used · total unknown</dd></div></dl>
+    </template>
+  </section>
+</div>
 <div class="notes">
   <h2>Use a meter for a known range</h2>
   <p>Apply <code>.jsy-meter</code> to a labelled <code>meter</code>. Provide a valid range, a value, units and a visible text equivalent. Use <a href="./progress.html">progress</a> for work in progress.</p>

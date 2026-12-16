@@ -50,12 +50,12 @@ async function cues(page, lesson) {
 async function recovery(page, origin) {
   await page.goto(`${origin}/video.html`);
   const original = await page.locator(".source code").textContent();
-  const video = page.locator("video");
+  const video = page.locator("#sample video");
   await page.locator("[data-interrupt]").press("Enter");
   await page.locator("[data-retry]:focus").waitFor();
   assert.ok(await video.evaluate((v) => !!v.error));
-  await page.locator(".jsy-video summary").click();
-  assert.equal(await page.locator(".jsy-video__cue:visible").count(), 4);
+  await page.locator("#sample .jsy-video summary").click();
+  assert.equal(await page.locator("#sample .jsy-video__cue:visible").count(), 4);
   assert.equal(await page.locator(".jsy-video__time:disabled").count(), 4);
   await page.locator("[data-retry]").click();
   await page.waitForFunction(() => {

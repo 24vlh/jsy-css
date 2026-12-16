@@ -1,7 +1,42 @@
-<div class="notes">
+<div class="guide-intro">
+  <p>Help a reviewer distinguish a new edit from a change that already happened elsewhere.</p>
   <p>Compare the saved plan with the current settings and proposed changes. Find the value that changed after the plan was saved.</p>
 </div>
 <!-- example -->
+<div class="guide-examples">
+  <section>
+    <h2>Proposed change</h2>
+    <p>When saved and current values agree, the last column shows what the operator intends to change.</p>
+    <template data-example="Proposed change" data-css="comparison">
+      <div class="jsy-comparison">
+        <div class="jsy-comparison__row">
+          <div class="jsy-comparison__field"><strong>Storage limit</strong></div>
+          <dl class="jsy-comparison__values" aria-label="Storage limit">
+            <div><dt>Saved</dt><dd>8 GB</dd></div>
+            <div><dt>Current</dt><dd>8 GB</dd></div>
+            <div><dt>Proposed</dt><dd>16 GB</dd></div>
+          </dl>
+        </div>
+      </div>
+    </template>
+  </section>
+  <section>
+    <h2>Conflict</h2>
+    <p>When the current value differs from the saved one, name the conflict before asking for a decision.</p>
+    <template data-example="Conflict" data-css="comparison">
+      <div class="jsy-comparison">
+        <div class="jsy-comparison__row jsy-comparison__row--conflict">
+          <div class="jsy-comparison__field"><strong>Changed since review</strong></div>
+          <dl class="jsy-comparison__values" aria-label="Storage limit">
+            <div><dt>Saved</dt><dd>8 GB</dd></div>
+            <div><dt>Current</dt><dd>12 GB</dd></div>
+            <div><dt>Proposed</dt><dd>16 GB</dd></div>
+          </dl>
+        </div>
+      </div>
+    </template>
+  </section>
+</div>
 <div class="notes">
   <h2>Show what changed and when</h2>
   <p>Within <code>.jsy-comparison</code>, give each <code>.jsy-comparison__row</code> a named field and a labelled definition list. Keep the saved, current and proposed values in reading order. At narrow widths the labels stay beside their own values.</p>

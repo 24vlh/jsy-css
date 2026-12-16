@@ -15,6 +15,7 @@ import { verifyExplorer } from "./explorer.browser.mjs";
 import { verifyFeedback } from "./feedback.browser.mjs";
 import { verifyGuideDemos } from "./guide-demos.browser.mjs";
 import { verifyGuideHeader } from "./guide-header.browser.mjs";
+import { verifyPortable } from "./guide-portable.browser.mjs";
 import { presentation } from "./guide-presentation.mjs";
 import { verifyImages } from "./images.browser.mjs";
 import { verifyInspection } from "./inspection.browser.mjs";
@@ -192,7 +193,7 @@ async function checkControls(page, origin) {
     "24px",
   );
   await page.locator(".source summary").click();
-  await page.getByRole("button", { name: "Copy HTML" }).click();
+  await page.locator(".source .copy").click();
   await page.waitForFunction(
     () => document.querySelector(".source output").textContent === "Copied",
   );
@@ -365,6 +366,7 @@ export async function verifyGuide(browser, packageDir) {
       });
       const page = await context.newPage();
       if (javaScriptEnabled) {
+        await verifyPortable(page, origin, files);
         await checkExamples(page, origin);
         await checkAppearance(page, origin);
         await verifyGuideHeader(page, origin);

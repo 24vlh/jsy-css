@@ -1,7 +1,20 @@
-<div class="notes">
+<div class="guide-intro">
+  <p>Inspect one item while keeping its neighbours available for comparison. On a narrow screen, move between the list and the detail view.</p>
   <p>Select an environment to inspect its properties. Click the List width slider, drag the divider or focus the divider and press Left or Right. Home and End reach the limits. Enter restores the default width.</p>
 </div>
 <!-- example -->
+<div class="guide-examples">
+  <section>
+    <h2>Single inspector</h2>
+    <p>When the selection never changes, present just the properties and omit the adjustable divider.</p>
+    <template data-example="Single inspector" data-css="data">
+      <dl class="jsy-facts">
+        <div><dt>Recorded</dt><dd>12:30</dd></div>
+        <div><dt>Water level</dt><dd>1.8 m</dd></div>
+      </dl>
+    </template>
+  </section>
+</div>
 <div class="notes">
   <h2>Keep a selection in context</h2>
   <p>Place <code>.jsy-workspace__list</code> and <code>.jsy-workspace__detail</code> inside <code>.jsy-workspace__panes</code> within a <code>.jsy-workspace</code> container. Use a named link for each <code>.jsy-workspace__item</code>. Without scripts each link leads to a visible properties section.</p>

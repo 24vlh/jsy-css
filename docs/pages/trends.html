@@ -1,7 +1,24 @@
-<div class="notes">
+<div class="guide-intro">
+  <p>Let readers investigate a change over time and check the values behind the line. Use a single metric if only the latest value matters.</p>
   <p>Select a point on the chart, move the slider with the arrow keys or choose Show peak. Inspect 09:20 to see a missing sample. Expand All readings for the complete table.</p>
 </div>
 <!-- example -->
+<div class="guide-examples">
+  <section>
+    <h2>Values without a graph</h2>
+    <p>For two readings the table alone may answer the question. Keep units in the column heading.</p>
+    <template data-example="Values without a graph" data-css="table">
+      <table class="jsy-table">
+        <caption>Morning water levels</caption>
+        <thead><tr><th scope="col">Time</th><th class="jsy-table__number" scope="col">Height (m)</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">06:00</th><td class="jsy-table__number">2.4</td></tr>
+          <tr><th scope="row">08:00</th><td class="jsy-table__number">1.8</td></tr>
+        </tbody>
+      </table>
+    </template>
+  </section>
+</div>
 <div class="notes">
   <h2>Keep the numbers available</h2>
   <p>Use <code>.jsy-sparkline</code> beside a short summary and <code>.jsy-trend</code> for a labelled figure. The SVGs repeat the text and table, so they are hidden from assistive technology. Keep units, local time and range labels outside the SVG so text can resize.</p>

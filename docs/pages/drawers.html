@@ -1,7 +1,40 @@
-<div class="notes">
+<div class="guide-intro">
+  <p>Keep detail or navigation close to the current workspace while preserving the original page beneath it.</p>
   <p>Open Station details for a panel at the end of the line, or Browse reports for navigation at the start. Close with the visible button or Escape. Try a narrow window and larger text.</p>
 </div>
 <!-- example -->
+<div class="guide-examples">
+  <section>
+    <h2>Details at the end</h2>
+    <p>Inspect supporting facts without navigating away. Use Done or Escape to return.</p>
+    <template data-example="Details at the end" data-css="dialog button">
+      <div>
+        <button type="button" class="jsy-button" commandfor="quay-details" command="show-modal" aria-haspopup="dialog">Quay schedule</button>
+        <dialog class="jsy-dialog jsy-dialog--drawer" id="quay-details" aria-label="Quay schedule">
+          <div class="jsy-dialog__body jsy-stack">
+            <p>The next visit starts at noon.</p>
+            <form method="dialog"><button class="jsy-button" type="submit">Done</button></form>
+          </div>
+        </dialog>
+      </div>
+    </template>
+  </section>
+  <section>
+    <h2>Navigation at the start</h2>
+    <p>Open from the reading edge. The starting edge follows the document direction.</p>
+    <template data-example="Navigation at the start" data-css="dialog button link">
+      <div>
+        <button type="button" class="jsy-button" commandfor="route-list" command="show-modal" aria-haspopup="dialog">Choose a route</button>
+        <dialog class="jsy-dialog jsy-dialog--drawer jsy-dialog--start" id="route-list" aria-label="Choose a route">
+          <div class="jsy-dialog__body jsy-stack">
+            <a class="jsy-link" href="./route.html">From lighthouse to bridge</a>
+            <form method="dialog"><button class="jsy-button" type="submit">Done</button></form>
+          </div>
+        </dialog>
+      </div>
+    </template>
+  </section>
+</div>
 <div class="notes">
   <h2>Keep the dialog behaviour</h2>
   <p>Add <code>.jsy-dialog--drawer</code> to a native <code>dialog.jsy-dialog</code>. The panel opens at the inline end. Add <code>.jsy-dialog--start</code> for the other edge. Both positions follow the reading direction.</p>

@@ -1,7 +1,33 @@
-<div class="notes">
+<div class="guide-intro">
+  <p>Keep a long passage readable and let someone check evidence without losing the sentence that led there.</p>
   <p>Follow either numbered citation to its source. Use the return links to go back to the exact passage. Try a larger text size to see how the reading column adapts.</p>
 </div>
 <!-- example -->
+<div class="guide-examples">
+  <section>
+    <h2>Attributed quotation</h2>
+    <p>Keep the source with the quoted passage as the column changes width.</p>
+    <template data-example="Attributed quotation" data-css="prose">
+      <div class="jsy-prose">
+        <blockquote>The last step disappeared at six.
+          <footer class="jsy-prose__credit">Field notebook · South quay</footer>
+        </blockquote>
+      </div>
+    </template>
+  </section>
+  <section>
+    <h2>Reference and return</h2>
+    <p>Give each citation a destination and a way back. Follow the number and return to the same sentence.</p>
+    <template data-example="Reference and return" data-css="prose link">
+      <div class="jsy-prose">
+        <p>The gauge reached three metres <a class="jsy-link" href="#quay-record" id="quay-mark">[1]</a>.</p>
+        <ol class="jsy-prose__references">
+          <li id="quay-record" tabindex="-1">Evening observation. <a class="jsy-link" href="#quay-mark">Return to the reading</a></li>
+        </ol>
+      </div>
+    </template>
+  </section>
+</div>
 <div class="notes">
   <h2>Set a comfortable line length</h2>
   <p>Use <code>.jsy-reading</code> from the foundation for a measure of 66ch and a line height of 1.8. Change <code>--jsy-reading-measure</code> on a single column. A <code>ch</code> is the width of the font’s zero, so the character count varies with the text.</p>

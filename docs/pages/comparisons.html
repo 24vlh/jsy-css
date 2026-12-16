@@ -1,9 +1,44 @@
-<div class="notes">
+<div class="guide-intro">
+  <p>Help buyers see which differences between models matter to their decision. For one model, a specification list is enough.</p>
   <p>Compare the same specification across three products. Try showing only the differences, then increase the text size. Each value keeps its model name.</p>
 </div>
 <!-- example -->
+<div class="guide-examples">
+  <section>
+    <h2>Compare one feature</h2>
+    <p>Keep both names in view when one measurement can settle the decision.</p>
+    <template data-example="Compare one feature" data-css="comparison">
+      <div class="jsy-comparison jsy-comparison--options">
+        <div class="jsy-comparison__row">
+          <strong>Weight</strong>
+          <dl class="jsy-comparison__values jsy-comparison__values--pair" aria-label="Weight">
+            <div><dt>Pocket 1</dt><dd>86 g</dd></div>
+            <div><dt>Field 2</dt><dd>164 g</dd></div>
+          </dl>
+        </div>
+      </div>
+    </template>
+  </section>
+  <section>
+    <h2>Scan by column</h2>
+    <p>Use a table to follow a model across several rows. On a small screen, scroll the table within its region.</p>
+    <template data-example="Scan by column" data-css="table">
+      <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: Keyboard users can scroll the table within its region. -->
+      <section class="jsy-table-scroll" tabindex="0" aria-label="Recorder specifications">
+        <table class="jsy-table">
+          <thead><tr><th scope="col">Feature</th><th scope="col">Pocket 1</th><th scope="col">Field 2</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Weight</th><td>86 g</td><td>164 g</td></tr>
+            <tr><th scope="row">Battery life</th><td>14 h</td><td>10 h</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </template>
+  </section>
+</div>
 <div class="notes">
   <h2>Keep alternatives on equal terms</h2>
   <p>Add <code>.jsy-comparison--options</code> to a <a href="./changes.html">comparison</a> when each value deserves equal emphasis. Use <code>.jsy-comparison__values--pair</code> for two options. For larger sets with many columns, use a <a href="./tables.html">table</a> with row and column headers.</p>
   <p>The guide marks equal rows with <code>data-shared</code> from its sample data. The optional <a href="./example-comparisons.js" download>comparison script</a> toggles those rows and reports the visible count. All specifications remain visible without it. The host decides whether two measurements are equivalent.</p>
+  <a href="./equipment.html">Explore field recording kit →</a>
 </div>

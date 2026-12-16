@@ -1,7 +1,28 @@
-<div class="notes">
+<div class="guide-intro">
+  <p>Set a hierarchy that lets people scan headings and read a paragraph without losing their line.</p>
   <p>Use the text size control to test 100%, 125%, 150% and 200%. Each step scales from the document root. A second surface inherits that scale unless it sets its own.</p>
 </div>
 <!-- example -->
+<div class="guide-examples">
+  <section>
+    <h2>Reading measure</h2>
+    <p>For a paragraph in an article, give the lines room to breathe.</p>
+    <template data-example="Reading measure" data-css="">
+      <div class="jsy-reading">
+        <p>As the water recedes, a second set of steps appears below the landing. The last step remains submerged until noon.</p>
+      </div>
+    </template>
+  </section>
+  <section>
+    <h2>Labels and values</h2>
+    <p>Keep the value prominent and put secondary context in the smaller type size.</p>
+    <template data-example="Labels and values" data-css="">
+      <p><strong style="font-size:var(--jsy-type-heading)">2.4 m</strong><br>
+        <small>Morning reading · 06:00</small>
+      </p>
+    </template>
+  </section>
+</div>
 <div class="notes">
   <h2>Set the reading rhythm</h2>
   <p>Body text uses a line height of 1.55. A paragraph is at most 70ch wide. The <code>.jsy-reading</code> class narrows the measure to 66ch and increases the line height to 1.8.</p>

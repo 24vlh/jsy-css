@@ -1,10 +1,26 @@
-<div class="notes">
+<div class="guide-intro">
+  <p>Provide quick links for common destinations and a larger directory for visitors who need to explore.</p>
   <p>Use Films or Prints to jump straight to a collection. Open <strong>Browse the coast</strong> for a full-screen guide with related articles, places and a featured station. Try the same menu in the <a href="./gallery.html">station gallery</a>.</p>
 </div>
 <!-- example -->
+<div class="guide-examples">
+  <section>
+    <h2>Native navigation</h2>
+    <p>A small group of links can use an ordinary disclosure. Open it with Enter and press Tab to reach the destinations.</p>
+    <template data-example="Native navigation" data-css="disclosure link">
+      <details class="jsy-disclosure">
+        <summary>Field notes</summary>
+        <div class="jsy-disclosure__body"><nav class="jsy-cluster" aria-label="Field notes">
+          <a class="jsy-link" href="./journal.html">Journal</a>
+          <a class="jsy-link" href="./coast.html">Places</a>
+        </nav></div>
+      </details>
+    </template>
+  </section>
+</div>
 <div class="notes">
   <h2>Choose the destinations for this page</h2>
   <p>Keep frequent destinations beside the page title. Give each navigation region a distinct name. Use the <a href="./masthead.html">site header</a> for links that belong on every page.</p>
   <p>Save <a href="./example-site-menu.js" download>example-site-menu.js</a> beside the HTML to open the full-screen dialog. Close or Escape returns to the button. Without dialog support or scripts, the shortcuts and full directory remain available.</p>
-  <p>Save the <a href="./images/north-basin.svg" download>illustration</a> in <code>images/</code>. The menu loads it on first use. While it loads or if it fails, its destination stays available as text. Use Retry illustration to request the image again.</p>
+  <p>The menu loads it on first use. While it loads or if it fails, its destination stays available as text. Use Retry illustration to request the image again.</p>
 </div>

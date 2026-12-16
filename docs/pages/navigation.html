@@ -1,7 +1,19 @@
-<div class="notes">
+<div class="guide-intro">
+  <p>Separate the path through an application from the commands that act on the current item.</p>
   <p>Tab into the station actions. Use Left and Right, Home or End. Open Report time and press Escape to return to its button. View curve opens this station’s chart.</p>
 </div>
 <!-- example -->
+<div class="guide-examples">
+  <section>
+    <h2>Hierarchy</h2>
+    <p>Link each parent and use plain text for the current page.</p>
+    <template data-example="Hierarchy" data-css="navigation">
+      <nav class="jsy-breadcrumbs" aria-label="Reading path">
+        <ol><li><a href="./journal.html">Journal</a></li><li><span aria-current="page">Field notes</span></li></ol>
+      </nav>
+    </template>
+  </section>
+</div>
 <div class="notes">
   <h2>Separate location from actions</h2>
   <p>Use a named <code>nav.jsy-breadcrumbs</code> with an ordered list. Link the ancestors and mark the last item with <code>aria-current="page"</code>. The separators follow the reading direction and have no spoken text.</p>

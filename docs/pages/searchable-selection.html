@@ -1,7 +1,23 @@
-<div class="notes">
+<div class="guide-intro">
+  <p>Let people find one known item in a long list without losing their current choice. For a short list, a native select is often enough.</p>
   <p>Type <strong>pier</strong> and press Enter to choose Outer pier. Open the list again and press Escape to keep that station. Try an unknown name to see how the field handles an unavailable choice.</p>
 </div>
 <!-- example -->
+<div class="guide-examples">
+  <section>
+    <h2>Native selection</h2>
+    <p>If the list fits on a small screen, use the browser’s built-in picker. No search behaviour is needed.</p>
+    <template data-example="Native selection" data-css="field">
+      <label class="jsy-field">
+        <span class="jsy-field__label">Harbour</span>
+        <select class="jsy-select">
+          <option>North basin</option>
+          <option>Outer pier</option>
+        </select>
+      </label>
+    </template>
+  </section>
+</div>
 <div class="notes">
   <h2>Keep the current choice while searching</h2>
   <p>The <code>.jsy-combobox</code> groups a text input, a browse button and a list of options. Up and Down move the highlight. Enter accepts the highlighted option or a single match. Tab and Escape dismiss unconfirmed text.</p>

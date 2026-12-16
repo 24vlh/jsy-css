@@ -1,7 +1,20 @@
-<div class="notes">
+<div class="guide-intro">
+  <p>Group related commands behind a button and keep the frequent action one click away. Use ordinary links for navigation.</p>
   <p>Open the arrow beside <strong>Select page</strong> and choose <strong>Add by status</strong>, then <strong>Delayed</strong>. Only Harbour entrance should be checked. Use <strong>Select page</strong> to add the other two stations.</p>
 </div>
 <!-- example -->
+<div class="guide-examples">
+  <section>
+    <h2>Two direct actions</h2>
+    <p>If both commands fit, keep them visible. Selecting a format and restoring the original choice need no menu.</p>
+    <template data-example="Two direct actions" data-css="button choice">
+      <form class="jsy-cluster">
+        <label class="jsy-choice"><input class="jsy-checkbox" type="checkbox" checked> Include chart</label>
+        <button class="jsy-button" type="reset">Reset format</button>
+      </form>
+    </template>
+  </section>
+</div>
 <div class="notes">
   <h2>Keep the frequent action one click away</h2>
   <p>Group two independent buttons in <code>.jsy-split-button</code>. Give the arrow its own accessible name. Use <code>.jsy-menu</code> with a native <a href="./popovers.html">popover</a> for commands. Keep links to destinations in ordinary navigation.</p>

@@ -1,7 +1,20 @@
-<div class="notes">
+<div class="guide-intro">
+  <p>Help a reader find an entry by a name or characteristic and switch between a visual and a compact list.</p>
   <p>Choose a curve shape, search by station or description and change the order. Switch to <strong>List</strong> to read the same results in compact rows.</p>
 </div>
 <!-- example -->
+<div class="guide-examples">
+  <section>
+    <h2>A short directory</h2>
+    <p>Use a list of links when every destination fits in view and no filters are necessary.</p>
+    <template data-example="A short directory" data-css="link">
+      <ul>
+        <li><a class="jsy-link" href="./north-basin.html">North basin lighthouse</a></li>
+        <li><a class="jsy-link" href="./south-quay.html">South quay landing</a></li>
+      </ul>
+    </template>
+  </section>
+</div>
 <div class="notes">
   <h2>Preserve the reader’s place</h2>
   <p>Use a list of cards with <code>.jsy-directory__list</code>. Set <code>--jsy-directory-column</code> to the preferred minimum column width. The default is 18em. Add <code>.jsy-directory__list--rows</code> for a single column and <code>.jsy-card--horizontal</code> to put media beside the text when space allows.</p>

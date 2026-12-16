@@ -1,7 +1,20 @@
-<div class="notes">
+<div class="guide-intro">
+  <p>Split a task into stages when users need to review several decisions before committing. Keep short tasks on one form.</p>
   <p>Enter a title and choose a format. Try <strong>Simulate an interrupted review</strong>, then retry. Edit the title from review and check that the format stays selected.</p>
 </div>
 <!-- example -->
+<div class="guide-examples">
+  <section>
+    <h2>Review before continuing</h2>
+    <p>Put a concise summary above the next action. Use native details for context that readers can skip.</p>
+    <template data-example="Review before continuing" data-css="disclosure">
+      <details class="jsy-disclosure">
+        <summary>Review report settings</summary>
+        <div class="jsy-disclosure__body">The report covers the last seven days and includes all four stations.</div>
+      </details>
+    </template>
+  </section>
+</div>
 <div class="notes">
   <h2>Review the current draft</h2>
   <p>Label each step in an ordered <code>.jsy-steps</code> list. Mark the current step with <code>aria-current="step"</code>. Keep the original controls in the form and hide inactive sections. With scripts off, both sets of fields remain available.</p>

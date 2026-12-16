@@ -1,7 +1,24 @@
-<div class="notes">
+<div class="guide-intro">
+  <p>Work with a table that supports selection across pages. Use a plain table if the reader only needs to inspect values.</p>
   <p>Select a station, change pages and filter for delayed reports. The count includes hidden selections. Choose Height twice to reverse the sort order. On narrow screens, scroll across to reach it.</p>
 </div>
 <!-- example -->
+<div class="guide-examples">
+  <section>
+    <h2>Read-only records</h2>
+    <p>Omit selection and pagination when the entire result fits and users only need to read it.</p>
+    <template data-example="Read-only records" data-css="table">
+      <table class="jsy-table">
+        <caption>Reports by shift</caption>
+        <thead><tr><th scope="col">Shift</th><th class="jsy-table__number" scope="col">Reports</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Early</th><td class="jsy-table__number">12</td></tr>
+          <tr><th scope="row">Late</th><td class="jsy-table__number">8</td></tr>
+        </tbody>
+      </table>
+    </template>
+  </section>
+</div>
 <div class="notes">
   <h2>Keep the table and controls in sync</h2>
   <p>Save <a href="./example-records.js" download>example-records.js</a> beside the HTML to try the controls. Without the script all six rows remain visible. The example sorts measurements numerically and local times as zero-padded text within a single day.</p>

@@ -1,7 +1,20 @@
-<div class="notes">
+<div class="guide-intro">
+  <p>Give readers an overview of related destinations when a single row of navigation links is too short.</p>
   <p>Browse related pages by topic. Each row is one link. The stripe and <strong>Current page</strong> label mark your place. Try the <a href="./contents.html">Coastal field notes directory</a> for a complete site example.</p>
 </div>
 <!-- example -->
+<div class="guide-examples">
+  <section>
+    <h2>Single topic</h2>
+    <p>Use a short list for a group that needs no description or current-page marker.</p>
+    <template data-example="Single topic" data-css="link">
+      <nav aria-label="Reading examples"><ul>
+        <li><a class="jsy-link" href="./article.html">Read the tide chart</a></li>
+        <li><a class="jsy-link" href="./technical.html">Handle a missing value</a></li>
+      </ul></nav>
+    </template>
+  </section>
+</div>
 <div class="notes">
   <h2>Group pages by the reader’s task</h2>
   <p>Give the navigation a name and each group a heading. Use a short title for the link’s accessible name. Connect any context and summary with <code>aria-describedby</code>. The optional arrow follows the reading direction.</p>

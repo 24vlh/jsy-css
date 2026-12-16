@@ -1,9 +1,34 @@
-<div class="notes">
+<div class="guide-intro">
+  <p>Help visitors decide whether an outing suits them before they read every stop.</p>
   <p>Give readers the start, finish, number of stops and duration before they open the <a href="./route.html">full itinerary</a>.</p>
 </div>
 <!-- example -->
+<div class="guide-examples">
+  <section>
+    <h2>Text preview</h2>
+    <p>Omit the picture and lead with the route length when space is limited.</p>
+    <template data-example="Text preview" data-css="card link">
+      <article class="jsy-card">
+        <div class="jsy-card__body">
+          <span class="jsy-card__meta">3 days · 6 stops</span>
+          <h3 class="jsy-card__title"><a class="jsy-link" href="./route.html">From lighthouse to bridge</a></h3>
+        </div>
+      </article>
+    </template>
+  </section>
+  <section>
+    <h2>Plan or record</h2>
+    <p>Offer the route and the field notes separately when the trip has already taken place.</p>
+    <template data-example="Plan or record" data-css="actions button link">
+      <div class="jsy-actions">
+        <a class="jsy-button jsy-button--primary" href="./route.html">See the route</a>
+        <a class="jsy-link jsy-link--action" href="./logbook.html">Read the notes</a>
+      </div>
+    </template>
+  </section>
+</div>
 <div class="notes">
   <h2>Build the summary from a card and facts</h2>
   <p>Use a <a href="./cards.html">horizontal card</a> with a single heading link. Put the duration by the title and use a <a href="./place.html">facts grid</a> for the endpoints. Omit the media wrapper for a text-only route.</p>
-  <p>Save the <a href="./images/east-channel.svg" download>East channel print</a> in <code>images/</code> beside the HTML. Replace the link with your own route. The example uses fictional locations.</p>
+  <p>Replace the link with your own route. The example uses fictional locations.</p>
 </div>

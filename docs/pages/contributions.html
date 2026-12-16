@@ -1,9 +1,33 @@
-<div class="notes">
-  <p>Offer a prompt, an example and room to practise. Preview a note, edit it and clear it. The draft stays in this page. No text is sent or published.</p>
+<div class="guide-intro">
+  <p>Give contributors space to work on an idea privately before deciding whether to share it.</p>
+  <p>Preview a note, edit it and clear it. The draft stays in this page. No text is sent or published.</p>
 </div>
 <!-- example -->
+<div class="guide-examples">
+  <section>
+    <h2>Draft a short observation</h2>
+    <p>Type a few words. The field limits the length and sends nothing.</p>
+    <template data-example="Draft a short observation" data-css="field">
+      <label class="jsy-field">
+        <span class="jsy-field__label">What did you notice?</span>
+        <textarea class="jsy-textarea" rows="3" maxlength="160" placeholder="Up to 160 characters"></textarea>
+      </label>
+    </template>
+  </section>
+  <section>
+    <h2>Choose how to be credited</h2>
+    <p>Offer a separate, optional attribution field. The host must explain where the credit will appear.</p>
+    <template data-example="Choose how to be credited" data-css="field">
+      <label class="jsy-field">
+        <span class="jsy-field__label">Public credit (optional)</span>
+        <input class="jsy-text-input" type="text" autocomplete="off" maxlength="50">
+      </label>
+    </template>
+  </section>
+</div>
 <div class="notes">
   <h2>Make the outcome explicit</h2>
-  <p>The invitation pairs its body with <code>.jsy-invitation__aside</code>. The prompt and example link work on their own. Save the <a href="./images/western-inlet.svg" download>inlet illustration</a> under <code>images/</code> and the optional <a href="./example-contributions.js" download>draft script</a> beside your page.</p>
+  <p>The invitation pairs its body with <code>.jsy-invitation__aside</code>. The prompt and example link work on their own. Save the optional <a href="./example-contributions.js" download>draft script</a> beside your page.</p>
   <p>The example script reveals the form, checks for a non-blank note and renders the preview as plain text. Editing clears the old preview. A service that accepts contributions must explain where they go, ask before publishing and handle validation and moderation itself.</p>
+  <a href="./reading-room.html">Explore the reading room →</a>
 </div>

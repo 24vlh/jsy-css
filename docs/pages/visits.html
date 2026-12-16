@@ -1,7 +1,30 @@
-<div class="notes">
+<div class="guide-intro">
+  <p>Distinguish repeated visits to the same location and link each one to its record.</p>
   <p>Choose an entry to open that moment in the <a href="./logbook.html">coastal logbook</a>. Two visits on the same day have different times and destinations.</p>
 </div>
 <!-- example -->
+<div class="guide-examples">
+  <section>
+    <h2>Open a dated note</h2>
+    <p>Link the entire row when the date and title lead to a single record.</p>
+    <template data-example="Open a dated note" data-css="visits icon">
+      <ol class="jsy-visits">
+        <li><a href="./logbook.html#visit-north-basin">
+          <time datetime="2025-09-01T07:15">1 Sep</time>
+          <span class="jsy-visits__entry"><strong>The first stripe of red</strong><span>North basin · <bdi dir="ltr">07:15</bdi></span></span>
+          <svg aria-hidden="true" class="jsy-icon jsy-visits__direction" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+        </a></li>
+      </ol>
+    </template>
+  </section>
+  <section>
+    <h2>Jump to a place</h2>
+    <p>Use a direct link when the reader needs the station itself instead of the earlier observation.</p>
+    <template data-example="Jump to a place" data-css="link">
+      <a class="jsy-link jsy-link--action" href="./north-basin.html">North basin station</a>
+    </template>
+  </section>
+</div>
 <div class="notes">
   <h2>Link the date and entry together</h2>
   <p>Use one link per visit. Include the full date and local time in <code>datetime</code>. Let the title, location and time distinguish entries. Below 24em of list width the date moves above the title.</p>

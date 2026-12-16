@@ -1,7 +1,22 @@
-<div class="notes">
+<div class="guide-intro">
+  <p>Switch between peer views in one space. If readers need to compare two sections at once, use headings or disclosures.</p>
   <p>Focus Overview and use Left or Right to switch panels. Archive is unavailable. In the compact list, use Up or Down to move focus and Enter or Space to open the focused panel.</p>
 </div>
 <!-- example -->
+<div class="guide-examples">
+  <section>
+    <h2>Linked sections</h2>
+    <p>Use ordinary links when both sections should stay visible without a tab controller.</p>
+    <template data-example="Linked sections" data-css="link">
+      <nav class="jsy-cluster" aria-label="Report sections">
+        <a class="jsy-link" href="#chart-key">Chart key</a>
+        <a class="jsy-link" href="#chart-source">Data source</a>
+      </nav>
+      <p id="chart-key" tabindex="-1">The line follows the tide.</p>
+      <p id="chart-source" tabindex="-1">Readings come from the pier.</p>
+    </template>
+  </section>
+</div>
 <div class="notes">
   <h2>Match activation to the content</h2>
   <p>Automatic activation works well when panels are already available. Use manual activation when opening a panel may take time. In both lists Home and End reach the first and last available tabs. Tab leaves the list and moves to the visible panel.</p>

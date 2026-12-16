@@ -1,7 +1,23 @@
-<div class="notes">
+<div class="guide-intro">
+  <p>Expose a few mutually exclusive options when people switch frequently. Use a select if their labels need more room.</p>
   <p>Choose one status and one view. Tab moves between groups. The arrow keys change the choice within a group and skip disabled options.</p>
 </div>
 <!-- example -->
+<div class="guide-examples">
+  <section>
+    <h2>Short set of views</h2>
+    <p>Move between the two enabled radio buttons with the arrow keys. Shared names keep exactly one view selected.</p>
+    <template data-example="Short set of views" data-css="choice segmented">
+      <fieldset class="jsy-choices">
+        <legend>Chart style</legend>
+        <div class="jsy-segmented">
+          <label><input type="radio" name="chart" value="line" checked>Line</label>
+          <label><input type="radio" name="chart" value="bars">Bars</label>
+        </div>
+      </fieldset>
+    </template>
+  </section>
+</div>
 <div class="notes">
   <h2>Keep related options together</h2>
   <p>Place a <code>.jsy-segmented</code> group inside a fieldset with a legend. Wrap each native radio and its text in one label. Give the radios a shared name and distinct values. The group wraps when space is tight.</p>

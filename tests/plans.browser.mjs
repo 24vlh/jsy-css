@@ -5,9 +5,9 @@ async function focused(locator) {
 }
 
 async function changes(page) {
-  const rows = page.locator(".jsy-comparison__row");
+  const rows = page.locator("#sample .jsy-comparison__row");
   assert.equal(await rows.count(), 6);
-  const conflict = page.locator(".jsy-comparison__row--conflict");
+  const conflict = page.locator("#sample .jsy-comparison__row--conflict");
   assert.deepEqual(await conflict.locator("dd").allTextContents(), ["12 GB", "16 GB", "20 GB"]);
   const stacked = () =>
     conflict.evaluate((row) => {
@@ -15,7 +15,7 @@ async function changes(page) {
       return values[0].getBoundingClientRect().bottom < values[1].getBoundingClientRect().top;
     });
   assert.ok(!(await stacked()));
-  await page.locator(".jsy-comparison").evaluate((el) => {
+  await page.locator("#sample .jsy-comparison").evaluate((el) => {
     el.dir = "rtl";
     el.style.inlineSize = "18em";
   });
@@ -26,7 +26,7 @@ async function changes(page) {
 }
 
 async function dependencies(page) {
-  const branch = page.locator(".jsy-dependencies__children").first();
+  const branch = page.locator("#sample .jsy-dependencies__children").first();
   assert.equal(await branch.locator("li").count(), 2);
   const link = branch.getByRole("link");
   await branch.locator("summary").press("Space");
@@ -36,7 +36,7 @@ async function dependencies(page) {
 }
 
 async function plan(page, enhanced) {
-  const sample = page.locator(".jsy-plan");
+  const sample = page.locator("#sample .jsy-plan");
   const values = sample.locator(".jsy-comparison dd");
   const select = sample.locator("select");
   const review = sample.locator("[data-review]");

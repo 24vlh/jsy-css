@@ -1,7 +1,24 @@
-<div class="notes">
+<div class="guide-intro">
+  <p>Distinguish a reachable service from a current, reliable reading. Show the evidence behind a warning before offering a repair.</p>
   <p>Open each sample report. The connection tells you whether the gateway responds. Check the time of each reading separately.</p>
 </div>
 <!-- example -->
+<div class="guide-examples">
+  <section>
+    <h2>Connection</h2>
+    <p>Name the scope of the check. A successful connection only describes reachability.</p>
+    <template data-example="Connection" data-css="status">
+      <span class="jsy-status jsy-status--positive">Gateway reachable</span>
+    </template>
+  </section>
+  <section>
+    <h2>Freshness</h2>
+    <p>Give the last confirmed time so the reader can judge an old reading.</p>
+    <template data-example="Freshness" data-css="status">
+      <span class="jsy-status jsy-status--warning">Last report at 06:30 · delayed</span>
+    </template>
+  </section>
+</div>
 <div class="notes">
   <h2>Explain what the system knows</h2>
   <p>Combine a labelled <code>.jsy-status</code> with a <code>.jsy-notice</code> for the overall impact. Use <code>.jsy-facts</code> to pair each affected source with its last observation and time. Give the reader an action they can take.</p>

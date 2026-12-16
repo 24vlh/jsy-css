@@ -1,7 +1,20 @@
-<div class="notes">
+<div class="guide-intro">
+  <p>Help a reviewer compare an earlier snapshot with a later one and identify gaps in the evidence.</p>
   <p>Compare a saved snapshot with an earlier revision. Open the oldest comparison to see how an incomplete record affects the result.</p>
 </div>
 <!-- example -->
+<div class="guide-examples">
+  <section>
+    <h2>Unverified differences</h2>
+    <p>Keep an incomplete comparison explicit. A missing value cannot establish that the earlier version was empty.</p>
+    <template data-example="Unverified differences" data-css="status">
+      <div>
+        <span class="jsy-status jsy-status--warning">Earlier revision unavailable</span>
+        <p>Current size · 8 GB. Change in size unknown.</p>
+      </div>
+    </template>
+  </section>
+</div>
 <div class="notes">
   <h2>Compare known values</h2>
   <p>Add <code>.jsy-comparison__values--pair</code> to a <a href="./changes.html">comparison</a> with two values. Keep both version labels beside every field so the comparison reads in order when stacked.</p>

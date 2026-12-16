@@ -1,7 +1,58 @@
-<div class="notes">
+<div class="guide-intro">
+  <p>Explain a change where it affects the task. Keep instructions in view when the user needs them to recover.</p>
   <p>Compare information, success, warning and error messages. Try dismissing the schedule and bringing it back. The other messages each describe an independent situation.</p>
 </div>
 <!-- example -->
+<div class="guide-examples">
+  <section>
+    <h2>Information</h2>
+    <p>Describe a routine event without requiring an acknowledgement.</p>
+    <template data-example="Information" data-css="notice">
+      <div class="jsy-notice">
+        <div class="jsy-notice__content">
+          <strong class="jsy-notice__title">Next report</strong>
+          <p class="jsy-notice__message">Readings update at noon.</p>
+        </div>
+      </div>
+    </template>
+  </section>
+  <section>
+    <h2>Success</h2>
+    <p>Report a result only when the operation has been confirmed.</p>
+    <template data-example="Success" data-css="notice">
+      <div class="jsy-notice jsy-notice--success">
+        <div class="jsy-notice__content">
+          <strong class="jsy-notice__title">Export complete</strong>
+          <p class="jsy-notice__message">All four files are in the archive.</p>
+        </div>
+      </div>
+    </template>
+  </section>
+  <section>
+    <h2>Warning</h2>
+    <p>Name the possible consequence while the task can still continue.</p>
+    <template data-example="Warning" data-css="notice">
+      <div class="jsy-notice jsy-notice--warning">
+        <div class="jsy-notice__content">
+          <strong class="jsy-notice__title">One entry missing</strong>
+          <p class="jsy-notice__message">The average covers five stations.</p>
+        </div>
+      </div>
+    </template>
+  </section>
+  <section>
+    <h2>Error</h2>
+    <p>Describe what failed and how to recover without losing work.</p>
+    <template data-example="Error" data-css="notice">
+      <div class="jsy-notice jsy-notice--error">
+        <div class="jsy-notice__content">
+          <strong class="jsy-notice__title">Could not save</strong>
+          <p class="jsy-notice__message">Keep this page open and reconnect before retrying.</p>
+        </div>
+      </div>
+    </template>
+  </section>
+</div>
 <div class="notes">
   <h2>Make the next action clear</h2>
   <p>Use <code>.jsy-notice</code> for information. Add <code>.jsy-notice--success</code>, <code>.jsy-notice--warning</code> or <code>.jsy-notice--error</code> to reflect the outcome. State what happened in <code>.jsy-notice__title</code> and explain what to do in <code>.jsy-notice__message</code>.</p>

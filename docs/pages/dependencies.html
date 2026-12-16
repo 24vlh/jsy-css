@@ -1,7 +1,22 @@
-<div class="notes">
+<div class="guide-intro">
+  <p>Explain what prevents an operation and who else would be affected. A short reason next to the control is enough for one isolated dependency.</p>
   <p>Follow the connection from the gateway to the gauges. Expand the blocked gauge to see its impact and a place to investigate.</p>
 </div>
 <!-- example -->
+<div class="guide-examples">
+  <section>
+    <h2>Explain one blocker</h2>
+    <p>For a single dependency, offer the reason and the next check in one short message.</p>
+    <template data-example="Explain one blocker" data-css="notice">
+      <div class="jsy-notice jsy-notice--warning">
+        <div class="jsy-notice__content">
+          <strong class="jsy-notice__title">Waiting for storage</strong>
+          <p class="jsy-notice__message">Check the connection to the archive before retrying.</p>
+        </div>
+      </div>
+    </template>
+  </section>
+</div>
 <div class="notes">
   <h2>Make prerequisites explicit</h2>
   <p>Use a list with <code>.jsy-dependencies</code> for providers. Nest <code>.jsy-dependencies__children</code> for the items that need each provider. Branches follow the reading direction and preserve the structure of the HTML lists.</p>

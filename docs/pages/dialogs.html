@@ -1,7 +1,35 @@
-<div class="notes">
+<div class="guide-intro">
+  <p>Ask for a decision in a separate layer when the task cannot continue without it. Use a non-modal preview when the rest of the page should stay available.</p>
   <p>Preview the report and try Tab, Shift + Tab and Escape. The preview blocks interaction outside it. The optional reading key lets you keep using the page while it stays open.</p>
 </div>
 <!-- example -->
+<div class="guide-examples">
+  <section>
+    <h2>Native modal</h2>
+    <p>In browsers with dialog commands, open the window, press Escape and check that focus returns to the button.</p>
+    <template data-example="Native modal" data-css="dialog button">
+      <div>
+        <button type="button" class="jsy-button" commandfor="paper-size" command="show-modal" aria-haspopup="dialog">Page size</button>
+        <dialog class="jsy-dialog jsy-dialog--compact" id="paper-size" aria-label="Page size">
+          <div class="jsy-dialog__body jsy-stack">
+            <p>The printed report uses A4 paper.</p>
+            <form method="dialog"><button class="jsy-button" type="submit">Done</button></form>
+          </div>
+        </dialog>
+      </div>
+    </template>
+  </section>
+  <section>
+    <h2>Inline alternative</h2>
+    <p>When readers can leave the information open, a disclosure keeps the rest of the page available.</p>
+    <template data-example="Inline alternative" data-css="disclosure">
+      <details class="jsy-disclosure">
+        <summary>Printing details</summary>
+        <div class="jsy-disclosure__body">The report includes a one-page chart and a table.</div>
+      </details>
+    </template>
+  </section>
+</div>
 <div class="notes">
   <h2>Choose how the dialog opens</h2>
   <p>Use <code>dialog.jsy-dialog</code> and reference a visible title with <code>aria-labelledby</code>. Use <code>.jsy-dialog__header</code>, <code>.jsy-dialog__body</code> and <code>.jsy-dialog__footer</code> for layout. Add <code>.jsy-dialog--compact</code> or <code>.jsy-dialog--wide</code> when the content needs a different width.</p>

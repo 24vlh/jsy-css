@@ -1,7 +1,40 @@
-<div class="notes">
+<div class="guide-intro">
+  <p>Line up comparable values under stable row and column headings. Use a list for records that share no common columns.</p>
   <p>Change density to adjust the totals table. The comparison below stays compact. Scroll down inside it to keep the column headings in view, then across to follow a station.</p>
 </div>
 <!-- example -->
+<div class="guide-examples">
+  <section>
+    <h2>Small table</h2>
+    <p>Use row and column headers so each count has two meaningful coordinates.</p>
+    <template data-example="Small table" data-css="table">
+      <table class="jsy-table">
+        <caption>Reports by shift</caption>
+        <thead><tr><th scope="col">Shift</th><th class="jsy-table__number" scope="col">Reports</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Early</th><td class="jsy-table__number">12</td></tr>
+          <tr><th scope="row">Late</th><td class="jsy-table__number">8</td></tr>
+        </tbody>
+      </table>
+    </template>
+  </section>
+  <section>
+    <h2>Compact table</h2>
+    <p>Change density on a local surface to fit more rows without shrinking the surrounding text.</p>
+    <template data-example="Compact table" data-css="table">
+      <div class="jsy" data-jsy-density="compact">
+        <table class="jsy-table">
+        <caption>Compact shift summary</caption>
+        <thead><tr><th scope="col">Shift</th><th class="jsy-table__number" scope="col">Reports</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Early</th><td class="jsy-table__number">12</td></tr>
+          <tr><th scope="row">Late</th><td class="jsy-table__number">8</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </template>
+  </section>
+</div>
 <div class="notes">
   <h2>Keep columns comparable</h2>
   <p>Use <code>table.jsy-table</code> with a caption or accessible name and scoped row and column headers. Mark measurements and their headings with <code>.jsy-table__number</code> for aligned digits. Keep units in the heading or beside the value.</p>

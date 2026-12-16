@@ -1,7 +1,22 @@
-<div class="notes">
+<div class="guide-intro">
+  <p>Browse a hierarchy and select several items without confusing selection with opening an item.</p>
   <p>Tick a guide to select it. Follow its name to open it. Collapse a folder and reopen it to see that the selection stays in place.</p>
 </div>
 <!-- example -->
+<div class="guide-examples">
+  <section>
+    <h2>One level</h2>
+    <p>Keep the checkbox separate from the destination. Ticking the row leaves the page in place.</p>
+    <template data-example="One level" data-css="collection choice">
+      <ul class="jsy-collection">
+        <li class="jsy-collection__row">
+          <label class="jsy-collection__mark"><input type="checkbox" class="jsy-checkbox" aria-label="Select chart notes"></label>
+          <a class="jsy-collection__item" href="./article.html">Chart notes</a>
+        </li>
+      </ul>
+    </template>
+  </section>
+</div>
 <div class="notes">
   <h2>Keep inspection separate from selection</h2>
   <p>Use a list for each level. Add <code>.jsy-collection--branch</code> to a nested list for indentation and a guide line. A native <code>details</code> element handles expansion.</p>

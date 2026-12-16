@@ -1,7 +1,29 @@
-<div class="notes">
+<div class="guide-intro">
+  <p>Show where a reader is in a hierarchy and how to move to a parent. Keep previous and next links for an ordered sequence.</p>
   <p>Follow the parent link back to the gallery or compare North basin with a nearby station. The breadcrumb shows where the page sits in the site.</p>
 </div>
 <!-- example -->
+<div class="guide-examples">
+  <section>
+    <h2>A short path</h2>
+    <p>Use an ordered list. Keep the final destination as text so it cannot lead back to itself.</p>
+    <template data-example="A short path" data-css="navigation">
+      <nav class="jsy-breadcrumbs" aria-label="Field journal path">
+        <ol><li><a href="./site.html">Home</a></li><li><span aria-current="page">Journal</span></li></ol>
+      </nav>
+    </template>
+  </section>
+  <section>
+    <h2>Peer destinations</h2>
+    <p>Use separate links for adjacent places. They do not form the parent path.</p>
+    <template data-example="Peer destinations" data-css="link">
+      <nav aria-label="Other places" class="jsy-cluster">
+        <a class="jsy-link jsy-link--action" href="./outer-pier.html">Outer pier</a>
+        <a class="jsy-link jsy-link--action" href="./east-channel.html">East channel</a>
+      </nav>
+    </template>
+  </section>
+</div>
 <div class="notes">
   <h2>Separate location and related destinations</h2>
   <p>Use an ordered list inside a named navigation region. Link each parent to its own page and mark the last item with <code>aria-current="page"</code>. The separators follow the text direction. Long labels wrap with the trail.</p>

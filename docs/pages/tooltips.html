@@ -1,7 +1,19 @@
-<div class="notes">
+<div class="guide-intro">
+  <p>Explain a shortcut to pointer and keyboard users. Put essential instructions in the label or hint so they remain available on touch screens.</p>
   <p>Hover over a shortcut or reach it with Tab. Move the pointer onto the hint to keep it open. Escape dismisses it without moving focus. On touch-only devices, the hints appear beside their links.</p>
 </div>
 <!-- example -->
+<div class="guide-examples">
+  <section>
+    <h2>Always visible hint</h2>
+    <p>Keep essential context beside the action when the user may be on a touch screen.</p>
+    <template data-example="Always visible hint" data-css="link">
+      <p><a class="jsy-link" href="./gallery.html" aria-describedby="hint-length">View the films</a><br>
+        <small id="hint-length">Each clip takes less than a minute.</small>
+      </p>
+    </template>
+  </section>
+</div>
 <div class="notes">
   <h2>Keep hints supplementary</h2>
   <p>Give the action a clear name. Connect its <code>aria-describedby</code> to a short <code>.jsy-tooltip</code> with <code>role="tooltip"</code>. Keep instructions required to complete the task visible.</p>

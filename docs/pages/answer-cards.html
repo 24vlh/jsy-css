@@ -1,14 +1,38 @@
-<div class="notes">
+<div class="guide-intro">
+  <p>Let learners check their own recall or choose between two answers. A simple disclosure is enough when there is no need to record a choice.</p>
   <p>Choose A or B on each card. The crest card highlights the answer immediately. The rising tide card flips first, then shows the same feedback.</p>
 </div>
 <!-- example -->
+<div class="guide-examples">
+  <section>
+    <h2>Instant A/B feedback</h2>
+    <p>Pick the crest with Space or the arrow keys. Both answers have text labels as well as colour. Use Try again to clear the result.</p>
+    <!-- card highlight -->
+  </section>
+  <section>
+    <h2>A/B feedback after a flip</h2>
+    <p>Choose the rising tide. The entire card turns before showing the same feedback. Reduced motion skips the turn.</p>
+    <!-- card flip -->
+  </section>
+  <section>
+    <h2>Mental recall</h2>
+    <p>Think of the term for the difference between the two heights. Turn the card over to check, then back to see the question again.</p>
+    <!-- card recall -->
+  </section>
+  <section>
+    <h2>Expandable answer</h2>
+    <p>Open the question about the horizontal axis. The question stays in view and the answer appears beneath it.</p>
+    <!-- card expandable -->
+  </section>
+  <section>
+    <h2>Compact answer</h2>
+    <p>Compare the shorter crest question. Its action sits beside the prompt when the card is at least 20em wide.</p>
+    <!-- card compact -->
+  </section>
+</div>
 <div class="notes">
   <h2>Choose how to reveal the answer</h2>
-  <p><strong>A/B choices.</strong> Each card holds one question and two radio buttons. Click or tap an option, or use Space and the arrow keys. The correct answer turns green. A wrong choice turns red. Both have text labels. Change your choice or use <strong>Try again</strong> to clear the card.</p>
-  <p><strong>Optional flip.</strong> The entire card turns before the result appears. The question, diagram and choices stay together. With reduced motion both cards respond immediately.</p>
-  <p><strong>Question flip.</strong> Think of your answer before you turn the card over. Flip back to see the question again.</p>
-  <p>Save the <a href="./example-answer-cards.js" download>example script</a> beside the copied HTML. Set <code>data-card-set</code> to <code>highlight</code> or <code>flip</code> on the A/B form. Without the script, choose an option and open <strong>Check your answer</strong> to compare it yourself.</p>
-  <h2>Keep the question in view</h2>
-  <p>Use <code>details</code> with a <code>summary</code> as its first child. The browser manages keyboard focus and announces the expanded state. Supply both action labels in the page language. Keep links and other controls inside the answer body.</p>
-  <p>The standard ticket places its action below the question. Add <code>.jsy-answer-card--compact</code> to put the action alongside the question when the card is at least 20em wide. These cards open independently. Try them in <a href="./practice.html#review">the review section</a>.</p>
+  <p>Set <code>data-card-set</code> on the form to <code>highlight</code> or <code>flip</code>. Both use one radio group. Mark the correct choice with <code>data-answer</code> and supply an explanation. Without the script, learners can still open <strong>Check your answer</strong> to compare their choice.</p>
+  <p>For independent answers, put <code>summary</code> first inside <code>details</code>. Supply both action labels in the page language. Keep links and other controls inside the answer body. Add <code>.jsy-answer-card--compact</code> to move the action alongside a short question. Try them in <a href="./practice.html#review">the review section</a>.</p>
+  <a href="./reading-journey.html">Explore reading journey →</a>
 </div>

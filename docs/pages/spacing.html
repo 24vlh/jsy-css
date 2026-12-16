@@ -1,7 +1,30 @@
-<div class="notes">
+<div class="guide-intro">
+  <p>Fit more controls into a workspace while keeping room for longer labels and touch targets.</p>
   <p>Switch between regular and compact density. The first row follows your choice. The second keeps regular spacing. Increasing text size leaves both rows free to grow.</p>
 </div>
 <!-- example -->
+<div class="guide-examples">
+  <section>
+    <h2>Between controls</h2>
+    <p>Use a cluster when short items should wrap together as available space changes.</p>
+    <template data-example="Between controls" data-css="button">
+      <div class="jsy-cluster">
+        <a class="jsy-button" href="./tables.html">Tables</a>
+        <a class="jsy-button" href="./metrics.html">Metrics</a>
+      </div>
+    </template>
+  </section>
+  <section>
+    <h2>Around content</h2>
+    <p>Give a group an inset. Its inner stack manages the distance between text blocks.</p>
+    <template data-example="Around content" data-css="">
+      <div class="jsy-stack" style="padding:var(--jsy-inset);background:var(--jsy-color-surface-soft)">
+        <strong>Current shift</strong>
+        <p>Two reports need review.</p>
+      </div>
+    </template>
+  </section>
+</div>
 <div class="notes">
   <h2>Choose a spacing role</h2>
   <p>These regular and compact values scale with the document root. Apply the density to a surface so related controls change together.</p>

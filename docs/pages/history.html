@@ -1,7 +1,20 @@
-<div class="notes">
+<div class="guide-intro">
+  <p>Trace how a report reached its current state. Pair a summary of events with the records needed to investigate them.</p>
   <p>Follow the morning report from collection to publication. Filter the log by source, time window or message. Search for <strong>channel</strong> to trace a delayed reading.</p>
 </div>
 <!-- example -->
+<div class="guide-examples">
+  <section>
+    <h2>Short event log</h2>
+    <p>When there are only a few records, pair the time with an event name and message. A filter would add an extra step.</p>
+    <template data-example="Short event log" data-css="log">
+      <ol class="jsy-log">
+        <li class="jsy-log__entry"><time datetime="07:10">07:10</time><strong>Gauge</strong><span>First measurement received</span></li>
+        <li class="jsy-log__entry"><time datetime="07:11">07:11</time><strong>Report</strong><span>Summary prepared</span></li>
+      </ol>
+    </template>
+  </section>
+</div>
 <div class="notes">
   <h2>Separate milestones from individual messages</h2>
   <p>The station log below the timeline is a fixed report. To follow incoming messages, pause the view and copy filtered lines, try <a href="./live-logs.html">Live logs</a>.</p>

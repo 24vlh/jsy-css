@@ -1,7 +1,30 @@
-<div class="notes">
-  <p>Status indicators describe a current condition. Badges label a category or count. Change the appearance and check that the words and marker shapes still distinguish the states.</p>
+<div class="guide-intro">
+  <p>Help readers distinguish the condition of an item from a label or count.</p>
+  <p>Change the appearance and check that the words and marker shapes still distinguish the states.</p>
 </div>
 <!-- example -->
+<div class="guide-examples">
+  <section>
+    <h2>Condition</h2>
+    <p>A marker and text describe the current state. Keep the time in the label when freshness matters.</p>
+    <template data-example="Condition" data-css="status">
+      <div class="jsy-cluster">
+        <span class="jsy-status jsy-status--positive">Updated at 08:15</span>
+        <span class="jsy-status jsy-status--warning">One check overdue</span>
+      </div>
+    </template>
+  </section>
+  <section>
+    <h2>Category or count</h2>
+    <p>Use a compact badge beside the thing it qualifies.</p>
+    <template data-example="Category or count" data-css="status">
+      <div class="jsy-cluster">
+        <strong>Field notes</strong>
+        <span class="jsy-badge jsy-badge--outlined">6 drafts</span>
+      </div>
+    </template>
+  </section>
+</div>
 <div class="notes">
   <h2>Make the meaning visible</h2>
   <p>Use <code>.jsy-status</code> for a neutral marker. Add <code>--positive</code>, <code>--warning</code> or <code>--negative</code> to the class name as a second class. Supply a visible label. The application decides when a station is delayed.</p>

@@ -21,7 +21,7 @@ async function health(page, enhanced) {
 }
 
 async function capacity(page) {
-  const meters = page.getByRole("meter");
+  const meters = page.locator("#sample").getByRole("meter");
   assert.equal(await meters.count(), 2);
   assert.deepEqual(
     await meters.evaluateAll((items) =>

@@ -4,7 +4,7 @@ import { setTimeout as delay } from "node:timers/promises";
 async function metrics(page) {
   const values = page.locator("#sample .jsy-metric > dt + dd");
   assert.deepEqual(await values.allTextContents(), ["6", "4", "2"]);
-  const pair = page.locator(".jsy-facts > div").first();
+  const pair = page.locator("#sample .jsy-facts > div").first();
   const stacked = () =>
     pair.evaluate(
       (el) =>
@@ -14,13 +14,15 @@ async function metrics(page) {
   assert.ok(!(await stacked()));
   await page.setViewportSize({ width: 320, height: 740 });
   assert.ok(await stacked());
-  assert.ok(await page.locator(".jsy-facts").evaluate((el) => el.clientWidth === el.scrollWidth));
+  assert.ok(
+    await page.locator("#sample .jsy-facts").evaluate((el) => el.clientWidth === el.scrollWidth),
+  );
 }
 
 async function tables(page) {
   const region = page.locator(".jsy-table-scroll--sticky");
   const widths = await page
-    .locator(".jsy-table tbody td:first-of-type")
+    .locator("#sample .jsy-table tbody td:first-of-type")
     .evaluateAll((cells) => cells.map((el) => getComputedStyle(el).paddingBlockStart));
   assert.equal(widths[0], "15px");
   assert.equal(widths.at(-1), "9px");

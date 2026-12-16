@@ -8,6 +8,7 @@ import { equipmentExamples } from "./equipment.mjs";
 import { figureExamples, printFiles } from "./figures.mjs";
 import films from "./films.json" with { type: "json" };
 import fonts from "./fonts.json" with { type: "json" };
+import { exampleFiles } from "./guide-files.mjs";
 import { iconExamples } from "./icons.mjs";
 import { journeyExamples } from "./journeys.mjs";
 import { filmInvitation, stationLesson, videoExamples } from "./lessons.mjs";
@@ -18,10 +19,15 @@ import { assertPublicFile } from "./privacy.mjs";
 import { publicationExamples } from "./publications.mjs";
 import { resourceExamples } from "./resources.mjs";
 import { stationExamples, stationPicker } from "./stations.mjs";
+import { walkthrough } from "./walkthrough.mjs";
 
 export { compositions, pages };
 
-const read = (file) => readFile(join("docs", file), "utf8");
+async function read(file) {
+  const text = await readFile(join("docs", file), "utf8");
+  // Lint directives describe the source files, not a consumer's HTML.
+  return file.endsWith(".html") ? text.replaceAll(/^[ \t]*<!-- biome-ignore.*?-->\n/gm, "") : text;
+}
 const escapeHtml = (text) =>
   text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 const workspace = ["field", "data", "link", "status"];
@@ -464,6 +470,10 @@ function importsFor(ids) {
   // The guide needs every visible example. A copied document only needs its own imports.
   const entries = new Set();
   for (const id of [ids].flat()) {
+    if (typeof id !== "string") {
+      for (const name of id.files) entries.add(`${name}.css`);
+      continue;
+    }
     for (const name of components[id] ?? []) entries.add(`components/${name}.css`);
     for (const name of patterns[id] ?? []) entries.add(`patterns/${name}.css`);
   }
@@ -499,6 +509,7 @@ function searchEntry(title, html, sample, example = false) {
     }
   }
   const text = html
+    .replaceAll(/<details class="guide-files">.*?<\/details>\s*<\/details>/gs, " ")
     .replaceAll(/<(svg|pre)\b[^>]*>.*?<\/\1>/gs, " ")
     .replaceAll(/<[^>]+>/g, " ")
     .toLowerCase();
@@ -531,7 +542,6 @@ export async function guideFiles(packageDir) {
       <script defer src="./guide-search.js"></script>
       <script defer src="./guide-navigation.js"></script>`;
   const shell = await read("guide.html");
-  const sourceTemplate = await read("guide-source.html");
   const demoTemplate = await read("guide-demo.html");
   const directory = guideDirectory();
   function workspacePage(
@@ -718,23 +728,25 @@ export async function guideFiles(packageDir) {
   };
   // Put the editable sample inside a complete, portable document. Only the
   // guide uses the preview script, copy controls and navigation.
-  function demo(id, title, sample, standalone = "", optional = "") {
+  function demo(id, title, sample, standalone = "", optional = "", head = "", mode = "live") {
+    const fullPage = mode === "page";
     const source = documentPage(
       id,
       title,
-      "",
-      `<body>\n{{markup}}\n${optional ? `${optional}\n` : ""}</body>`,
+      head,
+      fullPage ? "{{markup}}" : `<body>\n{{markup}}\n${optional ? `${optional}\n` : ""}</body>`,
       false,
     );
     return demoTemplate
       .replaceAll("{{title}}", title)
-      .replace("{{kind}}", standalone ? "source" : "snippet")
+      .replace("{{kind}}", standalone || fullPage ? "source" : "snippet")
       .replace("{{open}}", standalone ? `<a href="./${standalone}">Open example ↗</a>` : "")
       .replace("{{source}}", () =>
         escapeHtml(source).replace("{{markup}}", () => `<span>${escapeHtml(sample)}</span>`),
       )
-      .replace("{{sample}}", () => sample)
-      .replace("{{optional}}", () => (standalone ? "" : optional));
+      .replace("{{sample}}", () => (mode === "live" ? sample : ""))
+      .replace("{{files}}", () => exampleFiles(source.replace("{{markup}}", () => sample)))
+      .replace("{{optional}}", () => (standalone || mode === "excerpt" ? "" : optional));
   }
   const variants = {
     "passage-pair": "Two excerpts with source links",
@@ -840,7 +852,6 @@ export async function guideFiles(packageDir) {
       .filter(Boolean)
       .map((name) => `<script defer data-example src="./${name}"></script>`)
       .join("\n");
-    const source = [importsFor(id), style, behaviour].filter(Boolean).join("\n");
     const standalone = `example-${id}.html`;
     add(standalone, documentPage(id, title, style + behaviour, `<body>\n${sample}\n</body>`));
     let article = await read(`pages/${id}.html`);
@@ -850,21 +861,67 @@ export async function guideFiles(packageDir) {
       const rendered = await variant(key);
       article = article.replace(marker, () => rendered);
     }
-    const hasDemos = demos.length > 0;
+    // A small variant can live beside its explanation. Render the same HTML
+    // in the workspace and in a portable document with its own dependencies.
+    article = article.replace(
+      /<template data-example="([^"]+)" data-css="([^"]*)">([\s\S]*?)<\/template>/g,
+      (_, label, css, markup) => {
+        const files = css
+          .split(/\s+/)
+          .filter(Boolean)
+          .map((name) => (name.includes("/") ? name : `components/${name}`));
+        const variant = { files };
+        demos.push(variant);
+        return demo(
+          variant,
+          label,
+          `<div class="jsy jsy-stack" data-jsy-appearance="light">\n${markup
+            .trim()
+            .replaceAll("\n      ", "\n")
+            .replace("<!-- native clip -->", () =>
+              stationLesson("South quay", { nativeOnly: true }),
+            )}\n</div>`,
+        );
+      },
+    );
+    // Each answer style is already live in the set. Copy its actual form or
+    // disclosure without mounting another instance of the same question.
+    if (id === "answer-cards") {
+      const disclosures = [...review.matchAll(/<details\b.*?<\/details>/gs)];
+      const cards = new Map([
+        ["expandable", ["Expandable answer", disclosures[0][0]]],
+        ["compact", ["Compact answer", disclosures[1][0]]],
+      ]);
+      for (const [html, mode] of sample.matchAll(/<form [^>]*data-card-set="(\w+)".*?<\/form>/gs)) {
+        const labels = {
+          highlight: "Instant A/B feedback",
+          flip: "A/B feedback after a flip",
+          recall: "Mental recall",
+        };
+        cards.set(mode, [labels[mode], html]);
+      }
+      article = article.replaceAll(/<!-- card (\w+) -->/g, (_, mode) => {
+        const [label, html] = cards.get(mode);
+        const interactive = html.startsWith("<form");
+        const sheet = interactive && mode !== "recall" ? id : { files: ["components/answer-card"] };
+        return demo(
+          sheet,
+          label,
+          `<div class="jsy" data-jsy-appearance="light">\n${html}\n</div>`,
+          "",
+          interactive ? behaviour : "",
+          "",
+          "excerpt",
+        );
+      });
+    }
     const guide = article
       .replace("<!-- reading links -->", () => detailLinks(false))
       .replace("<!-- film links -->", () => detailLinks(true))
       .split("<!-- example -->");
     if (guide.length !== 2) throw new Error(`Expected one example in ${id}`);
-    index[`${id}.html`] = searchEntry(title, guide.join(" "), hasDemos ? article + sample : sample);
-    const rendered = hasDemos
-      ? demo(id, title, sample, standalone, behaviour)
-      : `${sample}\n${sourceTemplate
-          .replace("{{standalone}}", standalone)
-          .replace(
-            "{{source}}",
-            () => `${escapeHtml(source)}\n<span>${escapeHtml(sample)}</span>`,
-          )}`;
+    index[`${id}.html`] = searchEntry(title, guide.join(" "), article + sample);
+    const rendered = demo(id, title, sample, standalone, behaviour, style);
     const body = shell
       .replace("{{directory}}", () => (id === "index" ? directory : ""))
       .replace("{{title}}", title)
@@ -955,8 +1012,11 @@ export async function guideFiles(packageDir) {
     );
     if (!parts) throw new Error(`Expected a full example and skip link in ${id}`);
     const [, attributes, skip, content] = parts;
-    const demo = `<div${attributes}>${content.replaceAll('href="#sample"', 'href="#guide-top"')}</div>`;
-    add(`${id}.html`, documentPage(entry, title, tools + head, workspacePage(id, demo, skip)));
+    const live = `<div${attributes}>${content.replaceAll('href="#sample"', 'href="#guide-top"')}</div>`;
+    const code = demo(entry, title, standalone, "", "", head, "page");
+    const help = walkthrough(entry, pages, code);
+    const guideHead = `${tools}<script defer src="./guide.js"></script>${head}`;
+    add(`${id}.html`, documentPage(entry, title, guideHead, workspacePage(id, help + live, skip)));
   }
   // A classic, relative script also works when opening the export from disk.
   add(

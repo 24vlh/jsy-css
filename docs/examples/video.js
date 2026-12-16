@@ -2,6 +2,7 @@ for (const lesson of document.querySelectorAll(".jsy-video")) {
   const video = lesson.querySelector("video");
   const source = video.getAttribute("src");
   const message = lesson.querySelector(".jsy-video__state");
+  if (!message) continue;
   const failure = lesson.querySelector("[data-failure]");
   const interrupt = lesson.closest("[data-recovery]")?.querySelector("[data-interrupt]");
   const times = [];

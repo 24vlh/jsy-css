@@ -1,7 +1,47 @@
-<div class="notes">
+<div class="guide-intro">
+  <p>Show a planned sequence of stops while letting a visitor jump directly to a place.</p>
   <p>Follow the stops in order or open a station directly. The <a href="./route.html">coastal route</a> links each numbered point in the drawing to its matching stop.</p>
 </div>
 <!-- example -->
+<div class="guide-examples">
+  <section>
+    <h2>First two stops</h2>
+    <p>Use an ordered list. Include the scheduled time beside each stop so a reader can compare them.</p>
+    <template data-example="First two stops" data-css="patterns/itinerary">
+      <ol class="jsy-itinerary">
+        <li>
+          <span class="jsy-itinerary__number">1</span>
+          <div class="jsy-itinerary__body">
+            <span class="jsy-itinerary__meta">Day 1 · <time dir="ltr">07:15</time></span>
+            <h3>North basin</h3>
+          </div>
+        </li>
+        <li>
+          <span class="jsy-itinerary__number">2</span>
+          <div class="jsy-itinerary__body">
+            <span class="jsy-itinerary__meta">Day 1 · <time dir="ltr">11:45</time></span>
+            <h3>Harbour entrance</h3>
+          </div>
+        </li>
+      </ol>
+    </template>
+  </section>
+  <section>
+    <h2>Resume the route</h2>
+    <p>When a schedule spans pages, set the list start and the visible number to the same value.</p>
+    <template data-example="Resume the route" data-css="patterns/itinerary link">
+      <ol class="jsy-itinerary" start="2">
+        <li>
+          <span class="jsy-itinerary__number">2</span>
+          <div class="jsy-itinerary__body">
+            <span class="jsy-itinerary__meta">Day 1 · <time dir="ltr">11:45</time></span>
+            <h3><a class="jsy-link" href="./harbour-entrance.html">Harbour entrance</a></h3>
+          </div>
+        </li>
+      </ol>
+    </template>
+  </section>
+</div>
 <div class="notes">
   <h2>Keep the order in the document</h2>
   <p>Use an ordered list. Include the number as text so it also works in a partial itinerary. Give every stop a stable ID and <code>tabindex="-1"</code> so a fragment link can move focus to the stop without adding a tab stop. Markers highlight the link target. An application can supply <code>aria-current="step"</code> if it knows the current stop.</p>

@@ -1,28 +1,31 @@
-const form = document.getElementById("options");
 for (const source of document.querySelectorAll(".source, .snippet")) {
+  const form = document.getElementById("options");
   const code = source.querySelector("code");
   const displayedSample = code.querySelector("span");
   const status = source.querySelector("output");
-  const sample = source.previousElementSibling;
+  const separate = !source.previousElementSibling;
+  const sample = source.previousElementSibling ?? document.getElementById("sample");
   const initiallyOpen = new Set(sample.querySelectorAll("details[open]"));
-  // Capture the original markup before the optional example script runs. User files,
-  // generated rows and script-dependent buttons must never enter copied source.
-  const original = document.querySelector("script[data-example]") ? sample.cloneNode(true) : null;
+  // Enhanced examples can contain generated controls, drafts or private input.
+  // Start with the authored document and change only its surface attributes.
+  const authored =
+    separate || (source.matches(".source") && document.querySelector("script[data-example]"));
+  const body = displayedSample.textContent;
   function updateSource() {
-    if (original) {
-      const snapshot = sample.cloneNode(false);
-      snapshot.append(...original.cloneNode(true).childNodes);
-      displayedSample.textContent = snapshot.outerHTML;
+    if (authored) {
+      const settings = ["appearance", "theme", "density", "scale"].map((name) => {
+        const key = `data-jsy-${name}`;
+        return `${key}="${sample.getAttribute(key)}"`;
+      });
+      displayedSample.textContent = body.replace('data-jsy-appearance="light"', settings.join(" "));
       status.textContent = "";
       return;
     }
     const snapshot = sample.cloneNode(true);
-    if (source.classList.contains("guide-code")) {
-      // Drop transient validation feedback and the guide's navigation settings.
-      for (const output of snapshot.querySelectorAll("output")) output.textContent = "";
-      for (const link of snapshot.querySelectorAll('a[href^="./"]')) {
-        link.setAttribute("href", link.getAttribute("href").replace(/\?[^#]*/, ""));
-      }
+    // Drop transient validation feedback and the guide's navigation settings.
+    for (const output of snapshot.querySelectorAll("output")) output.textContent = "";
+    for (const link of snapshot.querySelectorAll('a[href^="./"]')) {
+      link.setAttribute("href", link.getAttribute("href").replace(/\?[^#]*/, ""));
     }
     for (const input of snapshot.querySelectorAll('input[type="radio"],input[type="checkbox"]')) {
       input.toggleAttribute("checked", input.checked);
@@ -42,7 +45,8 @@ for (const source of document.querySelectorAll(".source, .snippet")) {
   form.addEventListener("previewchange", updateSource);
   form.addEventListener("reset", () => {
     // Resetting presentation must leave a live project draft and its controls in sync.
-    if (sample.hasAttribute("data-keep-state") || sample.querySelector(".jsy-project")) return;
+    if (separate || sample.hasAttribute("data-keep-state") || sample.querySelector(".jsy-project"))
+      return;
     for (const exampleForm of sample.querySelectorAll("form")) exampleForm.reset();
     for (const details of sample.querySelectorAll("details"))
       details.open = initiallyOpen.has(details);
@@ -51,9 +55,11 @@ for (const source of document.querySelectorAll(".source, .snippet")) {
     for (const select of sample.querySelectorAll("select"))
       if (!select.form) select.selectedIndex = 0;
   });
-  if (!original) sample.addEventListener("change", updateSource);
-  sample.addEventListener("reset", () => requestAnimationFrame(updateSource));
-  sample.addEventListener("toggle", updateSource, true);
+  if (!authored) {
+    sample.addEventListener("change", updateSource);
+    sample.addEventListener("reset", () => requestAnimationFrame(updateSource));
+    sample.addEventListener("toggle", updateSource, true);
+  }
   systemDark.addEventListener("change", updateSource);
   forced.addEventListener("change", updateSource);
   window.addEventListener("pageshow", updateSource);
