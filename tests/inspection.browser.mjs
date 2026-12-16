@@ -1,0 +1,249 @@
+import assert from "node:assert/strict";
+
+async function icons(page, origin, scripts) {
+  await page.goto(`${origin}/icons.html?appearance=contrast&theme=blue&scale=100`);
+  const sample = page.locator("#sample");
+  const glyphs = sample.locator("section svg");
+  const icons = await glyphs.evaluateAll((nodes) =>
+    nodes.map((node) => {
+      const css = getComputedStyle(node);
+      return [
+        node.parentElement.textContent.trim(),
+        node.innerHTML,
+        css.width,
+        node.getAttribute("aria-hidden"),
+      ];
+    }),
+  );
+  assert.equal(icons.length, 42);
+  assert.equal(new Set(icons.map(([name]) => name)).size, 42);
+  assert.equal(new Set(icons.map(([, drawing]) => drawing)).size, 42);
+  assert.ok(icons.every(([, , width, hidden]) => width === "21px" && hidden === "true"));
+  assert.equal(await sample.locator("section button").count(), scripts ? 42 : 0);
+  assert.equal(await page.getByRole("link", { name: "Open files", exact: true }).count(), 1);
+  if (!scripts) return;
+  const pdf = sample.getByRole("button", { name: "PDF", exact: true });
+  await pdf.press("Enter");
+  const dialog = sample.getByRole("dialog", { name: "PDF" });
+  for (const [size, width] of [
+    ["compact", "12px"],
+    ["", "21px"],
+    ["large", "42px"],
+  ]) {
+    await dialog.locator("select").selectOption(size);
+    const preview = dialog.locator("[data-preview] svg");
+    assert.equal(await preview.evaluate((svg) => getComputedStyle(svg).width), width);
+    assert.equal(
+      await dialog.locator("code").textContent(),
+      await preview.evaluate((svg) => svg.outerHTML),
+    );
+  }
+  await dialog.getByRole("button", { name: "Copy SVG" }).click();
+  await dialog.locator("output").filter({ hasText: "SVG copied" }).waitFor();
+  assert.equal(
+    await page.evaluate(() => navigator.clipboard.readText()),
+    await dialog.locator("code").textContent(),
+  );
+  await page.keyboard.press("Escape");
+  assert.ok(await pdf.evaluate((el) => el === document.activeElement));
+}
+
+async function walkthrough(page, origin) {
+  await page.clock.install();
+  await page.goto(`${origin}/inspection.html?appearance=dark&theme=blue&density=compact&scale=100`);
+  await page.evaluate(() => document.fonts.ready);
+  const local = [];
+  page.on("request", (request) => local.push(request.resourceType()));
+  const sample = page.locator("#sample");
+  const get = (selector) => sample.locator(selector);
+  const text = (selector) => get(selector).textContent();
+  const click = (selector) => get(selector).click();
+  const step = () => page.clock.fastForward(2500);
+  const checkSelected = async (number) => {
+    assert.equal(await text("#position"), `Signature ${number} of 3`);
+    assert.match(await text('#rows [aria-current="true"]'), new RegExp(`^Signature ${number}`));
+    assert.match(await text("#conclusion"), /^Review needed/);
+  };
+  const pdf = get('section[aria-labelledby="document-name"] .jsy-icon--large');
+  const shape = await pdf.innerHTML();
+  await checkSelected(1);
+  await click("#evidence summary");
+  assert.deepEqual(
+    await get("#evidence").evaluate((detail) =>
+      [detail, detail.querySelector("dl > div:last-child")].map(
+        (el) => getComputedStyle(el).borderBlockEndWidth,
+      ),
+    ),
+    ["1px", "0px"],
+  );
+  assert.equal(await text("#version"), "Revision 1 of 3");
+  assert.match(await text("#finding"), /revision 1 only/);
+  await click("#next");
+  await checkSelected(2);
+  await click("#explain");
+  await get("dialog:modal").waitFor();
+  await page.keyboard.press("Escape");
+  assert.ok(await get("#explain:focus").isVisible());
+  await checkSelected(2);
+  await get("#next").press("Enter");
+  await checkSelected(3);
+  assert.ok(await get("#previous:focus").isVisible());
+  await click("#outputs summary");
+  assert.match(await text("#preview"), /Signature 1.*Signature 2.*Signature 3/);
+  await click('[data-scope="extract"]');
+  assert.match(await text("#preview"), /Review needed.*Signature 3 · Changed.*11:40 UTC/);
+  await click('[data-scope="certificate"]');
+  assert.match(await text("#preview"), /Certificate · Reed 03/);
+  await click("#previous");
+  await checkSelected(2);
+  assert.doesNotMatch(await text("#preview"), /Reed 03/);
+  assert.match(await text("#preview"), /Certificate · Unavailable/);
+  assert.ok(await get("#save").isHidden());
+
+  const divider = get(".jsy-workspace__divider");
+  await divider.press("ArrowRight");
+  assert.equal(await divider.getAttribute("aria-valuenow"), "38");
+  const scale = page.getByRole("combobox", { name: "Example text size" });
+  await scale.selectOption("200");
+  await divider.waitFor({ state: "hidden" });
+  await page.setViewportSize({ width: 320, height: 780 });
+  await checkSelected(2);
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320);
+  await page.setViewportSize({ width: 1400, height: 940 });
+  await scale.selectOption("100");
+  await divider.waitFor();
+  assert.equal(await divider.getAttribute("aria-valuenow"), "38");
+  await click("#settings summary");
+  await get("#policy").selectOption({ index: 1 });
+  await click("#discard");
+  assert.equal(await text("#applied"), "Revision and certificate");
+  await checkSelected(2);
+  await click("#settings summary");
+  await get("#policy").selectOption({ index: 1 });
+  await click("#apply");
+  assert.ok(await get("progress").isVisible());
+  assert.equal(await pdf.innerHTML(), shape);
+  await step();
+  await checkSelected(2);
+  assert.equal(await text("#applied"), "Revision only");
+  await click("#outputs summary");
+  await click("#save");
+  assert.match(await text("#receipt"), /taken/);
+  await get("#filename").fill("second.txt");
+  await click("#save");
+  await step();
+  assert.match(await text("#receipt"), /complete for second.txt/);
+  await click("#settings summary");
+  await click("#save");
+  await click("#update");
+  await click("#run");
+  await step();
+  assert.match(await text("#conclusion"), /Cancelled.*pending recheck/);
+  assert.equal(await text("#receipt"), "");
+  await click("#run");
+  await step();
+  await checkSelected(2);
+  assert.equal(await text("#certificate"), "Reed 02");
+  assert.equal(await pdf.innerHTML(), shape);
+
+  async function simulate(result) {
+    await click("#settings summary");
+    await get("#scenario").selectOption(result);
+    await click("#apply");
+  }
+  for (const [result, message] of [
+    ["none", "No signatures"],
+    ["unreadable", "Unreadable"],
+    ["incomplete", "Incomplete"],
+    ["timeout", "Timed out"],
+  ]) {
+    await simulate(result);
+    await step();
+    assert.ok((await text("#conclusion")).includes(message));
+    assert.doesNotMatch(await text("#conclusion"), /verified|passed/i);
+    assert.equal(await text("#rows"), "");
+    assert.equal(await text("#preview"), "");
+    assert.ok(await get("#outputs").isHidden());
+  }
+  await click("#run");
+  await step();
+  await checkSelected(2);
+
+  const picker = get('[type="file"]');
+  const mixed = get('[data-document="mixed"]');
+  const single = get('[data-document="single"]');
+  // Replace both a slow success and a late error with the shorter sample.
+  for (const late of ["default", "unreadable"]) {
+    await mixed.press("Enter");
+    if (late !== "default") await simulate(late);
+    await single.dragTo(picker);
+    await step();
+    assert.equal(await text("#document-name"), "Pier plan.pdf");
+    assert.equal(await text("#position"), "Signature 1 of 1");
+    assert.doesNotMatch(await text("#preview"), /Basin|Signature [23]/);
+    assert.equal(await get('[data-scope="report"]').getAttribute("aria-pressed"), "true");
+  }
+  await picker.evaluate((el) => {
+    const transfer = new DataTransfer();
+    for (const name of ["one.pdf", "two.pdf"]) transfer.items.add(new File(["sample"], name));
+    el.dispatchEvent(
+      new DragEvent("drop", { dataTransfer: transfer, bubbles: true, cancelable: true }),
+    );
+  });
+  assert.match(await text("#file-error"), /one non-empty PDF/);
+  for (const name of ["empty.pdf", "wrong.txt"]) {
+    await picker.setInputFiles({
+      name,
+      mimeType: "application/pdf",
+      buffer: Buffer.from(name === "empty.pdf" ? "" : "example"),
+    });
+    assert.ok(await get("#file-error").isVisible());
+    assert.equal(await text("#document-name"), "Pier plan.pdf");
+  }
+  const name = "sample<mark>.pdf";
+  await picker.setInputFiles({
+    name,
+    mimeType: "application/pdf",
+    buffer: Buffer.from("synthetic"),
+  });
+  await step();
+  await checkSelected(1);
+  assert.equal(await text("#document-name"), name);
+  assert.equal(await get("#document-name mark").count(), 0);
+  assert.ok(await get("#file-error").isHidden());
+  await scale.selectOption("125");
+  assert.doesNotMatch(
+    await page.locator(".source code").textContent(),
+    /sample<mark|sample&lt;mark/,
+  );
+  assert.doesNotMatch(page.url(), /sample/);
+  assert.deepEqual(
+    local.filter((type) => type !== "font"),
+    [],
+  );
+}
+
+export async function verifyInspection(page, origin, scripts) {
+  await icons(page, origin, scripts);
+  if (!scripts) {
+    await page.goto(`${origin}/inspection.html`);
+    assert.ok(await page.locator("#inspection-fallback").isVisible());
+    assert.ok(await page.locator("#inspection-demo").isHidden());
+    await page.locator(".guide-examples .jsy-disclosure summary").press("Enter");
+    assert.ok(await page.locator(".guide-examples .jsy-facts").isVisible());
+    return;
+  }
+  const test = await page
+    .context()
+    .browser()
+    .newPage({ viewport: { width: 1400, height: 940 } });
+  const errors = [];
+  test.on("pageerror", (error) => errors.push(error.message));
+  test.setDefaultTimeout(5000);
+  try {
+    await walkthrough(test, origin);
+    assert.deepEqual(errors, []);
+  } finally {
+    await test.close();
+  }
+}

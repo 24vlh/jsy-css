@@ -33,7 +33,7 @@ The host chooses when to require a modal, whether to allow multiple open disclos
 | `components/toast.css`          | Bounded notification regions in the document or at a viewport edge              |
 | `components/switch.css`         | On and off settings with native checkbox state and a moving thumb               |
 | `components/quantity.css`       | Editable quantities and optional step buttons                                   |
-| `components/file.css`           | Native file inputs, selection lists, sizes and per-file errors                  |
+| `components/file.css`           | Native file inputs, drop targets, selection lists, sizes and per-file errors    |
 | `components/status.css`         | Status indicators and badges for categories or counts                           |
 | `components/progress.css`       | Native progress bars, spinners and skeleton placeholders                        |
 | `components/outcomes.css`       | Responsive lists of named results with optional progress indicators             |
@@ -290,13 +290,21 @@ Use a list with `.jsy-outcomes` and an optional `.jsy-outcomes__progress` beside
 
 In the [example](docs/examples/explorer.js), each item is checked against the reviewed connection, revision and inventory before the simulated write. A lost response requires inspection by transfer ID, source, revision and destination name. Only a verified item leaves the source selection automatically. The retry list is independent of that selection. A retry reviews only the chosen failures against the same destination and references the earlier transfer. Activity updates the same entry during progress and inspection. The host owns the storage, retry policy and lifetime of the receipts.
 
+### Icons and file inspection
+
+The [guide drawings](scripts/icons.mjs) become inline SVGs at build time. Copy the desired paths with their view box. The icon stylesheet sets size, stroke and fill using the surrounding font and text colour. Leave the file type visible during a check and use separate text and status markers for its outcome.
+
+Place a native file input inside a `label.jsy-file-drop`. The transparent input spans the target and the label shows keyboard focus. Expose the selection and any correction beside the target. A host handling drag events can set `data-dragging` on the label while a file is over it.
+
+The [inspection example](docs/examples/inspection.js) uses fictional records. The guide owns selection, cancellation, stale response handling, policy changes and simulated output. The stylesheet accepts buttons as workspace rows when selecting a result updates a single view. Use links for separately addressable destinations.
+
 ### Application layout
 
 The desktop and panel share a copy receipt between the explorer and session activity. Each line links the source record to its revision, destination name and outcome. Following a record fragment opens the containing view and folder, clearing a filter only when it hides the target. Opening a record never selects it for copying.
 
 The pattern stylesheets use the foundation and can be loaded independently. Add only the components that the host places inside them. A shell does not require an account, connectivity state, router or command handler. The [desktop example](docs/examples/desktop.html) uses local page fragments and simulated state. The [control panel](docs/examples/panel.html) uses native links and a collapsible navigation rail. Both keep scrolling on the document.
 
-The shell and the workspace respond to their own available widths. At 44em the sidebar sits beside the content. Set `--jsy-sidebar-size` on the sidebar to a CSS length, 14em by default. Within a workspace, the property pane sits next to the list from 42em. Set `--jsy-workspace-list` on the panes to a percentage, 36% by default. The [example handler](docs/examples/workspace.js) limits its adjustable range to 28–60% and returns focus to the current record if the resizing controls disappear. The host chooses appropriate limits for its content.
+The shell and the workspace respond to their own available widths. At 44em the sidebar sits beside the content. Set `--jsy-sidebar-size` on the sidebar to a CSS length, 14em by default. Within a workspace, the property pane sits next to the list from 42em. Set `--jsy-workspace-list` on the panes to a percentage, 36% by default. The [shared example handler](docs/examples/workspace-width.js) takes its limits from the range input and returns focus to the current record if the resizing controls disappear. The host chooses appropriate limits for its content.
 
 Keep selection, keyboard handlers and navigation state in the host. A toolbar can arrange ordinary controls without changing how Tab works. A host adding `role="toolbar"` also supplies a name, a single Tab stop and keyboard movement between commands.
 

@@ -21,6 +21,13 @@
     stroke-width: 1.7;
   }
 
+  :where(.jsy svg.jsy-icon.jsy-icon--large) {
+    inline-size: 2.625em;
+    block-size: 2.625em;
+    vertical-align: middle;
+    stroke-width: 1.45;
+  }
+
   :where(.jsy svg.jsy-icon.jsy-icon--solid) {
     fill: currentColor;
     stroke: none;

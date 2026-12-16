@@ -1,11 +1,25 @@
-<div class="notes">
-  <p>These 14 inline SVGs use the current text colour. Change the text size to see the icons scale alongside their labels. Open the HTML and take only the shapes you use.</p>
+<div class="guide-intro">
+  <p>Choose an icon to preview its size and copy the inline SVG. The drawings inherit the text colour. Try a different theme or switch to Contrast.</p>
+  <a href="#sizes">Compare sizes and labelled tools ↓</a>
 </div>
 <!-- example -->
+<div class="guide-examples">
+  <section id="sizes">
+    <h2>Size and status</h2>
+    <p>Compare the same PDF at three sizes. The file type stays the same when the result changes.</p>
+    <!-- demo icon-sizes -->
+  </section>
+  <section>
+    <h2>Labelled tools</h2>
+    <p>Open Files or Inspect. Large targets carry a visible name. The small folder link has an accessible name.</p>
+    <!-- demo icon-tools -->
+  </section>
+</div>
 <div class="notes">
-  <h2>Size and meaning</h2>
-  <p>Use <code>viewBox="0 0 24 24"</code> and <code>.jsy-icon</code>. At 16px text the default is 21px. Add <code>.jsy-icon--compact</code> for 12px or <code>.jsy-icon--solid</code> for a filled shape such as Play.</p>
-  <p>Use <code>aria-hidden="true"</code> when text already conveys the meaning. Put the name of an icon-only action on its button. For a meaningful standalone image, give the SVG <code>role="img"</code> and an accessible name.</p>
-  <p>The stylesheet only sizes and paints the SVG. The markup supplies the paths. No icon font or remote sprite is required.</p>
-  <a href="./fields.html">Build a labelled field →</a>
+  <h2>Use an icon in your page</h2>
+  <p>Load <code>foundation.css</code> and <code>components/icon.css</code> or use <code>all.css</code>. Paste the SVG inside a <code>.jsy</code> surface. Keep <code>viewBox="0 0 24 24"</code> and the paths. No icon font or remote sprite is required.</p>
+  <p>Use <code>.jsy-icon</code> at 1.3125em, <code>.jsy-icon--compact</code> at 0.75em or <code>.jsy-icon--large</code> at 2.625em. Prefer simple shapes in tight spaces. Add <code>.jsy-icon--solid</code> for filled drawings such as Play.</p>
+  <p>Keep <code>aria-hidden="true"</code> beside a label. Name an icon-only action on its button or link. For a meaningful standalone image, remove <code>aria-hidden</code> and give the SVG <code>role="img"</code> and a name.</p>
+  <p>The interactive catalogue uses the <a href="./example-icons.js" download>optional catalogue script</a>, button, field and dialog styles. Without it, open View code to get the labelled drawings. Replace the tool links with your own destinations.</p>
+  <a href="./inspection.html">Inspect a sample document →</a>
 </div>

@@ -161,6 +161,10 @@ export async function verifyGuideDemos(page, origin, scripts) {
   // Give the clean documents the same relative asset base as the export.
   await consumer.goto(`${origin}/example-choices.html`);
   const query = scripts ? "?appearance=dark&theme=blue&density=compact&scale=125" : "";
+  for (const id of ["icons", "files", "inspection"]) {
+    await page.goto(`${origin}/${id}.html${query}`);
+    await checkDemos(page, consumer, scripts, 3);
+  }
   await page.goto(`${origin}/layout.html${query}`);
   await checkDemos(page, consumer, scripts, 6);
   for (const demo of await page.locator(".guide-examples .guide-demo").all()) {

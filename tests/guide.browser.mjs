@@ -13,6 +13,7 @@ import { verifyGuideDemos } from "./guide-demos.browser.mjs";
 import { verifyGuideHeader } from "./guide-header.browser.mjs";
 import { presentation } from "./guide-presentation.mjs";
 import { verifyImages } from "./images.browser.mjs";
+import { verifyInspection } from "./inspection.browser.mjs";
 import { verifyInvitations } from "./invitations.browser.mjs";
 import { verifyJourneys } from "./journeys.browser.mjs";
 import { verifyNavigation } from "./navigation.browser.mjs";
@@ -303,7 +304,7 @@ async function checkComponentExamples(page, origin, javaScriptEnabled) {
 
   await page.goto(`${origin}/links.html`);
   await page.getByRole("link", { name: "Next page, icons" }).click();
-  assert.equal(await page.locator("#sample svg.jsy-icon").count(), 15);
+  assert.equal(await page.locator("#sample > section svg.jsy-icon").count(), 42);
 }
 
 async function checkCompositions(page, origin) {
@@ -374,6 +375,7 @@ export async function verifyGuide(browser, packageDir) {
         );
       }
       await verifyGuideDemos(page, origin, javaScriptEnabled);
+      await verifyInspection(page, origin, javaScriptEnabled);
       await checkComponentExamples(page, origin, javaScriptEnabled);
       await verifyFeedback(page, origin, javaScriptEnabled);
       await verifySelection(page, origin, javaScriptEnabled);

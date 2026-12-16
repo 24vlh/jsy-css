@@ -1,0 +1,25 @@
+<div class="guide-intro">
+  <p>One signature can pass while the document still needs review. Select a row to see why, then click or drag Pier plan onto the picker to compare documents.</p>
+</div>
+<!-- example -->
+<div class="guide-examples">
+  <section>
+    <h2>Document summary</h2>
+    <p>Keep the file type and the overall conclusion together. When someone selects a different signature, this summary stays in place.</p>
+    <!-- demo inspection-summary -->
+  </section>
+  <section>
+    <h2>Evidence for one signature</h2>
+    <p>Open the evidence to see which revision the result covers. The final document contains two later revisions.</p>
+    <!-- demo inspection-evidence -->
+  </section>
+</div>
+<div class="notes">
+  <h2>Build the inspection view</h2>
+  <p>Use <code>all.css</code> or combine <code>foundation.css</code>, <code>patterns/workspace.css</code> and the component styles listed in View code. Save <a href="./example-inspection.js" download>example-inspection.js</a> beside the HTML to run the simulation. The two shorter examples work without scripts.</p>
+  <p>Place a labelled native file input inside <code>.jsy-file-drop</code>. Keep a keyboard alternative to dragging. This demo checks the count, extension and size, displays the name as text and discards the file. The application owns the actual input rules.</p>
+  <p>Use <code>.jsy-progress</code> without a value when the total is unknown. Cancel a check, then retry. Only the current attempt may replace the result. A timeout leaves the document unchecked.</p>
+  <p>Use <code>aria-current</code> for the selected row and a separate <code>.jsy-status</code> with text for each result. The workspace stacks below 42em. Drag the divider or use its arrow keys to resize. Press Enter to reset.</p>
+  <p>Open Inspection settings to try an empty result or a delayed response. Changing the policy or evidence requires a new check. The output preview always identifies its scope. Try the occupied name and rename the copy. No files are written.</p>
+  <a href="./files.html">File inputs and selection</a> · <a href="./icons.html">Icons and sizes</a>
+</div>

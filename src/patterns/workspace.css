@@ -32,6 +32,12 @@
     color: var(--jsy-color-text);
     text-decoration: none;
   }
+  :where(.jsy button.jsy-workspace__item) {
+    inline-size: 100%;
+    background: transparent;
+    text-align: start;
+    cursor: pointer;
+  }
   :where(.jsy .jsy-workspace__item:hover) {
     background: var(--jsy-color-surface-soft);
     text-decoration: underline;

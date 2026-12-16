@@ -66,6 +66,11 @@ const reference = [
       "M7 3v4m9-4v4M3 10h18m-12 10H3V5h18v5m-5 4v3l2 1m3-1a5 5 0 1 1-10 0 5 5 0 1 1 10 0",
     ),
     topic("files", "Files", "M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h6"),
+    topic(
+      "inspection",
+      "Document inspection",
+      "M14 21H4V3h10l5 5v3M14 3v5h5M18 18l4 4M19 15a4 4 0 1 1-8 0 4 4 0 1 1 8 0",
+    ),
     topic("reorder", "Reorder items", "M3 6h10M3 12h8M3 18h10M18 4v16m-3-13 3-3 3 3m-6 10 3 3 3-3"),
     topic("guided-forms", "Guided forms", "M4 5h16v14H4zM8 9h8M8 14h4m2-2 2 2-2 2"),
   ]),

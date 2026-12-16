@@ -8,6 +8,7 @@ import { equipmentExamples } from "./equipment.mjs";
 import { figureExamples, printFiles } from "./figures.mjs";
 import films from "./films.json" with { type: "json" };
 import fonts from "./fonts.json" with { type: "json" };
+import { iconExamples } from "./icons.mjs";
 import { journeyExamples } from "./journeys.mjs";
 import { filmInvitation, stationLesson, videoExamples } from "./lessons.mjs";
 import { guideDirectory, pageDirectories } from "./page-directory.mjs";
@@ -98,7 +99,9 @@ const components = {
   start: ["button"],
   buttons: ["button", "icon", "popover"],
   links: ["link", "button", "icon"],
-  icons: ["icon"],
+  icons: ["icon", "button", "dialog", "field"],
+  "icon-sizes": ["icon", "status"],
+  "icon-tools": ["icon", "button"],
   fields: ["field", "button"],
   choices: ["choice", "field", "button"],
   "choice-single": ["choice"],
@@ -123,6 +126,21 @@ const components = {
   switches: ["switch", "button"],
   quantities: ["quantity", "field", "button"],
   files: ["file", "field", "button"],
+  "file-input": ["file", "field"],
+  "file-states": ["file", "icon", "status"],
+  inspection: [
+    "file",
+    "icon",
+    "field",
+    "button",
+    "progress",
+    "status",
+    "data",
+    "dialog",
+    "disclosure",
+  ],
+  "inspection-summary": ["icon", "status"],
+  "inspection-evidence": ["disclosure", "data"],
   status: ["status", "link"],
   progress: ["progress", "button"],
   notices: ["notice", "icon", "button", "link"],
@@ -241,6 +259,7 @@ const components = {
   ],
 };
 const patterns = {
+  inspection: ["workspace"],
   shells: ["shell"],
   workspace: ["workspace"],
   plan: ["plan"],
@@ -289,6 +308,8 @@ const patterns = {
   desktop: ["shell", "workspace", "plan", "directory"],
 };
 const interactive = new Set([
+  "icons",
+  "inspection",
   "menus",
   "filters",
   "guided-forms",
@@ -581,7 +602,7 @@ export async function guideFiles(packageDir) {
     const expanded = resources(environmentExamples(stationExamples(publication, id)))
       .replaceAll("<!-- review context -->", () => context)
       .replaceAll("<!-- context check -->", () => contextCheck);
-    return lessons(figures(content(expanded)));
+    return iconExamples(lessons(figures(content(expanded))));
   };
   // Put the editable sample inside a complete, portable document. Only the
   // guide uses the preview script, copy controls and navigation.
@@ -601,9 +622,15 @@ export async function guideFiles(packageDir) {
         escapeHtml(source).replace("{{markup}}", () => `<span>${escapeHtml(sample)}</span>`),
       )
       .replace("{{sample}}", () => sample)
-      .replace("{{optional}}", () => optional);
+      .replace("{{optional}}", () => (standalone ? "" : optional));
   }
   const variants = {
+    "icon-sizes": "Icon sizes and status",
+    "icon-tools": "Labelled tools",
+    "file-input": "Single file input",
+    "file-states": "File states",
+    "inspection-summary": "Document summary",
+    "inspection-evidence": "Signature evidence",
     "layout-reading": "Reading layout",
     "layout-media": "Media layout",
     "layout-manual": "Developer manual layout",
@@ -648,7 +675,13 @@ export async function guideFiles(packageDir) {
         transfers: "explorer",
       }[id] ?? id;
     const script = interactive.has(behaviourId) ? `example-${behaviourId}.js` : "";
-    if (script && !files.has(script)) add(script, await read(`examples/${behaviourId}.js`));
+    if (script && !files.has(script)) {
+      const source = await read(`examples/${behaviourId}.js`);
+      const sizing = ["workspace", "inspection"].includes(behaviourId)
+        ? await read("examples/workspace-width.js")
+        : "";
+      add(script, source + sizing);
+    }
     const scripts = ["explorer", "plan"].includes(behaviourId)
       ? ["example-review-context.js", script]
       : [script];
@@ -674,7 +707,7 @@ export async function guideFiles(packageDir) {
     if (guide.length !== 2) throw new Error(`Expected one example in ${id}`);
     index[`${id}.html`] = searchEntry(title, guide.join(" "), hasDemos ? article + sample : sample);
     const rendered = hasDemos
-      ? demo(id, title, sample, standalone)
+      ? demo(id, title, sample, standalone, behaviour)
       : `${sample}\n${sourceTemplate
           .replace("{{standalone}}", standalone)
           .replace(

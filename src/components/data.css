@@ -62,6 +62,11 @@
     flex: none;
   }
 
+  /* The disclosure already draws a closing line beneath the last fact. */
+  :where(.jsy .jsy-disclosure > .jsy-facts:not(.jsy-facts--grid):last-child > div:last-child) {
+    border-block-end: 0;
+  }
+
   /* The following disclosure supplies the closing line. Draw separators above
      each row and clip the first one so auto-fit needs no column count. */
   :where(.jsy .jsy-facts:has(+ :is(.jsy-disclosure, .jsy-accordion):not([hidden]))) {

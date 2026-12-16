@@ -1,11 +1,29 @@
+<div class="guide-intro">
+  <p>Let people select local files, check the selection and remove a single item before they continue. This page displays names and sizes only. Nothing is uploaded.</p>
+  <a href="./inspection.html">Try dropping a sample document →</a>
+</div>
+<div class="guide-examples">
+  <section>
+    <h2>One file</h2>
+    <p>Use a native picker for a single attachment. Open the chooser and cancel to keep your current selection.</p>
+    <!-- demo file-input -->
+  </section>
+  <section>
+    <h2>File states</h2>
+    <p>Read the filename, then the status and correction. The PDF icon identifies the type in both rows.</p>
+    <!-- demo file-states -->
+  </section>
+</div>
 <div class="notes">
-  <p>Choose local files to see their names and sizes. A new selection replaces the previous one. The example never reads file contents or uploads anything. The two sample rows below are fictional.</p>
+  <h2>Multiple attachments</h2>
+  <p>Choose several files together. A new selection replaces the list. Remove one row or clear everything. An empty file gets its own message.</p>
 </div>
 <!-- example -->
 <div class="notes">
-  <h2>Separate selection from upload</h2>
-  <p>Use <code>.jsy-file</code> on a labelled file input. The browser handles the chooser and cancellation. The page decides whether to allow multiple files and which checks to run.</p>
-  <p>For the live file list and removal controls, save <a href="./example-files.js" download>example-files.js</a> alongside the HTML. The example checks the size reported by the browser and identifies empty files. Selection details stay out of View HTML and the page address.</p>
+  <h2>Build the selection</h2>
+  <p>Load <code>foundation.css</code> and the file, field and button styles under <code>components/</code> or use <code>all.css</code>. Add icon and status styles for the example rows. Keep <code>fonts.css</code> only if you include its font assets.</p>
+  <p>Use <code>.jsy-file</code> on a labelled file input. Add <code>multiple</code> for a group. The browser handles the chooser and cancellation. The application decides which files it accepts and when to transfer them.</p>
+  <p>Save <a href="./example-files.js" download>example-files.js</a> beside the HTML to show a live list, remove individual entries and flag empty files. The picker and Clear selection work independently of the script. Local selection details stay out of View code and the page address.</p>
   <p>Use <code>.jsy-file-list</code> for the list and <code>.jsy-file-list__item</code> for each row. Group the name, size and error in <code>.jsy-file-list__details</code>. Isolate filenames with <code>bdi</code> and insert them as text. Associate corrections with the relevant control.</p>
-  <a href="./status.html">Show the state of a task →</a>
+  <a href="./inspection.html">Continue to document inspection →</a>
 </div>

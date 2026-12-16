@@ -1,6 +1,56 @@
 @import "../layers.css";
 
 @layer jsy.components {
+  /* The native input covers the label, including its text and icon. */
+  :where(.jsy label.jsy-file-drop) {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    text-align: center;
+    gap: var(--jsy-gap-inline);
+    padding: var(--jsy-inset);
+    min-block-size: var(--jsy-control-target);
+    background: var(--jsy-color-surface-soft);
+    border: 1px dashed var(--jsy-color-border-strong);
+    border-radius: var(--jsy-radius-panel);
+  }
+  :where(.jsy .jsy-file-drop > input[type="file"]) {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  :where(.jsy .jsy-file-drop > strong) {
+    color: var(--jsy-color-action);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  :where(.jsy .jsy-file-drop:is(:hover, [data-dragging])) {
+    background: var(--jsy-color-action-soft);
+    border-color: var(--jsy-color-action);
+    border-style: solid;
+  }
+  :where(.jsy .jsy-file-drop:has(:focus-visible)) {
+    outline: var(--jsy-focus-width) solid var(--jsy-color-focus);
+    outline-offset: var(--jsy-focus-offset);
+  }
+  :where(.jsy .jsy-file-drop:has(:disabled)) {
+    color: var(--jsy-color-text-muted);
+    background: var(--jsy-color-surface);
+    border: 1px dashed var(--jsy-color-border);
+  }
+  :where(.jsy .jsy-file-drop:has(:disabled) > strong) {
+    color: inherit;
+    text-decoration: none;
+  }
+  :where(.jsy .jsy-file-drop > input:disabled) {
+    cursor: not-allowed;
+  }
+
   :where(.jsy input.jsy-file[type="file"]) {
     container: jsy-file / inline-size;
     display: block;

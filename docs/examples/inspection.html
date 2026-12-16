@@ -1,0 +1,130 @@
+<div id="sample" class="jsy jsy-stack" data-jsy-appearance="light">
+  <p id="inspection-fallback">Enable JavaScript to inspect fictional documents. No signature verification takes place.</p>
+  <div id="inspection-demo" class="jsy-stack" hidden>
+    <div class="jsy-grid">
+      <div class="jsy-stack" style="align-content:center">
+        <strong>Choose a sample</strong>
+        <div class="jsy-cluster">
+          <button type="button" class="jsy-button" data-document="mixed" draggable="true"><!-- glyph PDF --> Basin notes.pdf</button>
+          <button type="button" class="jsy-button" data-document="single" draggable="true"><!-- glyph PDF --> Pier plan.pdf</button>
+        </div>
+        <small>Fictional results only. No signature verification.</small>
+      </div>
+      <label class="jsy-file-drop">
+        <!-- glyph Folder -->
+        <strong>Choose or drop one PDF</strong>
+        <small id="file-rule">Only the name and size are used. No uploads.</small>
+        <input type="file" accept=".pdf,application/pdf" aria-label="Choose or drop one PDF" aria-describedby="file-rule file-error">
+      </label>
+    </div>
+    <p id="file-error" class="jsy-file-list__error" role="alert" hidden></p>
+    <section class="jsy-stack" aria-labelledby="document-name">
+      <div class="jsy-cluster">
+        <!-- glyph PDF large -->
+        <div style="flex:1 1 14em;overflow-wrap:anywhere">
+          <h3><bdi id="document-name">Basin notes.pdf</bdi></h3>
+          <span id="conclusion" role="status" class="jsy-status"></span>
+        </div>
+        <button type="button" class="jsy-button" id="run">Check again</button>
+        <button type="button" class="jsy-button jsy-button--quiet" id="explain" aria-haspopup="dialog"><!-- glyph Information --> Help</button>
+      </div>
+      <div id="busy" class="jsy-stack" hidden>
+        <progress class="jsy-progress" aria-label="Inspection in progress"></progress>
+        <small id="elapsed"></small>
+      </div>
+      <div class="jsy-workspace" hidden>
+        <div class="jsy-workspace__panes">
+          <section id="signatures" class="jsy-workspace__list jsy-stack" aria-label="Signatures">
+            <div id="rows"></div>
+            <label class="jsy-workspace__sizing jsy-field" style="max-inline-size:12em">
+              <small>List width · <span></span></small>
+              <input class="jsy-range" type="range" min="28" max="54" value="36" aria-label="List width">
+            </label>
+          </section>
+          <div class="jsy-workspace__divider" data-label="Signature list width"></div>
+          <section class="jsy-workspace__detail jsy-stack" aria-label="Selected signature">
+            <div class="jsy-cluster">
+              <!-- glyph Signature -->
+              <strong id="position" role="status" tabindex="-1"></strong>
+              <button type="button" class="jsy-button jsy-button--quiet" id="previous">Previous</button>
+              <button type="button" class="jsy-button jsy-button--quiet" id="next">Next</button>
+            </div>
+            <p id="finding"></p>
+            <details class="jsy-disclosure" id="evidence">
+              <summary>Supporting evidence</summary>
+              <dl class="jsy-facts">
+                <div><dt>Covered version</dt><dd id="version"></dd></div>
+                <div><dt>Recorded time</dt><dd id="recorded"></dd></div>
+                <div><dt>Example certificate</dt><dd id="certificate"></dd></div>
+                <div><dt>Policy</dt><dd id="applied"></dd></div>
+              </dl>
+            </details>
+          </section>
+        </div>
+      </div>
+    </section>
+    <div class="jsy-accordion" style="border-block:0">
+      <details class="jsy-disclosure" id="outputs" hidden>
+        <summary><!-- glyph Report --> Output preview</summary>
+        <div class="jsy-disclosure__body jsy-stack">
+          <div class="jsy-cluster">
+            <button type="button" class="jsy-button" data-scope="report" aria-pressed="true">Whole report</button>
+            <button type="button" class="jsy-button" data-scope="extract" aria-pressed="false">Selected signature</button>
+            <button type="button" class="jsy-button" data-scope="certificate" aria-pressed="false"><!-- glyph Certificate --> Certificate</button>
+          </div>
+          <p id="preview"></p>
+          <div id="save-controls" class="jsy-cluster">
+            <label class="jsy-field">
+              <span class="jsy-field__label">Example filename</span>
+              <input class="jsy-text-input" id="filename" autocomplete="off" value="report.txt" aria-describedby="receipt">
+            </label>
+            <button type="button" id="save" class="jsy-button">Simulate save</button>
+            <small>No file is written.</small>
+          </div>
+          <output id="receipt"></output>
+        </div>
+      </details>
+      <details class="jsy-disclosure" id="settings">
+        <summary><!-- glyph Adjustments --> Inspection settings</summary>
+        <div class="jsy-disclosure__body jsy-stack">
+          <div class="jsy-grid">
+            <label class="jsy-field">
+              <span class="jsy-field__label">Example policy</span>
+              <select id="policy" class="jsy-select">
+                <option>Revision and certificate</option>
+                <option>Revision only</option>
+              </select>
+            </label>
+            <label class="jsy-field">
+              <span class="jsy-field__label">Simulated result</span>
+              <select id="scenario" class="jsy-select">
+                <option value="default">Use sample results</option>
+                <option value="none">No signatures</option>
+                <option value="unreadable">Unreadable document</option>
+                <option value="incomplete">Incomplete check</option>
+                <option value="timeout">Timeout on next attempt</option>
+              </select>
+            </label>
+          </div>
+          <div class="jsy-cluster">
+            <button type="button" class="jsy-button jsy-button--primary" id="apply">Apply and check</button>
+            <button type="button" class="jsy-button" id="discard">Discard changes</button>
+            <button type="button" class="jsy-button jsy-button--quiet" id="update">Update sample evidence</button>
+          </div>
+          <small>Updating evidence saves a fictional change in memory and starts a recheck. Unapplied settings are discarded.</small>
+        </div>
+      </details>
+    </div>
+    <dialog class="jsy-dialog" aria-labelledby="why">
+      <div class="jsy-dialog__header">
+        <h3 class="jsy-dialog__title" id="why">Reading a result</h3>
+        <button type="button" class="jsy-button jsy-button--quiet" aria-label="Close help"><!-- glyph Close --></button>
+      </div>
+      <div class="jsy-dialog__body jsy-stack">
+        <p>A signature covers a specific revision. A pass for an earlier revision says nothing about changes made later.</p>
+        <p>Read the document conclusion first. Select a row to inspect its evidence. A missing certificate leaves a question open.</p>
+        <p>This demonstration uses fictional records. No verification takes place.</p>
+      </div>
+    </dialog>
+  </div>
+</div>
