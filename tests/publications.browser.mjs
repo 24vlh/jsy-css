@@ -1,14 +1,24 @@
 import assert from "node:assert/strict";
 
-const bounds = (locator) =>
-  locator.evaluate((el) => {
-    const { left, top, right, bottom } = el.getBoundingClientRect();
-    return { left, top, right, bottom };
+// Font loading can move both stories between two browser calls. Compare both
+// edges in one layout snapshot, in document order.
+async function bounds(pair) {
+  const boxes = await pair.evaluateAll(async (items) => {
+    await document.fonts.ready;
+    return items.map((el) => el.getBoundingClientRect().toJSON());
   });
+  assert.equal(boxes.length, 2);
+  return boxes;
+}
+
+async function checkFlow(pair, stacked) {
+  const [first, second] = await bounds(pair);
+  if (stacked) assert.ok(first.bottom < second.top);
+  else assert.ok(first.right < second.left);
+}
 
 async function cover(page, panoramic) {
-  const artwork = await bounds(page.locator(".jsy-cover__media"));
-  const text = await bounds(page.locator(".jsy-cover__copy"));
+  const [text, artwork] = await bounds(page.locator(".jsy-cover__copy, .jsy-cover__media"));
   if (panoramic) {
     assert.ok(artwork.top <= text.top && text.right < artwork.right);
     assert.ok(text.left >= artwork.left && text.bottom <= artwork.bottom + 1);
@@ -27,7 +37,7 @@ export async function verifyPublications(page, origin, scripts) {
   await page.goto(`${origin}/site.html?theme=teal`);
   const lead = page.locator(".jsy-story--lead");
   const support = page.locator(".jsy-featured__support");
-  assert.ok((await bounds(lead)).right < (await bounds(support)).left);
+  await checkFlow(lead.or(support), false);
   assert.equal(await support.locator(".jsy-story").count(), 2);
   assert.equal(await support.locator("img").count(), 0);
   const title = await lead.locator("h3").textContent();
@@ -38,7 +48,6 @@ export async function verifyPublications(page, origin, scripts) {
     .press("Enter");
   await page.waitForURL("**/journal.html*");
   if (scripts) assert.equal(new URL(page.url()).search, "?theme=teal");
-  await page.evaluate(() => document.fonts.ready);
   await cover(page, true);
 
   // The cover must respond to its own container, even in a full-width browser.
@@ -54,10 +63,8 @@ export async function verifyPublications(page, origin, scripts) {
   const first = stories.first();
   assert.equal(await first.locator("a:focus").textContent(), title);
   assert.equal(await first.locator("time").getAttribute("datetime"), date);
-  assert.ok(
-    (await bounds(first.locator("img"))).right <
-      (await bounds(first.locator(".jsy-story__copy"))).left,
-  );
+  const firstStory = first.locator("img, .jsy-story__copy");
+  await checkFlow(firstStory, false);
   const destinations = await stories.evaluateAll((items) =>
     items.map((item) => {
       const link = item.querySelector("h3 a");
@@ -79,18 +86,14 @@ export async function verifyPublications(page, origin, scripts) {
   assert.equal(await page.locator("main > article img[alt]:not([alt=''])").count(), 3);
   assert.equal(await page.locator(".jsy-masthead__links [aria-current]").textContent(), "Journal");
   const related = page.locator(".jsy-article-list--grid .jsy-story");
-  assert.equal(await related.count(), 2);
-  assert.ok((await bounds(related.first())).right < (await bounds(related.last())).left);
+  await checkFlow(related, false);
   await page.setViewportSize({ width: 360, height: 740 });
-  assert.ok((await bounds(related.first())).bottom < (await bounds(related.last())).top);
+  await checkFlow(related, true);
   assert.equal(await related.locator('a[href*="essay.html"]').count(), 0);
   await page.getByRole("link", { name: /All stories in this issue/ }).click();
   await page.waitForURL("**/journal.html*#stories");
   await cover(page, false);
-  assert.ok(
-    (await bounds(first.locator("img"))).bottom <
-      (await bounds(first.locator(".jsy-story__copy"))).top,
-  );
+  await checkFlow(firstStory, true);
   await stories.nth(2).locator("a").click();
   await page.waitForURL("**/technical.html*");
   await related.getByRole("link", { name: "Watch the tide change" }).click();
