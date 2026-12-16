@@ -1,9 +1,15 @@
-@layer jsy.tokens, jsy.base, jsy.layout, jsy.components, jsy.patterns, jsy.utilities;
+@import "../layers.css";
 
 @layer jsy.components {
-  :where(.jsy details.jsy-disclosure) {
+  :where(.jsy details.jsy-disclosure, .jsy .jsy-accordion) {
     min-inline-size: 0;
     border-block: 1px solid var(--jsy-color-border);
+  }
+  :where(.jsy .jsy-disclosure:has(+ .jsy-disclosure:not([hidden]))) {
+    border-block-end: 0;
+  }
+  :where(.jsy .jsy-table-scroll:not([hidden]) + .jsy-disclosure) {
+    border-block-start: 0;
   }
   :where(.jsy .jsy-disclosure > summary) {
     display: flex;
@@ -40,10 +46,6 @@
   :where(.jsy .jsy-disclosure__body) {
     min-inline-size: 0;
     padding-block-end: var(--jsy-gap);
-  }
-  :where(.jsy .jsy-accordion) {
-    border-block: 1px solid var(--jsy-color-border);
-    min-inline-size: 0;
   }
   :where(.jsy .jsy-accordion--contained) {
     border: 1px solid var(--jsy-color-border);

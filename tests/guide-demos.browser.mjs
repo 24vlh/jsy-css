@@ -80,6 +80,80 @@ async function checkDemos(page, consumer, scripts, count) {
   }
 }
 
+async function checkLayouts(page, origin) {
+  await page.goto(`${origin}/layout.html?appearance=light&theme=blue&density=regular`);
+  const tool = page.locator("#sample summary").first();
+  const table = page.locator("#sample .jsy-table-scroll");
+  const layout = () =>
+    page.locator("#sample .jsy-grid").evaluate((grid) => {
+      const [tools, region] = grid.children;
+      const row = region.querySelector("td");
+      return {
+        sideBySide: tools.offsetTop === region.offsetTop,
+        gap: getComputedStyle(grid).gap,
+        tool: getComputedStyle(tools.querySelector("summary")).paddingBlockStart,
+        table: getComputedStyle(row).paddingBlockStart,
+        size: getComputedStyle(row).fontSize,
+      };
+    });
+  const normal = { sideBySide: true, gap: "22px", tool: "15px", table: "9px", size: "16px" };
+  assert.deepEqual(await layout(), normal);
+  const borders = await page.locator("#admin .jsy-disclosure").evaluate((el) => {
+    const table = el.previousElementSibling;
+    const next = el.cloneNode(true);
+    const edges = () => [
+      getComputedStyle(el).borderTopWidth,
+      getComputedStyle(el).borderBottomWidth,
+    ];
+    const attached = edges();
+    table.hidden = true;
+    el.after(next);
+    const consecutive = edges();
+    next.hidden = true;
+    const standalone = edges();
+    next.remove();
+    table.hidden = false;
+    return { attached, consecutive, standalone };
+  });
+  assert.deepEqual(borders, {
+    attached: ["0px", "1px"],
+    consecutive: ["1px", "0px"],
+    standalone: ["1px", "1px"],
+  });
+  await page.getByRole("radio", { name: "Compact", exact: true }).click();
+  assert.deepEqual(await layout(), { ...normal, gap: "14px" });
+  await tool.click();
+  assert.equal(await tool.evaluate((el) => el.parentElement.open), true);
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("Tab");
+  assert.ok(await table.evaluate((el) => el.matches(":focus-visible")));
+  assert.equal(await table.evaluate((el) => getComputedStyle(el).outlineWidth), "3px");
+  assert.equal(await table.evaluate((el) => getComputedStyle(el).outlineStyle), "solid");
+  await page.locator('#options select[name="scale"]').selectOption("200");
+  assert.deepEqual(await layout(), { ...normal, sideBySide: false, gap: "14px", size: "32px" });
+  assert.equal(await tool.evaluate((el) => el.parentElement.open), true);
+  await page.emulateMedia({ forcedColors: "active" });
+  const panel = page.locator("#panel .guide-demo > .jsy");
+  assert.deepEqual(await panel.locator("dd").allTextContents(), [
+    "Harbour gauge",
+    "2.4 m at 10:30",
+    "No sample",
+    "0",
+    "Outcome unknown",
+  ]);
+  const mark = page.locator("#admin .jsy-status--positive");
+  assert.ok(
+    await mark.evaluate((el) => {
+      const dot = getComputedStyle(el, "::before");
+      return dot.backgroundColor === dot.borderColor;
+    }),
+  );
+  await page.emulateMedia({ forcedColors: "none" });
+  await page.setViewportSize({ width: 320, height: 740 });
+  assert.ok(await table.evaluate((el) => el.scrollWidth === el.clientWidth));
+  await page.setViewportSize({ width: 1400, height: 900 });
+}
+
 export async function verifyGuideDemos(page, origin, scripts) {
   const initial = page.viewportSize();
   await page.setViewportSize({ width: 1400, height: 900 });
@@ -87,6 +161,17 @@ export async function verifyGuideDemos(page, origin, scripts) {
   // Give the clean documents the same relative asset base as the export.
   await consumer.goto(`${origin}/example-choices.html`);
   const query = scripts ? "?appearance=dark&theme=blue&density=compact&scale=125" : "";
+  await page.goto(`${origin}/layout.html${query}`);
+  await checkDemos(page, consumer, scripts, 6);
+  for (const demo of await page.locator(".guide-examples .guide-demo").all()) {
+    const content = demo.locator(":scope > .jsy");
+    const summary = content.locator("summary").filter({ hasText: "Check reading" });
+    await summary.press("Space");
+    assert.ok(await content.locator(".jsy-disclosure__body").isVisible());
+    const bar = demo.locator(".guide-code");
+    assert.equal(await bar.evaluate((el) => getComputedStyle(el).borderTopWidth), "0px");
+  }
+  if (scripts) await checkLayouts(page, origin);
   await page.goto(`${origin}/choices.html${query}`);
   await page.locator('#single [value="newest"]').press("ArrowDown");
   assert.ok(await page.locator('#single [value="oldest"]').isChecked());
@@ -129,8 +214,22 @@ export async function verifyGuideDemos(page, origin, scripts) {
   await page.locator('#sample a[href="#tide"]').press("Enter");
   await page.locator("#tide:target:focus").waitFor();
   await page.setViewportSize({ width: 320, height: 720 });
-  for (const path of ["choices", "detail-pages"]) {
+  for (const path of ["choices", "detail-pages", "layout"]) {
     await page.goto(`${origin}/${path}.html?appearance=contrast&scale=200`);
+    await page.locator('.guide-intro a[href^="#"]').click();
+    await page.locator("h2:target").waitFor();
+    assert.equal(await page.locator("h2:target:focus").count(), 0);
+    await page.keyboard.press("Tab");
+    assert.ok(
+      await page
+        .locator("h2:target")
+        .evaluate((el) =>
+          Boolean(
+            el.compareDocumentPosition(document.activeElement) & Node.DOCUMENT_POSITION_FOLLOWING,
+          ),
+        ),
+    );
+    assert.ok(await page.locator(":focus-visible").isVisible());
     for (const summary of await page.locator(".guide-code summary").all()) await summary.click();
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320);
   }

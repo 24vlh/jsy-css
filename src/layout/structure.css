@@ -16,14 +16,15 @@
     flex-wrap: wrap;
     gap: var(--jsy-gap-inline);
   }
-  :where(.jsy .jsy-stack, .jsy.jsy-stack, .jsy .jsy-grid, .jsy.jsy-grid) {
+  :where(.jsy, .jsy *):where(.jsy-stack, .jsy-grid) {
     display: grid;
     gap: var(--jsy-gap);
     grid-template-columns: minmax(0, 1fr);
     align-content: start;
   }
   :where(.jsy .jsy-grid, .jsy.jsy-grid) {
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--jsy-column-min, 18rem)), 1fr));
+    /* A column should still hold the same amount of text after a local scale change. */
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--jsy-column-min, 18em)), 1fr));
   }
   :where(.jsy, .jsy *):where(.jsy-stack, .jsy-grid, .jsy-cluster) > * {
     margin-block: 0;

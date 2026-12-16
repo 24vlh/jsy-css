@@ -1,4 +1,4 @@
-@layer jsy.tokens, jsy.base, jsy.layout, jsy.components, jsy.patterns, jsy.utilities;
+@import "../layers.css";
 
 @layer jsy.components {
   :where(.jsy :is(.jsy-status, .jsy-badge)) {
@@ -68,6 +68,10 @@
     color: var(--jsy-color-negative);
   }
   @media (forced-colors: active) {
+    /* Preserve solid markers when the browser replaces ordinary fills with Canvas. */
+    :where(.jsy :is(.jsy-status--positive, .jsy-status--negative))::before {
+      background: CanvasText;
+    }
     :where(.jsy .jsy-badge) {
       background: Canvas;
       color: CanvasText;

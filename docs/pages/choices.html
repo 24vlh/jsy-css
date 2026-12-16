@@ -36,7 +36,7 @@
   <h2>Handle missing choices and errors</h2>
   <p>While options load, explain the wait and disable the fieldset. If none are available, say why and offer a next step. A disabled input contributes no value when the form is submitted.</p>
   <p>After a failed submission, keep the selections. Point the affected inputs to a visible correction with <code>aria-describedby</code>, set <code>aria-invalid="true"</code> and focus the first error. Clear the error when corrected. The application decides which values it accepts and saves.</p>
-  <h2 id="combined" tabindex="-1">Build the complete form</h2>
+  <h2 id="combined">Build the complete form</h2>
   <p>Start with <code>foundation.css</code> and <code>components/choice.css</code>. Add <code>components/field.css</code> for hints and <code>components/button.css</code> for reset. The last link, <code>fonts.css</code>, needs <code>assets/fonts/</code> and is optional. You can replace the foundation and component links with <code>all.css</code>.</p>
   <p>Group each question in a <code>fieldset</code> with a <code>legend</code>. Give each radio group a different name and each option a value. Keep hint IDs unique across the page. Add <code>jsy-choice--card</code> to the label to frame it.</p>
   <p>Try changing the report format, contents and time independently. Restore defaults resets all three groups without JavaScript. With scripts enabled, Copy makes your current selections the starting values in your own HTML file. Without scripts, View code shows the original defaults.</p>

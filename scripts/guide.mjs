@@ -9,7 +9,7 @@ import { figureExamples, printFiles } from "./figures.mjs";
 import films from "./films.json" with { type: "json" };
 import fonts from "./fonts.json" with { type: "json" };
 import { journeyExamples } from "./journeys.mjs";
-import { filmInvitation, videoExamples } from "./lessons.mjs";
+import { filmInvitation, stationLesson, videoExamples } from "./lessons.mjs";
 import { guideDirectory, pageDirectories } from "./page-directory.mjs";
 import { detailLinks, detailPanel, placeExamples, profiles } from "./places.mjs";
 import { practiceExamples } from "./practice.mjs";
@@ -87,7 +87,14 @@ const notifications = ["toast", "notice", "button", "link"];
 const menus = ["button", "icon", "popover", "menu", "choice", "status"];
 const guided = ["steps", "choice", "field", "button", "status"];
 const filters = ["field", "chip", "choice", "button", "pagination", "status", "disclosure"];
+const readingStatus = ["status", "disclosure"];
 const components = {
+  layout: [...readingStatus, "icon", "table"],
+  "layout-reading": readingStatus,
+  "layout-media": [...readingStatus, "figure", "video"],
+  "layout-manual": [...readingStatus, "code"],
+  "layout-panel": [...readingStatus, "data"],
+  "layout-admin": [...readingStatus, "table"],
   start: ["button"],
   buttons: ["button", "icon", "popover"],
   links: ["link", "button", "icon"],
@@ -340,9 +347,13 @@ function operation(template, { target, setting, current, choices, provider, effe
   });
 }
 
-function importsFor(id) {
-  const entries = Array.from(new Set(components[id] ?? []), (name) => `components/${name}.css`);
-  for (const name of patterns[id] ?? []) entries.push(`patterns/${name}.css`);
+function importsFor(ids) {
+  // The guide needs every visible example. A copied document only needs its own imports.
+  const entries = new Set();
+  for (const id of [ids].flat()) {
+    for (const name of components[id] ?? []) entries.add(`components/${name}.css`);
+    for (const name of patterns[id] ?? []) entries.add(`patterns/${name}.css`);
+  }
   return ["foundation.css", ...entries, "fonts.css"]
     .map((name) => {
       if (!stylesheets.includes(name)) throw new Error(`Unknown stylesheet: ${name}`);
@@ -561,6 +572,7 @@ export async function guideFiles(packageDir) {
       )
       .replace("<!-- reading settings -->", () => settings)
       .replace("<!-- gallery menu -->", () => galleryMenu)
+      .replace("<!-- basin clip -->", () => stationLesson("North basin", { nativeOnly: true }))
       .replace("<!-- share article -->", () => shareArticle)
       .replace("<!-- paired code -->", () => pairedCode)
       .replace("<!-- report history -->", () => reportHistory);
@@ -592,6 +604,11 @@ export async function guideFiles(packageDir) {
       .replace("{{optional}}", () => optional);
   }
   const variants = {
+    "layout-reading": "Reading layout",
+    "layout-media": "Media layout",
+    "layout-manual": "Developer manual layout",
+    "layout-panel": "Control panel layout",
+    "layout-admin": "Administration layout",
     "choice-single": "Single selection",
     "choice-multiple": "Multiple selection",
     "choice-cards": "Choice cards",
@@ -643,11 +660,13 @@ export async function guideFiles(packageDir) {
     const standalone = `example-${id}.html`;
     add(standalone, documentPage(id, title, style + behaviour, `<body>\n${sample}\n</body>`));
     let article = await read(`pages/${id}.html`);
-    const hasDemos = article.includes("<!-- demo ");
+    const demos = [];
     for (const [marker, key] of article.matchAll(/<!-- demo ([\w-]+) -->/g)) {
+      demos.push(key);
       const rendered = await variant(key);
       article = article.replace(marker, () => rendered);
     }
+    const hasDemos = demos.length > 0;
     const guide = article
       .replace("<!-- reading links -->", () => detailLinks(false))
       .replace("<!-- film links -->", () => detailLinks(true))
@@ -671,7 +690,7 @@ export async function guideFiles(packageDir) {
     add(
       `${id}.html`,
       documentPage(
-        id,
+        [id, ...demos],
         title,
         `${style}
       ${tools}

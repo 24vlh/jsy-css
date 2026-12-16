@@ -1,4 +1,4 @@
-@layer jsy.tokens, jsy.base, jsy.layout, jsy.components, jsy.patterns, jsy.utilities;
+@import "../layers.css";
 
 @layer jsy.components {
   /* Only an open dialog participates in layout. The host chooses show() or showModal(). */

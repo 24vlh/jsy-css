@@ -1,14 +1,40 @@
-<div id="sample" class="jsy jsy-grid" data-jsy-appearance="light" style="--jsy-column-min:16rem">
-  <div class="jsy-stack" style="padding:var(--jsy-inset);background:var(--jsy-color-surface-soft)">
+<div id="sample" class="jsy jsy-stack" data-jsy-appearance="light">
+  <header class="jsy-cluster">
     <h3>North basin</h3>
-    <span>Last reading at 10:30</span>
-  </div>
-  <div class="jsy-stack" style="padding:var(--jsy-inset);background:var(--jsy-color-surface)">
-    <h3>Harbour entrance</h3>
-    <code>Observations2026HarbourEntranceDaytimeReadings</code>
-  </div>
-  <div class="jsy-stack" style="padding:var(--jsy-inset);background:var(--jsy-color-surface-soft)">
-    <h3>South quay</h3>
-    <details><summary>Reading history</summary>09:30 · 2.4 m<br>10:30 · 2.6 m</details>
+    <span class="jsy-status jsy-status--warning">Out of date</span>
+  </header>
+  <div class="jsy-grid" style="align-items:start">
+    <div class="jsy jsy-accordion" data-jsy-density="regular">
+      <details class="jsy-disclosure">
+        <summary>
+          <svg class="jsy-icon" style="font-size:2em" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 3v18h18M6 14l4-5 4 3 6-8"/>
+          </svg>
+          Check reading
+        </summary>
+        <div class="jsy-disclosure__body">The harbour gauge recorded 2.4 m at 10:30. No new sample arrived at 11:00.</div>
+      </details>
+      <details class="jsy-disclosure">
+        <summary>
+          <svg class="jsy-icon" style="font-size:2em" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 4v5h5M3 9a9 9 0 1 1 1 8M12 7v5l4 2"/>
+          </svg>
+          Review restart
+        </summary>
+        <div class="jsy-disclosure__body">Outcome unknown. The connection closed at 11:05 before the gauge acknowledged the request.</div>
+      </details>
+    </div>
+    <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: Allow keyboard scrolling at large text sizes. -->
+    <section class="jsy jsy-table-scroll" data-jsy-density="compact" aria-label="Gauge history" tabindex="0">
+      <table class="jsy-table" style="overflow-wrap:normal">
+        <caption>Harbour gauge</caption>
+        <thead><tr><th scope="col">Time</th><th scope="col">Height</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">10:00</th><td>2.1 m</td></tr>
+          <tr><th scope="row">10:30</th><td>2.4 m</td></tr>
+          <tr><th scope="row">11:00</th><td>No sample</td></tr>
+        </tbody>
+      </table>
+    </section>
   </div>
 </div>

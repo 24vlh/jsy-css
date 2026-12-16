@@ -1,4 +1,4 @@
-@layer jsy.tokens, jsy.base, jsy.layout, jsy.components, jsy.patterns, jsy.utilities;
+@import "../layers.css";
 
 @layer jsy.components {
   :where(.jsy dl.jsy-metric, .jsy dl.jsy-facts) {
@@ -24,7 +24,7 @@
     font-size: 2em;
     font-weight: 600;
     line-height: 1.1;
-    letter-spacing: -0.035em;
+    letter-spacing: var(--jsy-tracking-heading);
     color: var(--jsy-color-text);
   }
   :where(.jsy .jsy-metric--positive > dt + dd) {

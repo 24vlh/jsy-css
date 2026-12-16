@@ -184,8 +184,18 @@ async function checkSurfaces(page) {
       .locator("#grid > *")
       .evaluateAll((items) => new Set(items.map((item) => item.getBoundingClientRect().left)).size);
   assert.equal(await columns(), 2);
-  await page.setViewportSize({ width: 320, height: 740 });
+  // The host can keep the old root-relative threshold or let the local scale
+  // determine when the grid stops fitting two columns.
+  await page.setViewportSize({ width: 820, height: 740 });
+  assert.equal(await columns(), 2);
   await choose(page, "root", { scale: "200" });
+  assert.equal(await columns(), 1);
+  await page
+    .locator("#grid")
+    .evaluate((grid) => grid.style.setProperty("--jsy-column-min", "18rem"));
+  assert.equal(await columns(), 2);
+  await page.locator("#grid").evaluate((grid) => grid.style.removeProperty("--jsy-column-min"));
+  await page.setViewportSize({ width: 320, height: 740 });
   assert.equal(await style(page, "primary", "font-size"), "32px");
   assert.equal(await columns(), 1);
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320);

@@ -1,7 +1,5 @@
 @layer jsy.base {
-  :where(.jsy, .jsy *) {
-    box-sizing: border-box;
-  }
+  :where(.jsy, .jsy *),
   :where(.jsy, .jsy *)::before,
   :where(.jsy, .jsy *)::after {
     box-sizing: border-box;
@@ -22,8 +20,8 @@
 
   :where(.jsy :is(h1, h2, h3, h4, h5, h6)) {
     font-weight: 600;
-    line-height: 1.12;
-    letter-spacing: -0.035em;
+    line-height: var(--jsy-line-height-heading);
+    letter-spacing: var(--jsy-tracking-heading);
     text-wrap: balance;
     margin-block: 0 0.5em;
   }

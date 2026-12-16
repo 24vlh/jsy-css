@@ -590,6 +590,13 @@ body > .jsy-sr-only:focus {
     width: 100%;
   }
 }
+/* A final disclosure already separates the sample from its code controls. */
+.guide-demo
+  > .jsy:has(> .jsy-disclosure:last-child, > :last-child > .jsy-disclosure:last-child)
+  + .guide-code {
+  margin-block-start: 0;
+  border-block-start: 0;
+}
 .notes {
   max-inline-size: 75ch;
   margin-block: 1.8rem;

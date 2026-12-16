@@ -1,4 +1,4 @@
-@layer jsy.tokens, jsy.base, jsy.layout, jsy.components, jsy.patterns, jsy.utilities;
+@import "../layers.css";
 
 @layer jsy.patterns {
   :where(.jsy .jsy-invitation) {
@@ -40,7 +40,7 @@
   }
   :where(.jsy .jsy-invitation__title) {
     font-size: clamp(1.5em, 4.5cqi, 2.5em);
-    line-height: 1.12;
+    line-height: var(--jsy-line-height-heading);
     text-wrap: balance;
   }
   :where(.jsy .jsy-invitation__media) {

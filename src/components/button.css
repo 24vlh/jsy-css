@@ -1,4 +1,4 @@
-@layer jsy.tokens, jsy.base, jsy.layout, jsy.components, jsy.patterns, jsy.utilities;
+@import "../layers.css";
 
 @layer jsy.components {
   /* A destination can share the action's presentation without changing its native role. */

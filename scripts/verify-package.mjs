@@ -124,7 +124,11 @@ export async function inspectArchive(archive) {
     else {
       const css = new TextDecoder().decode(content);
       checkCss(css);
-      assert.match(css, /@layer jsy\.tokens,/);
+      // Any public stylesheet may be the first file a consumer loads.
+      assert.match(
+        css,
+        /^\s*(?:\/\*[^*]*\*\/\s*)?@layer jsy\.tokens, jsy\.base, jsy\.layout, jsy\.components, jsy\.patterns, jsy\.utilities;/,
+      );
       assert.doesNotMatch(css, /@import\b/i);
       if (name !== "fonts.css") assert.doesNotMatch(css, /@font-face|url\(/i);
     }

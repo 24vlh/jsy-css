@@ -1,4 +1,4 @@
-@layer jsy.tokens, jsy.base, jsy.layout, jsy.components, jsy.patterns, jsy.utilities;
+@import "../layers.css";
 
 @layer jsy.components {
   :where(.jsy .jsy-identity) {
@@ -8,10 +8,10 @@
     min-inline-size: 0;
     max-inline-size: 100%;
     min-block-size: var(--jsy-control-target);
-    font-size: 1.3125em;
+    font-size: var(--jsy-type-heading);
     font-weight: 700;
     line-height: 1.15;
-    letter-spacing: -0.035em;
+    letter-spacing: var(--jsy-tracking-heading);
     color: var(--jsy-color-text);
     text-decoration: none;
   }

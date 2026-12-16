@@ -4,6 +4,8 @@
     --jsy-font-mono: ui-monospace, "Cascadia Code", monospace;
     --jsy-line-height-body: 1.55;
     --jsy-line-height-reading: 1.8;
+    --jsy-line-height-heading: 1.12;
+    --jsy-tracking-heading: -0.035em;
     --jsy-reading-measure: 66ch;
     --jsy-content-measure: 70ch;
     --jsy-type-display: clamp(2em, 1.625em + 2.5vw, 3.5em);

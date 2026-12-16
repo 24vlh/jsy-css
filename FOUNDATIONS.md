@@ -40,16 +40,22 @@ Contrast mode uses yellow actions, black backgrounds and white text. Browser for
 
 The [metric defaults](src/tokens/metrics.css) are inherited. Change family lists with `--jsy-font-body` (optional JSY Plex, then system sans serif) and `--jsy-font-mono` (system monospace). The optional `fonts.css` registers IBM Plex Sans at 400, 600 and 700. Headings use 600. The body line height is 1.55, reading is 1.8 and headings use 1.12.
 
-| Class          | Layout and defaults                                                                                 |
-| -------------- | --------------------------------------------------------------------------------------------------- |
-| `.jsy-wrap`    | Centred container up to 82.5rem with a fluid 1–3rem gutter                                          |
-| `.jsy-section` | Fluid 2–5.5rem vertical padding                                                                     |
-| `.jsy-reading` | Reading measure of 66ch with relaxed leading                                                        |
-| `.jsy-stack`   | One column with a gap between children                                                              |
-| `.jsy-cluster` | Wrapping row with an inline gap                                                                     |
-| `.jsy-grid`    | As many columns as fit. Set `--jsy-column-min` on the grid to change the preferred minimum of 18rem |
+| Class          | Layout and defaults                                                                                |
+| -------------- | -------------------------------------------------------------------------------------------------- |
+| `.jsy-wrap`    | Centred container up to 82.5rem with a fluid 1–3rem gutter                                         |
+| `.jsy-section` | Fluid 2–5.5rem vertical padding                                                                    |
+| `.jsy-reading` | Reading measure of 66ch with relaxed leading                                                       |
+| `.jsy-stack`   | One column with a gap between children                                                             |
+| `.jsy-cluster` | Wrapping row with an inline gap                                                                    |
+| `.jsy-grid`    | As many columns as fit. Set `--jsy-column-min` on the grid to change the preferred minimum of 18em |
 
 Use these classes inside or on a `.jsy` surface. The stack, cluster and grid replace the block margins of their direct children with gaps.
+
+The default grid minimum follows the grid’s text size. At a 16px root, increasing the local scale from 100% to 200% moves the preferred column width from 288px to 576px. A grid that needs a fixed threshold relative to the document root can set `--jsy-column-min: 18rem`. A column can always shrink to fit a narrower container.
+
+Use `--jsy-line-height-heading` and `--jsy-tracking-heading` to adjust heading leading and letter spacing. Identity text shares the heading size and tracking. Large metric values use the same tracking.
+
+The [layout examples](docs/pages/layout.html) compare one reading across six contexts. In the [desktop example](docs/examples/layout.html), the grid follows the outer density. The tools and the table use nested surfaces so each can keep its own spacing while the text scales throughout.
 
 | Spacing property       | Regular   | Compact   |
 | ---------------------- | --------- | --------- |

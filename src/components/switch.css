@@ -1,4 +1,4 @@
-@layer jsy.tokens, jsy.base, jsy.layout, jsy.components, jsy.patterns, jsy.utilities;
+@import "../layers.css";
 
 @layer jsy.components {
   :where(.jsy label.jsy-switch) {
@@ -41,13 +41,9 @@
   :where(.jsy .jsy-switch > input[role="switch"]:checked)::before {
     inset-inline-start: 1em;
   }
-  :where(.jsy .jsy-switch > input[role="switch"]:enabled:hover) {
+  :where(.jsy .jsy-switch > input[role="switch"]:enabled:hover:not(:focus-visible)) {
     outline: 2px solid var(--jsy-color-border-strong);
     outline-offset: 2px;
-  }
-  :where(.jsy .jsy-switch > input[role="switch"]:focus-visible) {
-    outline: var(--jsy-focus-width) solid var(--jsy-color-focus);
-    outline-offset: var(--jsy-focus-offset);
   }
   :where(.jsy .jsy-switch:has(> input:disabled)) {
     cursor: not-allowed;

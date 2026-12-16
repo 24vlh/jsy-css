@@ -94,6 +94,8 @@ The host chooses when to require a modal, whether to allow multiple open disclos
 
 Use either the complete stylesheet or the selective route. Both come from the same sources. For a selective build, load the foundation once and add the components used in the markup. Font files remain optional for both routes. A system font stack keeps text usable without them.
 
+Each public entry gets the same cascade order from [layers.css](src/layers.css). The build bundles it into the output so independent imports also establish the order when loaded first. Consumers need no separate layer file.
+
 For a button with an inline SVG, a bundler can load these files from the installed preview.
 
 ```css

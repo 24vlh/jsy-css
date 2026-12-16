@@ -1,0 +1,20 @@
+<div class="jsy" data-jsy-appearance="light">
+  <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: A keyboard stop lets readers scroll the comparison with the arrow keys. -->
+  <section class="jsy-table-scroll" aria-label="Gauge comparison" tabindex="0">
+    <table class="jsy-table" style="--jsy-table-min:32em">
+      <caption>Gauge readings at 11:00</caption>
+      <thead>
+        <tr><th scope="col">Station</th><th scope="col">Source</th><th scope="col">Last height</th><th scope="col">Status</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">North basin</th><td>Harbour gauge</td><td>2.4 m at 10:30</td><td><span class="jsy-status jsy-status--warning">Out of date</span></td></tr>
+        <tr><th scope="row">South quay</th><td>Wall gauge</td><td>0 m at 11:00</td><td><span class="jsy-status jsy-status--positive">Received</span></td></tr>
+        <tr><th scope="row">Outer pier</th><td>Pier gauge</td><td>No sample</td><td><span class="jsy-status">Waiting for data</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+  <details class="jsy-disclosure">
+    <summary>Check reading for North basin</summary>
+    <div class="jsy-disclosure__body">The last height came from the harbour gauge at 10:30. Exclude it from the 11:00 comparison.</div>
+  </details>
+</div>
