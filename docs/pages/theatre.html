@@ -1,0 +1,32 @@
+<div class="guide-intro">
+  <p>Choose a poster to play a film or its title to read the station page. Search for <strong>crest</strong> and open South quay’s evening chapter at <strong>0:13</strong>. Load the earlier and later films, then close the theatre to return to the same chapter.</p>
+</div>
+<!-- example -->
+<div class="guide-examples">
+  <section>
+    <h2>Feature with a reading link</h2>
+    <p>Label the public preview and keep the written destination available beside it. The example only offers the short clip.</p>
+    <!-- demo film-feature -->
+  </section>
+  <section>
+    <h2>Moments in a passage</h2>
+    <p>These two invitations lead to the same time. Close the player and notice which link has focus.</p>
+    <!-- demo film-moment -->
+  </section>
+</div>
+<div class="notes">
+  <h2>Build the shelf and theatre</h2>
+  <p>Use <code>all.css</code> or the imports in each example. Put a play control and duration inside <code>.jsy-poster</code>. Set <code>--jsy-media-ratio</code> on the poster to crop the illustration. Leave the video at its original proportions. Omit the duration when unknown.</p>
+  <p>Use <code>.jsy-carousel</code> for a shelf. Each title is a separate link. The poster has a normal film destination when scripts are off. In the enhanced example a single <code>.jsy-dialog.jsy-theatre</code> hosts the player and <code>.jsy-playlist</code>. Loading more films keeps the current clip. Playback stops at the end until the viewer chooses what to do.</p>
+  <p>Keep captions and a readable transcript available even for a film without chapters. Use the actual playhead to mark the current chapter. On wide screens a long queue scrolls beside the film. Use Find current to reach the active chapter. For linked moments, check the film and time before seeking. A shared moment opens paused.</p>
+  <h2>Try recovery</h2>
+  <p>Hold a search, submit a new term and play a result from the list still on screen. Its queue follows that list. Simulate a missing poster and play the film anyway. In the theatre, try a failed queue request or interrupt the video and retry from the last observed position.</p>
+  <h2>Run it locally</h2>
+  <p>Save <a href="./example-theatre.js" download>example-theatre.js</a> beside the main example. Save the illustrations under <code>images/</code> and the WebM clips and stills under <code>films/</code>. Captions are included. Point the station and moment links at your own pages when adapting the example.</p>
+  <ul>
+    <li>North basin · <a href="./images/north-basin.svg" download>Illustration</a> · <a href="./films/north-basin.webm" download>Clip</a> · <a href="./films/north-basin.png" download>Still</a></li>
+    <li>South quay · <a href="./images/south-quay.svg" download>Illustration</a> · <a href="./films/south-quay.webm" download>Clip</a> · <a href="./films/south-quay.png" download>Still</a></li>
+    <li>Outer pier · <a href="./images/outer-pier.svg" download>Illustration</a> · <a href="./films/outer-pier.webm" download>Clip</a> · <a href="./films/outer-pier.png" download>Still</a></li>
+  </ul>
+  <a href="./gallery.html#lessons">Compare the inline playlist →</a>
+</div>

@@ -1,6 +1,64 @@
 @import "../layers.css";
 
 @layer jsy.components {
+  /* The poster is one action. Put the reading link and any retry beside it. */
+  :where(.jsy .jsy-poster) {
+    position: relative;
+    display: grid;
+    place-items: center;
+    inline-size: 100%;
+    min-inline-size: 0;
+    aspect-ratio: var(--jsy-media-ratio, 16 / 9);
+    padding: 0;
+    border: 0;
+    border-radius: var(--jsy-radius-panel);
+    background: var(--jsy-color-surface-soft);
+    color: var(--jsy-color-text);
+    text-decoration: none;
+    cursor: pointer;
+  }
+  :where(.jsy .jsy-poster > img) {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    object-position: var(--jsy-media-position, center);
+    border-radius: inherit;
+  }
+  :where(.jsy .jsy-poster__play) {
+    position: relative;
+    display: grid;
+    place-items: center;
+    inline-size: 2.8em;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--jsy-color-canvas);
+    color: var(--jsy-color-action);
+    box-shadow: var(--jsy-shadow-raised);
+  }
+  :where(.jsy .jsy-poster:is(:hover, :focus-visible) .jsy-poster__play) {
+    background: var(--jsy-color-action);
+    color: var(--jsy-color-on-action);
+  }
+  :where(.jsy .jsy-poster__duration) {
+    position: absolute;
+    inset-block-end: 0.45em;
+    inset-inline-end: 0.45em;
+    padding-inline: 0.4em;
+    border-radius: var(--jsy-radius-default);
+    background: var(--jsy-color-text);
+    color: var(--jsy-color-canvas);
+    font-variant-numeric: tabular-nums;
+    font-size: var(--jsy-type-small);
+    font-weight: 600;
+  }
+  @media (forced-colors: active) {
+    :where(.jsy .jsy-poster, .jsy .jsy-poster__play, .jsy .jsy-poster__duration) {
+      outline: 1px solid ButtonText;
+    }
+  }
+
   :where(.jsy .jsy-video) {
     display: grid;
     grid-template-columns: minmax(0, 1fr);

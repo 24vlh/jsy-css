@@ -177,6 +177,7 @@ export async function verifyGuideDemos(page, origin, scripts) {
     "administration",
     "activity-reports",
     "device-operations",
+    "theatre",
   ]) {
     await page.goto(`${origin}/${id}.html${query}`);
     await checkDemos(page, consumer, scripts, 3);

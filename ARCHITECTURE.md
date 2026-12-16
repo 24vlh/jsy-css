@@ -170,6 +170,10 @@ The three local WebM clips use VP9 video and Opus audio. The illustrations and t
 
 After initial selection the [gallery player](docs/examples/video.js) follows only links to films in its own queue. Other page fragments leave the current film, playhead and playback state alone.
 
+Use the [film theatre](docs/examples/theatre.html) when a viewer can start from several places in a collection. The poster uses `.jsy-poster` in `components/video.css`. It keeps its shape when artwork is missing. Give the action an accessible name and keep the reading link outside it. Use `--jsy-media-ratio` on the poster for a different crop. The optional `.jsy-theatre` in `patterns/playlist.css` sizes a native dialog around an existing playlist and video.
+
+The [search example](docs/examples/film-search.js) retains the displayed results during a pending request. The [theatre example](docs/examples/theatre.js) captures that list and the exact opening element. A change of film or a retry replaces the player and retires the previous listeners. Loading neighbouring entries and changing the window size preserve the player. A moment link opens paused. A user action can request playback. Native media events supply the observed position for chapter highlighting and retry. The product owns access, providers, permissions, history and any automatic continuation.
+
 ### Reading and document navigation
 
 Start with `.jsy-reading` from the foundation. The column follows the text size up to `--jsy-reading-measure` (66ch by default). Apply `.jsy-prose` to each section for consistent spacing between its direct children. A chart or player inside that section keeps its own internal layout.

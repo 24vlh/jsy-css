@@ -1,6 +1,34 @@
 @import "../layers.css";
 
 @layer jsy.patterns {
+  :where(.jsy dialog.jsy-theatre:not(.jsy-dialog--full)) {
+    inline-size: 76rem;
+  }
+  :where(.jsy .jsy-theatre > .jsy-dialog__header) {
+    background: var(--jsy-color-canvas);
+  }
+  @media (min-height: 36rem) and (min-width: 40rem) {
+    :where(.jsy .jsy-theatre > .jsy-dialog__header) {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 1;
+    }
+  }
+  :where(.jsy .jsy-theatre video) {
+    max-block-size: 60dvh;
+  }
+  :where(.jsy .jsy-theatre .jsy-button[aria-current="true"]) {
+    background-color: var(--jsy-color-action-soft);
+    color: var(--jsy-color-text);
+    border-color: var(--jsy-color-action);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  :where(.jsy button.jsy-playlist__entry) {
+    inline-size: 100%;
+    text-align: start;
+    background-color: var(--jsy-color-canvas);
+  }
   :where(.jsy .jsy-playlist) {
     container: jsy-playlist / inline-size;
     min-inline-size: 0;
@@ -56,7 +84,7 @@
     color: var(--jsy-color-text);
     text-decoration: none;
   }
-  :where(.jsy a.jsy-playlist__entry:hover) {
+  :where(.jsy :is(a, button).jsy-playlist__entry:hover) {
     background-color: var(--jsy-color-surface-soft);
     color: var(--jsy-color-text);
   }
@@ -73,6 +101,11 @@
     display: block;
     inline-size: 100%;
     border-radius: var(--jsy-radius-default);
+  }
+  :where(.jsy .jsy-playlist__thumb:has(> img[hidden])) {
+    aspect-ratio: 16 / 9;
+    border-radius: var(--jsy-radius-default);
+    background-color: var(--jsy-color-surface-soft);
   }
   :where(.jsy .jsy-playlist__duration) {
     position: absolute;
@@ -101,6 +134,13 @@
   @container jsy-playlist (min-width: 52em) {
     :where(.jsy .jsy-playlist__layout) {
       grid-template-columns: minmax(0, 1.8fr) minmax(21em, 1fr);
+    }
+    /* A long chapter list can scroll beside the player without moving it. */
+    :where(.jsy .jsy-theatre .jsy-playlist__queue) {
+      max-block-size: max(14em, 100dvh - 13em);
+      overflow: auto;
+      overscroll-behavior: contain;
+      padding: calc(var(--jsy-focus-width) + var(--jsy-focus-offset));
     }
   }
   @container jsy-playlist (max-width: 18em) {

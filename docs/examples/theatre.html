@@ -1,0 +1,96 @@
+<div id="sample" class="jsy jsy-stack" data-jsy-appearance="light" data-keep-state>
+  <form aria-label="Find a film" class="jsy-cluster" style="align-items:end" id="film-search" hidden>
+    <label class="jsy-field" style="flex:1 1 13em">
+      <span class="jsy-field__label">Film or chapter</span>
+      <input class="jsy-text-input" id="film-query" type="search" autocomplete="off" placeholder="Try “crest”">
+    </label>
+    <label class="jsy-field">
+      <span class="jsy-field__label">Duration</span>
+      <select class="jsy-select" id="film-length">
+        <option value="0">Any length</option>
+        <option value="14">Up to 14 seconds</option>
+        <option value="12">Up to 12 seconds</option>
+      </select>
+    </label>
+    <button class="jsy-button jsy-button--primary" type="submit">Search</button>
+    <button class="jsy-button" type="button" id="film-clear">Clear</button>
+  </form>
+  <p role="status" id="film-message" hidden></p>
+  <section class="jsy-carousel" aria-label="Tide studies" aria-roledescription="carousel">
+    <header class="jsy-carousel__header">
+      <h3 id="film-results" tabindex="-1">Tide studies</h3>
+      <div class="jsy-carousel__controls" hidden>
+        <output></output>
+        <button class="jsy-button" type="button" aria-label="Previous film card" aria-controls="film-shelf" data-previous>←</button>
+        <button class="jsy-button" type="button" aria-label="Next film card" aria-controls="film-shelf" data-next>→</button>
+      </div>
+    </header>
+    <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: Native scrolling on the shelf also works without scripts. -->
+    <ul class="jsy-carousel__track" id="film-shelf" aria-label="Films" tabindex="0">
+      <!-- film cards -->
+    </ul>
+  </section>
+  <details class="jsy-disclosure" id="film-practice" hidden>
+    <summary>Try a delayed search or a missing poster</summary>
+    <div class="jsy-disclosure__body jsy-stack">
+      <label class="jsy-choice"><input class="jsy-checkbox" type="checkbox" id="film-hold"> Hold the next search and keep the current results available</label>
+      <div class="jsy-cluster" id="film-pending" hidden>
+        <button class="jsy-button" type="button" id="film-finish">Show new results</button>
+        <button class="jsy-button" type="button" id="film-fail">Fail search</button>
+        <button class="jsy-button" type="button" id="film-cancel">Cancel search</button>
+      </div>
+      <div><button class="jsy-button" type="button" id="film-missing">Hide South quay poster</button></div>
+    </div>
+  </details>
+  <dialog class="jsy-dialog jsy-theatre" id="cinema" aria-labelledby="cinema-title">
+    <header class="jsy-dialog__header">
+      <h2 class="jsy-dialog__title" id="cinema-title">Film theatre</h2>
+      <div class="jsy-cluster">
+        <button type="button" class="jsy-button jsy-button--quiet" aria-pressed="false" id="cinema-size">Full window</button>
+        <form method="dialog"><button class="jsy-button" type="submit" id="cinema-close">Close</button></form>
+      </div>
+    </header>
+    <div class="jsy-dialog__body jsy-playlist">
+      <div class="jsy-playlist__layout">
+        <div class="jsy-stack">
+          <div id="cinema-player"></div>
+          <div class="jsy-cluster">
+            <button type="button" class="jsy-button" id="cinema-replay">Replay</button>
+            <button type="button" class="jsy-button" id="cinema-share">Copy moment</button>
+            <a class="jsy-link jsy-link--action" id="cinema-page" href="./coast.html">Read station page</a>
+          </div>
+          <p role="status" id="cinema-feedback" hidden></p>
+          <label class="jsy-field" id="cinema-address" hidden>
+            <span class="jsy-field__label">Moment link</span>
+            <input class="jsy-text-input" readonly>
+          </label>
+          <details class="jsy-disclosure">
+            <summary>Try a playback or queue failure</summary>
+            <div class="jsy-disclosure__body jsy-stack">
+              <div class="jsy-cluster">
+                <button class="jsy-button" type="button" id="cinema-interrupt">Interrupt video</button>
+                <button class="jsy-button" type="button" id="cinema-art">Hide poster</button>
+              </div>
+              <label class="jsy-choice"><input class="jsy-checkbox" type="checkbox" id="cinema-delay"> Fail the next request for later films</label>
+            </div>
+          </details>
+        </div>
+        <aside class="jsy-playlist__queue" aria-label="Chapters and film queue">
+          <section class="jsy-stack" id="cinema-chapters">
+            <div class="jsy-cluster" style="justify-content:space-between">
+              <h3 class="jsy-playlist__heading">Chapters</h3>
+              <button type="button" class="jsy-button jsy-button--quiet" id="cinema-locate">Find current</button>
+            </div>
+            <ol class="jsy-playlist__list"></ol>
+          </section>
+          <h3 class="jsy-playlist__heading">Film queue <span class="jsy-playlist__position" id="cinema-position"></span></h3>
+          <small id="cinema-filter"></small>
+          <button type="button" class="jsy-button" id="cinema-earlier">Load earlier film</button>
+          <ol class="jsy-playlist__list" id="cinema-queue"></ol>
+          <button type="button" class="jsy-button" id="cinema-later">Load later film</button>
+          <small role="status" id="cinema-status"></small>
+        </aside>
+      </div>
+    </div>
+  </dialog>
+</div>

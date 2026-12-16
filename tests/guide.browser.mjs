@@ -34,6 +34,7 @@ import { verifyRounds } from "./rounds.browser.mjs";
 import { verifySelection } from "./selection.browser.mjs";
 import { verifyShell } from "./shell.browser.mjs";
 import { verifySite } from "./site.browser.mjs";
+import { verifyTheatre } from "./theatre.browser.mjs";
 import { verifyVideo } from "./video.browser.mjs";
 
 async function checkPage(page, url, title) {
@@ -399,6 +400,7 @@ export async function verifyGuide(browser, packageDir) {
       await verifyCards(page, origin, javaScriptEnabled);
       await verifyImages(page, origin, javaScriptEnabled);
       await verifyVideo(page, origin, javaScriptEnabled);
+      await verifyTheatre(page, origin, javaScriptEnabled);
       await verifyReading(page, origin, javaScriptEnabled);
       await verifyPublishing(page, origin, javaScriptEnabled);
       await verifySite(page, origin, javaScriptEnabled);

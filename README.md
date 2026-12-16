@@ -67,6 +67,8 @@ Compare the [image enlargement settings](http://127.0.0.1:4201/figures.html#enla
 
 Play a [captioned video](http://127.0.0.1:4201/video.html) and select a transcript time to jump to a crest. Try **Simulate load failure** and **Retry video**. In the [playlist](http://127.0.0.1:4201/playlist.html), change stations, then go back to resume the first clip. The WebM videos, posters and English captions work locally. The guide makes no video provider requests.
 
+Search for **crest** in the [Film theatre](http://127.0.0.1:4201/theatre.html). Open South quay at 0:13, load the earlier and later films and change the window size. Try an interrupted clip and a missing poster separately. Close the theatre to return to the same chapter in the results. A poster starts playback and a title opens the written station page.
+
 Try [long-form reading](http://127.0.0.1:4201/reading.html), [document navigation](http://127.0.0.1:4201/document.html) and [code excerpts](http://127.0.0.1:4201/code.html). In the [article](http://127.0.0.1:4201/article.html), follow a citation back to its passage, mark a section read and save another for later in the same visit. Use **Focus mode** to centre the column. In the [technical guide](http://127.0.0.1:4201/technical.html#check), open **Full preview** and switch between the measurements and the calculation.
 
 Try [full-screen navigation](http://127.0.0.1:4201/site-menu.html) in the [gallery](http://127.0.0.1:4201/gallery.html). Moving between **Films** and **Prints** keeps the selected film and playback state. The [sharing and channels](http://127.0.0.1:4201/sharing.html) example uses a fictional public address, device sharing where supported and a manual copy fallback.

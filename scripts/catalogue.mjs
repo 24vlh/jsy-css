@@ -181,6 +181,7 @@ const reference = [
     ),
     topic("video", "Video player", "M2 4h20v16H2zM10 8l6 4-6 4z"),
     topic("playlist", "Video playlist", "M3 5h17M3 11h10M3 17h8M16 12l6 4-6 4z"),
+    topic("theatre", "Film theatre", "M2 4h20v14H2zM9 8l6 3-6 3zM7 21h10"),
   ]),
   group("Reading", [
     topic("reading", "Long-form reading", "M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"),

@@ -235,6 +235,9 @@ const components = {
   images,
   video,
   playlist: video,
+  theatre: [...video, "icon", "link", "field", "choice", "dialog", "status"],
+  "film-feature": ["video", "icon", "link"],
+  "film-moment": ["video", "figure", "link", "icon"],
   reading,
   document: navigation,
   code,
@@ -341,6 +344,7 @@ const patterns = {
   images: ["gallery"],
   figures: ["gallery"],
   playlist: ["playlist"],
+  theatre: ["playlist", "carousel"],
   document: ["document"],
   masthead: ["masthead"],
   footer: ["footer"],
@@ -379,6 +383,7 @@ const patterns = {
   desktop: ["shell", "workspace", "plan", "directory"],
 };
 const interactive = new Set([
+  "theatre",
   "device-operations",
   "administration",
   "activity-reports",
@@ -712,6 +717,8 @@ export async function guideFiles(packageDir) {
       .replace("{{optional}}", () => (standalone ? "" : optional));
   }
   const variants = {
+    "film-feature": "Film poster and reading link",
+    "film-moment": "Timed invitations in text and captions",
     "service-scope": "Retained and removed resources",
     "recovery-evidence": "Recovery evidence by stage",
     "schedule-table": "Schedules in a narrow table",
@@ -784,6 +791,7 @@ export async function guideFiles(packageDir) {
     const script = interactive.has(behaviourId) ? `example-${behaviourId}.js` : "";
     if (script && !files.has(script)) {
       const modules = {
+        theatre: ["carousel", "film-search", "theatre"],
         "device-operations": ["gateway-model", "device-operations"],
         launcher: ["launcher", "reorder"],
         "record-inspector": ["record-inspector", "workspace-width"],
@@ -906,7 +914,9 @@ export async function guideFiles(packageDir) {
     index[`${id}.html`] = searchEntry(title, main, main, true);
     // Keep application links inside the chosen view, including without JavaScript.
     const standalone = body.replaceAll(/href="\.\/([\w-]+)\.html/g, (link, slug) =>
-      Object.hasOwn(compositions, slug) ? `href="./example-${slug}.html` : link,
+      Object.hasOwn(compositions, slug) || slug === "theatre"
+        ? `href="./example-${slug}.html`
+        : link,
     );
     add(`example-${id}.html`, documentPage(entry, title, head, standalone));
 
