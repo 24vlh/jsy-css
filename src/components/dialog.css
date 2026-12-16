@@ -75,6 +75,10 @@
     overflow: auto;
     scroll-padding-block: var(--jsy-gap-inline);
   }
+  /* Scroll the body instead of squeezing a nested table into a second scroll area. */
+  :where(.jsy .jsy-dialog--scroll > .jsy-dialog__body.jsy-stack) {
+    grid-auto-rows: max-content;
+  }
   /* Inline start and end follow the language of the panel. */
   :where(.jsy dialog.jsy-dialog--drawer) {
     inset-inline-start: auto;

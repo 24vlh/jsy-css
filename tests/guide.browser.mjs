@@ -316,6 +316,17 @@ async function checkComponentExamples(page, origin, javaScriptEnabled) {
   assert.ok(await edit.evaluate((el) => el.matches(":focus")));
   await page.setViewportSize({ width: 390, height: 320 });
   await page.goto(`${origin}/drawers.html`);
+  await page.locator('[commandfor="quay-details"]').press("Enter");
+  const schedule = page.locator("#quay-details");
+  assert.ok(
+    await schedule.locator(".jsy-dialog__body").evaluate((el) => el.clientHeight < el.scrollHeight),
+  );
+  assert.ok(
+    await schedule
+      .locator(".jsy-table-scroll")
+      .evaluate((el) => el.clientHeight === el.scrollHeight),
+  );
+  await schedule.getByRole("button", { name: "Done" }).press("Enter");
   await page.locator('[commandfor="route-list"]').press("Enter");
   const drawer = page.locator("#route-list");
   await drawer.getByRole("link").last().focus();

@@ -6,15 +6,28 @@
 <div class="guide-examples">
   <section>
     <h2>Details at the end</h2>
-    <p>Inspect supporting facts without navigating away. Use Done or Escape to return.</p>
-    <template data-example="Details at the end" data-css="dialog button">
+    <p>Inspect supporting facts without navigating away. Combine <code>.jsy-dialog__body</code> and <code>.jsy-stack</code> to keep the rows of a nested table together when the window is short. Use Done or Escape to return.</p>
+    <template data-example="Details at the end" data-css="dialog button table">
       <div>
         <button type="button" class="jsy-button" commandfor="quay-details" command="show-modal" aria-haspopup="dialog">Quay schedule</button>
-        <dialog class="jsy-dialog jsy-dialog--drawer" id="quay-details" aria-label="Quay schedule">
+        <dialog class="jsy-dialog jsy-dialog--drawer jsy-dialog--scroll" id="quay-details" aria-labelledby="quay-title">
+          <header class="jsy-dialog__header"><h3 id="quay-title" class="jsy-dialog__title">Quay schedule</h3></header>
           <div class="jsy-dialog__body jsy-stack">
             <p>The next visit starts at noon.</p>
-            <form method="dialog"><button class="jsy-button" type="submit">Done</button></form>
+            <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: Keyboard users can scroll the table. -->
+            <section class="jsy-table-scroll" aria-label="Visit times" tabindex="0">
+              <table class="jsy-table">
+                <caption>Afternoon visits</caption>
+                <thead><tr><th scope="col">Start</th><th scope="col">Meeting point</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">12:00</th><td>North basin</td></tr>
+                  <tr><th scope="row">14:00</th><td>East channel</td></tr>
+                  <tr><th scope="row">16:00</th><td>South pier</td></tr>
+                </tbody>
+              </table>
+            </section>
           </div>
+          <form method="dialog" class="jsy-dialog__footer"><button class="jsy-button" type="submit">Done</button></form>
         </dialog>
       </div>
     </template>
