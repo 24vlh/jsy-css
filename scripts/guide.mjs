@@ -65,6 +65,7 @@ const video = ["figure", "video", "disclosure", "notice", "button"];
 const reading = ["prose", "link"];
 const navigation = [...reading, "contents", "disclosure", "icon", "choice", "field", "button"];
 const code = ["code", "button", "field", "dialog"];
+const developer = [...code, "icon", "status", "link", "navigation", "table", "disclosure"];
 const identity = ["identity", "link-groups"];
 const masthead = [...identity, "button", "icon"];
 const website = [...masthead, "navigation", "link", "prose"];
@@ -91,6 +92,15 @@ const filters = ["field", "chip", "choice", "button", "pagination", "status", "d
 const readingStatus = ["status", "disclosure"];
 const components = {
   layout: [...readingStatus, "icon", "table"],
+  project: developer,
+  "project-header": ["icon", "status", "link", "navigation"],
+  "project-diff": ["code"],
+  installation: [...developer, "choice"],
+  "manual-requirements": ["status", "disclosure"],
+  "manual-command": ["code"],
+  "tool-reference": developer,
+  "tool-parameters": ["table"],
+  "tool-fragment": ["code"],
   "layout-reading": readingStatus,
   "layout-media": [...readingStatus, "figure", "video"],
   "layout-manual": [...readingStatus, "code"],
@@ -259,6 +269,11 @@ const components = {
   ],
 };
 const patterns = {
+  project: ["project"],
+  "project-header": ["project"],
+  "project-diff": ["project"],
+  installation: ["project"],
+  "tool-reference": ["project"],
   inspection: ["workspace"],
   shells: ["shell"],
   workspace: ["workspace"],
@@ -308,6 +323,9 @@ const patterns = {
   desktop: ["shell", "workspace", "plan", "directory"],
 };
 const interactive = new Set([
+  "project",
+  "installation",
+  "tool-reference",
   "icons",
   "inspection",
   "menus",
@@ -493,6 +511,8 @@ export async function guideFiles(packageDir) {
     .replace("<!-- site identity -->", () => mark);
   const shareArticle = (await read("examples/share-article.html")).trim();
   const pairedCode = (await read("examples/paired-code.html")).trim();
+  const toolBrowser = (await read("examples/tool-browser.html")).trim();
+  const projectHelp = (await read("examples/project-help.html")).trim();
   const selection = (await read("examples/journal-selection.html")).trim();
   const invitation = (await read("examples/reading-room-invitation.html")).trim();
   const film = filmInvitation((await read("examples/film-invitation.html")).trim());
@@ -596,6 +616,8 @@ export async function guideFiles(packageDir) {
       .replace("<!-- basin clip -->", () => stationLesson("North basin", { nativeOnly: true }))
       .replace("<!-- share article -->", () => shareArticle)
       .replace("<!-- paired code -->", () => pairedCode)
+      .replace("<!-- tool browser -->", () => toolBrowser)
+      .replace("<!-- project help -->", () => projectHelp)
       .replace("<!-- report history -->", () => reportHistory);
     const guide = equipment(practice(directories(html)), id === "equipment");
     const publication = publicationExamples(destinations(journeys(guide, profile), profile));
@@ -625,6 +647,12 @@ export async function guideFiles(packageDir) {
       .replace("{{optional}}", () => (standalone ? "" : optional));
   }
   const variants = {
+    "project-header": "Project identity and breadcrumbs",
+    "project-diff": "Changed lines",
+    "manual-requirements": "Prerequisites",
+    "manual-command": "Command and expected result",
+    "tool-parameters": "Parameter table",
+    "tool-fragment": "Reference fragment",
     "icon-sizes": "Icon sizes and status",
     "icon-tools": "Labelled tools",
     "file-input": "Single file input",
@@ -676,11 +704,14 @@ export async function guideFiles(packageDir) {
       }[id] ?? id;
     const script = interactive.has(behaviourId) ? `example-${behaviourId}.js` : "";
     if (script && !files.has(script)) {
-      const source = await read(`examples/${behaviourId}.js`);
-      const sizing = ["workspace", "inspection"].includes(behaviourId)
-        ? await read("examples/workspace-width.js")
-        : "";
-      add(script, source + sizing);
+      const modules = {
+        workspace: ["workspace", "workspace-width"],
+        inspection: ["inspection", "workspace-width"],
+        installation: ["installation", "project", "code"],
+        "tool-reference": ["project"],
+      }[behaviourId] ?? [behaviourId];
+      const sources = await Promise.all(modules.map((name) => read(`examples/${name}.js`)));
+      add(script, sources.join("\n"));
     }
     const scripts = ["explorer", "plan"].includes(behaviourId)
       ? ["example-review-context.js", script]

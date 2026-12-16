@@ -113,6 +113,15 @@ const reference = [
     ),
     topic("workspace", "Split workspace", "M2 4h7v16H2zM15 4h7v16h-7zM12 9v6"),
   ]),
+  group("Developer tools", [
+    topic("project", "Project browser", "M3 5h7l2 3h9v12H3zM3 11h18M8 15h4"),
+    topic("installation", "Installation manual", "M3 4h18v16H3zM7 8l4 4-4 4m6 0h4"),
+    topic(
+      "tool-reference",
+      "Tool reference",
+      "M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14M6 9h2m8 0h2",
+    ),
+  ]),
   group("Monitoring", [
     topic("health", "Health and connection", "M2 12h5l3-9 4 18 3-9h5"),
     topic("capacity", "Capacity", "M3 7h18v10H3zM7 10v4m4-4v4m4-4v4"),

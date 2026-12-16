@@ -1,0 +1,164 @@
+@import "../layers.css";
+
+@layer jsy.patterns {
+  /* Project navigation works with ordinary links, including without a router. */
+  :where(.jsy .jsy-project) {
+    container: jsy-project / inline-size;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+  :where(.jsy .jsy-project__header, .jsy .jsy-project__tabs) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25em var(--jsy-gap-inline);
+  }
+  :where(.jsy .jsy-project__header) {
+    justify-content: space-between;
+    padding-block-end: var(--jsy-gap-inline);
+  }
+  :where(.jsy .jsy-project__tabs) {
+    border-block-end: 1px solid var(--jsy-color-border);
+  }
+  :where(.jsy .jsy-project__tabs > a, .jsy .jsy-project__tree :is(a, summary)) {
+    display: flex;
+    min-inline-size: 0;
+    align-items: center;
+    gap: 0.5em;
+    min-block-size: var(--jsy-control-target);
+    padding: var(--jsy-row-padding) var(--jsy-gap-inline);
+    text-decoration: none;
+    color: var(--jsy-color-text);
+    line-height: 1.4;
+    border-radius: var(--jsy-radius-default);
+  }
+  :where(.jsy .jsy-project__tabs > a) {
+    position: relative;
+    font-weight: 600;
+  }
+  :where(.jsy .jsy-project__tabs > a[aria-current="page"])::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: -1px;
+    block-size: 0.1875em;
+    background: var(--jsy-color-action);
+    border-radius: var(--jsy-radius-default);
+  }
+  :where(.jsy .jsy-project__layout) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--jsy-gap);
+    padding-block-start: var(--jsy-gap);
+  }
+  :where(.jsy .jsy-project__layout > *) {
+    min-inline-size: 0;
+  }
+  :where(.jsy .jsy-project__tree) {
+    font-size: var(--jsy-type-small);
+  }
+  :where(.jsy .jsy-project__tree summary) {
+    list-style: none;
+    font-weight: 600;
+  }
+  :where(.jsy .jsy-project__tree summary)::-webkit-details-marker {
+    display: none;
+  }
+  :where(.jsy .jsy-project__tree summary)::before {
+    content: "";
+    flex: none;
+    inline-size: 0.43em;
+    block-size: 0.43em;
+    margin-inline-end: 0.25em;
+    border-inline-end: 0.12em solid currentColor;
+    border-block-end: 0.12em solid currentColor;
+    transform: rotate(-45deg);
+  }
+  :where(.jsy .jsy-project__tree summary:dir(rtl))::before {
+    transform: rotate(45deg);
+  }
+  :where(.jsy .jsy-project__tree details[open] > summary)::before {
+    transform: rotate(45deg);
+  }
+  :where(.jsy .jsy-project__tree details[open] > summary:dir(rtl))::before {
+    transform: rotate(-45deg);
+  }
+  :where(.jsy .jsy-project__tree details > div) {
+    margin-inline-start: calc(var(--jsy-gap-inline) + 0.25em);
+    padding-inline-start: var(--jsy-gap-inline);
+    border-inline-start: 1px solid var(--jsy-color-border);
+  }
+  :where(.jsy .jsy-project__tabs > a:hover, .jsy .jsy-project__tree :is(a, summary):hover) {
+    background: var(--jsy-color-surface-soft);
+    text-decoration: underline;
+  }
+  :where(.jsy .jsy-project__tree a:is([aria-current="page"], [aria-current="step"])) {
+    color: var(--jsy-color-action);
+    background: var(--jsy-color-action-soft);
+    font-weight: 600;
+    border-inline-start: 0.2em solid currentColor;
+    padding-inline-start: calc(var(--jsy-gap-inline) - 0.2em);
+  }
+  :where(.jsy .jsy-project__diff :is(del, ins)) {
+    display: block;
+    padding-inline: var(--jsy-gap-inline);
+  }
+  :where(.jsy .jsy-project__diff del) {
+    background: var(--jsy-color-negative-soft);
+    color: var(--jsy-color-negative);
+  }
+  :where(.jsy .jsy-project__diff ins) {
+    background: var(--jsy-color-positive-soft);
+    color: var(--jsy-color-positive);
+    text-decoration: none;
+  }
+  /* Keep the native table and its column headers. Let a narrow file row wrap
+     its change description below the path and status. */
+  @container jsy-table (inline-size < 32em) {
+    :where(.jsy .jsy-project__files > thead) {
+      position: absolute;
+      clip-path: inset(50%);
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+    }
+    :where(.jsy .jsy-project__files > tbody > tr) {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 8em), 1fr));
+      gap: 0.25em var(--jsy-gap-inline);
+      align-items: center;
+      padding: var(--jsy-row-padding) var(--jsy-gap-inline);
+    }
+    :where(.jsy .jsy-project__files > tbody > tr:not([hidden]) ~ tr) {
+      border-block-start: 1px solid var(--jsy-color-border);
+    }
+    :where(.jsy .jsy-project__files > tbody > tr > :is(th, td)) {
+      min-inline-size: 0;
+      border-block-end: 0;
+      padding: 0;
+    }
+    :where(.jsy .jsy-project__files > tbody > tr > td:first-of-type) {
+      grid-column: 1 / -1;
+      order: 1;
+      font-size: var(--jsy-type-small);
+      color: var(--jsy-color-text-muted);
+    }
+  }
+  @container jsy-project (inline-size < 48em) {
+    :where(.jsy .jsy-project__toggle[aria-expanded="false"] + *) {
+      display: none;
+    }
+  }
+  @container jsy-project (inline-size >= 48em) {
+    :where(.jsy .jsy-project__layout) {
+      grid-template-columns: var(--jsy-project-rail, 15em) minmax(0, 1fr);
+    }
+    :where(.jsy .jsy-project__rail) {
+      border-inline-end: 1px solid var(--jsy-color-border);
+      padding-inline-end: var(--jsy-gap);
+    }
+    :where(.jsy .jsy-project__toggle) {
+      display: none;
+    }
+  }
+}

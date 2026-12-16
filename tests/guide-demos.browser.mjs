@@ -161,7 +161,7 @@ export async function verifyGuideDemos(page, origin, scripts) {
   // Give the clean documents the same relative asset base as the export.
   await consumer.goto(`${origin}/example-choices.html`);
   const query = scripts ? "?appearance=dark&theme=blue&density=compact&scale=125" : "";
-  for (const id of ["icons", "files", "inspection"]) {
+  for (const id of ["icons", "files", "inspection", "project", "installation", "tool-reference"]) {
     await page.goto(`${origin}/${id}.html${query}`);
     await checkDemos(page, consumer, scripts, 3);
   }

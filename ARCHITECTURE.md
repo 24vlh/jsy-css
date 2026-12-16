@@ -75,6 +75,7 @@ The host chooses when to require a modal, whether to allow multiple open disclos
 | `components/page-directory.css` | Grouped links with summaries, context and a visible current page                |
 | `patterns/shell.css`            | Application header, optional sidebar, content and footer                        |
 | `patterns/workspace.css`        | Responsive record list, properties pane and optional resize handle              |
+| `patterns/project.css`          | Project header, section links, nested navigation, file rows and line changes    |
 | `patterns/plan.css`             | Proposal, checks and actions arranged by available width                        |
 | `patterns/directory.css`        | Wrapping filters and a list of results in columns or compact rows               |
 | `patterns/carousel.css`         | Native horizontal list, snap positions and a header with optional controls      |
@@ -297,6 +298,14 @@ The [guide drawings](scripts/icons.mjs) become inline SVGs at build time. Copy t
 Place a native file input inside a `label.jsy-file-drop`. The transparent input spans the target and the label shows keyboard focus. Expose the selection and any correction beside the target. A host handling drag events can set `data-dragging` on the label while a file is over it.
 
 The [inspection example](docs/examples/inspection.js) uses fictional records. The guide owns selection, cancellation, stale response handling, policy changes and simulated output. The stylesheet accepts buttons as workspace rows when selecting a result updates a single view. Use links for separately addressable destinations.
+
+### Developer tools
+
+Use the [project pattern](src/patterns/project.css) inside a `.jsy` surface when readers need section links, a nested index and an article or file view. The optional rail in `.jsy-project__layout` stacks below 48em of container width. Place the toggle immediately before its panel. A host enhancing navigation supplies the expanded state, the controlled ID and a way to restore focus. Set `--jsy-project-rail` on the layout to change the 15em column. Use the existing split workspace when readers need a draggable divider.
+
+Use ordinary links in `.jsy-project__tabs` for destinations and native details in `.jsy-project__tree` for branches. Set `aria-current` on the active destination. File tables with path, change and status columns can add `.jsy-project__files` inside `.jsy-table-scroll` to reflow each row below 32em. Give removed and added lines explicit signs and use `del` and `ins` inside `.jsy-project__diff`.
+
+The [installation manual](docs/examples/installation.html) and independent [tool reference](docs/examples/tool-reference.html) share the same [articles](docs/examples/tool-browser.html). The generator assembles only the example scripts needed on each page. The [browser example](docs/examples/project.js) keeps filters and the return action local to the page. The [draft example](docs/examples/installation.js) owns route choices, sample imports and review expiry. Only the section ID is added to the address. A host application decides what can be retained, when a check expires and whether any operation is permitted. Opening a reference, copying a command and recording a review have no execution authority.
 
 ### Application layout
 

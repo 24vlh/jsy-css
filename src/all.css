@@ -54,6 +54,7 @@
 @import "./components/page-directory.css";
 @import "./patterns/shell.css";
 @import "./patterns/workspace.css";
+@import "./patterns/project.css";
 @import "./patterns/plan.css";
 @import "./patterns/directory.css";
 @import "./patterns/carousel.css";

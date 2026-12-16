@@ -41,6 +41,8 @@ for (const source of document.querySelectorAll(".source, .snippet")) {
   }
   form.addEventListener("previewchange", updateSource);
   form.addEventListener("reset", () => {
+    // Resetting presentation must leave a live project draft and its controls in sync.
+    if (sample.querySelector(".jsy-project")) return;
     for (const exampleForm of sample.querySelectorAll("form")) exampleForm.reset();
     for (const details of sample.querySelectorAll("details"))
       details.open = initiallyOpen.has(details);

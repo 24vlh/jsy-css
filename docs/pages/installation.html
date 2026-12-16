@@ -1,0 +1,24 @@
+<div class="guide-intro">
+  <p>Choose a setup route, inspect the prerequisites and copy an example. In the manual route, change the kit name, look up the disk list and come back. Your draft and your place in the manual should survive the detour.</p>
+</div>
+<!-- example -->
+<div class="guide-examples">
+  <section>
+    <h2>Prerequisites</h2>
+    <p>Separate required inputs from optional resources. Give readers an explicit way to check them.</p>
+    <!-- demo manual-requirements -->
+  </section>
+  <section>
+    <h2>Command and result</h2>
+    <p>Name the environment and show the expected output separately so readers can copy the command alone.</p>
+    <!-- demo manual-command -->
+  </section>
+</div>
+<div class="notes">
+  <h2>Build the manual</h2>
+  <p>Use <code>all.css</code> or load the foundation, component files in View code and <code>patterns/project.css</code>. Save <a href="./example-installation.js" download>example-installation.js</a> beside the HTML to enable the interactive draft, tool lookup, preview and copying. With scripts off the manual remains a linked document.</p>
+  <p>Use <code>.jsy-project__tree</code> for the steps, <code>aria-current="step"</code> for the active link and a stable fragment for every step and article. Keep visits to Tools in the current document. Return restores the action that opened the reference.</p>
+  <p>Import the two-disk example, then try the conflict. The previous plan stays available. Choose the empty list to confirm it adds no disks. Changing the route, inputs or prerequisites voids a recorded review. Use Simulate expiry to require a fresh prerequisite check.</p>
+  <p>The host owns draft lifetime, validation, permissions and execution. This example keeps drafts in memory until reload. Only the current section goes into the address. It never runs a command, accesses a disk or installs software.</p>
+  <a href="./tool-reference.html">Browse the tool reference independently →</a>
+</div>

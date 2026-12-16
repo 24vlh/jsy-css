@@ -61,6 +61,7 @@ export const stylesheets = [
   "components/page-directory.css",
   "patterns/shell.css",
   "patterns/workspace.css",
+  "patterns/project.css",
   "patterns/plan.css",
   "patterns/directory.css",
   "patterns/carousel.css",

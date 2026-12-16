@@ -1,0 +1,23 @@
+<div class="guide-intro">
+  <p>Look up a tool without starting setup. Search for <strong>storage</strong>, compare the two results, then return to All tools. Your search stays in place. Open Check a manual version to try a missing or outdated reference.</p>
+</div>
+<!-- example -->
+<div class="guide-examples">
+  <section>
+    <h2>Parameter table</h2>
+    <p>Give each input a name and a practical effect. Spell out what an empty value means.</p>
+    <!-- demo tool-parameters -->
+  </section>
+  <section>
+    <h2>Reference fragment</h2>
+    <p>Label an incomplete example. Leave out the run and copy controls when the reader needs only the shape of a field.</p>
+    <!-- demo tool-fragment -->
+  </section>
+</div>
+<div class="notes">
+  <h2>Build a reference browser</h2>
+  <p>Load <code>all.css</code> or use the foundation, component imports shown in View code and <code>patterns/project.css</code>. Use links in <code>.jsy-project__tree</code> and give each article a stable ID. A reader can link to <a href="#disk-list">Disk list</a> directly.</p>
+  <p>Put the table inside <code>.jsy-table-scroll</code> so a wide field list scrolls within the article. Set the minimum width with <code>--jsy-table-min</code>. Use <code>.jsy-code</code> for a labelled fragment.</p>
+  <p>The <a href="./example-tool-reference.js" download>optional reference script</a> filters the index and keeps the selected article open. A search affects the list alone. Reading an article never runs a command. Without scripts all four articles are available through anchors.</p>
+  <a href="./installation.html">Use the same reference during setup →</a>
+</div>

@@ -1,0 +1,111 @@
+<div class="jsy-project__layout" data-pane="tools">
+  <div class="jsy-project__rail jsy-stack">
+    <button class="jsy-project__toggle jsy-button" type="button" aria-expanded="false" aria-controls="tool-index" hidden><!-- glyph Menu --> Browse tools</button>
+    <div id="tool-index" class="jsy-stack">
+      <div class="jsy-field" data-filter hidden>
+        <label class="jsy-field__label" for="find-tool">Find a tool</label>
+        <input id="find-tool" type="search" class="jsy-text-input" autocomplete="off" placeholder="Name or topic">
+        <output class="jsy-field__hint" for="find-tool"></output>
+        <button type="button" class="jsy-button" hidden>Clear filter</button>
+      </div>
+      <nav class="jsy-project__tree" aria-label="Tool index">
+        <a href="#tools"><!-- glyph Contents --> All tools</a>
+        <details open>
+          <summary>Preparation</summary>
+          <div>
+            <a href="#inputs" data-match="input inspector prerequisites stations gauge"><!-- glyph Terminal --> Input inspector</a>
+            <a href="#plan-reader" data-match="plan reader import name file"><!-- glyph File --> Plan reader</a>
+          </div>
+        </details>
+        <details open>
+          <summary>Storage</summary>
+          <div>
+            <a href="#disk-list" data-match="disk list storage plan extra volumes"><!-- glyph Disk --> Disk list</a>
+            <a href="#migration" data-match="migration report storage unknown inspect"><!-- glyph Report --> Migration report</a>
+          </div>
+        </details>
+      </nav>
+    </div>
+  </div>
+  <div class="jsy-stack">
+    <section class="jsy-stack" id="tools" data-view>
+      <h3>Tool index</h3>
+      <p>Choose a reference to read the inputs and expected result. The examples describe a fictional kit.</p>
+      <div class="jsy-stack">
+        <div data-row="inputs"><a href="#inputs">Input inspector</a><br>Check which gauges are available.</div>
+        <div data-row="plan-reader"><a href="#plan-reader">Plan reader</a><br>Check the shape of an imported plan.</div>
+        <div data-row="disk-list"><a href="#disk-list">Disk list</a><br>Compare zero, one and several extra disks.</div>
+        <div data-row="migration"><a href="#migration">Migration report</a><br>Decide what to inspect when a result is uncertain.</div>
+      </div>
+      <p data-empty hidden>No matching tools. Clear the filter to browse every topic.</p>
+      <details class="jsy-disclosure" id="book-check" hidden>
+        <summary>Check a manual version</summary>
+        <div class="jsy-disclosure__body jsy-stack">
+          <p>The example kit uses edition 2. Try a matching or missing reference without contacting a server.</p>
+          <label class="jsy-field">
+            <span class="jsy-field__label">Example collection</span>
+            <select class="jsy-select">
+              <option value="current">Edition 2</option>
+              <option value="older">Edition 1</option>
+              <option value="missing">Unavailable</option>
+            </select>
+          </label>
+          <div class="jsy-cluster">
+            <button type="button" class="jsy-button">Check version</button>
+            <output></output>
+            <a href="#disk-list" hidden>Open edition 2 disk list</a>
+          </div>
+        </div>
+      </details>
+    </section>
+    <article id="inputs" class="jsy-stack" data-view>
+      <nav class="jsy-breadcrumbs" aria-label="Input inspector path"><ol><li><a href="#tools">Tools</a></li><li aria-current="page">Input inspector</li></ol></nav>
+      <h3>Check available gauges</h3>
+      <p>Look for both station names before reviewing a plan. A missing input leaves the check incomplete.</p>
+      <figure class="jsy-code">
+  <figcaption class="jsy-code__filename"><strong>Example console</strong> · Inspect available inputs</figcaption>
+  <pre class="jsy-code__source" dir="ltr"><code>gauge inspect --inputs</code></pre>
+</figure>
+<p>Expected output · Basin and Pier</p>
+      <a href="#plan-reader">Read a plan next</a>
+    </article>
+    <article id="plan-reader" class="jsy-stack" data-view>
+      <nav class="jsy-breadcrumbs" aria-label="Plan reader path"><ol><li><a href="#tools">Tools</a></li><li aria-current="page">Plan reader</li></ol></nav>
+      <h3>Read the plan fields</h3>
+      <p>Use a list even for a single disk. A plan with both <code>disk</code> and <code>disks</code> has two competing sources. Resolve the conflict before importing.</p>
+      <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: Keyboard users can scroll wide parameter tables. -->
+<section class="jsy-table-scroll" tabindex="0" aria-label="Plan parameters">
+  <table class="jsy-table" style="--jsy-table-min:20em">
+    <thead><tr><th scope="col">Field</th><th scope="col">Meaning</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><code>name</code></th><td>Label shown in the preview.</td></tr>
+      <tr><th scope="row"><code>disks</code></th><td>Extra disks in order. An empty list adds none.</td></tr>
+    </tbody>
+  </table>
+</section>
+      <a href="#disk-list">Compare disk lists</a>
+    </article>
+    <article id="disk-list" class="jsy-stack" data-view>
+      <nav class="jsy-breadcrumbs" aria-label="Disk list path"><ol><li><a href="#tools">Tools</a></li><li aria-current="page">Disk list</li></ol></nav>
+      <h3>Choose the number of disks</h3>
+      <p>Use <code>[]</code> to keep the default storage alone. Use <code>["Basin"]</code> for one extra disk. The following field adds two.</p>
+      <figure class="jsy-code">
+  <figcaption class="jsy-code__filename">Plan fragment · Extra disks only</figcaption>
+  <pre class="jsy-code__source" dir="ltr"><code>"disks": ["Basin", "Pier"]</code></pre>
+</figure>
+      <p>This field belongs inside a plan. A complete plan also has a name.</p>
+      <a href="#migration">Read a migration report</a>
+    </article>
+    <article id="migration" class="jsy-stack" data-view>
+      <nav class="jsy-breadcrumbs" aria-label="Migration report path"><ol><li><a href="#tools">Tools</a></li><li aria-current="page">Migration report</li></ol></nav>
+      <h3>Check an uncertain result</h3>
+      <div class="jsy-cluster"><span class="jsy-status jsy-status--warning">Outcome unknown</span> Pier · Response missing</div>
+      <p>Inspect the destination before retrying. The missing reply leaves the transfer unresolved.</p>
+      <details class="jsy-disclosure">
+        <summary>Inspect destination evidence</summary>
+        <div class="jsy-disclosure__body">The last reading predates the transfer. Request a fresh observation before deciding whether to retry.</div>
+      </details>
+      <a href="#disk-list">Check the intended disk list</a>
+    </article>
+  </div>
+</div>

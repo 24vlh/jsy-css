@@ -1,0 +1,25 @@
+<div class="guide-intro">
+  <p>Find a configuration file and see what changed. Filter by <code>config</code>, open <strong>sampling.ini</strong> and compare the old and new intervals. The file tree and table share one filter.</p>
+</div>
+<!-- example -->
+<div class="guide-examples">
+  <section>
+    <h2>Project and location</h2>
+    <p>Keep the project identity above the path. Only the final segment identifies the current file.</p>
+    <!-- demo project-header -->
+  </section>
+  <section>
+    <h2>Changed lines</h2>
+    <p>A minus marks a removal. A plus marks an addition. Both stay readable without colour.</p>
+    <!-- demo project-diff -->
+  </section>
+</div>
+<div class="notes">
+  <h2>Build a project browser</h2>
+  <p>Use <code>all.css</code> or load the foundation, the component files shown in View code and <code>patterns/project.css</code>. Place <code>.jsy-project</code> inside a <code>.jsy</code> surface.</p>
+  <p>Use <code>.jsy-project__tabs</code> for links to destinations with a URL. Mark the current link with <code>aria-current="page"</code>. Use the <a href="./tabs.html">Tabs component</a> for a keyboard-controlled tab panel.</p>
+  <p>Arrange the rail and content in <code>.jsy-project__layout</code>. Set <code>--jsy-project-rail</code> to adjust the 15em rail. Below 48em the layout stacks. Put the navigation immediately after a <code>.jsy-project__toggle</code> button and update <code>aria-expanded</code> on activation.</p>
+  <p>Use native disclosures for folders, links for files and <code>del</code> and <code>ins</code> inside <code>.jsy-project__diff</code> for line changes. On a table with file, change and status columns, <code>.jsy-project__files</code> moves the change below the filename when the table container is narrower than 32em.</p>
+  <p>The <a href="./example-project.js" download>optional browser script</a> filters the table, reveals destinations and tracks history. Without it, links lead to sections on the same page.</p>
+  <a href="./installation.html">Continue to the installation manual →</a>
+</div>

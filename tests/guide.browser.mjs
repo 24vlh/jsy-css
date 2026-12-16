@@ -6,6 +6,7 @@ import { verifyCards } from "./cards.browser.mjs";
 import { verifyCatalogue, verifyDestinations } from "./catalogue.browser.mjs";
 import { verifyData } from "./data.browser.mjs";
 import { verifyDesk } from "./desk.browser.mjs";
+import { verifyDeveloper } from "./developer.browser.mjs";
 import { verifyEquipment } from "./equipment.browser.mjs";
 import { verifyExplorer } from "./explorer.browser.mjs";
 import { verifyFeedback } from "./feedback.browser.mjs";
@@ -375,6 +376,7 @@ export async function verifyGuide(browser, packageDir) {
         );
       }
       await verifyGuideDemos(page, origin, javaScriptEnabled);
+      await verifyDeveloper(page, origin, javaScriptEnabled);
       await verifyInspection(page, origin, javaScriptEnabled);
       await checkComponentExamples(page, origin, javaScriptEnabled);
       await verifyFeedback(page, origin, javaScriptEnabled);
