@@ -9,6 +9,7 @@ import { verifyData } from "./data.browser.mjs";
 import { verifyDesk } from "./desk.browser.mjs";
 import { verifyDesktopTools } from "./desktop-tools.browser.mjs";
 import { verifyDeveloper } from "./developer.browser.mjs";
+import { verifyDeviceOperations } from "./device-operations.browser.mjs";
 import { verifyEquipment } from "./equipment.browser.mjs";
 import { verifyExplorer } from "./explorer.browser.mjs";
 import { verifyFeedback } from "./feedback.browser.mjs";
@@ -381,6 +382,7 @@ export async function verifyGuide(browser, packageDir) {
       await verifyDeveloper(page, origin, javaScriptEnabled);
       await verifyDesktopTools(page, origin, javaScriptEnabled);
       await verifyAdministration(page, origin, javaScriptEnabled);
+      await verifyDeviceOperations(page, origin, javaScriptEnabled);
       await verifyInspection(page, origin, javaScriptEnabled);
       await checkComponentExamples(page, origin, javaScriptEnabled);
       await verifyFeedback(page, origin, javaScriptEnabled);

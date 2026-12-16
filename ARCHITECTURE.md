@@ -320,6 +320,12 @@ Use the [stacked table option](src/components/table.css) for short records whose
 
 The [administration example](docs/examples/administration.js) composes the existing plan, outcomes and timeline. Keep workspace selection, the reviewed set and each submitted attempt independent. A review names the original target and expires on context changes. A retry gets a separate receipt. The [activity report](docs/examples/activity-reports.js) keeps checked event IDs across refreshes and copies only a reviewed excerpt. These are in-memory simulations. A host supplies permissions, storage, authoritative revisions and execution.
 
+### Device operations
+
+The [control panel](docs/examples/panel.html) and [device example](docs/examples/device-operations.html) share a [view](docs/examples/gateway.html) and a [fictional device](docs/examples/gateway-model.js). A single receipt records each submission. Reconnection enables inspection. A completion report still needs an independent check. Local files, an external copy and acceptance of a restored service have separate evidence. The [view script](docs/examples/device-operations.js) updates the overview, details and receipt together. The panel links that receipt from session activity.
+
+The observer snapshot is fixed. Changing practice role demonstrates which controls and reports belong together. A real application must send only authorised data, enforce permissions and review expiry on the device, retain attempt identities across sessions and verify each outcome against the original target.
+
 ### Application layout
 
 The desktop and panel share a copy receipt between the explorer and session activity. Each line links the source record to its revision, destination name and outcome. Following a record fragment opens the containing view and folder, clearing a filter only when it hides the target. Opening a record never selects it for copying.

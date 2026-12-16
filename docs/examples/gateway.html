@@ -1,0 +1,202 @@
+<section class="jsy-stack" id="gateway" aria-label="Device operations" tabindex="-1">
+  <header class="jsy-cluster" style="justify-content:space-between">
+    <div>
+      <h2>Gateway 01</h2>
+      <small>Reporting workspace · Practice device</small>
+    </div>
+    <div class="jsy-cluster" id="device-access" hidden>
+      <label class="jsy-field">
+        <select class="jsy-select" id="practice-role" aria-label="Practice role">
+          <option value="admin">Administrator</option>
+          <option value="observer">Observer</option>
+          <option value="expired">Expire session</option>
+        </select>
+      </label>
+      <button type="button" class="jsy-button jsy-button--quiet" id="device-help" aria-haspopup="dialog"><!-- glyph Information --> Help</button>
+    </div>
+  </header>
+  <div id="public-report" class="jsy-stack">
+    <strong>Observer report · 10:30</strong>
+    <p>Four of six stations reported on time. Two readings arrived late. Outside access has not been checked.</p>
+    <small>Read-only sample. This snapshot does not follow changes in the practice session.</small>
+  </div>
+  <p id="device-expired" role="status" hidden>Session expired. Select a practice role to open a new session. Pending operations may still be running.</p>
+  <div class="jsy-stack" id="device-admin" hidden>
+    <div class="jsy-cluster">
+      <span class="jsy-status" id="device-contact"></span>
+      <small id="device-time" style="flex:1 1 11em"></small>
+      <button type="button" class="jsy-button" id="device-refresh"><!-- glyph Retry --> Refresh report</button>
+      <button type="button" class="jsy-button jsy-button--quiet" id="device-drop">Fail refresh</button>
+    </div>
+    <div class="jsy-cluster" id="device-sections">
+      <button class="jsy-button" type="button" data-screen="overview"><!-- glyph Launcher --> Overview</button>
+      <button class="jsy-button" type="button" data-screen="services"><!-- glyph Adjustments --> Services</button>
+      <button class="jsy-button" type="button" data-screen="backups"><!-- glyph Disk --> Backups</button>
+      <button class="jsy-button" type="button" data-screen="receipts"><!-- glyph Report --> Receipts <span id="device-count"></span></button>
+    </div>
+    <div class="jsy-notice" id="device-running" hidden>
+      <div class="jsy-notice__content jsy-stack">
+        <strong id="device-progress" role="status"></strong>
+        <progress class="jsy-progress" aria-labelledby="device-progress"></progress>
+        <div class="jsy-notice__actions">
+          <button type="button" class="jsy-button" id="device-resume">Open receipt</button>
+        </div>
+      </div>
+    </div>
+    <div class="jsy-cluster" id="device-last" hidden>
+      <small>Latest receipt</small>
+      <button type="button" class="jsy-button jsy-button--quiet" id="device-latest"></button>
+    </div>
+    <section class="jsy-stack" data-screen-panel="overview" aria-label="Gateway overview">
+      <div class="jsy-grid" style="--jsy-column-min:11em">
+        <dl class="jsy-metric"><dt>Relay</dt><dd id="relay-state">Stopped</dd><dd id="relay-evidence"></dd></dl>
+        <dl class="jsy-metric"><dt>Open connections</dt><dd>0</dd><dd>At 10:30 · Device count unknown</dd></dl>
+        <dl class="jsy-metric"><dt>Outside access</dt><dd>Unknown</dd><dd>No external sample</dd></dl>
+      </div>
+      <div class="jsy-notice jsy-notice--warning">
+        <!-- glyph Warning -->
+        <div class="jsy-notice__content">
+          <strong class="jsy-notice__title" id="device-finding"></strong>
+          <p class="jsy-notice__message" id="device-cause"></p>
+          <div class="jsy-notice__actions">
+            <button type="button" class="jsy-button" id="follow-finding">Inspect relay</button>
+            <button type="button" class="jsy-button" data-operation="publish" aria-describedby="device-cause">Start publisher</button>
+          </div>
+        </div>
+      </div>
+      <dl class="jsy-facts jsy-facts--grid">
+        <div><dt>Local collector</dt><dd>Passed · 10:30</dd></div>
+        <div><dt>Alert delivery</dt><dd>Failed · 10:27</dd></div>
+        <div><dt>Host load</dt><dd>18% · 10:30</dd></div>
+        <div><dt>Restart count</dt><dd>No sample</dd></div>
+      </dl>
+      <div class="jsy-cluster">
+        <strong id="device-protection" style="flex:1 1 16em"></strong>
+        <button type="button" class="jsy-button" id="inspect-protection">Check coverage</button>
+      </div>
+      <details class="jsy-disclosure">
+        <summary>Connection and release checks</summary>
+        <div class="jsy-disclosure__body jsy-stack">
+          <p>Local collector reached. Outside probe unavailable. A published route alone cannot show whether a client selected it. Remote access is unverified.</p>
+          <p>Interface 2.4.1 · Device report 2.4.1. Package inventory unavailable. No update conclusion is possible.</p>
+          <small>Reading the recovery instructions changes neither the device address nor the last verified boot.</small>
+        </div>
+      </details>
+    </section>
+    <section class="jsy-stack" data-screen-panel="services" aria-label="Service details" hidden>
+      <div class="jsy-cluster">
+        <h3 style="flex:1 1 10em">Report relay</h3>
+        <span class="jsy-status" id="service-status"></span>
+      </div>
+      <div class="jsy-comparison">
+        <div class="jsy-comparison__row">
+          <strong class="jsy-comparison__field">Process</strong>
+          <dl class="jsy-comparison__values">
+            <div><dt>Saved startup</dt><dd id="service-startup"></dd></div>
+            <div><dt>Last observed</dt><dd id="service-readback"></dd></div>
+            <div><dt>Proposed</dt><dd id="service-proposal"></dd></div>
+          </dl>
+        </div>
+      </div>
+      <p id="service-block"></p>
+      <div class="jsy-cluster">
+        <button type="button" class="jsy-button jsy-button--primary" data-operation="relay" aria-describedby="service-block" aria-haspopup="dialog">Review start</button>
+        <button type="button" class="jsy-button" data-operation="startup" aria-describedby="service-block">Change startup</button>
+        <button type="button" class="jsy-button" data-operation="remove" aria-describedby="service-block">Review removal</button>
+      </div>
+      <div class="jsy-plan__checks jsy-stack">
+        <strong>Report publisher</strong>
+        <p id="publisher-reason"></p>
+        <div class="jsy-cluster">
+          <button type="button" class="jsy-button" data-operation="publish" aria-describedby="publisher-reason">Start publisher</button>
+          <button type="button" class="jsy-button jsy-button--quiet" id="provider-help">Explain dependency</button>
+        </div>
+      </div>
+      <button type="button" class="jsy-button jsy-button--quiet" id="return-finding">Back to overview</button>
+    </section>
+    <section class="jsy-stack" data-screen-panel="backups" aria-label="Backups and recovery" hidden>
+      <div class="jsy-grid">
+        <label class="jsy-field">
+          <span class="jsy-field__label">New local backup</span>
+          <select class="jsy-select" id="point-scope">
+            <option value="relay">Configuration and relay</option>
+            <option value="core">Configuration only</option>
+          </select>
+        </label>
+        <label class="jsy-field">
+          <span class="jsy-field__label">External destination</span>
+          <select class="jsy-select" id="point-drive">
+            <option value="D7">Bay · D7</option>
+            <option value="">Disconnected</option>
+            <option value="D8">Dune · D8</option>
+          </select>
+        </label>
+      </div>
+      <div class="jsy-cluster">
+        <button type="button" class="jsy-button jsy-button--primary" data-operation="create">Review local backup</button>
+        <small>Publisher data excluded · Daily timer unavailable</small>
+      </div>
+      <label class="jsy-field">
+        <span class="jsy-field__label">Inspect a recovery point</span>
+        <select class="jsy-select" id="point-id"></select>
+      </label>
+      <ul class="jsy-outcomes">
+        <li><strong>Local files</strong><span id="local-status"></span></li>
+        <li><strong>External copy</strong><span id="external-status"></span></li>
+        <li><strong>Relay recovery</strong><span id="restore-status"></span></li>
+      </ul>
+      <div class="jsy-cluster">
+        <button type="button" class="jsy-button" data-operation="copy" aria-describedby="external-status">Review external copy</button>
+        <button type="button" class="jsy-button" data-operation="restore" aria-describedby="restore-status">Review relay restore</button>
+      </div>
+      <small id="point-note"></small>
+      <details class="jsy-disclosure"><summary>Recovery beyond the relay</summary>
+        <div class="jsy-disclosure__body">A separate recovery process is required for the host configuration. Preserve the local point, check its manifest and confirm the destination independently.</div>
+      </details>
+    </section>
+    <section class="jsy-stack" data-screen-panel="receipts" aria-label="Gateway receipts" hidden>
+      <h3>Device activity</h3>
+      <p id="receipt-empty">No device operations in this session.</p>
+      <ol class="jsy-timeline" id="device-history"></ol>
+    </section>
+    <section class="jsy-stack" data-screen-panel="receipt" aria-label="Operation receipt" hidden>
+      <h3 id="device-receipt" tabindex="-1">Operation receipt</h3>
+      <div class="jsy-plan__checks jsy-stack">
+        <strong id="receipt-scope"></strong>
+        <span id="receipt-phase" class="jsy-status" role="status"></span>
+        <progress class="jsy-progress" id="receipt-wait" aria-labelledby="device-receipt receipt-phase"></progress>
+        <p id="receipt-next"></p>
+        <div class="jsy-cluster">
+          <button type="button" class="jsy-button jsy-button--primary" id="receipt-check">Verify</button>
+          <button type="button" class="jsy-button" id="receipt-fail">Simulate failed check</button>
+        </div>
+      </div>
+      <ol id="device-trail" class="jsy-timeline"></ol>
+      <div class="jsy-cluster">
+        <button type="button" class="jsy-button" id="device-return">Return to details</button>
+        <button type="button" class="jsy-button jsy-button--quiet" id="receipt-finding" hidden>Back to overview</button>
+        <button type="button" class="jsy-button jsy-button--quiet" data-screen="receipts">All receipts</button>
+      </div>
+    </section>
+  </div>
+  <dialog class="jsy-dialog" id="device-info" aria-labelledby="info-heading">
+    <header class="jsy-dialog__header"><h3 id="info-heading" class="jsy-dialog__title">Reading device status</h3></header>
+    <div class="jsy-dialog__body" id="info-text"></div>
+    <form method="dialog" class="jsy-dialog__footer"><button type="submit" class="jsy-button">Close help</button></form>
+  </dialog>
+  <dialog class="jsy-dialog" id="device-review" aria-labelledby="device-intent">
+    <header class="jsy-dialog__header"><h3 class="jsy-dialog__title" id="device-intent" tabindex="-1">Review operation</h3></header>
+    <div class="jsy-dialog__body jsy-stack">
+      <strong id="device-identity"></strong>
+      <p id="device-impact"></p>
+      <small id="device-recovery"></small>
+      <label class="jsy-choice"><input type="checkbox" class="jsy-checkbox" id="device-interrupt"> Simulate a lost reply after submission</label>
+      <small id="device-deadline" role="status"></small>
+      <button type="button" class="jsy-button jsy-button--quiet" id="device-expire">Expire this review</button>
+    </div>
+    <div class="jsy-dialog__footer">
+      <button type="button" class="jsy-button" id="device-cancel">Cancel</button>
+      <button type="button" class="jsy-button jsy-button--primary" id="device-submit">Confirm simulation</button>
+    </div>
+  </dialog>
+</section>

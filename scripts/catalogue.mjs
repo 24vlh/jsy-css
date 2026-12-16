@@ -141,6 +141,7 @@ const reference = [
     topic("activity-reports", "Activity reports", "M6 3h12v18H6zM9 7h6m-6 4h6m-6 4h3"),
   ]),
   group("Monitoring", [
+    topic("device-operations", "Device operations", "M3 4h18v6H3zM3 14h18v6H3zM7 7h1m-1 10h1"),
     topic("health", "Health and connection", "M2 12h5l3-9 4 18 3-9h5"),
     topic("capacity", "Capacity", "M3 7h18v10H3zM7 10v4m4-4v4m4-4v4"),
     topic("trends", "Trends and sparklines", "M3 3v17h18M6 15l4-5 4 2 7-8"),

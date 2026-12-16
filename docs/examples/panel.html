@@ -1,5 +1,5 @@
 <body id="sample" class="jsy" data-jsy-appearance="light">
-  <a class="jsy-sr-only" href="#stations-title">Skip to station status</a>
+  <a class="jsy-sr-only" href="#gateway">Skip to device status</a>
   <div class="jsy-shell jsy-shell--page">
     <header class="jsy-shell__header">
       <strong class="jsy-cluster"><svg aria-hidden="true" class="jsy-icon" viewBox="0 0 24 24"><path d="M2 19h20M6 16v-6h12v6M4 10l8-6 8 6M10 19v-5h4v5"/></svg>Control panel</strong>
@@ -12,7 +12,8 @@
       <details class="jsy-shell__sidebar" style="--jsy-sidebar-size:8em" open>
         <summary>Menu</summary>
         <nav class="jsy-navigation jsy-navigation--rail" aria-label="Reports">
-          <a class="jsy-navigation__item" href="./panel.html" aria-current="page"><svg aria-hidden="true" class="jsy-icon" viewBox="0 0 24 24"><path d="M3 4h7v7H3zM14 4h7v7h-7zM3 15h7v6H3zM14 15h7v6h-7z"/></svg>Stations</a>
+          <a class="jsy-navigation__item" href="#gateway"><!-- glyph Device -->Gateway</a>
+          <a class="jsy-navigation__item" href="#stations-title"><svg aria-hidden="true" class="jsy-icon" viewBox="0 0 24 24"><path d="M3 4h7v7H3zM14 4h7v7h-7zM3 15h7v6H3zM14 15h7v6h-7z"/></svg>Stations</a>
           <a class="jsy-navigation__item" href="#height-trend"><svg aria-hidden="true" class="jsy-icon" viewBox="0 0 24 24"><path d="M3 4v16h18M6 15l4-5 4 2 6-7"/></svg>Trend</a>
           <a class="jsy-navigation__item" href="#report-history"><svg aria-hidden="true" class="jsy-icon" viewBox="0 0 24 24"><path d="M4 13a8 8 0 1 0 3-7L3 9M3 4v5h5m4-2v6l4 2"/></svg>History</a>
           <a class="jsy-navigation__item" href="#schedule"><svg aria-hidden="true" class="jsy-icon" viewBox="0 0 24 24"><path d="M4 5h16v16H4zM4 10h16M8 3v4m8-4v4M8 14h3m3 0h2m-8 3h3"/></svg>Schedule</a>
@@ -26,8 +27,11 @@
         </nav>
       </details>
       <main class="jsy-shell__content">
+        <h1 class="jsy-sr-only">Control panel</h1>
+        <!-- gateway -->
+        <div id="station-console" style="margin-block-start:var(--jsy-section-space)">
         <div class="jsy-cluster" style="justify-content:space-between;margin-block-end:var(--jsy-gap)">
-          <h1 id="stations-title" tabindex="-1">Station status</h1>
+          <h2 id="stations-title" tabindex="-1">Station status</h2>
           <button class="jsy-button" type="button" commandfor="report-guide" command="show-modal" aria-haspopup="dialog">Reading guide</button>
         </div>
         <dialog class="jsy-dialog jsy-dialog--drawer jsy-dialog--compact" id="report-guide" aria-labelledby="guide-title">
@@ -46,7 +50,7 @@
           <footer class="jsy-dialog__footer"><a class="jsy-button jsy-button--primary" href="./gallery.html">Browse charts</a></footer>
         </dialog>
         <div class="jsy-cluster">
-          <span class="jsy-status jsy-status--positive">Gateway connected</span>
+          <span class="jsy-status" id="station-connection">Gateway 01 · Recorded report</span>
           <span class="jsy-status jsy-status--warning">Degraded service</span>
           <small>Sample report at 10:30 local time</small>
           <a href="#schedule" class="jsy-link">North basin interval · <span data-plan-value>10 min</span><small data-plan-pending hidden></small></a>
@@ -126,6 +130,7 @@
           </section>
           <a class="jsy-link jsy-link--action" href="#stations-title">Back to stations</a>
         </section>
+        </div>
       </main>
     </div>
   </div>

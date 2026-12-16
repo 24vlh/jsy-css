@@ -92,6 +92,23 @@ const filters = ["field", "chip", "choice", "button", "pagination", "status", "d
 const readingStatus = ["status", "disclosure"];
 const manager = ["icon", "button", "field", "status", "comparison"];
 const components = {
+  "device-operations": [
+    "icon",
+    "button",
+    "field",
+    "choice",
+    "data",
+    "status",
+    "notice",
+    "dialog",
+    "disclosure",
+    "outcomes",
+    "timeline",
+    "progress",
+    "comparison",
+  ],
+  "service-scope": ["status", "data"],
+  "recovery-evidence": ["outcomes", "status"],
   administration: [
     "icon",
     "button",
@@ -301,6 +318,8 @@ const components = {
   ],
 };
 const patterns = {
+  "device-operations": ["plan"],
+  "service-scope": ["plan"],
   administration: ["plan"],
   "review-scope": ["plan"],
   project: ["project"],
@@ -360,6 +379,7 @@ const patterns = {
   desktop: ["shell", "workspace", "plan", "directory"],
 };
 const interactive = new Set([
+  "device-operations",
   "administration",
   "activity-reports",
   "launcher",
@@ -555,6 +575,7 @@ export async function guideFiles(packageDir) {
   const shareArticle = (await read("examples/share-article.html")).trim();
   const pairedCode = (await read("examples/paired-code.html")).trim();
   const toolBrowser = (await read("examples/tool-browser.html")).trim();
+  const gateway = (await read("examples/gateway.html")).trim();
   const projectHelp = (await read("examples/project-help.html")).trim();
   const selection = (await read("examples/journal-selection.html")).trim();
   const invitation = (await read("examples/reading-room-invitation.html")).trim();
@@ -643,6 +664,7 @@ export async function guideFiles(packageDir) {
         '<div class="jsy-notice__actions"><button type="button" class="jsy-button" data-dismiss hidden>Dismiss</button></div>',
       )
       .replace("<!-- schedule plan -->", () => schedule)
+      .replace("<!-- gateway -->", () => gateway)
       .replace("<!-- live feed -->", () =>
         liveFeed.replaceAll("{{machine}}", id === "desktop" ? "Workstation" : "Gateway"),
       )
@@ -651,7 +673,7 @@ export async function guideFiles(packageDir) {
           "<!-- activity actions -->",
           id === "desktop"
             ? "<option>Started</option><option>Stopped</option><option>Memory</option>"
-            : "<option>Schedule</option>",
+            : "<option>Schedule</option><option>Service</option><option>Backup</option><option>Restore</option>",
         ),
       )
       .replace("<!-- reading settings -->", () => settings)
@@ -690,6 +712,8 @@ export async function guideFiles(packageDir) {
       .replace("{{optional}}", () => (standalone ? "" : optional));
   }
   const variants = {
+    "service-scope": "Retained and removed resources",
+    "recovery-evidence": "Recovery evidence by stage",
     "schedule-table": "Schedules in a narrow table",
     "review-scope": "Review with a fixed target",
     "event-pair": "Two events in the same second",
@@ -760,6 +784,7 @@ export async function guideFiles(packageDir) {
     const script = interactive.has(behaviourId) ? `example-${behaviourId}.js` : "";
     if (script && !files.has(script)) {
       const modules = {
+        "device-operations": ["gateway-model", "device-operations"],
         launcher: ["launcher", "reorder"],
         "record-inspector": ["record-inspector", "workspace-width"],
         workspace: ["workspace", "workspace-width"],
@@ -870,6 +895,7 @@ export async function guideFiles(packageDir) {
         "review-context",
         "plan",
         "explorer",
+        "device-operations",
       ],
     };
     const entry = profiles[id] ? (profiles[id].lesson ? "video-profile" : "profile") : id;

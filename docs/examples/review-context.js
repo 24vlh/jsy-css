@@ -46,5 +46,8 @@
     });
     root.querySelector("form").addEventListener("reset", () => connect());
   }
+  document.getElementById("gateway")?.addEventListener("gatewayaccess", (event) => {
+    connect(event.detail);
+  });
   connect();
 })();

@@ -158,6 +158,8 @@ export async function verifyGuideDemos(page, origin, scripts) {
   const initial = page.viewportSize();
   await page.setViewportSize({ width: 1400, height: 900 });
   const consumer = await page.context().newPage();
+  // Fluid headings depend on the viewport as well as the example width.
+  await consumer.setViewportSize(page.viewportSize());
   // Give the clean documents the same relative asset base as the export.
   await consumer.goto(`${origin}/example-choices.html`);
   const query = scripts ? "?appearance=dark&theme=blue&density=compact&scale=125" : "";
@@ -174,6 +176,7 @@ export async function verifyGuideDemos(page, origin, scripts) {
     "project-disks",
     "administration",
     "activity-reports",
+    "device-operations",
   ]) {
     await page.goto(`${origin}/${id}.html${query}`);
     await checkDemos(page, consumer, scripts, 3);

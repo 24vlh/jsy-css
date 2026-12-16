@@ -28,3 +28,49 @@ filters.addEventListener("reset", () => requestAnimationFrame(filterStations));
 filters.querySelector("[data-station-search]").hidden = false;
 result.hidden = false;
 filterStations();
+
+// Keep the station workspace and its pending transfers out of the observer view.
+const gateway = document.getElementById("gateway");
+const consoleArea = document.getElementById("station-console");
+const rail = document.querySelector("#sample .jsy-shell__sidebar");
+const panelBody = rail.parentElement;
+const connection = document.getElementById("station-connection");
+gateway.addEventListener("gatewayrole", ({ detail }) => {
+  if (detail === "admin") {
+    if (!rail.isConnected) panelBody.prepend(rail);
+    if (!consoleArea.isConnected) gateway.after(consoleArea);
+  } else {
+    rail.remove();
+    consoleArea.remove();
+  }
+});
+const target = document.querySelector("[data-simulation] [data-context]");
+target.addEventListener("contextchange", () => {
+  const allowed = target.dataset.allowed === "true";
+  connection.textContent = allowed
+    ? "Gateway connected"
+    : "Gateway unverified · Last reported values";
+  gateway.dispatchEvent(new CustomEvent("gatewaycontext", { detail: allowed }));
+});
+
+// One session timeline entry per attempt, updated as new evidence arrives.
+const events = document.getElementById("events");
+gateway.addEventListener("gatewayreceipt", ({ detail }) => {
+  let li = events.querySelector(`[data-device-id="${detail.id}"]`);
+  if (!li) {
+    li = document.createElement("li");
+    li.dataset.deviceId = detail.id;
+    li.dataset.source = detail.category;
+    const time = document.createElement("time");
+    time.dateTime = new Date().toISOString();
+    time.textContent = new Date(time.dateTime).toLocaleTimeString();
+    const inspect = document.createElement("button");
+    inspect.className = "jsy-button jsy-button--quiet";
+    inspect.type = "button";
+    inspect.onclick = () =>
+      gateway.dispatchEvent(new CustomEvent("gatewayopen", { detail: detail.id }));
+    li.append(time, inspect);
+    events.prepend(li);
+  }
+  li.querySelector("button").textContent = detail.text;
+});
