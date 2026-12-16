@@ -80,7 +80,7 @@ export function trend({ name, unit, values, scale }) {
             <th scope="row"><time>${time(i)}</time></th><td class="jsy-table__number">${reading(i)}</td>
           </tr>`,
   );
-  return `<figure class="jsy-trend jsy-stack">
+  return `<figure class="jsy-trend jsy-stack" data-inspect-trend>
     <figcaption class="jsy-stack">
       <div class="jsy-cluster" style="justify-content:space-between">
         <div>

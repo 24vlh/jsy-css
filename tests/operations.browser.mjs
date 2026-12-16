@@ -38,6 +38,9 @@ async function capacity(page) {
 
 async function trends(page, enhanced) {
   const chart = page.locator("#sample .jsy-trend__chart");
+  assert.equal(await page.locator(".jsy-trend").count(), 2);
+  assert.equal(await page.locator("[data-inspect-trend]").count(), 1);
+  assert.equal(await page.locator("[data-inspect-trend] form").isVisible(), enhanced);
   const comparison = page.locator(".jsy-trend__chart .jsy-trend__line--comparison");
   const dash = (line) => getComputedStyle(line).strokeDasharray;
   assert.notEqual(await comparison.evaluate(dash), "none");

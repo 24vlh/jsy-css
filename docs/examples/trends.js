@@ -1,5 +1,5 @@
 // The table is readable on its own. Inspect those same rows without recalculating the plot.
-for (const figure of document.querySelectorAll(".jsy-trend")) {
+for (const figure of document.querySelectorAll("[data-inspect-trend]")) {
   const form = figure.querySelector("form");
   const slider = form.querySelector("input");
   const peak = form.querySelector("button");
