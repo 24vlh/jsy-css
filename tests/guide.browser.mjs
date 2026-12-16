@@ -15,6 +15,7 @@ import { verifyExplorer } from "./explorer.browser.mjs";
 import { verifyFeedback } from "./feedback.browser.mjs";
 import { verifyGuideDemos } from "./guide-demos.browser.mjs";
 import { verifyGuideHeader } from "./guide-header.browser.mjs";
+import { verifyOffline } from "./guide-offline.browser.mjs";
 import { verifyPortable } from "./guide-portable.browser.mjs";
 import { presentation } from "./guide-presentation.mjs";
 import { verifyImages } from "./images.browser.mjs";
@@ -337,6 +338,7 @@ async function checkCompositions(page, origin) {
 export async function verifyGuide(browser, packageDir) {
   const files = await guideFiles(packageDir);
   await verifyDestinations(files);
+  await verifyOffline(browser, files);
   const server = previewServer(() => files);
   server.listen(0, "127.0.0.1");
   await once(server, "listening");

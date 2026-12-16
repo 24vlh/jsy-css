@@ -1026,11 +1026,15 @@ export async function guideFiles(packageDir) {
   return files;
 }
 
-if (import.meta.main) {
-  for (const [name, bytes] of await guideFiles("dist/jsy-css")) {
-    const path = join("dist/docs", name);
+export async function writeGuide(files, directory) {
+  for (const [name, bytes] of files) {
+    const path = join(directory, name);
     await mkdir(dirname(path), { recursive: true });
     await writeFile(path, bytes);
   }
+}
+
+if (import.meta.main) {
+  await writeGuide(await guideFiles("dist/jsy-css"), "dist/docs");
   console.log("Built the static guide in dist/docs");
 }
