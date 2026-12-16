@@ -2,14 +2,22 @@ import assert from "node:assert/strict";
 import { stations } from "../scripts/stations.mjs";
 
 async function layout(page, split) {
-  const media = await page.locator(".jsy-place__media").boundingBox();
-  const body = await page.locator(".jsy-place__body").boundingBox();
-  if (split) assert.ok(media.x + media.width < body.x);
-  else assert.ok(media.y + media.height < body.y);
-  assert.equal(
-    await page.evaluate(() => document.documentElement.scrollWidth),
-    page.viewportSize().width,
-  );
+  // The guide can collapse its sidebar on resize, moving the entire place.
+  // Measure both boxes and the scroll width in the same layout.
+  const { horizontalGap, verticalGap, width } = await page
+    .locator(".jsy-place")
+    .evaluate((place) => {
+      const media = place.querySelector(".jsy-place__media").getBoundingClientRect();
+      const body = place.querySelector(".jsy-place__body").getBoundingClientRect();
+      return {
+        horizontalGap: body.left - media.right,
+        verticalGap: body.top - media.bottom,
+        width: document.documentElement.scrollWidth,
+      };
+    });
+  const gap = split ? horizontalGap : verticalGap;
+  assert.ok(gap > 0, `Expected a positive ${split ? "horizontal" : "vertical"} gap, got ${gap}px`);
+  assert.equal(width, page.viewportSize().width);
 }
 
 export async function verifyPlaces(page, origin, scripts) {
