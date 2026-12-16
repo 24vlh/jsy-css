@@ -77,6 +77,7 @@ const groups = {
   },
   Navigation: {
     Menu: "M4 7h16M4 12h16M4 17h16",
+    Sidebar: "M5 4H19Q22 4 22 7V17Q22 20 19 20H5Q2 20 2 17V7Q2 4 5 4ZM9 4V20",
     Contents: "M8 6h12M8 12h12M8 18h12M3 6h1M3 12h1M3 18h1",
     Search: '<circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/>',
     Bookmark: "M6 4h12v17l-6-4-6 4z",

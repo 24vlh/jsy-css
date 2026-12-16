@@ -15,13 +15,22 @@ async function icons(page, origin, scripts) {
       ];
     }),
   );
-  assert.equal(icons.length, 67);
-  assert.equal(new Set(icons.map(([name]) => name)).size, 67);
-  assert.equal(new Set(icons.map(([, drawing]) => drawing)).size, 67);
+  assert.equal(icons.length, 68);
+  assert.equal(new Set(icons.map(([name]) => name)).size, 68);
+  assert.equal(new Set(icons.map(([, drawing]) => drawing)).size, 68);
   assert.ok(icons.every(([, , width, hidden]) => width === "21px" && hidden === "true"));
-  assert.equal(await sample.locator("section button").count(), scripts ? 67 : 0);
+  assert.equal(await sample.locator("section button").count(), scripts ? 68 : 0);
   assert.equal(await page.getByRole("link", { name: "Open files", exact: true }).count(), 1);
   if (!scripts) return;
+  const sidebar = sample.getByRole("button", { name: "Sidebar", exact: true });
+  await sidebar.press("Enter");
+  const sidePreview = sample.getByRole("dialog", { name: "Sidebar" });
+  assert.equal(
+    await sidePreview.locator("[data-preview] path").getAttribute("d"),
+    "M5 4H19Q22 4 22 7V17Q22 20 19 20H5Q2 20 2 17V7Q2 4 5 4ZM9 4V20",
+  );
+  await page.keyboard.press("Escape");
+  assert.ok(await sidebar.evaluate((el) => el.matches(":focus")));
   const pdf = sample.getByRole("button", { name: "PDF", exact: true });
   await pdf.press("Enter");
   const dialog = sample.getByRole("dialog", { name: "PDF" });
