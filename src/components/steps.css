@@ -40,6 +40,16 @@
     color: var(--jsy-color-on-action);
     border-color: transparent;
   }
+  :where(.jsy .jsy-steps--compact > li) {
+    flex: 0 1 auto;
+    padding-block: 0.125em;
+    border-block-end-width: 0.125em;
+    gap: 0.25em;
+  }
+  :where(.jsy .jsy-steps--compact .jsy-steps__number) {
+    min-inline-size: 1.5em;
+    block-size: 1.5em;
+  }
   @media (forced-colors: active) {
     :where(.jsy .jsy-steps > li[aria-current="step"] > .jsy-steps__number) {
       background: Canvas;

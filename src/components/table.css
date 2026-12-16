@@ -71,6 +71,8 @@
     font-variant-numeric: tabular-nums;
   }
   :where(.jsy .jsy-table__sort) {
+    overflow-wrap: normal;
+    min-block-size: var(--jsy-control-target);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -89,6 +91,16 @@
   }
   :where(.jsy .jsy-table th:has(> .jsy-table__sort:not([hidden]))) {
     padding-block: 0.25rem;
+  }
+
+  /* Leave room for complete header words before scrolling the comparison. */
+  @container jsy-table (inline-size < 30em) {
+    :where(.jsy .jsy-table > :is(thead, tbody, tfoot) > tr > :is(th, td)) {
+      padding-inline: var(--jsy-gap-inline);
+    }
+  }
+  :where(.jsy .jsy-table--actions > tbody > tr > :is(th, td)) {
+    padding-block: calc(var(--jsy-row-padding) / 2);
   }
 
   /* Keep a short screen free of competing vertical scroll areas. */

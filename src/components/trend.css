@@ -56,6 +56,17 @@
     fill: currentColor;
     opacity: 0.1;
   }
+  /* The second series stays distinguishable in monochrome and forced colours. */
+  :where(.jsy .jsy-trend__line--comparison) {
+    stroke: var(--jsy-color-text-muted);
+    stroke-dasharray: 6 5;
+  }
+  :where(.jsy .jsy-trend__key) {
+    inline-size: 1.75em;
+    block-size: 1em;
+    vertical-align: middle;
+    color: var(--jsy-color-action);
+  }
   :where(.jsy .jsy-trend__grid) {
     stroke: var(--jsy-color-border);
     stroke-width: 1;

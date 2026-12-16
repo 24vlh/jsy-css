@@ -37,7 +37,14 @@ async function capacity(page) {
 }
 
 async function trends(page, enhanced) {
-  const chart = page.locator(".jsy-trend__chart");
+  const chart = page.locator("#sample .jsy-trend__chart");
+  const comparison = page.locator(".jsy-trend__chart .jsy-trend__line--comparison");
+  const dash = (line) => getComputedStyle(line).strokeDasharray;
+  assert.notEqual(await comparison.evaluate(dash), "none");
+  assert.equal(
+    await comparison.evaluate(dash),
+    await page.locator(".jsy-trend__key .jsy-trend__line--comparison").evaluate(dash),
+  );
   const row = page.locator(".jsy-trend tr[aria-current]");
   const slider = page.locator(".jsy-trend input");
   assert.equal(await chart.locator(".jsy-trend__line").count(), 2);
@@ -70,6 +77,7 @@ async function trends(page, enhanced) {
   await detail("09:30 · 1.8 m");
   assert.equal(await chart.locator("circle").getAttribute("visibility"), "visible");
   await page.emulateMedia({ forcedColors: "active" });
+  assert.notEqual(await comparison.evaluate(dash), "none");
   assert.equal(
     await chart
       .locator(".jsy-trend__area")

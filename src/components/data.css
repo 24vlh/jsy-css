@@ -55,6 +55,48 @@
     grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--jsy-fact-column, 10em)), 1fr));
     column-gap: var(--jsy-gap);
   }
+  /* Keep a value and its action together, including when a long value wraps. */
+  :where(.jsy .jsy-facts--actions) {
+    display: grid;
+    grid-template-columns: fit-content(45%) minmax(0, 1fr);
+    column-gap: var(--jsy-gap-inline);
+    container: jsy-facts / inline-size;
+  }
+  :where(.jsy .jsy-facts--actions > div) {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    column-gap: inherit;
+    align-items: center;
+    padding-block: calc(var(--jsy-row-padding) / 2);
+  }
+  :where(.jsy .jsy-facts--actions > div > :is(dt, dd)) {
+    min-inline-size: 0;
+  }
+  :where(.jsy .jsy-facts--actions > div > dd) {
+    display: flex;
+    align-items: center;
+    gap: var(--jsy-gap-inline);
+    flex-wrap: wrap;
+  }
+  :where(.jsy .jsy-facts__value) {
+    flex: 1 1 6em;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+  :where(.jsy .jsy-facts--actions > div:last-child) {
+    border-block-end: 0;
+  }
+  @container jsy-facts (inline-size < 23em) {
+    :where(.jsy .jsy-facts--actions > div:has(> dd > :is(.jsy-facts__value, button, a))) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @container jsy-facts (inline-size < 11em) {
+    :where(.jsy .jsy-facts--actions > div) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
   :where(.jsy :is(.jsy-facts--stacked, .jsy-facts--grid) > div) {
     flex-direction: column;
   }

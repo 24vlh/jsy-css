@@ -5,6 +5,43 @@
 <!-- example -->
 <div class="guide-examples">
   <section>
+    <h2>Application panel</h2>
+    <p>Use one shell for the application. Put a short title and a frequent action in the header. Open <strong>Menu</strong> for secondary destinations. The panel body fills its column and the panel stops at its content height.</p>
+    <template data-example="Application panel" data-css="patterns/shell card button link data">
+      <div class="jsy-shell jsy-shell--framed">
+        <header class="jsy-shell__header">
+          <h3 class="jsy-shell__title">Station desk</h3>
+          <a class="jsy-button" href="./records.html">All readings</a>
+        </header>
+        <div class="jsy-shell__body">
+          <details class="jsy-shell__sidebar">
+            <summary>Menu</summary>
+            <nav class="jsy-stack" aria-label="Station desk">
+              <a class="jsy-link" href="./trends.html">Trends</a>
+              <a class="jsy-link" href="./metrics.html">Totals</a>
+            </nav>
+          </details>
+          <div class="jsy-shell__content">
+            <article class="jsy-card jsy-card--panel">
+              <header class="jsy-card__header">
+                <h4 class="jsy-card__title">North basin</h4>
+                <div class="jsy-card__actions"><a class="jsy-button jsy-button--quiet" href="./trends.html">Compare</a></div>
+              </header>
+              <div class="jsy-card__body">
+                <dl class="jsy-facts jsy-facts--actions">
+                  <div><dt>Recorded</dt><dd>08:00</dd></div>
+                  <div><dt>Level</dt><dd>3 m</dd></div>
+                  <div><dt>Report</dt><dd><span class="jsy-facts__value">north-basin-weekly-comparison.csv</span><a class="jsy-button" href="./records.html">Open</a></dd></div>
+                </dl>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </template>
+    <p>Use <code>.jsy-shell__title</code> on the application heading. Pair <code>.jsy-card--panel</code> with <code>.jsy-card__header</code> and <code>.jsy-card__body</code>. Use Compact density on the containing surface for closer spacing. Keep the primary action available when the menu closes.</p>
+  </section>
+  <section>
     <h2>Text first</h2>
     <p>Use a heading and one destination for a short reference. The rest of the card remains selectable text.</p>
     <template data-example="Text first" data-css="card link">

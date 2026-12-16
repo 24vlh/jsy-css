@@ -60,6 +60,21 @@
     justify-content: flex-end;
     border-block-start: 1px solid var(--jsy-color-border);
   }
+  /* Keep the actions outside the scrolling body. The outer dialog can still
+     scroll when enlarged controls and the header exceed a short viewport. */
+  :where(.jsy dialog.jsy-dialog--scroll[open]) {
+    display: flex;
+    flex-direction: column;
+  }
+  :where(.jsy .jsy-dialog--scroll > :is(.jsy-dialog__header, .jsy-dialog__footer)) {
+    flex: none;
+    padding-block: var(--jsy-gap-inline);
+  }
+  :where(.jsy .jsy-dialog--scroll > .jsy-dialog__body) {
+    min-block-size: min(6em, 30dvh);
+    overflow: auto;
+    scroll-padding-block: var(--jsy-gap-inline);
+  }
   /* Inline start and end follow the language of the panel. */
   :where(.jsy dialog.jsy-dialog--drawer) {
     inset-inline-start: auto;
@@ -87,7 +102,10 @@
     animation: jsy-drawer-enter var(--jsy-motion-duration) var(--jsy-motion-easing);
   }
   :where(.jsy .jsy-dialog--drawer > .jsy-dialog__body) {
-    flex: 1 0 auto;
+    flex-grow: 1;
+  }
+  :where(.jsy .jsy-dialog--drawer:not(.jsy-dialog--scroll) > .jsy-dialog__body) {
+    flex-shrink: 0;
   }
   @keyframes jsy-drawer-enter {
     from {

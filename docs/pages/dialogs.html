@@ -5,6 +5,40 @@
 <!-- example -->
 <div class="guide-examples">
   <section>
+    <h2>Scrollable editor</h2>
+    <p>Open the editor and reduce the window height. Use Tab to reach the last field. The title and actions stay available while the body scrolls. Discard edits resets the fields. Close keeps the draft on this page.</p>
+    <template data-example="Scrollable editor" data-css="dialog button field choice steps">
+      <div>
+        <button type="button" class="jsy-button" commandfor="reading-editor" command="show-modal" aria-haspopup="dialog">Edit reading</button>
+        <dialog id="reading-editor" class="jsy-dialog jsy-dialog--scroll" aria-labelledby="edit-reading-title">
+          <header class="jsy-dialog__header"><h3 id="edit-reading-title" class="jsy-dialog__title">Edit reading</h3></header>
+          <form id="reading-fields" method="dialog" class="jsy-dialog__body jsy-stack">
+            <ol class="jsy-steps jsy-steps--compact" aria-label="Report stages">
+              <li aria-current="step"><span class="jsy-steps__number">1</span> Edit</li>
+              <li><span class="jsy-steps__number">2</span> Review</li>
+            </ol>
+            <fieldset class="jsy-choices jsy-stack">
+              <legend>Location</legend>
+              <label class="jsy-field">Station<input class="jsy-text-input" value="North basin"></label>
+              <label class="jsy-field">Gauge<input class="jsy-text-input" value="Outer wall"></label>
+            </fieldset>
+            <fieldset class="jsy-choices jsy-stack">
+              <legend>Measurement</legend>
+              <label class="jsy-field">Recorded<input type="time" class="jsy-text-input" value="08:00"></label>
+              <label class="jsy-field">Level (m)<input type="number" step="0.1" class="jsy-text-input" value="3"></label>
+              <label class="jsy-field">Notes<textarea rows="4" class="jsy-textarea">Calm water</textarea></label>
+            </fieldset>
+          </form>
+          <footer class="jsy-dialog__footer">
+            <button type="reset" form="reading-fields" class="jsy-button jsy-button--negative">Discard edits</button>
+            <button type="submit" form="reading-fields" formnovalidate class="jsy-button">Close</button>
+          </footer>
+        </dialog>
+      </div>
+    </template>
+    <p>Add <code>.jsy-dialog--scroll</code> with header, body and footer as direct children. Associate external buttons with the form ID. The whole dialog can scroll when enlarged controls need the extra space. The compact step list describes progress and leaves navigation to the application.</p>
+  </section>
+  <section>
     <h2>Native modal</h2>
     <p>In browsers with dialog commands, open the window, press Escape and check that focus returns to the button.</p>
     <template data-example="Native modal" data-css="dialog button">

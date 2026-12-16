@@ -5,6 +5,19 @@
 <!-- example -->
 <div class="guide-examples">
   <section>
+    <h2>Destructive action</h2>
+    <p>Edit the report title, then discard your edits to restore the saved title. Name the consequence in the button label.</p>
+    <template data-example="Destructive action" data-css="button field">
+      <form class="jsy-stack">
+        <label class="jsy-field">
+          <span class="jsy-field__label">Report title</span>
+          <input class="jsy-text-input" value="Morning readings">
+        </label>
+        <div><button type="reset" class="jsy-button jsy-button--negative">Discard title edits</button></div>
+      </form>
+    </template>
+  </section>
+  <section>
     <h2>Primary action</h2>
     <p>Use one strong accent for the action that moves the task forward. Press Escape to dismiss the preview.</p>
     <template data-example="Primary action" data-css="button popover">
@@ -74,6 +87,7 @@
     <dt>Secondary</dt><dd><code>.jsy-button</code> gives a standard outlined action.</dd>
     <dt>Primary</dt><dd>Add <code>.jsy-button--primary</code> to emphasise the main action in the current theme.</dd>
     <dt>Quiet</dt><dd>Add <code>.jsy-button--quiet</code> for a lower emphasis action.</dd>
+    <dt>Destructive</dt><dd>Use <code>.jsy-button--negative</code> for an action that deletes or discards data. Keep the consequence clear in the label even without colour.</dd>
     <dt>Ink</dt><dd>Add <code>.jsy-button--ink</code> for a strong neutral fill. It follows the appearance.</dd>
     <dt>Icon only</dt><dd>Add <code>.jsy-button--icon</code> and give the button an accessible name. Hide the decorative SVG from assistive technology.</dd>
   </dl>

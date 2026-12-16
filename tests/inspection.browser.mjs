@@ -15,11 +15,11 @@ async function icons(page, origin, scripts) {
       ];
     }),
   );
-  assert.equal(icons.length, 42);
-  assert.equal(new Set(icons.map(([name]) => name)).size, 42);
-  assert.equal(new Set(icons.map(([, drawing]) => drawing)).size, 42);
+  assert.equal(icons.length, 67);
+  assert.equal(new Set(icons.map(([name]) => name)).size, 67);
+  assert.equal(new Set(icons.map(([, drawing]) => drawing)).size, 67);
   assert.ok(icons.every(([, , width, hidden]) => width === "21px" && hidden === "true"));
-  assert.equal(await sample.locator("section button").count(), scripts ? 42 : 0);
+  assert.equal(await sample.locator("section button").count(), scripts ? 67 : 0);
   assert.equal(await page.getByRole("link", { name: "Open files", exact: true }).count(), 1);
   if (!scripts) return;
   const pdf = sample.getByRole("button", { name: "PDF", exact: true });

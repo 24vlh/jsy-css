@@ -21,15 +21,21 @@
   </section>
   <section>
     <h2>Navigation at the start</h2>
-    <p>Open from the reading edge. The starting edge follows the document direction.</p>
+    <p>Open from the reading edge. The starting edge follows the document direction. Shorten the window to see the list scroll between the title and Done.</p>
     <template data-example="Navigation at the start" data-css="dialog button link">
       <div>
         <button type="button" class="jsy-button" commandfor="route-list" command="show-modal" aria-haspopup="dialog">Choose a route</button>
-        <dialog class="jsy-dialog jsy-dialog--drawer jsy-dialog--start" id="route-list" aria-label="Choose a route">
-          <div class="jsy-dialog__body jsy-stack">
+        <dialog class="jsy-dialog jsy-dialog--drawer jsy-dialog--start jsy-dialog--compact jsy-dialog--scroll" id="route-list" aria-labelledby="route-title">
+          <header class="jsy-dialog__header"><h3 id="route-title" class="jsy-dialog__title">Choose a route</h3></header>
+          <nav class="jsy-dialog__body jsy-stack" aria-label="Routes and reports">
             <a class="jsy-link" href="./route.html">From lighthouse to bridge</a>
-            <form method="dialog"><button class="jsy-button" type="submit">Done</button></form>
-          </div>
+            <a class="jsy-link" href="./records.html">Station reports</a>
+            <a class="jsy-link" href="./metrics.html">Latest readings</a>
+            <a class="jsy-link" href="./trends.html">Water level trends</a>
+            <a class="jsy-link" href="./article.html">Field notes</a>
+            <a class="jsy-link" href="./cards.html">Report cards</a>
+          </nav>
+          <form method="dialog" class="jsy-dialog__footer"><button class="jsy-button" type="submit">Done</button></form>
         </dialog>
       </div>
     </template>
@@ -38,7 +44,7 @@
 <div class="notes">
   <h2>Keep the dialog behaviour</h2>
   <p>Add <code>.jsy-dialog--drawer</code> to a native <code>dialog.jsy-dialog</code>. The panel opens at the inline end. Add <code>.jsy-dialog--start</code> for the other edge. Both positions follow the reading direction.</p>
-  <p>Use the dialog width modifiers as needed. The panel fits the viewport and scrolls inside when content is tall. Place a clearly named close control near the top. Reduced motion removes the entrance animation.</p>
+  <p>Add <code>.jsy-dialog--scroll</code> to keep the header and footer in view. Place <code>.jsy-dialog__body</code> directly inside the drawer. Use the dialog width modifiers as needed. The panel fits the viewport and scrolls inside when content is tall. Place a clearly named close control near the top. Reduced motion removes the entrance animation.</p>
   <p>These examples use native modal command buttons. In a host without command support, call <code>showModal()</code> on the target dialog from the opening action. For a permanent sidebar that belongs in the page layout, use an ordinary navigation region or aside.</p>
   <a href="./tooltips.html">Explain an action with a tooltip →</a>
 </div>

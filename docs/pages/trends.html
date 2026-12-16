@@ -5,6 +5,29 @@
 <!-- example -->
 <div class="guide-examples">
   <section>
+    <h2>Compare two series</h2>
+    <p>Use a shared scale. Repeat the solid and dashed strokes in the key so the series remain distinct without colour. Use <code>.jsy-trend__line--comparison</code> alongside <code>.jsy-trend__line</code> for the second line.</p>
+    <template data-example="Compare two series" data-css="trend">
+      <figure class="jsy-trend jsy-stack">
+        <figcaption class="jsy-cluster">
+          <strong>Water level in metres</strong>
+          <span><svg class="jsy-trend__key" viewBox="0 0 28 16" aria-hidden="true"><path class="jsy-trend__line" d="M2 8H24"/></svg> North basin, solid</span>
+          <span><svg class="jsy-trend__key" viewBox="0 0 28 16" aria-hidden="true"><path class="jsy-trend__line jsy-trend__line--comparison" d="M2 8H24"/></svg> East channel, dashed</span>
+        </figcaption>
+        <div class="jsy-trend__plot" aria-hidden="true">
+          <div class="jsy-trend__scale"><span>4</span><span>2</span><span>0</span></div>
+          <svg class="jsy-trend__chart" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <path class="jsy-trend__grid" d="M0 0H100 M0 50H100 M0 100H100"/>
+            <path class="jsy-trend__line" d="M0 75L50 50L100 25"/>
+            <path class="jsy-trend__line jsy-trend__line--comparison" d="M0 25L50 25L100 50"/>
+          </svg>
+          <div class="jsy-trend__period"><span>06:00</span><span>07:00</span><span>08:00</span></div>
+        </div>
+        <p>At 06:00, 07:00 and 08:00 the north basin measured 1, 2 and 3 metres. The east channel measured 3, 3 and 2 metres.</p>
+      </figure>
+    </template>
+  </section>
+  <section>
     <h2>Values without a graph</h2>
     <p>For two readings the table alone may answer the question. Keep units in the column heading.</p>
     <template data-example="Values without a graph" data-css="table">

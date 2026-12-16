@@ -5,6 +5,23 @@
 <!-- example -->
 <div class="guide-examples">
   <section>
+    <h2>Compact action rows</h2>
+    <p>Use <code>.jsy-table--actions</code> to reduce padding around controls while keeping their full hit area. If the columns need more room, scroll within the table.</p>
+    <template data-example="Compact action rows" data-css="table button">
+      <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: Keyboard users can scroll the table. -->
+      <section class="jsy-table-scroll" aria-label="Report actions" tabindex="0">
+        <table class="jsy-table jsy-table--actions">
+          <caption>Station reports</caption>
+          <thead><tr><th scope="col">Station</th><th scope="col">View</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">North basin</th><td><a class="jsy-button" href="./trends.html">Trends</a></td></tr>
+            <tr><th scope="row">East channel</th><td><a class="jsy-button" href="./metrics.html">Totals</a></td></tr>
+          </tbody>
+        </table>
+      </section>
+    </template>
+  </section>
+  <section>
     <h2>Read-only records</h2>
     <p>Omit selection and pagination when the entire result fits and users only need to read it.</p>
     <template data-example="Read-only records" data-css="table">

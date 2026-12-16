@@ -27,6 +27,13 @@
   :where(.jsy .jsy-shell__header) {
     border-block-end: 1px solid var(--jsy-color-border);
   }
+  :where(.jsy .jsy-shell__title) {
+    min-inline-size: 0;
+    margin: 0;
+    font-size: var(--jsy-type-heading);
+    line-height: var(--jsy-line-height-heading);
+    font-weight: 600;
+  }
   :where(.jsy .jsy-shell__footer) {
     border-block-start: 1px solid var(--jsy-color-border);
     color: var(--jsy-color-text-muted);

@@ -253,6 +253,11 @@ async function checkComponentExamples(page, origin, javaScriptEnabled) {
   }
 
   await page.goto(`${origin}/buttons.html`);
+  const discard = page.getByRole("button", { name: "Discard title edits" });
+  const draft = page.locator("form:has(.jsy-button--negative) input");
+  await draft.fill("New title");
+  await discard.click();
+  assert.equal(await draft.inputValue(), "Morning readings");
   const trigger = page.getByRole("button", { name: "Show stations" });
   await trigger.focus();
   await page.keyboard.press("Enter");
@@ -261,6 +266,66 @@ async function checkComponentExamples(page, origin, javaScriptEnabled) {
   assert.ok(await page.locator("#stations").isHidden());
   assert.ok(await page.getByRole("button", { name: "Publish" }).isDisabled());
 
+  await page.goto(`${origin}/metrics.html`);
+  const facts = page.locator(".jsy-facts--actions");
+  const original = page.viewportSize();
+  for (const width of [320, 1366]) {
+    await page.setViewportSize({ width, height: original.height });
+    const value = await facts.locator(".jsy-facts__value").boundingBox();
+    const details = await facts.getByRole("button").boundingBox();
+    assert.ok(value.x + value.width <= details.x + 1);
+    assert.ok((await facts.locator("dd").last().boundingBox()).height < details.height);
+    assert.ok(await facts.evaluate((el) => el.scrollWidth <= el.clientWidth + 1));
+  }
+  await page.goto(`${origin}/cards.html`);
+  const panel = page.locator(".jsy-card--panel");
+  for (const width of [1366, 320]) {
+    await page.setViewportSize({ width, height: 768 });
+    assert.ok(
+      await page
+        .locator(".jsy-shell__title")
+        .evaluate((el) => parseFloat(getComputedStyle(el).fontSize) < 30),
+    );
+    const menu = page.locator(".jsy-shell__sidebar");
+    await menu.locator("summary").press("Enter");
+    assert.ok(await menu.getByRole("link", { name: "Trends" }).isVisible());
+    await menu.locator("summary").press("Enter");
+    assert.ok(await panel.evaluate((el) => el.scrollWidth <= el.clientWidth + 1));
+    const passive = panel.locator("dl > div").first();
+    assert.ok(
+      (await passive.locator("dt").boundingBox()).y ===
+        (await passive.locator("dd").boundingBox()).y,
+    );
+  }
+  await page.setViewportSize({ width: 520, height: 400 });
+  await page.goto(`${origin}/dialogs.html`);
+  const edit = page.locator('[commandfor="reading-editor"]');
+  await edit.press("Enter");
+  const editor = page.locator("#reading-editor");
+  const footer = editor.locator("footer");
+  const before = await footer.boundingBox();
+  assert.ok(before.y + before.height <= 400);
+  const notes = editor.getByLabel("Notes");
+  await notes.fill("Revised");
+  await notes.scrollIntoViewIfNeeded();
+  assert.ok(await editor.locator("form").evaluate((el) => el.scrollTop > 0));
+  assert.deepEqual(await footer.boundingBox(), before);
+  await editor.getByRole("button", { name: "Discard edits" }).press("Enter");
+  assert.equal(await notes.inputValue(), "Calm water");
+  await editor.getByRole("button", { name: "Close" }).press("Enter");
+  assert.ok(await edit.evaluate((el) => el.matches(":focus")));
+  await page.setViewportSize({ width: 390, height: 320 });
+  await page.goto(`${origin}/drawers.html`);
+  await page.locator('[commandfor="route-list"]').press("Enter");
+  const drawer = page.locator("#route-list");
+  await drawer.getByRole("link").last().focus();
+  assert.ok(
+    await drawer.evaluate(
+      (el) => el.clientHeight === el.scrollHeight && el.querySelector("nav").scrollTop > 0,
+    ),
+  );
+  await drawer.getByRole("button", { name: "Done" }).press("Enter");
+  await page.setViewportSize(original);
   await page.goto(`${origin}/fields.html`);
   const limit = page.locator("#threshold");
   assert.ok(await page.locator("#limit-error").isVisible());
@@ -312,7 +377,7 @@ async function checkComponentExamples(page, origin, javaScriptEnabled) {
 
   await page.goto(`${origin}/links.html`);
   await page.getByRole("link", { name: "Next page, icons" }).click();
-  assert.equal(await page.locator("#sample > section svg.jsy-icon").count(), 42);
+  assert.equal(await page.locator("#sample > section svg.jsy-icon").count(), 67);
 }
 
 async function checkCompositions(page, origin) {

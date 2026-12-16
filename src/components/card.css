@@ -69,6 +69,30 @@
     flex-wrap: wrap;
     gap: var(--jsy-gap-inline);
   }
+  /* Operational panels share the card surface and let the content use its full width. */
+  :where(.jsy .jsy-card__header) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--jsy-gap-inline);
+    padding: var(--jsy-gap-inline) var(--jsy-gap);
+    border-block-end: 1px solid var(--jsy-color-border);
+  }
+  :where(.jsy .jsy-card__header > .jsy-card__title) {
+    margin: 0;
+    min-inline-size: 0;
+  }
+  :where(.jsy .jsy-card__header > .jsy-card__actions) {
+    margin-block-start: 0;
+  }
+  :where(.jsy .jsy-card--panel) {
+    align-self: start;
+  }
+  :where(.jsy .jsy-card--panel > .jsy-card__body) {
+    align-items: stretch;
+    padding-block: var(--jsy-gap-inline);
+  }
   /* A row wraps when the media and the copy cannot both keep their preferred width. */
   :where(.jsy .jsy-card--horizontal) {
     flex-flow: row wrap;

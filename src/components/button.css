@@ -34,6 +34,13 @@
     --_jsy-hover: var(--jsy-color-action-hover);
   }
 
+  :where(.jsy .jsy-button.jsy-button--negative) {
+    --_jsy-fill: var(--jsy-color-canvas);
+    --_jsy-ink: var(--jsy-color-negative);
+    --_jsy-edge: var(--jsy-color-negative);
+    --_jsy-hover: var(--jsy-color-negative-soft);
+  }
+
   :where(.jsy .jsy-button.jsy-button--quiet) {
     --_jsy-fill: transparent;
     --_jsy-edge: transparent;
