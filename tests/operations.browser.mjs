@@ -54,7 +54,10 @@ async function trends(page, enhanced) {
   assert.equal(await slider.isVisible(), enhanced);
   assert.equal(await page.locator(".jsy-trend tbody tr").count(), 13);
   await page.locator(".jsy-trend summary").click();
-  assert.ok(await page.getByRole("cell", { name: "Missing" }).isVisible());
+  const missing = page
+    .locator("[data-inspect-trend]")
+    .getByRole("cell", { name: "Missing", exact: true });
+  assert.ok(await missing.isVisible());
   if (!enhanced) return;
   const detail = async (expected) => {
     assert.equal(await slider.getAttribute("aria-valuetext"), expected);
