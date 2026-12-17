@@ -1,7 +1,7 @@
 <div class="guide-intro">
-  <p>Explain a change with one captioned clip. Keep the sequence available in text when the reader cannot hear or play it.</p>
+  <p>Try the native player and the interactive transcript. Starting either film pauses the other. Press Play again to pick up where you left off.</p>
 </div>
-<div class="jsy-manual__examples">
+<div class="jsy-manual__examples" data-playback-group>
   <template data-example="Native player" data-css="figure video disclosure" data-note="Use native controls and a transcript when readers only need to watch or read. The caption track travels with the HTML." data-quick data-wide>
     <!-- native clip -->
   </template>
@@ -32,6 +32,9 @@
       <tr><td><code>.jsy-media</code></td><td>Reserve the media frame and preserve the original proportions by default.</td></tr>
     </tbody>
   </table>
+  <h2>Play one film at a time</h2>
+  <p>To link the two examples, put both players inside one <code>&lt;div data-playback-group&gt;</code>. Save <a href="./playback.js" download>playback.js</a> beside the page and load it once with <code>&lt;script defer src="./playback.js"&gt;&lt;/script&gt;</code>.</p>
+  <p>The script listens for the native <code>play</code> event during capture because it does not bubble. It calls <code>pause()</code> on the previous player without changing its position. Seeking in a paused film leaves the playing film alone. Use separate groups for independent playback.</p>
   <h2>Make the lesson work without sound</h2>
   <p>The moving marker represents one fictional day. A chime marks each high point. Select English captions in the browser’s video controls or read the same cues below the player.</p>
   <p>Place a <code>video</code> with <code>controls</code>, <code>playsinline</code> and the recording’s dimensions inside <code>.jsy-media</code>. Keep the poster at the same aspect ratio. The browser handles playback, volume, seeking, captions and full screen where available.</p>

@@ -835,6 +835,10 @@ ${files.get(script)}
     const article = await read(`pages/${id}.html`);
     const sheets = [id, viewer];
     const extra = new Set();
+    if (id === "video") {
+      add("playback.js", await read("playback.js"));
+      extra.add('<script defer src="./playback.js"></script>');
+    }
     const parts = [];
     let complete, quick;
     let combined = 0;

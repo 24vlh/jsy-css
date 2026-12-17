@@ -47,6 +47,35 @@ async function cues(page, lesson) {
   }
 }
 
+async function switchPlayers(page) {
+  const native = page.locator("#film-south-quay");
+  const lesson = page.locator("#film-north-basin");
+  const position = (player) => player.evaluate((v) => v.currentTime);
+  const start = async (player, from) => {
+    await player.press("Space");
+    await page.waitForFunction(
+      ([id, time]) => {
+        const video = document.getElementById(id);
+        return !video.paused && video.currentTime > time + 0.1;
+      },
+      [await player.getAttribute("id"), from],
+    );
+    assert.ok(await player.evaluate((v) => v.matches(":focus")));
+  };
+
+  await start(native, 0);
+  await start(lesson, 0);
+  assert.ok(await native.evaluate((v) => v.paused));
+  const held = await position(native);
+  assert.ok(held > 0.1);
+  await start(native, held);
+  assert.ok(await lesson.evaluate((v) => v.paused));
+  const second = await position(lesson);
+  assert.ok(second > 0.1);
+  await start(lesson, second);
+  assert.ok(await native.evaluate((v) => v.paused));
+}
+
 async function recovery(page, origin) {
   await page.goto(`${origin}/video.html`);
   const original = await page.locator(".source code").textContent();
@@ -121,6 +150,7 @@ export async function verifyVideo(page, origin, enhanced) {
   assert.equal(await links.nth(1).getAttribute("aria-current"), "true");
 
   await recovery(page, origin);
+  await switchPlayers(page);
   await page.goto(`${origin}/article.html#watch`);
   await playback(page, "film-north-basin");
   await page
