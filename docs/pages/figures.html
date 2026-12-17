@@ -28,7 +28,7 @@
         </figcaption>
       </figure>
   </template>
-  <template data-example="Fit the entire image" data-css="figure" data-note="A 4∶3 frame leaves space above and below this wide print. Every feature remains visible.">
+  <template data-example="Fit the entire image" data-css="figure" data-note="A 4∶3 frame leaves space above and below this wide print. Every feature remains visible." data-quick>
       <figure class="jsy-figure">
         <div class="jsy-media" style="--jsy-media-ratio:4 / 3">
           <img src="./images/north-basin.svg" width="1800" height="830"
@@ -53,17 +53,11 @@
 </div>
 <article class="jsy-manual__body">
   <h2>Quick implementation</h2>
-  <ol>
-    <li>Load <code>all.css</code> or load <code>foundation.css</code> followed by <code>components/figure.css</code>. Wrap the content in a <code>.jsy</code> container.</li>
-    <li>Use <code>figure</code> when an image and its explanation belong together. Put <code>img</code>, <code>picture</code> or <code>video</code> inside <code>.jsy-media</code>. Supply the original width and height so the browser can reserve space as the file loads.</li>
-    <li>Describe the relevant detail in <code>alt</code>. Use the sibling <code>figcaption</code> to explain why it matters or give credit. Use <code>alt=""</code> for purely decorative images.</li>
-  </ol>
-  <pre><code>&lt;figure class="jsy-figure"&gt;
-  &lt;div class="jsy-media"&gt;
-    &lt;img src="coast.svg" width="1800" height="830" alt="The lighthouse at sunrise."&gt;
-  &lt;/div&gt;
-  &lt;figcaption class="jsy-figure__caption"&gt;North basin&lt;/figcaption&gt;
-&lt;/figure&gt;</code></pre>
+  <p><strong>Fit the entire image.</strong> Place the lighthouse and its caption in one <code>figure</code>. The <code>.jsy-media</code> frame keeps a 4∶3 ratio while the wide illustration stays fully visible.</p>
+  <!-- quick -->
+  <p><strong>Try it.</strong> Narrow the window. Both edges of the illustration should stay visible, with space above and below. Remove <code>--jsy-media-ratio</code> to use the image’s natural proportions.</p>
+  <p>For your own image, update <code>src</code>, <code>width</code> and <code>height</code>. Use the original dimensions so the browser can reserve space as the file loads. Describe the relevant detail in <code>alt</code> and put context or credit in <code>figcaption</code>. Use <code>alt=""</code> for decorative images.</p>
+  <p>For selective loading, replace <code>all.css</code> with <code>foundation.css</code> followed by <code>components/figure.css</code>.</p>
   <h2>Full implementation</h2>
   <p><strong>Keep the subject in a thumbnail.</strong> The illustration is more than twice as wide as it is tall. A centred 4∶3 crop cuts into the headland. Shift the crop towards the left to keep the lighthouse in view.</p>
   <!-- implementation -->

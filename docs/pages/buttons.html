@@ -2,7 +2,7 @@
   <p>Use a button to run a command, submit a form or change what’s on screen.</p>
 </div>
 <div class="jsy-manual__examples">
-  <template data-example="Primary and secondary actions" data-css="button popover" data-note="Preview opens the draft. Details shows its file information. Press Escape to dismiss either panel.">
+  <template data-example="Primary and secondary actions" data-css="button popover" data-note="Preview opens the draft. Details shows its file information. Press Escape to dismiss either panel." data-quick>
       <div class="jsy-cluster">
         <button type="button" class="jsy-button jsy-button--primary"
                 popovertarget="preview">Preview</button>
@@ -69,16 +69,11 @@
 </div>
 <article class="jsy-manual__body">
   <h2>Quick implementation</h2>
-  <ol>
-    <li>Load <code>all.css</code> in the page head. For a smaller build, load <code>foundation.css</code> followed by <code>components/button.css</code>. Add <code>components/icon.css</code> if you use the SVG icons.</li>
-    <li>Put <code>class="jsy"</code> on a parent such as <code>main</code>. Add <code>jsy-button</code> and, optionally, one emphasis class to each button.</li>
-  </ol>
-  <pre><code>&lt;form class="jsy" action="/reports" method="post"&gt;
-  &lt;button type="submit" class="jsy-button jsy-button--primary"&gt;
-    Create report
-  &lt;/button&gt;
-&lt;/form&gt;</code></pre>
-  <p>Replace <code>/reports</code> with your endpoint. For a local action, attach a click listener or use <code>popovertarget</code> with the matching panel ID. To navigate to another page, use a <a class="jsy-link" href="./links.html">navigation link</a>.</p>
+  <p><strong>Primary and secondary actions.</strong> Give Preview the primary style and leave Details outlined. Each button opens its own panel using the browser’s built-in popover behaviour.</p>
+  <!-- quick -->
+  <p><strong>Try it.</strong> Press Enter on Preview, then Escape to dismiss it. Choose Details to see the file information. Each <code>popovertarget</code> must match a unique panel <code>id</code>.</p>
+  <p>Keep <code>type="button"</code> for local commands inside a form. To send a form, use <code>type="submit"</code> and set the form’s <code>action</code> to your endpoint. To take someone to another page, use a <a class="jsy-link" href="./links.html">navigation link</a>.</p>
+  <p>For selective loading, replace <code>all.css</code> with <code>foundation.css</code>, <code>components/button.css</code> and <code>components/popover.css</code>, in that order. Add <code>components/icon.css</code> for SVG icons.</p>
   <h2>Full implementation</h2>
   <p><strong>Prepare a CSV export.</strong> Start with an unavailable download. The Prepare file button becomes available when the script loads. It blocks repeat requests until the file is ready.</p>
   <!-- implementation -->

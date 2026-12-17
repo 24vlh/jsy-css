@@ -2,12 +2,12 @@
   <p>Give readers a clear destination, whether it’s a reference, a file or the next page.</p>
 </div>
 <div class="jsy-manual__examples">
-  <template data-example="Links in a paragraph" data-css="link" data-note="The main reference stands out in the sentence. The source stays visible with a quieter underline.">
+  <template data-example="Links in a paragraph" data-css="link" data-note="The main reference stands out in the sentence. The supporting link to the gauge has a quieter underline." data-quick>
       <p>Compare the morning and evening peaks in the
-        <a class="jsy-link" href="./article.html">tide chart guide</a>.
+        <a class="jsy-link" href="./images/day-curve.svg">daily tide chart</a>.
       </p>
-      <a class="jsy-link jsy-link--quiet" href="./images.html">
-        Source illustrations
+      <a class="jsy-link jsy-link--quiet" href="./images/quay-gauge.svg">
+        See the water level gauge
       </a>
   </template>
   <template data-example="Previous, current and next" data-css="link icon" data-note="The double underline marks the current topic. The arrow has a destination name for screen readers.">
@@ -51,15 +51,11 @@
 </div>
 <article class="jsy-manual__body">
   <h2>Quick implementation</h2>
-  <ol>
-    <li>Load <code>all.css</code>, or load <code>foundation.css</code> and then <code>components/link.css</code>. Put <code>class="jsy"</code> on a parent element.</li>
-    <li>Use an anchor with a real <code>href</code>. Choose text that still tells someone where they will go when read on its own. Replace the sample path with a route or file that exists in your application.</li>
-    <li>Add <code>.jsy-link</code> for a text link. For a prominent destination, use the button classes on the anchor and load <code>components/button.css</code>. Keep one class family per anchor.</li>
-  </ol>
-  <pre><code>&lt;p class="jsy"&gt;
-  Read the &lt;a class="jsy-link" href="/guide"&gt;installation guide&lt;/a&gt;.
-&lt;/p&gt;</code></pre>
+  <p><strong>Links in a paragraph.</strong> Use an inline link for the tide chart and a quieter link for the measuring instrument. Each link opens an illustration.</p>
+  <!-- quick -->
+  <p><strong>Try it.</strong> Press Tab to reach the tide chart and Enter to open it. Go back and open the gauge. To use your own destinations, replace each <code>href</code> and write link text that makes sense on its own.</p>
   <p>Use a <a class="jsy-link" href="./buttons.html">button</a> for a local command such as opening a menu. A link with a URL preserves browser actions such as copying the address and opening it in a new tab.</p>
+  <p>For selective loading, replace <code>all.css</code> with <code>foundation.css</code> followed by <code>components/link.css</code>. For a prominent destination, use the button classes on the anchor and load <code>components/button.css</code>. Keep one class family per anchor.</p>
   <h2>Full implementation</h2>
   <p><strong>Offer a preview and a download.</strong> Both links point to one illustration. Readers can inspect the original before they decide to save it.</p>
   <!-- implementation -->

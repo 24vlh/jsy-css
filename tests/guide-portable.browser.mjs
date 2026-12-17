@@ -11,7 +11,7 @@ function documents(html) {
   const blocks = page.content.querySelectorAll(".guide-demo");
   const guide = page.content.querySelector("article.jsy-manual__body");
   const headings = Array.from(guide.querySelectorAll(":scope > h2"), (h) => h.textContent);
-  const quick = guide.querySelector(".manual-quick code, :scope > pre code");
+  const quick = guide.querySelector(".manual-quick code");
   const full = guide.querySelector(".manual-page code");
   const application = guide.classList.contains("guide-build");
   if (!full?.textContent.startsWith("<!doctype html>")) throw new Error("Missing full document");
@@ -24,6 +24,7 @@ function documents(html) {
   } else if (
     headings.slice(0, 3).join("|") !== "Quick implementation|Full implementation|Class reference" ||
     !quick?.textContent.trim() ||
+    !guide.querySelector(".manual-quick [data-copy]") ||
     !guide.querySelector(".jsy-manual__table tbody td") ||
     blocks.length < 2
   )
@@ -32,10 +33,13 @@ function documents(html) {
     /(?:src|href|poster)="(\.\/[\w./-]+)(?:#[^"]*)?"/g,
   )) {
     const path = match[1];
-    if (!path.endsWith(".html") && !guide.querySelector(`a[download][href="${path}"]`))
+    if (
+      !path.endsWith(".html") &&
+      !guide.querySelector(`.manual-resources:has(+ .manual-page) a[download][href="${path}"]`)
+    )
       throw new Error(`Missing download for ${path}`);
   }
-  return Array.from(blocks, (demo) => {
+  const examples = Array.from(blocks, (demo) => {
     if (!application && !demo.querySelector(".jsy-manual__stage > .jsy"))
       throw new Error("Missing live example");
     const source = demo.querySelector(".manual-document code").textContent;
@@ -63,6 +67,8 @@ function documents(html) {
     for (const node of doc.querySelectorAll("[src],[data-src],[poster],[href]")) {
       for (const attr of ["src", "data-src", "poster", "href"]) {
         const path = node.getAttribute(attr);
+        if (path && attr !== "href" && !path.startsWith("./") && !path.startsWith("data:"))
+          broken.push(`${attr}=${path}`);
         if (path?.startsWith("#") && !ids.includes(path.slice(1))) broken.push(path);
         if (path?.startsWith("./") && !path.includes(".html")) assets.add(path.split("#")[0]);
       }
@@ -80,6 +86,24 @@ function documents(html) {
       combined: Boolean(demo.querySelector(".source a")),
     };
   });
+  if (!application) {
+    // A Full download must never conceal a missing Quick dependency.
+    const demo = Array.from(blocks).findIndex(
+      (block) => block.querySelector(".manual-markup code").textContent === quick.textContent,
+    );
+    if (demo < 0) throw new Error("Quick markup does not match a live example");
+    const downloads = [];
+    for (
+      let el = guide.querySelector("h2").nextElementSibling;
+      el.localName !== "h2";
+      el = el.nextElementSibling
+    ) {
+      for (const link of el.querySelectorAll("a[download]"))
+        downloads.push(link.getAttribute("href"));
+    }
+    examples[demo].quick = downloads;
+  }
+  return examples;
 }
 
 async function checkScopedCopy(page, consumer, origin) {
@@ -135,7 +159,7 @@ export async function verifyPortable(page, origin, files) {
   for (const { id } of topics) {
     const blocks = await page.evaluate(documents, files.get(`${id}.html`).toString());
     assert.ok(blocks.length, id);
-    for (const { label, source, assets, listed, broken, combined } of blocks) {
+    for (const { label, source, assets, listed, broken, combined, quick } of blocks) {
       const name = `${id} / ${label}`;
       assert.match(source, /^<!doctype html>/, name);
       assert.doesNotMatch(
@@ -151,6 +175,12 @@ export async function verifyPortable(page, origin, files) {
         const ordered = (paths) =>
           paths.filter((path) => path.endsWith(suffix) && path !== "./all.css");
         assert.deepEqual(ordered(listed), ordered(assets), name);
+      }
+      if (quick) {
+        const bundle = id === "developer" ? "./developer.css" : "./all.css";
+        const paths = [bundle, ...assets.filter((path) => !path.endsWith(".css"))];
+        assert.deepEqual(quick.sort(), paths.sort(), `${name} Quick downloads`);
+        for (const path of quick) assert.ok(files.has(path.slice(2)), `${name} missing ${path}`);
       }
       if (combined) continue;
       const full = source

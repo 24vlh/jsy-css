@@ -73,14 +73,22 @@ async function checkManual(page, origin, scripts) {
     const html = await page.locator(".manual-page code").textContent();
     assert.match(html, /^<!doctype html>/);
     const paths = await page
-      .locator(".manual-resources a[download]")
+      .locator(".manual-resources:has(+ .manual-page) a[download]")
       .evaluateAll((links) => links.map((link) => link.getAttribute("href")));
     const required = Array.from(html.matchAll(/(?:src|href)="(\.\/[^"]+)"/g), ([, path]) => path);
     assert.deepEqual(paths, [...new Set(required)]);
-    if (scripts) {
-      await page.locator(".manual-page [data-copy]").click();
-      await page.locator(".manual-page output").getByText("Copied").waitFor();
-      assert.equal(await page.evaluate(() => navigator.clipboard.readText()), html);
+    for (const selector of [".manual-quick", ".manual-page"]) {
+      const listing = page.locator(selector);
+      const copy = listing.locator("[data-copy]");
+      assert.equal(await copy.isVisible(), scripts);
+      if (scripts) {
+        await copy.click();
+        await listing.locator("output").getByText("Copied").waitFor();
+        assert.equal(
+          await page.evaluate(() => navigator.clipboard.readText()),
+          await listing.locator("code").textContent(),
+        );
+      }
     }
     if (id === "buttons" && scripts) {
       const prepare = page.getByRole("button", { name: "Prepare file" });

@@ -894,8 +894,10 @@ ${files.get(script)}
         `<body>\n${markup}\n${script ? `${script}\n` : ""}</body>`,
         false,
       );
-      if (flags.includes("data-quick"))
+      if (flags.includes("data-quick")) {
+        if (quick) throw new Error(`Duplicate quick example on ${id}`);
         quick = quickStart(markup, moduleName, sheet === "developer" ? "developer.css" : "all.css");
+      }
       if (flags.includes("data-full")) {
         if (complete) throw new Error(`Duplicate walkthrough on ${id}`);
         complete = implementation(document);
@@ -925,7 +927,8 @@ ${files.get(script)}
       combined !== 1 ||
       !complete ||
       !article.includes("<!-- implementation -->") ||
-      article.includes("<!-- quick -->") !== Boolean(quick)
+      !quick ||
+      !article.includes("<!-- quick -->")
     )
       throw new Error(`Incomplete manual on ${id}`);
     let content = article
