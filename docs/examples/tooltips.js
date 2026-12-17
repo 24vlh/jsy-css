@@ -26,7 +26,7 @@
     hint.style.left = `${Math.max(edge, Math.min(left, width - hint.offsetWidth - edge))}px`;
     hint.style.top = `${Math.max(edge, Math.min(top, height - hint.offsetHeight - edge))}px`;
   }
-  for (const hint of document.querySelectorAll("#sample .jsy-tooltip")) {
+  for (const hint of document.querySelectorAll(":is(#sample, [data-hints]) .jsy-tooltip")) {
     const trigger = hint.previousElementSibling;
     hint.popover = "manual";
     let closing;

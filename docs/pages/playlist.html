@@ -1,24 +1,52 @@
 <div class="guide-intro">
   <p>Let viewers move between related lessons in place. Use a single player when there is only one recording.</p>
-  <p>Compare three stations over the same day. Choose a lesson, then press Play. Return to a previous lesson to continue from where you paused.</p>
 </div>
-<!-- example -->
-<div class="guide-examples">
-  <section>
-    <h2>Links to individual clips</h2>
-    <p>When playback belongs on another page, link straight to the relevant moment. The reader chooses when to start.</p>
-    <template data-example="Links to individual clips" data-css="link">
-      <ol>
-        <li><a class="jsy-link" href="./theatre.html">Find a film</a></li>
-        <li><a class="jsy-link" href="./theatre.html#watch-south-quay-13">Evening crest at 0:13</a></li>
-      </ol>
-    </template>
-  </section>
+<div class="jsy-manual__examples">
+  <template data-example="Links to individual clips" data-css="link" data-note="When playback belongs on another page, link straight to the relevant moment. The reader chooses when to start." data-quick data-wide>
+    <ol>
+      <li><a class="jsy-link" href="./theatre.html">Find a film</a></li>
+      <li><a class="jsy-link" href="./theatre.html#watch-south-quay-13">Evening crest at 0:13</a></li>
+    </ol>
+  </template>
+  <template data-example="Choose and play a clip" data-css="" data-note="Compare three stations over the same day. Choose a lesson, then press Play. Return to a previous lesson to continue from where you paused." data-wide data-full>
+    <!-- example -->
+  </template>
 </div>
-<div class="notes">
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Links to individual clips.</strong> When playback belongs on another page, link straight to the relevant moment. The reader chooses when to start.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Choose and play a clip.</strong> Connect the queue to one player. Keep a direct link to each clip and indicate which title is currently playing.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-playlist</code></td><td>Scope one player and its list of clips.</td></tr>
+      <tr><td><code>.jsy-playlist__controls</code></td><td>Group controls for moving through the queue.</td></tr>
+      <tr><td><code>.jsy-playlist__duration</code></td><td>Display the running time of one clip.</td></tr>
+      <tr><td><code>.jsy-playlist__entry</code></td><td>Group the thumbnail and text for a playable item.</td></tr>
+      <tr><td><code>.jsy-playlist__label</code></td><td>Name a selectable clip.</td></tr>
+      <tr><td><code>.jsy-playlist__layout</code></td><td>Position the queue beside or below the player.</td></tr>
+      <tr><td><code>.jsy-playlist__list</code></td><td>Keep the playback order in an ordered list.</td></tr>
+      <tr><td><code>.jsy-playlist__position</code></td><td>Show where the current clip falls in the sequence.</td></tr>
+      <tr><td><code>.jsy-playlist__queue</code></td><td>Contain the heading and list of clips.</td></tr>
+      <tr><td><code>.jsy-playlist__thumb</code></td><td>Reserve an image slot within the entry.</td></tr>
+      <tr><td><code>.jsy-video</code></td><td>Group the player with its heading and accessible alternatives.</td></tr>
+      <tr><td><code>.jsy-video__cue</code></td><td>Present one caption or transcript passage.</td></tr>
+      <tr><td><code>.jsy-video__description</code></td><td>Provide a short summary of the clip.</td></tr>
+      <tr><td><code>.jsy-video__duration</code></td><td>Show the time commitment before playback.</td></tr>
+      <tr><td><code>.jsy-video__heading</code></td><td>Group the title and running time.</td></tr>
+      <tr><td><code>.jsy-video__state</code></td><td>Report the player state in words.</td></tr>
+      <tr><td><code>.jsy-video__time</code></td><td>Align the cue time with the corresponding passage.</td></tr>
+      <tr><td><code>.jsy-video__title</code></td><td>Identify the film with a visible heading.</td></tr>
+      <tr><td><code>.jsy-video__transcript</code></td><td>Keep the transcript accessible alongside the player.</td></tr>
+    </tbody>
+  </table>
   <h2>Let the viewer choose what plays</h2>
   <p>For a searchable shelf, chapter links and a queue that grows in both directions, open <a href="./theatre.html">Film theatre</a>.</p>
   <p>In the <a href="./gallery.html#lessons">gallery</a>, start Outer pier and choose Prints at the top. Return with Films. These shortcuts leave the selected lesson and its playing or paused state alone. Links to a specific film change the selection.</p>
   <p>The list links to three native videos. Each film has a poster, duration, captions and transcript. Below 52em of available space the list moves under the player. The layout follows the width of the playlist, including inside the <a href="./gallery.html#lessons">station gallery</a>.</p>
   <p>Save <a href="./example-video.js" download>example-video.js</a> beside the HTML for one player at a time, previous and next actions, timed transcripts and retry. Choosing a lesson pauses the old one. The example leaves playback and replay to you. Without scripts, all three players remain available through the same links.</p>
-</div>
+</article>

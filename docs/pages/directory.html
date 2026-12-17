@@ -1,23 +1,43 @@
 <div class="guide-intro">
   <p>Help a reader find an entry by a name or characteristic and switch between a visual and a compact list.</p>
-  <p>Choose a curve shape, search by station or description and change the order. Switch to <strong>List</strong> to read the same results in compact rows.</p>
 </div>
-<!-- example -->
-<div class="guide-examples">
-  <section>
-    <h2>A short directory</h2>
-    <p>Use a list of links when every destination fits in view and no filters are necessary.</p>
-    <template data-example="A short directory" data-css="link">
-      <ul>
-        <li><a class="jsy-link" href="./north-basin.html">North basin lighthouse</a></li>
-        <li><a class="jsy-link" href="./south-quay.html">South quay landing</a></li>
-      </ul>
-    </template>
-  </section>
+<div class="jsy-manual__examples">
+  <template data-example="A short directory" data-css="link" data-note="Use a list of links when every destination fits in view and no filters are necessary." data-quick data-wide>
+    <ul>
+      <li><a class="jsy-link" href="./north-basin.html">North basin lighthouse</a></li>
+      <li><a class="jsy-link" href="./south-quay.html">South quay landing</a></li>
+    </ul>
+  </template>
+  <template data-example="Find a station" data-css="" data-note="Choose a curve shape, search by station or description and change the order. Switch to List to read the same results in compact rows." data-wide data-full>
+    <!-- example -->
+  </template>
 </div>
-<div class="notes">
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>A short directory.</strong> Use a list of links when every destination fits in view and no filters are necessary.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Find a station.</strong> Keep the links usable before search starts. Apply filters to the list and announce how many destinations remain.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-directory</code></td><td>Combine collection filters and a result grid.</td></tr>
+      <tr><td><code>.jsy-directory__filter</code></td><td>Allow individual filters to wrap at narrow widths.</td></tr>
+      <tr><td><code>.jsy-directory__filters</code></td><td>Group search and filter controls above the results.</td></tr>
+      <tr><td><code>.jsy-directory__list</code></td><td>Arrange the visible result items in a responsive grid.</td></tr>
+      <tr><td><code>.jsy-directory__search</code></td><td>Reserve flexible width for the text search.</td></tr>
+      <tr><td><code>.jsy-card</code></td><td>Frame one item or group of related actions.</td></tr>
+      <tr><td><code>.jsy-card__actions</code></td><td>Group actions at the end of the card.</td></tr>
+      <tr><td><code>.jsy-card__body</code></td><td>Wrap the heading, summary and controls in a padded content region.</td></tr>
+      <tr><td><code>.jsy-card__media</code></td><td>Reserve the image region at the edge of the card.</td></tr>
+      <tr><td><code>.jsy-card__meta</code></td><td>Show secondary information such as date or duration.</td></tr>
+      <tr><td><code>.jsy-card__title</code></td><td>Apply the card heading size without changing its semantic level.</td></tr>
+    </tbody>
+  </table>
   <h2>Preserve the reader’s place</h2>
   <p>Use a list of cards with <code>.jsy-directory__list</code>. Set <code>--jsy-directory-column</code> to the preferred minimum column width. The default is 18em. Add <code>.jsy-directory__list--rows</code> for a single column and <code>.jsy-card--horizontal</code> to put media beside the text when space allows.</p>
   <p>Search for <strong>pier</strong> with <strong>Twin peaks</strong> selected to see an empty result. Clear filters restores the original order and keeps the selected layout. The application owns the matching rules, the order and which destinations are available.</p>
   <p>Save <a href="./example-directory.js" download>example-directory.js</a> beside the HTML to enable local filtering. Without scripts every item remains available. Compare the <a href="./gallery.html">station gallery</a> and the <a href="./desktop.html#tools">desktop tool directory</a>.</p>
-</div>
+</article>

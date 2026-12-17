@@ -1,22 +1,41 @@
 <div class="guide-intro">
   <p>Give the operator a chance to check the destination, value and consequences before applying a change.</p>
-  <p>Choose a memory limit and select Review change. Cancel to keep editing, or confirm to see the result. Open Simulation options to try a blocked or failed change.</p>
 </div>
-<!-- example -->
-<div class="guide-examples">
-  <section>
-    <h2>Review the target</h2>
-    <p>Give the destination and current value their own labels so the operator can verify them before deciding.</p>
-    <template data-example="Review the target" data-css="data">
-      <dl class="jsy-facts">
-        <div><dt>Target</dt><dd>Chart workspace</dd></div>
-        <div><dt>Current memory</dt><dd>4 GB</dd></div>
-        <div><dt>Requested memory</dt><dd>6 GB</dd></div>
-      </dl>
-    </template>
-  </section>
+<div class="jsy-manual__examples">
+  <template data-example="Review the target" data-css="data" data-note="Give the destination and current value their own labels so the operator can verify them before deciding." data-quick data-wide>
+    <dl class="jsy-facts">
+      <div><dt>Target</dt><dd>Chart workspace</dd></div>
+      <div><dt>Current memory</dt><dd>4 GB</dd></div>
+      <div><dt>Requested memory</dt><dd>6 GB</dd></div>
+    </dl>
+  </template>
+  <template data-example="Review a proposed operation" data-css="" data-note="Choose a memory limit and select Review change. Cancel to keep editing, or confirm to see the result. Open Simulation options to try a blocked or failed change." data-wide data-full>
+    <!-- example -->
+  </template>
 </div>
-<div class="notes">
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Review the target.</strong> Give the destination and current value their own labels so the operator can verify them before deciding.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Review a proposed operation.</strong> Keep the target visible from preparation through review. Check that the values being replaced still match before accepting a change.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-plan</code></td><td>Group the scope, steps and review of an operation.</td></tr>
+      <tr><td><code>.jsy-plan__actions</code></td><td>Keep confirmation and cancellation controls together.</td></tr>
+      <tr><td><code>.jsy-plan__checks</code></td><td>Present prerequisites as a list of verifiable conditions.</td></tr>
+      <tr><td><code>.jsy-plan__layout</code></td><td>Fit the working area beside a summary when space allows.</td></tr>
+      <tr><td><code>.jsy-steps</code></td><td>Show the ordered stages of a task. Mark the current step with aria-current.</td></tr>
+      <tr><td><code>.jsy-steps__number</code></td><td>Show each stage number beside its label.</td></tr>
+      <tr><td><code>.jsy-comparison</code></td><td>Group rows that compare the same property across alternatives.</td></tr>
+      <tr><td><code>.jsy-comparison__field</code></td><td>Label the property being compared.</td></tr>
+      <tr><td><code>.jsy-comparison__row</code></td><td>Keep a single field and its values together when columns stack.</td></tr>
+      <tr><td><code>.jsy-comparison__values</code></td><td>Lay out the values for one property.</td></tr>
+    </tbody>
+  </table>
   <h2>Keep the decision with the user</h2>
   <p>Use <code>.jsy-steps</code> on an ordered list and mark the active step with <code>aria-current="step"</code>. A <code>.jsy-plan__layout</code> places the checks beside the proposal inside a wide <code>.jsy-plan</code>. Actions follow both in reading order.</p>
   <p>Try <strong>Simulate external edit</strong> in the review dialog. The old review expires. Return to the plan, inspect the conflict and decide whether to use the new baseline. A failed write keeps the original value and requires a fresh review.</p>
@@ -24,4 +43,4 @@
   <p>Compare the saved and reported machine and workspace. Try switching machines, revoking write access or losing the reported identity while reviewing. Restore the original connection and return to the plan. A new review is required even if the value stayed the same.</p>
   <p>Load <a href="./example-review-context.js" download>example-review-context.js</a> before <a href="./example-plan.js" download>example-plan.js</a> for the simulation. Without scripts the plan is a readable preview. The host owns checks, permissions, submission and verification. All changes here stay in this page.</p>
   <p>Try losing the response in the <a href="./desktop.html#memory">desktop manager</a> or the <a href="./panel.html#schedule">control panel</a>. The summary keeps the last verified value. Follow <strong>View activity</strong> and choose <strong>Inspect this attempt</strong> to return to the pending review. Inspection updates the original entry.</p>
-</div>
+</article>

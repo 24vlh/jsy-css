@@ -1,26 +1,38 @@
 <div class="guide-intro">
   <p>Make a setting operable without a pointer and keep extra guidance available to assistive technology.</p>
-  <p>Tab to the summary and press Enter to expand it. Continue to the checkbox and press Space. The visible label and hidden description give the setting a name and a purpose.</p>
 </div>
-<!-- example -->
-<div class="guide-examples">
-  <section>
-    <h2>Extra description</h2>
-    <p>Use a visible label as the name and a description for supporting context. Tab to the checkbox and press Space.</p>
-    <template data-example="Extra description" data-css="">
-      <label><input type="checkbox" aria-describedby="unit-help"> Show units</label>
-      <small id="unit-help">Append metres to the readings.</small>
-    </template>
-  </section>
-  <section>
-    <h2>Text for an icon</h2>
-    <p>Give an icon link a name that states its destination. Keep the SVG itself decorative.</p>
-    <template data-example="Text for an icon" data-css="link icon">
-      <div><a class="jsy-link jsy-link--round" href="./icons.html"><span class="jsy-sr-only">Browse the icon collection</span><svg aria-hidden="true" class="jsy-icon" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
-    </template>
-  </section>
+<div class="jsy-manual__examples">
+  <template data-example="Extra description" data-css="" data-note="Use a visible label as the name and a description for supporting context. Tab to the checkbox and press Space." data-quick>
+    <label><input type="checkbox" aria-describedby="unit-help"> Show units</label>
+    <small id="unit-help">Append metres to the readings.</small>
+  </template>
+  <template data-example="Text for an icon" data-css="link icon" data-note="Give an icon link a name that states its destination. Keep the SVG itself decorative.">
+    <div><a class="jsy-link jsy-link--round" href="./icons.html"><span class="jsy-sr-only">Browse the icon collection</span><svg aria-hidden="true" class="jsy-icon" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
+  </template>
+  <template data-example="Show extra instructions" data-css="" data-note="Tab to the summary and press Enter to expand it. Continue to the checkbox and press Space. The visible label and hidden description give the setting a name and a purpose." data-wide data-full>
+    <!-- example -->
+  </template>
 </div>
-<div class="notes">
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Extra description.</strong> Use a visible label as the name and a description for supporting context. Tab to the checkbox and press Space.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Show extra instructions.</strong> Give each control a visible name. Use the description for context a reader can skip. Test the final order by tabbing through the page.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy</code></td><td>Set on the body or a parent region to scope JSY typography, colours and spacing.</td></tr>
+      <tr><td><code>.jsy-sr-only</code></td><td>Keep supplementary text available to assistive technology while hiding it visually.</td></tr>
+      <tr><td><code>.jsy-disclosure</code></td><td>Style a native details element. Its first child must be a summary.</td></tr>
+      <tr><td><code>.jsy-checkbox</code></td><td>Style a native checkbox. Wrap it in a label to enlarge the target.</td></tr>
+      <tr><td><code>.jsy-link--round</code></td><td>Use an icon-sized round link. Supply accessible text.</td></tr>
+      <tr><td><code>data-jsy-scale</code></td><td>Set 100, 125, 150 or 200 on the surface. Keep controls usable at the largest size.</td></tr>
+      <tr><td><code>data-jsy-motion</code></td><td>Set reduce to suppress nonessential motion in this region.</td></tr>
+    </tbody>
+  </table>
   <h2>Test keyboard and display preferences</h2>
   <ul>
     <li>Keep the focus outline visible. Its width and offset both default to 3px. Leave enough space around controls so neighbours and clipping containers do not cover it.</li>
@@ -31,4 +43,4 @@
   </ul>
   <p>The host supplies meaningful text and native states. The foundation handles their presentation. Test the complete interaction in the consuming product.</p>
   <a href="./buttons.html">Try the buttons →</a>
-</div>
+</article>

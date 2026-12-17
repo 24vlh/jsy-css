@@ -1,38 +1,88 @@
 <div class="guide-intro">
   <p>Let learners check their own recall or choose between two answers. A simple disclosure is enough when there is no need to record a choice.</p>
-  <p>Choose A or B on each card. The crest card highlights the answer immediately. The rising tide card flips first, then shows the same feedback.</p>
 </div>
-<!-- example -->
-<div class="guide-examples">
-  <section>
-    <h2>Instant A/B feedback</h2>
-    <p>Pick the crest with Space or the arrow keys. Both answers have text labels as well as colour. Use Try again to clear the result.</p>
-    <!-- card highlight -->
-  </section>
-  <section>
-    <h2>A/B feedback after a flip</h2>
-    <p>Choose the rising tide. The entire card turns before showing the same feedback. Reduced motion skips the turn.</p>
-    <!-- card flip -->
-  </section>
-  <section>
-    <h2>Mental recall</h2>
-    <p>Think of the term for the difference between the two heights. Turn the card over to check, then back to see the question again.</p>
-    <!-- card recall -->
-  </section>
-  <section>
-    <h2>Expandable answer</h2>
-    <p>Open the question about the horizontal axis. The question stays in view and the answer appears beneath it.</p>
-    <!-- card expandable -->
-  </section>
-  <section>
-    <h2>Compact answer</h2>
-    <p>Compare the shorter crest question. Its action sits beside the prompt when the card is at least 20em wide.</p>
-    <!-- card compact -->
-  </section>
+<div class="jsy-manual__examples">
+  <template data-example="Expandable answer" data-css="answer-card" data-note="Open the question to check the definition. The prompt stays visible." data-quick>
+    <details class="jsy-answer-card">
+        <summary>
+          <span class="jsy-answer-card__prompt">What does the vertical axis measure?</span>
+          <span class="jsy-answer-card__stub">
+            <span class="jsy-answer-card__reveal">Reveal answer</span>
+            <span class="jsy-answer-card__hide">Hide answer</span>
+            <span class="jsy-answer-card__mark" aria-hidden="true">+</span>
+          </span>
+        </summary>
+        <div class="jsy-answer-card__body"><p>Water height in metres above the reference level.</p></div>
+      </details>
+  </template>
+  <template data-example="Compact answer" data-css="answer-card" data-note="At 20em and above, the action fits beside the prompt. Narrow the window to see it move below.">
+    <details class="jsy-answer-card jsy-answer-card--compact">
+        <summary>
+          <span class="jsy-answer-card__prompt">What is a trough?</span>
+          <span class="jsy-answer-card__stub">
+            <span class="jsy-answer-card__reveal">Reveal answer</span>
+            <span class="jsy-answer-card__hide">Hide answer</span>
+            <span class="jsy-answer-card__mark" aria-hidden="true">+</span>
+          </span>
+        </summary>
+        <div class="jsy-answer-card__body"><p>The low point between two crests.</p></div>
+      </details>
+  </template>
+  <template data-example="Instant A/B feedback" data-css="answer-card choice button disclosure patterns/question" data-note="Pick the lower point with Space or the arrow keys. Try again clears the result." data-script="answer-cards">
+    <!-- lower point -->
+  </template>
+  <template data-example="A/B feedback after a flip" data-css="answer-card choice button disclosure patterns/question" data-note="Choose the falling tide. The entire card turns before showing the same feedback. Reduced motion skips the turn." data-script="answer-cards">
+    <!-- falling tide -->
+  </template>
+  <template data-example="Mental recall" data-css="answer-card" data-note="Think of the unit, then turn the card over to check. Turn it back to see the question again." data-script="answer-cards" data-wide>
+    <form data-card-set="recall" aria-label="Recall a unit">
+      <details class="jsy-answer-card jsy-answer-card--recall">
+        <summary>
+          <span class="jsy-answer-card__front">
+            <span class="jsy-answer-card__caption">Answer in your head</span>
+            <strong>How many centimetres are in a metre?</strong>
+            <small>Reveal the answer <span aria-hidden="true">↻</span></small>
+          </span>
+        </summary>
+        <span class="jsy-answer-card__back">
+          <strong>100 centimetres</strong>
+          <span>Multiply a height in metres by 100.</span>
+          <small>Back to the question <span aria-hidden="true">↶</span></small>
+        </span>
+      </details>
+      <span class="jsy-sr-only" role="status"></span>
+    </form>
+  </template>
+  <template data-example="Check a set of answers" data-css="" data-note="Choose A or B on each card. The crest card highlights the answer immediately. The rising tide card flips first, then shows the same feedback." data-wide data-full>
+    <!-- example -->
+  </template>
 </div>
-<div class="notes">
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Expandable answer.</strong> Use a native disclosure for a self-check. Place the question and both action labels in the summary. Opening the disclosure reveals its body and switches the visible action to Hide answer.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Check a set of answers.</strong> Keep the question in the legend. Put each answer in its own label and keep an explanation available even before the script runs.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-answer-card</code></td><td>Apply to a disclosure or question to group the prompt with its answer.</td></tr>
+      <tr><td><code>.jsy-answer-card--compact</code></td><td>Place the reveal control beside a short prompt when the container has enough room.</td></tr>
+      <tr><td><code>.jsy-answer-card--pick</code></td><td>Frame one choice group with room for feedback below the options.</td></tr>
+      <tr><td><code>.jsy-answer-card--recall</code></td><td>Use for a question the reader answers mentally before revealing the reverse.</td></tr>
+      <tr><td><code>.jsy-answer-card__back</code></td><td>Place the explanation on the reverse face.</td></tr>
+      <tr><td><code>.jsy-answer-card__body</code></td><td>Place the explanation after the summary so it appears when the card opens.</td></tr>
+      <tr><td><code>.jsy-answer-card__diagram</code></td><td>Scale the illustration with the question. Describe the relevant difference in words.</td></tr>
+      <tr><td><code>.jsy-answer-card__front</code></td><td>Show this face before revealing the answer.</td></tr>
+      <tr><td><code>.jsy-answer-card__prompt</code></td><td>Put the question inside the summary.</td></tr>
+      <tr><td><code>.jsy-answer-card__stub</code></td><td>Group the state label and disclosure mark within the summary.</td></tr>
+      <tr><td><code>.jsy-question__option</code></td><td>Present one answer and its feedback in the same row.</td></tr>
+    </tbody>
+  </table>
   <h2>Choose how to reveal the answer</h2>
   <p>Set <code>data-card-set</code> on the form to <code>highlight</code> or <code>flip</code>. Both use one radio group. Mark the correct choice with <code>data-answer</code> and supply an explanation. Without the script, learners can still open <strong>Check your answer</strong> to compare their choice.</p>
   <p>For independent answers, put <code>summary</code> first inside <code>details</code>. Supply both action labels in the page language. Keep links and other controls inside the answer body. Add <code>.jsy-answer-card--compact</code> to move the action alongside a short question. Try them in <a href="./practice.html#review">the review section</a>.</p>
   <a href="./reading-journey.html">Explore reading journey →</a>
-</div>
+</article>

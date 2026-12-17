@@ -1,21 +1,33 @@
 <div class="guide-intro">
   <p>Trace how a report reached its current state. Pair a summary of events with the records needed to investigate them.</p>
-  <p>Follow the morning report from collection to publication. Filter the log by source, time window or message. Search for <strong>channel</strong> to trace a delayed reading.</p>
 </div>
-<!-- example -->
-<div class="guide-examples">
-  <section>
-    <h2>Short event log</h2>
-    <p>When there are only a few records, pair the time with an event name and message. A filter would add an extra step.</p>
-    <template data-example="Short event log" data-css="log">
-      <ol class="jsy-log">
-        <li class="jsy-log__entry"><time datetime="07:10">07:10</time><strong>Gauge</strong><span>First measurement received</span></li>
-        <li class="jsy-log__entry"><time datetime="07:11">07:11</time><strong>Report</strong><span>Summary prepared</span></li>
-      </ol>
-    </template>
-  </section>
+<div class="jsy-manual__examples">
+  <template data-example="Short event log" data-css="log" data-note="When there are only a few records, pair the time with an event name and message. A filter would add an extra step." data-quick data-wide>
+    <ol class="jsy-log">
+      <li class="jsy-log__entry"><time datetime="07:10">07:10</time><strong>Gauge</strong><span>First measurement received</span></li>
+      <li class="jsy-log__entry"><time datetime="07:11">07:11</time><strong>Report</strong><span>Summary prepared</span></li>
+    </ol>
+  </template>
+  <template data-example="Read the event history" data-css="" data-note="Follow the morning report from collection to publication. Filter the log by source, time window or message. Search for channel to trace a delayed reading." data-wide data-full>
+    <!-- example -->
+  </template>
 </div>
-<div class="notes">
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Short event log.</strong> When there are only a few records, pair the time with an event name and message. A filter would add an extra step.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Read the event history.</strong> Give each entry a timestamp and an outcome. Preserve the order of events that share the same displayed time.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-log</code></td><td>Present a chronological stream of events.</td></tr>
+      <tr><td><code>.jsy-log__entry</code></td><td>Keep the time, condition and message for one event together.</td></tr>
+      <tr><td><code>.jsy-timeline</code></td><td>Show an ordered history of changes.</td></tr>
+    </tbody>
+  </table>
   <h2>Separate milestones from individual messages</h2>
   <p>The station log below the timeline is a fixed report. To follow incoming messages, pause the view and copy filtered lines, try <a href="./live-logs.html">Live logs</a>.</p>
   <p>Use an ordered <code>.jsy-timeline</code> for events and label each time. Mark a current step with <code>aria-current="step"</code> only when the sequence has one. The <a href="./desktop.html#activity">desktop example</a> records each simulated change.</p>
@@ -23,4 +35,4 @@
   <p>Save <a href="./example-history.js" download>example-history.js</a> beside the HTML for local filtering. The initial log is a fixed snapshot. The time windows end at the report time. All entries remain available without the script.</p>
   <p>The <a href="./panel.html#report-history">control panel history</a> preserves the morning readings. The separate <a href="./panel.html#activity">session activity</a> tracks schedule changes and archive copies until reload. Search by name, revision, destination or outcome.</p>
   <a href="./changes.html">Compare saved and proposed changes →</a>
-</div>
+</article>

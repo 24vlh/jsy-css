@@ -1,31 +1,40 @@
 <div class="guide-intro">
   <p>Let readers see the address they will pass on and keep it available when their device cannot share it directly.</p>
-  <p>Copy a fictional article link or use Share on a device with a sharing menu. The journal, films and reading room open local examples.</p>
 </div>
-<!-- example -->
-<div class="guide-examples">
-  <section>
-    <h2>Address for manual copying</h2>
-    <p>Select the address with the keyboard. A read-only field still works without clipboard access.</p>
-    <template data-example="Address for manual copying" data-css="field">
-      <label class="jsy-field">
-        <span class="jsy-field__label">Public address</span>
-        <input class="jsy-text-input" type="url" readonly value="https://example.org/field-notes">
-      </label>
-    </template>
-  </section>
-  <section>
-    <h2>One related channel</h2>
-    <p>Offer a direct link when the reader only needs a destination.</p>
-    <template data-example="One related channel" data-css="link">
-      <a class="jsy-link jsy-link--action" href="./gallery.html">Browse the film gallery</a>
-    </template>
-  </section>
+<div class="jsy-manual__examples">
+  <template data-example="Address for manual copying" data-css="field" data-note="Select the address with the keyboard. A read-only field still works without clipboard access." data-quick>
+    <label class="jsy-field">
+      <span class="jsy-field__label">Public address</span>
+      <input class="jsy-text-input" type="url" readonly value="https://example.org/field-notes">
+    </label>
+  </template>
+  <template data-example="One related channel" data-css="link" data-note="Offer a direct link when the reader only needs a destination.">
+    <a class="jsy-link jsy-link--action" href="./gallery.html">Browse the film gallery</a>
+  </template>
+  <template data-example="Copy or share an address" data-css="" data-note="Copy a fictional article link or use Share on a device with a sharing menu. The journal, films and reading room open local examples." data-wide data-full>
+    <!-- example -->
+  </template>
 </div>
-<div class="notes">
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Address for manual copying.</strong> Select the address with the keyboard. A read-only field still works without clipboard access.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Copy or share an address.</strong> Expose a selectable address even when clipboard access fails. Announce success only after the copy completes.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-actions</code></td><td>Group primary and supporting destinations. Preserve the intended reading order in the markup.</td></tr>
+      <tr><td><code>.jsy-field</code></td><td>Group one control with its label, hint and feedback.</td></tr>
+      <tr><td><code>.jsy-field__label</code></td><td>Keep the visible label separate from the editable value.</td></tr>
+      <tr><td><code>.jsy-link--action</code></td><td>Enlarge the target of a standalone destination.</td></tr>
+    </tbody>
+  </table>
   <h2>Choose what leaves the page</h2>
   <p>Supply a public address and article title. The <a href="./article.html#share-title">article</a> uses an example domain. The local file path, preview address and theme options stay on this device.</p>
   <p>Save <a href="./example-sharing.js" download>example-sharing.js</a> beside the HTML to add the secure scheme and enable the buttons. Share opens the device menu only after a click. Cancelling leaves the clipboard unchanged. If sharing is unavailable, choose Copy link. If the browser blocks clipboard access, the example selects the address for manual copying.</p>
   <p>The address and channel links work without scripts. Choose destinations in your application and name each link for its purpose.</p>
   <a href="./reading-journey.html">Explore reading journey →</a>
-</div>
+</article>

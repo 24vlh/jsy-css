@@ -1,40 +1,50 @@
 <div class="guide-intro">
-  <p>Follow one reading from a field note to a desktop tool. In each layout, find the source, see how old the reading is and open <strong>Check reading</strong> to decide whether you can use it.</p>
+  <p>Use a grid for the tools and give the data region its own density. Let the columns stack when labels or values need more room.</p>
   <a href="#desktop">See large tools beside a compact table ↓</a>
 </div>
-<div class="guide-examples">
-  <section id="reading">
-    <h2>Reading</h2>
-    <p>Give the story a comfortable line length. Keep the time and warning together above the text.</p>
+<div class="jsy-manual__examples">
+  <template data-example="Reading" data-css="" data-note="Give the story a comfortable line length. Keep the time and warning together above the text." data-anchor="reading" data-quick>
     <!-- demo layout-reading -->
-  </section>
-  <section id="media">
-    <h2>Media</h2>
-    <p>Play the illustration or read the transcript. The last measurement stays separate from the film.</p>
+  </template>
+  <template data-example="Media" data-css="" data-note="Play the illustration or read the transcript. The last measurement stays separate from the film." data-anchor="media">
     <!-- demo layout-media -->
-  </section>
-  <section id="manual">
-    <h2>Developer manual</h2>
-    <p>Put the instruction before the log and explain how to interpret the last line.</p>
+  </template>
+  <template data-example="Developer manual" data-css="" data-note="Put the instruction before the log and explain how to interpret the last line." data-anchor="manual">
     <!-- demo layout-manual -->
-  </section>
-  <section id="panel">
-    <h2>Control panel</h2>
-    <p>Compare a count of zero with an absent reading and an unconfirmed restart. Enlarge the text to stack the facts.</p>
+  </template>
+  <template data-example="Control panel" data-css="" data-note="Compare a count of zero with an absent reading and an unconfirmed restart. Enlarge the text to stack the facts." data-anchor="panel">
     <!-- demo layout-panel -->
-  </section>
-  <section id="admin">
-    <h2>Administration</h2>
-    <p>Switch density in the top bar to compare the rows. On a narrow screen, scroll the table sideways to see every status.</p>
+  </template>
+  <template data-example="Administration" data-css="" data-note="Switch density in the top bar to compare the rows. On a narrow screen, scroll the table sideways to see every status." data-anchor="admin" data-wide>
     <!-- demo layout-admin -->
-  </section>
+  </template>
+  <template data-example="Desktop tools and compact data" data-css="" data-note="Follow one reading from a field note to a desktop tool. In each layout, find the source, see how old the reading is and open Check reading to decide whether you can use it." data-wide data-full>
+    <!-- example -->
+  </template>
 </div>
-<div class="notes">
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Reading.</strong> Give the story a comfortable line length. Keep the time and warning together above the text.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Desktop tools and compact data.</strong> Use a grid for the tools and give the data region its own density. Let the columns stack when labels or values need more room.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy</code></td><td>Set on the body or a parent region to scope JSY typography, colours and spacing.</td></tr>
+      <tr><td><code>.jsy-wrap</code></td><td>Centre a page within the maximum content width and add fluid side gutters.</td></tr>
+      <tr><td><code>.jsy-reading</code></td><td>Limit a passage to 66ch and give its lines extra breathing room.</td></tr>
+      <tr><td><code>.jsy-grid</code></td><td>Fit as many columns as the available width allows. Change --jsy-column-min on the grid to adjust the preferred width.</td></tr>
+      <tr><td><code>.jsy-cluster</code></td><td>Let short controls or labels wrap together with an inline gap.</td></tr>
+      <tr><td><code>.jsy-stack</code></td><td>Arrange direct children vertically with the shared block gap.</td></tr>
+      <tr><td><code>data-jsy-density</code></td><td>Use regular or compact on a surface to change spacing and control sizes together.</td></tr>
+    </tbody>
+  </table>
   <h2 id="desktop">Desktop tools and compact data</h2>
   <p>Change the page density again. The space between columns changes, while the tools keep regular spacing and the history stays compact. At 200% text the columns stack when they need more room.</p>
-</div>
-<!-- example -->
-<div class="notes">
+
   <h2>Choose a layout</h2>
   <dl>
     <dt><code>.jsy-wrap</code></dt><dd>Centres the content up to 82.5rem wide with a fluid 1–3rem gutter.</dd>
@@ -45,8 +55,8 @@
     <dt><code>.jsy-grid</code></dt><dd>Fits columns with a preferred minimum of 18em. Set <code>--jsy-column-min</code> on the grid to change it. Use <code>18rem</code> to keep the threshold tied to the document root.</dd>
   </dl>
   <h2>Build the examples</h2>
-  <p>Start with <code>foundation.css</code>. Each View code block lists the components for that example. The desktop uses <code>status.css</code>, <code>disclosure.css</code>, <code>icon.css</code> and <code>table.css</code> from <code>components/</code>. You can replace the foundation and component links with <code>all.css</code>. Optional <code>fonts.css</code> needs <code>assets/fonts/</code>.</p>
+  <p>Start with <code>foundation.css</code>. Each Code dialog lists the components for that example. The desktop uses <code>status.css</code>, <code>disclosure.css</code>, <code>icon.css</code> and <code>table.css</code> from <code>components/</code>. You can replace the foundation and component links with <code>all.css</code>. Optional <code>fonts.css</code> needs <code>assets/fonts/</code>.</p>
   <p>Put <code>data-jsy-density="compact"</code> on a nested <code>.jsy</code> around the table. Give the tools a separate <code>.jsy</code> with <code>data-jsy-density="regular"</code>. Both inherit text size, theme and appearance. Stacks, clusters and grids replace their direct children’s block margins with gaps.</p>
   <p>Use Tab to reach a summary and Space to open it. Keep the status in words, even when colour is available. The application decides when a sample expires and how to verify an interrupted operation.</p>
   <a href="./accessibility.html">Check accessibility →</a>
-</div>
+</article>

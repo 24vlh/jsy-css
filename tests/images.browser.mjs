@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 
 async function figures(page, origin) {
   await page.goto(`${origin}/figures.html`);
-  const images = page.locator("#sample .jsy-media img");
+  const images = page.locator(".jsy-manual__stage .jsy-media img");
   const sizes = () =>
     images.evaluateAll((items) =>
       items.map((image) => {
@@ -10,19 +10,20 @@ async function figures(page, origin) {
         return [width / height, getComputedStyle(image).objectFit];
       }),
     );
-  const [whole, fit, crop] = await sizes();
+  const [whole, chart, fit, crop] = await sizes();
   assert.ok(Math.abs(whole[0] - 1800 / 830) < 0.01);
+  assert.ok(Math.abs(chart[0] - 2) < 0.01);
   assert.ok([fit, crop].every(([ratio]) => Math.abs(ratio - 4 / 3) < 0.01));
   assert.equal(fit[1], "contain");
   assert.equal(crop[1], "cover");
-  await images.nth(2).evaluate((image) => {
+  await images.nth(3).evaluate((image) => {
     const frame = image.parentElement;
     frame.style.setProperty("--jsy-media-ratio", "3 / 4");
     const picture = document.createElement("picture");
     frame.append(picture);
     picture.append(image);
   });
-  const [ratio, mode] = (await sizes())[2];
+  const [ratio, mode] = (await sizes())[3];
   assert.ok(Math.abs(ratio - 0.75) < 0.01);
   assert.equal(mode, "cover");
 }

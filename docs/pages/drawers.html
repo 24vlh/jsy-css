@@ -1,63 +1,77 @@
 <div class="guide-intro">
   <p>Keep detail or navigation close to the current workspace while preserving the original page beneath it.</p>
-  <p>Open Station details for a panel at the end of the line, or Browse reports for navigation at the start. Close with the visible button or Escape. Try a narrow window and larger text.</p>
 </div>
-<!-- example -->
-<div class="guide-examples">
-  <section>
-    <h2>Details at the end</h2>
-    <p>Inspect supporting facts without navigating away. Combine <code>.jsy-dialog__body</code> and <code>.jsy-stack</code> to keep the rows of a nested table together when the window is short. Use Done or Escape to return.</p>
-    <template data-example="Details at the end" data-css="dialog button table">
-      <div>
-        <button type="button" class="jsy-button" commandfor="quay-details" command="show-modal" aria-haspopup="dialog">Quay schedule</button>
-        <dialog class="jsy-dialog jsy-dialog--drawer jsy-dialog--scroll" id="quay-details" aria-labelledby="quay-title">
-          <header class="jsy-dialog__header"><h3 id="quay-title" class="jsy-dialog__title">Quay schedule</h3></header>
-          <div class="jsy-dialog__body jsy-stack">
-            <p>The next visit starts at noon.</p>
-            <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: Keyboard users can scroll the table. -->
-            <section class="jsy-table-scroll" aria-label="Visit times" tabindex="0">
-              <table class="jsy-table">
-                <caption>Afternoon visits</caption>
-                <thead><tr><th scope="col">Start</th><th scope="col">Meeting point</th></tr></thead>
-                <tbody>
-                  <tr><th scope="row">12:00</th><td>North basin</td></tr>
-                  <tr><th scope="row">14:00</th><td>East channel</td></tr>
-                  <tr><th scope="row">16:00</th><td>South pier</td></tr>
-                </tbody>
-              </table>
-            </section>
-          </div>
-          <form method="dialog" class="jsy-dialog__footer"><button class="jsy-button" type="submit">Done</button></form>
-        </dialog>
-      </div>
-    </template>
-  </section>
-  <section>
-    <h2>Navigation at the start</h2>
-    <p>Open from the reading edge. The starting edge follows the document direction. Shorten the window to see the list scroll between the title and Done.</p>
-    <template data-example="Navigation at the start" data-css="dialog button link">
-      <div>
-        <button type="button" class="jsy-button" commandfor="route-list" command="show-modal" aria-haspopup="dialog">Choose a route</button>
-        <dialog class="jsy-dialog jsy-dialog--drawer jsy-dialog--start jsy-dialog--compact jsy-dialog--scroll" id="route-list" aria-labelledby="route-title">
-          <header class="jsy-dialog__header"><h3 id="route-title" class="jsy-dialog__title">Choose a route</h3></header>
-          <nav class="jsy-dialog__body jsy-stack" aria-label="Routes and reports">
-            <a class="jsy-link" href="./route.html">From lighthouse to bridge</a>
-            <a class="jsy-link" href="./records.html">Station reports</a>
-            <a class="jsy-link" href="./metrics.html">Latest readings</a>
-            <a class="jsy-link" href="./trends.html">Water level trends</a>
-            <a class="jsy-link" href="./article.html">Field notes</a>
-            <a class="jsy-link" href="./cards.html">Report cards</a>
-          </nav>
-          <form method="dialog" class="jsy-dialog__footer"><button class="jsy-button" type="submit">Done</button></form>
-        </dialog>
-      </div>
-    </template>
-  </section>
+<div class="jsy-manual__examples">
+  <template data-example="Details at the end" data-css="dialog button table" data-note="Inspect supporting facts without navigating away. Combine .jsy-dialog__body and .jsy-stack to keep the rows of a nested table together when the window is short. Use Done or Escape to return." data-quick data-wide>
+    <div>
+      <button type="button" class="jsy-button" commandfor="quay-details" command="show-modal" aria-haspopup="dialog">Quay schedule</button>
+      <dialog class="jsy-dialog jsy-dialog--drawer jsy-dialog--scroll" id="quay-details" aria-labelledby="quay-title">
+        <header class="jsy-dialog__header"><h3 id="quay-title" class="jsy-dialog__title">Quay schedule</h3></header>
+        <div class="jsy-dialog__body jsy-stack">
+          <p>The next visit starts at noon.</p>
+          <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: Keyboard users can scroll the table. -->
+          <section class="jsy-table-scroll" aria-label="Visit times" tabindex="0">
+            <table class="jsy-table">
+              <caption>Afternoon visits</caption>
+              <thead><tr><th scope="col">Start</th><th scope="col">Meeting point</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">12:00</th><td>North basin</td></tr>
+                <tr><th scope="row">14:00</th><td>East channel</td></tr>
+                <tr><th scope="row">16:00</th><td>South pier</td></tr>
+              </tbody>
+            </table>
+          </section>
+        </div>
+        <form method="dialog" class="jsy-dialog__footer"><button class="jsy-button" type="submit">Done</button></form>
+      </dialog>
+    </div>
+  </template>
+  <template data-example="Navigation at the start" data-css="dialog button link" data-note="Open from the reading edge. The starting edge follows the document direction. Shorten the window to see the list scroll between the title and Done." data-wide>
+    <div>
+      <button type="button" class="jsy-button" commandfor="route-list" command="show-modal" aria-haspopup="dialog">Choose a route</button>
+      <dialog class="jsy-dialog jsy-dialog--drawer jsy-dialog--start jsy-dialog--compact jsy-dialog--scroll" id="route-list" aria-labelledby="route-title">
+        <header class="jsy-dialog__header"><h3 id="route-title" class="jsy-dialog__title">Choose a route</h3></header>
+        <nav class="jsy-dialog__body jsy-stack" aria-label="Routes and reports">
+          <a class="jsy-link" href="./route.html">From lighthouse to bridge</a>
+          <a class="jsy-link" href="./records.html">Station reports</a>
+          <a class="jsy-link" href="./metrics.html">Latest readings</a>
+          <a class="jsy-link" href="./trends.html">Water level trends</a>
+          <a class="jsy-link" href="./article.html">Field notes</a>
+          <a class="jsy-link" href="./cards.html">Report cards</a>
+        </nav>
+        <form method="dialog" class="jsy-dialog__footer"><button class="jsy-button" type="submit">Done</button></form>
+      </dialog>
+    </div>
+  </template>
+  <template data-example="Inspect details beside a list" data-css="" data-note="Open Station details for a panel at the end of the line, or Browse reports for navigation at the start. Close with the visible button or Escape. Try a narrow window and larger text." data-wide data-full>
+    <!-- example -->
+  </template>
 </div>
-<div class="notes">
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Details at the end.</strong> Inspect supporting facts without navigating away. Combine <code>.jsy-dialog__body</code> and <code>.jsy-stack</code> to keep the rows of a nested table together when the window is short. Use Done or Escape to return.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Inspect details beside a list.</strong> Place a named dialog at the chosen edge. Keep its header and actions outside the scrolling region and restore focus to the opener.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-dialog</code></td><td>Style a native dialog and its backdrop. Use a modal opener for modal behaviour.</td></tr>
+      <tr><td><code>.jsy-dialog--compact</code></td><td>Reduce the spacing around the dialog content.</td></tr>
+      <tr><td><code>.jsy-dialog--drawer</code></td><td>Pin the dialog to an edge as a side panel.</td></tr>
+      <tr><td><code>.jsy-dialog--scroll</code></td><td>Confine scrolling to the body while leaving the header and footer accessible.</td></tr>
+      <tr><td><code>.jsy-dialog--start</code></td><td>Combine with the drawer modifier to use the inline start edge.</td></tr>
+      <tr><td><code>.jsy-dialog__body</code></td><td>Wrap the main content or form. This region scrolls in a scrollable dialog.</td></tr>
+      <tr><td><code>.jsy-dialog__footer</code></td><td>Keep confirmation and dismissal controls together below the content.</td></tr>
+      <tr><td><code>.jsy-dialog__header</code></td><td>Place the title and optional close control above the body.</td></tr>
+      <tr><td><code>.jsy-dialog__title</code></td><td>Style the visible heading referenced by aria-labelledby.</td></tr>
+    </tbody>
+  </table>
   <h2>Keep the dialog behaviour</h2>
   <p>Add <code>.jsy-dialog--drawer</code> to a native <code>dialog.jsy-dialog</code>. The panel opens at the inline end. Add <code>.jsy-dialog--start</code> for the other edge. Both positions follow the reading direction.</p>
   <p>Add <code>.jsy-dialog--scroll</code> to keep the header and footer in view. Place <code>.jsy-dialog__body</code> directly inside the drawer. Use the dialog width modifiers as needed. The panel fits the viewport and scrolls inside when content is tall. Place a clearly named close control near the top. Reduced motion removes the entrance animation.</p>
   <p>These examples use native modal command buttons. In a host without command support, call <code>showModal()</code> on the target dialog from the opening action. For a permanent sidebar that belongs in the page layout, use an ordinary navigation region or aside.</p>
   <a href="./tooltips.html">Explain an action with a tooltip →</a>
-</div>
+</article>

@@ -1,24 +1,40 @@
 <div class="guide-intro">
   <p>Help readers navigate a long document and return to unfinished sections. A short article can use ordinary heading links.</p>
-  <p>Mark a section as Read, choose Save place on another, then follow Resume in the contents panel. Open the <a href="./article.html">full article</a> to try Focus mode alongside the website navigation.</p>
 </div>
-<!-- example -->
-<div class="guide-examples">
-  <section>
-    <h2>Simple contents</h2>
-    <p>Give each heading a unique target. This small index works without saved places or a scroll listener.</p>
-    <template data-example="Simple contents" data-css="contents">
-      <nav class="jsy-contents" aria-label="Short article">
-        <ul><li><a href="#daybreak">Daybreak</a></li><li><a href="#sunset">Sunset</a></li></ul>
-      </nav>
-      <h3 tabindex="-1" id="daybreak">Daybreak</h3>
-      <p>Water reaches the lower ring.</p>
-      <h3 tabindex="-1" id="sunset">Sunset</h3>
-      <p>Both rings are submerged.</p>
-    </template>
-  </section>
+<div class="jsy-manual__examples">
+  <template data-example="Simple contents" data-css="contents" data-note="Give each heading a unique target. This small index works without saved places or a scroll listener." data-quick data-wide>
+    <nav class="jsy-contents" aria-label="Short article">
+      <ul><li><a href="#daybreak">Daybreak</a></li><li><a href="#sunset">Sunset</a></li></ul>
+    </nav>
+    <h3 tabindex="-1" id="daybreak">Daybreak</h3>
+    <p>Water reaches the lower ring.</p>
+    <h3 tabindex="-1" id="sunset">Sunset</h3>
+    <p>Both rings are submerged.</p>
+  </template>
+  <template data-example="Read with a contents panel" data-css="" data-note="Mark a section as Read, choose Save place on another, then follow Resume in the contents panel. Open the full article to try Focus mode alongside the website navigation." data-wide data-full>
+    <!-- example -->
+  </template>
 </div>
-<div class="notes">
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Simple contents.</strong> Give each heading a unique target. This small index works without saved places or a scroll listener.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Read with a contents panel.</strong> Give each destination a stable heading ID. Match it in the contents list and keep the text readable when the two columns stack.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-document</code></td><td>Set the container for a document with a local contents panel.</td></tr>
+      <tr><td><code>.jsy-document__body</code></td><td>Wrap the article sections in reading order.</td></tr>
+      <tr><td><code>.jsy-document__index</code></td><td>Keep the contents accessible as the reader moves through the page.</td></tr>
+      <tr><td><code>.jsy-document__layout</code></td><td>Place contents beside the text at wider sizes.</td></tr>
+      <tr><td><code>.jsy-document__markers</code></td><td>Group controls for saving a position.</td></tr>
+      <tr><td><code>.jsy-document__tools</code></td><td>Keep reading actions separate from the article text.</td></tr>
+      <tr><td><code>.jsy-contents</code></td><td>Style a list of fragment links. Match each target to a heading ID.</td></tr>
+    </tbody>
+  </table>
   <h2>Link into the document</h2>
   <p>The section number follows your position. Only checking Read counts a section as read. Save place remembers one section at a time. Press the same button again to remove the bookmark. Resume takes you to the saved heading.</p>
   <p>Focus mode centres the text in one column. Press Escape or use the same button to leave it. Under Reading settings, Reset reading restores the page typography, clears read marks and removes the saved place. Reloading also clears them. The example uses no account or browser storage.</p>
@@ -26,4 +42,4 @@
   <p>At 56em of available width the contents stay beside the text. Set <code>--jsy-document-offset</code> to clear a fixed header. Below that width the list sits above the text. Use ordinary links with <code>rel="prev"</code> and <code>rel="next"</code> for an ordered series.</p>
   <p>Save <a href="./example-document.js" download>example-document.js</a> beside the HTML to mark the current section with <code>aria-current="location"</code>. In the <a href="./technical.html">technical guide</a>, <code>data-responsive</code> also opens the list in the wide layout. All section links work without the script.</p>
   <a href="./reading-journey.html">Explore reading journey →</a>
-</div>
+</article>

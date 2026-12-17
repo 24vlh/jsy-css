@@ -1,19 +1,35 @@
 <div class="guide-intro">
   <p>Offer a few useful destinations after a reader finishes a story. Keep the complete index elsewhere.</p>
-  <p>At the end of the <a href="./essay.html">illustrated essay</a>, readers can inspect the complete prints or learn how to read the curves behind them.</p>
 </div>
-<!-- example -->
-<div class="guide-examples">
-  <section>
-    <h2>One recommendation</h2>
-    <p>Use one descriptive link when the reader has a clear next question.</p>
-    <template data-example="One recommendation" data-css="link">
-      <p>Wondering how to handle a gap? <a class="jsy-link" href="./technical.html">See what the missing reading changes.</a></p>
-    </template>
-  </section>
+<div class="jsy-manual__examples">
+  <template data-example="One recommendation" data-css="link" data-note="Use one descriptive link when the reader has a clear next question." data-quick data-wide>
+    <p>Wondering how to handle a gap? <a class="jsy-link" href="./technical.html">See what the missing reading changes.</a></p>
+  </template>
+  <template data-example="Continue with a related story" data-css="" data-note="At the end of the illustrated essay, readers can inspect the complete prints or learn how to read the curves behind them." data-wide data-full>
+    <!-- example -->
+  </template>
 </div>
-<div class="notes">
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>One recommendation.</strong> Use one descriptive link when the reader has a clear next question.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Continue with a related story.</strong> Keep the links after the main text. Use a title and a short reason to continue for each recommendation.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-article-list</code></td><td>Arrange related story entries in reading order.</td></tr>
+      <tr><td><code>.jsy-article-list--grid</code></td><td>Let entries share a row when there is room for multiple columns.</td></tr>
+      <tr><td><code>.jsy-story</code></td><td>Group the headline, supporting text and optional image for a story.</td></tr>
+      <tr><td><code>.jsy-story__copy</code></td><td>Group the title, summary and metadata.</td></tr>
+      <tr><td><code>.jsy-story__media</code></td><td>Reserve an area for the illustration.</td></tr>
+      <tr><td><code>.jsy-story__meta</code></td><td>Show the publication date or reading time.</td></tr>
+      <tr><td><code>.jsy-story__title</code></td><td>Identify the linked headline within the story.</td></tr>
+    </tbody>
+  </table>
   <h2>Offer a useful next destination</h2>
   <p>Reuse the <a href="./articles.html">article list</a> and add <code>.jsy-article-list--grid</code> for side-by-side choices. Set <code>--jsy-article-column</code> to adjust the preferred minimum column width. The order stays the same as the columns wrap.</p>
   <p>Choose links that answer a question raised by the story. Leave the current story out. For a fixed reading order, use <a href="./document.html">previous and next links</a>.</p>
-</div>
+</article>

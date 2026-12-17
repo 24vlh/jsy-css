@@ -1,25 +1,43 @@
 <div class="guide-intro">
   <p>Keep navigation and the current task together as the workspace changes width. A simple page needs only a header and main content.</p>
-  <p>Close Menu, reopen it and switch to Compact rail. Resize the example or increase the text size. The same navigation moves above the report when it needs more room.</p>
 </div>
-<!-- example -->
-<div class="guide-examples">
-  <section>
-    <h2>Short navigation</h2>
-    <p>For a few destinations, a labelled navigation group can replace an application shell. Each link still works on its own.</p>
-    <template data-example="Short navigation" data-css="link">
-      <nav class="jsy-cluster" aria-label="Tools">
-        <a class="jsy-link" href="./desktop.html">Desktop</a>
-        <a class="jsy-link" href="./desk.html">Reports</a>
-        <a class="jsy-link" href="./rounds.html">Visits</a>
-      </nav>
-    </template>
-  </section>
+<div class="jsy-manual__examples">
+  <template data-example="Short navigation" data-css="link" data-note="For a few destinations, a labelled navigation group can replace an application shell. Each link still works on its own." data-quick data-wide>
+    <nav class="jsy-cluster" aria-label="Tools">
+      <a class="jsy-link" href="./desktop.html">Desktop</a>
+      <a class="jsy-link" href="./desk.html">Reports</a>
+      <a class="jsy-link" href="./rounds.html">Visits</a>
+    </nav>
+  </template>
+  <template data-example="Move between app sections" data-css="" data-note="Close Menu, reopen it and switch to Compact rail. Resize the example or increase the text size. The same navigation moves above the report when it needs more room." data-wide data-full>
+    <!-- example -->
+  </template>
 </div>
-<div class="notes">
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Short navigation.</strong> For a few destinations, a labelled navigation group can replace an application shell. Each link still works on its own.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Move between app sections.</strong> Place navigation and the main workspace in separate labelled regions. Keep the active destination visible when the sidebar collapses.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-shell</code></td><td>Contain the navigation, header and primary work area.</td></tr>
+      <tr><td><code>.jsy-shell--framed</code></td><td>Draw an edge around a shell embedded in another page.</td></tr>
+      <tr><td><code>.jsy-shell__body</code></td><td>Arrange the navigation and work area.</td></tr>
+      <tr><td><code>.jsy-shell__content</code></td><td>Let the primary area shrink to fit the available space.</td></tr>
+      <tr><td><code>.jsy-shell__footer</code></td><td>Place supporting information after the work area.</td></tr>
+      <tr><td><code>.jsy-shell__header</code></td><td>Place the page identity and commands across the top.</td></tr>
+      <tr><td><code>.jsy-shell__sidebar</code></td><td>Contain the secondary navigation.</td></tr>
+      <tr><td><code>.jsy-navigation</code></td><td>Group related destinations in a workspace.</td></tr>
+      <tr><td><code>.jsy-navigation__item</code></td><td>Style each destination and mark the active one with aria-current.</td></tr>
+    </tbody>
+  </table>
   <h2>Fit the shell to its container</h2>
   <p>Place <code>.jsy-shell__header</code>, <code>.jsy-shell__body</code> and the optional <code>.jsy-shell__footer</code> in <code>.jsy-shell</code>. Use <code>.jsy-shell--framed</code> for an embedded surface or <code>.jsy-shell--page</code> to fill at least the viewport height. The document scrolls as content grows.</p>
   <p>Inside the body, place a named sidebar before <code>.jsy-shell__content</code>. A native <code>details.jsy-shell__sidebar</code> can close with Enter or Space. At 44em of available width it sits alongside the content. Set <code>--jsy-sidebar-size</code> to a CSS length on the open sidebar. Its default is 14em.</p>
   <p>Group <code>.jsy-navigation__item</code> links in a named <code>nav.jsy-navigation</code>. Mark the current destination with <code>aria-current</code>. Use <code>.jsy-navigation--rail</code> for icons with short visible labels. Save <a href="./example-shells.js" download>example-shells.js</a> beside the HTML to switch layouts in this example. The <a href="./panel.html">control panel</a> uses an 8em rail without a script.</p>
   <a href="./navigation.html">Add breadcrumbs and a toolbar →</a>
-</div>
+</article>

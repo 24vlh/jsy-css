@@ -111,8 +111,24 @@ export function practiceExamples(template, quickTemplate) {
     }).replace("<!-- practice chart -->", () => chart(plot));
   });
   const cards = quickChoices.map((entry) => renderQuestion(quickTemplate, entry));
+  const lowest = renderQuestion(quickTemplate, {
+    ...quickChoices[0],
+    slug: "low-pick",
+    prompt: "Which point is lower?",
+    answers: ["A · Low point"],
+    explanation: "A is the low point.",
+  });
+  const falling = renderQuestion(quickTemplate, {
+    ...quickChoices[1],
+    slug: "fall-pick",
+    prompt: "Which tide is falling?",
+    answers: ["B · 3 m to 1 m"],
+    explanation: "B falls by 2 m.",
+  });
   return (html) =>
     html
+      .replace("<!-- lower point -->", () => lowest)
+      .replace("<!-- falling tide -->", () => falling)
       .replace("<!-- quick choices -->", () => cards.join("\n"))
       .replace("<!-- crest check -->", () => cards[0])
       .replace("<!-- single question -->", () => items[0])

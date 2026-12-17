@@ -17,9 +17,9 @@ Open [the local guide](http://127.0.0.1:4201/). The top bar keeps appearance, th
 
 Use the sidebar or **Browse** on small screens to choose a topic. [All pages](http://127.0.0.1:4201/index.html#catalogue) lists every destination by task. The section link above the workspace takes you to its group. The arrows move to neighbouring topics and **Variants** links related views. With scripts enabled the guide remembers open groups and the position in the sidebar for the current tab.
 
-Choose **View code** to inspect a complete HTML document or **Copy** to take it with you. **Files for this example** lists the stylesheets in order, the optional typeface and any scripts or media used by that example. Keep the relative folders when saving files. Use **Open example** to test a complete sample on its own.
+Choose **Code** beside a working example for its HTML, stylesheet links and any scripts it needs. Each listing has a **Copy** button. Expand **Complete HTML document** to copy a whole page. **Download files** lists its dependencies by type. Preserve the relative folders when saving them. Use **Open example** to test a complete sample on its own.
 
-In [Choices](http://127.0.0.1:4201/choices.html), try copying a single radio group and then the whole form. The [website](http://127.0.0.1:4201/site.html), [desktop manager](http://127.0.0.1:4201/desktop.html) and [control panel](http://127.0.0.1:4201/panel.html) open inside the guide. Expand **How it works** to find the patterns they use and copy the original application with your display settings. Choose **Standalone** for the [full-width control panel](http://127.0.0.1:4201/example-panel.html). Links to other full examples stay in that view. Use browser Back to retrace your steps.
+In [Choices](http://127.0.0.1:4201/choices.html), try copying a single radio group and then the whole form. The [website](http://127.0.0.1:4201/site.html), [desktop manager](http://127.0.0.1:4201/desktop.html) and [control panel](http://127.0.0.1:4201/panel.html) open inside the guide. Read **How it works** below the example for the patterns it uses. Choose **Code** to copy the application with your display settings. Choose **Standalone** for the [full-width control panel](http://127.0.0.1:4201/example-panel.html). Links to other full examples stay in that view. Use browser Back to retrace your steps.
 
 Open **Search guide** or press **Ctrl+K** or **Cmd+K** outside a text field. Try `answer cards` or `.jsy-answer-card`. Filter by guide pages or examples. Use the arrow keys to move through results, Enter to open a page and Escape to close search. **Clear** resets the query and filter. Search runs locally, including from the exported guide.
 
@@ -27,7 +27,7 @@ Explore [page directories](http://127.0.0.1:4201/page-directory.html) and browse
 
 The server watches `src/`, `assets/` and `docs/`. Refresh after a successful rebuild. If a change fails, the server keeps the previous preview and prints the error. Restart after editing the build scripts. Set `PORT` to choose another loopback port.
 
-Run `pnpm build:docs` for a standalone copy in `dist/docs/`. Keep its files together. Navigation, native controls and source disclosures work without JavaScript. The optional scripts control previews, carry settings between pages in the URL and enable copying.
+Run `pnpm build:docs` for a standalone copy in `dist/docs/`. Keep its files together. Navigation, native controls and source dialogs work without JavaScript. The optional scripts control previews, carry settings between pages in the URL and enable copying.
 
 Try [searchable selection](http://127.0.0.1:4201/searchable-selection.html), [segmented selection](http://127.0.0.1:4201/segmented.html) and [removable chips](http://127.0.0.1:4201/chips.html). In the [control panel](http://127.0.0.1:4201/panel.html#station-filters), add North basin and East channel. Choose **Delayed** to see East channel, then remove its chip to try the empty state. **Clear filters** restores all six stations.
 
@@ -89,7 +89,7 @@ Open [tide chart practice](http://127.0.0.1:4201/practice.html) and check an int
 
 Try the [answer cards](http://127.0.0.1:4201/answer-cards.html). Choose A or B on each card. The first card highlights the answer immediately. The second flips as a whole before showing the same feedback. Answer the next question in your head, then flip the card to check. Without scripts, open the explanations to check your answers.
 
-To reuse a scripted demonstration, save the example script linked below the sample beside the HTML. For these examples, View HTML keeps the original markup with your preview settings. The CSS package contains no scripts.
+To reuse a scripted demonstration, save the scripts listed in **Download files** beside the HTML. For these examples, **Code** keeps the original markup with your preview settings. The CSS package contains no scripts.
 
 ## Try it in HTML
 

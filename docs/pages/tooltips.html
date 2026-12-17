@@ -1,23 +1,40 @@
 <div class="guide-intro">
   <p>Explain a shortcut to pointer and keyboard users. Put essential instructions in the label or hint so they remain available on touch screens.</p>
-  <p>Hover over a shortcut or reach it with Tab. Move the pointer onto the hint to keep it open. Escape dismisses it without moving focus. On touch-only devices, the hints appear beside their links.</p>
 </div>
-<!-- example -->
-<div class="guide-examples">
-  <section>
-    <h2>Always visible hint</h2>
-    <p>Keep essential context beside the action when the user may be on a touch screen.</p>
-    <template data-example="Always visible hint" data-css="link">
-      <p><a class="jsy-link" href="./gallery.html" aria-describedby="hint-length">View the films</a><br>
-        <small id="hint-length">Each clip takes less than a minute.</small>
-      </p>
-    </template>
-  </section>
+<div class="jsy-manual__examples">
+  <template data-example="Explain a link on focus" data-css="tooltip button" data-note="Focus the link to read a description. Escape dismisses it. Touch users see the same description inline." data-quick data-script="tooltips">
+    <div class="jsy-cluster" data-hints>
+      <a class="jsy-button" href="./gallery.html" aria-describedby="print-help">Browse prints</a>
+      <span class="jsy-tooltip" id="print-help" role="tooltip">Opens the full chart gallery.</span>
+    </div>
+  </template>
+  <template data-example="Always visible hint" data-css="link" data-note="Keep essential context beside the action when the user may be on a touch screen.">
+    <p><a class="jsy-link" href="./gallery.html" aria-describedby="hint-length">View the films</a><br>
+      <small id="hint-length">Each clip takes less than a minute.</small>
+    </p>
+  </template>
+  <template data-example="Explain station shortcuts" data-css="" data-note="Hover over a shortcut or reach it with Tab. Move the pointer onto the hint to keep it open. Escape dismisses it without moving focus. On touch-only devices, the hints appear beside their links." data-wide data-full>
+    <!-- example -->
+  </template>
 </div>
-<div class="notes">
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Explain a link on focus.</strong> Place the description immediately after the link. Match <code>aria-describedby</code> to the description ID. The script positions the hint when a pointer supports hover.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Explain station shortcuts.</strong> Link each shortcut to its description by ID. Keep the description readable inline on touch devices and when the enhancement is unavailable.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-tooltip</code></td><td>Display supplementary text for a named control. Keep interactive content outside it.</td></tr>
+      <tr><td><code>.jsy-button</code></td><td>Give a button or action link a consistent target and focus treatment.</td></tr>
+    </tbody>
+  </table>
   <h2>Keep hints supplementary</h2>
   <p>Give the action a clear name. Connect its <code>aria-describedby</code> to a short <code>.jsy-tooltip</code> with <code>role="tooltip"</code>. Keep instructions required to complete the task visible.</p>
   <p>Save <a href="./example-tooltips.js" download>example-tooltips.js</a> beside the HTML to place hints near the focused or hovered control. Each hint follows its link in the markup. Without the script or popover support, the descriptions remain inline.</p>
   <p>Tooltips contain text only. If people need to follow links or interact with the additional content, choose a popover.</p>
   <a href="./popovers.html">Open contextual actions →</a>
-</div>
+</article>

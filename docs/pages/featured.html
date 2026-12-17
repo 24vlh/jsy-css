@@ -1,24 +1,42 @@
 <div class="guide-intro">
   <p>Help visitors find the lead story while keeping shorter alternatives in sight.</p>
-  <p>Choose an illustrated essay or one of the shorter entries. Below 44em the supporting list follows the lead in a single column.</p>
 </div>
-<!-- example -->
-<div class="guide-examples">
-  <section>
-    <h2>A single lead</h2>
-    <p>Start with one linked headline. A supporting list becomes useful when several stories compete for attention.</p>
-    <template data-example="A single lead" data-css="story">
-      <article class="jsy-story">
-        <div class="jsy-story__copy">
-          <h3 class="jsy-story__title"><a href="./route.html">From lighthouse to bridge</a></h3>
-          <p>Walk the coast in six stops.</p>
-        </div>
-      </article>
-    </template>
-  </section>
+<div class="jsy-manual__examples">
+  <template data-example="A single lead" data-css="story" data-note="Start with one linked headline. A supporting list becomes useful when several stories compete for attention." data-quick data-wide>
+    <article class="jsy-story">
+      <div class="jsy-story__copy">
+        <h3 class="jsy-story__title"><a href="./route.html">From lighthouse to bridge</a></h3>
+        <p>Walk the coast in six stops.</p>
+      </div>
+    </article>
+  </template>
+  <template data-example="Lead with one story" data-css="" data-note="Choose an illustrated essay or one of the shorter entries. Below 44em the supporting list follows the lead in a single column." data-wide data-full>
+    <!-- example -->
+  </template>
 </div>
-<div class="notes">
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>A single lead.</strong> Start with one linked headline. A supporting list becomes useful when several stories compete for attention.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Lead with one story.</strong> Place the lead entry first in the document. Use shorter entries for supporting links so readers can scan the choices at narrow widths.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-featured</code></td><td>Group a lead story with related entries.</td></tr>
+      <tr><td><code>.jsy-featured__layout</code></td><td>Arrange the lead and secondary items according to the available space.</td></tr>
+      <tr><td><code>.jsy-featured__support</code></td><td>Group the supporting stories alongside the lead.</td></tr>
+      <tr><td><code>.jsy-story</code></td><td>Group the headline, supporting text and optional image for a story.</td></tr>
+      <tr><td><code>.jsy-story--lead</code></td><td>Give the main story more visual weight.</td></tr>
+      <tr><td><code>.jsy-story__copy</code></td><td>Group the title, summary and metadata.</td></tr>
+      <tr><td><code>.jsy-story__media</code></td><td>Reserve an area for the illustration.</td></tr>
+      <tr><td><code>.jsy-story__meta</code></td><td>Show the publication date or reading time.</td></tr>
+      <tr><td><code>.jsy-story__title</code></td><td>Identify the linked headline within the story.</td></tr>
+    </tbody>
+  </table>
   <h2>Give the lead story room</h2>
   <p>Put the lead first in reading order. Use <code>.jsy-story--lead</code> for a larger title. Add an optional supporting list in <code>.jsy-featured__support</code>. The <a href="./site.html#features-title">field guide</a> uses two text summaries so the main illustration has space.</p>
   <p>Each title is a link to the story. The heading also offers a way to browse the full issue. Keep destinations and editorial choices in the page content.</p>
-</div>
+</article>

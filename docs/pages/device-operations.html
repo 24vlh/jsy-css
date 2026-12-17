@@ -1,24 +1,42 @@
 <div class="guide-intro">
-  <p>Find out why reports cannot be published, then follow a service change through a lost reply. Try the same controls in the <a href="./panel.html#gateway">control panel</a> alongside the station schedule, archive and session activity.</p>
+  <p>Name the target, list what changes and show what survives the operation. Record each result separately so interrupted work can be checked.</p>
 </div>
-<!-- example -->
-<div class="guide-examples">
-  <section>
-    <h2>Removal scope</h2>
-    <p>List affected consumers, removed resources and retained data before confirmation. Explain a blocked action alongside its control.</p>
+<div class="jsy-manual__examples">
+  <template data-example="Removal scope" data-css="" data-note="List affected consumers, removed resources and retained data before confirmation. Explain a blocked action alongside its control." data-quick>
     <!-- demo service-scope -->
-  </section>
-  <section>
-    <h2>Independent recovery checks</h2>
-    <p>Record the location, scope and last verification at each stage. A complete local point can coexist with an unknown external result.</p>
+  </template>
+  <template data-example="Independent recovery checks" data-css="" data-note="Record the location, scope and last verification at each stage. A complete local point can coexist with an unknown external result.">
     <!-- demo recovery-evidence -->
-  </section>
+  </template>
+  <template data-example="Review a device operation" data-css="" data-note="Find out why reports cannot be published, then follow a service change through a lost reply. Try the same controls in the control panel alongside the station schedule, archive and session activity." data-wide data-full>
+    <!-- example -->
+  </template>
 </div>
-<div class="notes">
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Removal scope.</strong> List affected consumers, removed resources and retained data before confirmation. Explain a blocked action alongside its control.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Review a device operation.</strong> Name the target, list what changes and show what survives the operation. Record each result separately so interrupted work can be checked.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-plan__checks</code></td><td>Present prerequisites as a list of verifiable conditions.</td></tr>
+      <tr><td><code>.jsy-outcomes</code></td><td>Group individual results under a common task.</td></tr>
+      <tr><td><code>.jsy-notice</code></td><td>Frame feedback with an optional icon and actions.</td></tr>
+      <tr><td><code>.jsy-notice--warning</code></td><td>Explain a condition before the reader continues.</td></tr>
+      <tr><td><code>.jsy-notice__actions</code></td><td>Group actions that resolve or dismiss the notice.</td></tr>
+      <tr><td><code>.jsy-notice__content</code></td><td>Group the title, message and available actions.</td></tr>
+      <tr><td><code>.jsy-notice__message</code></td><td>Describe what happened and any next step.</td></tr>
+      <tr><td><code>.jsy-notice__title</code></td><td>Put the result first in the heading.</td></tr>
+    </tbody>
+  </table>
   <h2>Build the device view</h2>
-  <p>Use <code>all.css</code> or the individual imports in View code. Save <a href="./example-device-operations.js" download>example-device-operations.js</a> beside the HTML to run the simulation. Without scripts the public snapshot and static examples remain readable.</p>
+  <p>Use <code>all.css</code> or the individual imports in Code. Save <a href="./example-device-operations.js" download>example-device-operations.js</a> beside the HTML to run the simulation. Without scripts the public snapshot and static examples remain readable.</p>
   <p>Use separate <code>.jsy-metric</code> values for an observed zero, a missing sample and a dated reading. Follow Inspect relay, review a start and expire it. Review again and simulate a lost reply. Reconnect, inspect the original receipt and verify the service. Outside access stays unknown.</p>
   <p>Use <code>.jsy-outcomes</code> for local files, external copies and restored services. In Backups, create and verify a local point including the relay. Review an external copy, lose its reply and disconnect the drive. The original destination must return before inspection. Restoring the relay requires its own review, a service check and explicit acceptance.</p>
   <p>Keep one timeline entry per attempt. Link the overview and the affected resource to the same receipt. Observer uses a separate public snapshot. The application supplies authentication, access enforcement, authoritative reports, deadlines, persistent history and device operations. This exercise runs in memory until reload and touches no device.</p>
   <a href="./panel.html#gateway">Open the integrated control panel →</a>
-</div>
+</article>

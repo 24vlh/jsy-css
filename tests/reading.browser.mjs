@@ -75,7 +75,7 @@ export async function verifyReading(page, origin, scripts) {
   await contents.locator("summary").click();
   await contents.locator('a[href="#segments"]').click();
   await page.locator("#segments:target").waitFor();
-  const snippet = page.locator(".jsy-code").first();
+  const snippet = page.locator("figure.jsy-code").first();
   const source = snippet.locator("pre");
   const text = await source.textContent();
   assert.match(text, /1\.5, null, 1\.8/);
@@ -94,7 +94,7 @@ export async function verifyReading(page, origin, scripts) {
     await wrap.click();
     assert.equal(await source.textContent(), text);
     assert.equal(await style(source, "whiteSpace"), "pre-wrap");
-    assert.equal(await page.locator(".jsy-code").last().locator("output").textContent(), "");
+    assert.equal(await page.locator("figure.jsy-code").last().locator("output").textContent(), "");
   }
   await sequence("next").click();
   assert.equal(new URL(page.url()).pathname, "/gallery.html");

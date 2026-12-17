@@ -28,12 +28,14 @@ async function checkDemos(page, consumer, scripts, count) {
   const demos = page.locator(".guide-demo");
   assert.equal(await demos.count(), count);
   for (const demo of await demos.all()) {
-    const live = demo.locator(":scope > .jsy");
-    const toolbar = demo.locator(".guide-code");
+    const live = demo.locator(".jsy-manual__stage > .jsy");
+    await demo.locator(".jsy-manual__heading button").click();
+    const toolbar = demo.locator(".manual-document");
+    await toolbar.locator("summary").click();
     const code = toolbar.locator("code");
-    const copy = toolbar.locator(".copy");
+    const copy = toolbar.locator("[data-copy]");
     assert.equal(await copy.isVisible(), scripts);
-    assert.ok(await code.isHidden());
+    assert.ok(await code.isVisible());
     const markup = await code.textContent();
     assert.match(markup, /^<!doctype html>/);
     assert.match(markup, /href="\.\/foundation\.css"/);
@@ -45,8 +47,8 @@ async function checkDemos(page, consumer, scripts, count) {
       assert.equal(await page.evaluate(() => navigator.clipboard.readText()), markup);
       assert.match(markup, /data-jsy-scale="125"/);
     }
-    await toolbar.locator("summary").press("Enter");
-    assert.ok(await code.isVisible());
+    await page.keyboard.press("Escape");
+    assert.ok(await code.isHidden());
     // Compare resting styles. The pointer can still be over a control after
     // opening the code or submitting the previous copy in the same viewport.
     await page.mouse.move(0, 0);
@@ -84,7 +86,6 @@ async function checkDemos(page, consumer, scripts, count) {
         assert.equal(await root.locator("output").textContent(), "CSV selected.");
       }
     }
-    await toolbar.locator("summary").press("Enter");
   }
 }
 
@@ -141,7 +142,7 @@ async function checkLayouts(page, origin) {
   assert.deepEqual(await layout(), { ...normal, sideBySide: false, gap: "14px", size: "32px" });
   assert.equal(await tool.evaluate((el) => el.parentElement.open), true);
   await page.emulateMedia({ forcedColors: "active" });
-  const panel = page.locator("#panel .guide-demo > .jsy");
+  const panel = page.locator("#panel .jsy-manual__stage > .jsy");
   assert.deepEqual(await panel.locator("dd").allTextContents(), [
     "Harbour gauge",
     "2.4 m at 10:30",
@@ -193,13 +194,14 @@ export async function verifyGuideDemos(page, origin, scripts) {
   }
   await page.goto(`${origin}/layout.html${query}`);
   await checkDemos(page, consumer, scripts, 6);
-  for (const demo of await page.locator(".guide-examples .guide-demo").all()) {
-    const content = demo.locator(":scope > .jsy");
+  for (const demo of await page
+    .locator(".jsy-manual__examples .guide-demo:not(:has(#sample))")
+    .all()) {
+    const content = demo.locator(".jsy-manual__stage > .jsy");
     const summary = content.locator("summary").filter({ hasText: "Check reading" });
     await summary.press("Space");
     assert.ok(await content.locator(".jsy-disclosure__body").isVisible());
-    const bar = demo.locator(".guide-code");
-    assert.equal(await bar.evaluate((el) => getComputedStyle(el).borderTopWidth), "0px");
+    assert.ok(await demo.locator(".jsy-manual__heading button").isVisible());
   }
   if (scripts) await checkLayouts(page, origin);
   await page.goto(`${origin}/choices.html${query}`);
@@ -230,7 +232,7 @@ export async function verifyGuideDemos(page, origin, scripts) {
     assert.ok(await page.locator('#single [value="newest"]').isChecked());
     assert.equal(await page.locator("#multiple :checked").count(), 1);
     assert.ok(await page.locator('[value="daily"]').isChecked());
-    assert.equal(await page.locator('.guide-demo > [data-jsy-scale="100"]').count(), 6);
+    assert.equal(await page.locator('.jsy-manual__stage > [data-jsy-scale="100"]').count(), 6);
   }
   await page.goto(`${origin}/detail-pages.html${query}`);
   for (const { slug, lesson } of Object.values(profiles)) {
@@ -260,7 +262,11 @@ export async function verifyGuideDemos(page, origin, scripts) {
         ),
     );
     assert.ok(await page.locator(":focus-visible").isVisible());
-    for (const summary of await page.locator(".guide-code summary").all()) await summary.click();
+    for (const trigger of await page.locator(".jsy-manual__heading button").all()) {
+      await trigger.click();
+      await page.locator(".manual-document:visible summary").click();
+      await page.keyboard.press("Escape");
+    }
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320);
   }
   await page.setViewportSize(initial);

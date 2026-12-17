@@ -1,35 +1,48 @@
 <div class="guide-intro">
   <p>Offer a short related film without interrupting reading or starting playback automatically.</p>
-  <p>Open the list to choose another film. Each link leads to a captioned player with a transcript.</p>
 </div>
-<!-- example -->
-<div class="guide-examples">
-  <section>
-    <h2>Text invitation</h2>
-    <p>Use a short description and a duration when the artwork would repeat information.</p>
-    <template data-example="Text invitation" data-css="patterns/invitation button">
-      <aside class="jsy-invitation">
-        <div class="jsy-invitation__layout">
-          <div class="jsy-invitation__body">
-            <h3 class="jsy-invitation__title">One long high tide</h3>
-            <p>Watch the water level at Outer pier. Allow half a minute.</p>
-            <a class="jsy-button jsy-button--primary" href="./gallery.html#film-outer-pier">Watch the film</a>
-          </div>
+<div class="jsy-manual__examples">
+  <template data-example="Text invitation" data-css="patterns/invitation button" data-note="Use a short description and a duration when the artwork would repeat information." data-quick>
+    <aside class="jsy-invitation">
+      <div class="jsy-invitation__layout">
+        <div class="jsy-invitation__body">
+          <h3 class="jsy-invitation__title">One long high tide</h3>
+          <p>Watch the water level at Outer pier. Allow half a minute.</p>
+          <a class="jsy-button jsy-button--primary" href="./gallery.html#film-outer-pier">Watch the film</a>
         </div>
-      </aside>
-    </template>
-  </section>
-  <section>
-    <h2>A reading alternative</h2>
-    <p>Keep a written account available for readers who want to skip playback.</p>
-    <template data-example="A reading alternative" data-css="link">
-      <p>Prefer to read? <a class="jsy-link" href="./logbook.html#visit-outer-pier">Read the Outer pier field note</a></p>
-    </template>
-  </section>
+      </div>
+    </aside>
+  </template>
+  <template data-example="A reading alternative" data-css="link" data-note="Keep a written account available for readers who want to skip playback.">
+    <p>Prefer to read? <a class="jsy-link" href="./logbook.html#visit-outer-pier">Read the Outer pier field note</a></p>
+  </template>
+  <template data-example="Invite readers to watch" data-css="" data-note="Open the list to choose another film. Each link leads to a captioned player with a transcript." data-wide data-full>
+    <!-- example -->
+  </template>
 </div>
-<div class="notes">
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Text invitation.</strong> Use a short description and a duration when the artwork would repeat information.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Invite readers to watch.</strong> Give the film a short title, duration and a direct destination. Keep the reading alternative close to the play action.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-invitation</code></td><td>Group an offer and its next action.</td></tr>
+      <tr><td><code>.jsy-invitation__body</code></td><td>Group the title, explanation and primary destination.</td></tr>
+      <tr><td><code>.jsy-invitation__duration</code></td><td>Keep the expected viewing time near the preview.</td></tr>
+      <tr><td><code>.jsy-invitation__layout</code></td><td>Arrange the text and optional supporting region.</td></tr>
+      <tr><td><code>.jsy-invitation__media</code></td><td>Reserve a preview image or illustration.</td></tr>
+      <tr><td><code>.jsy-invitation__title</code></td><td>Style the heading that describes the offer.</td></tr>
+      <tr><td><code>.jsy-link</code></td><td>Style an inline destination with a visible underline.</td></tr>
+      <tr><td><code>.jsy-link--action</code></td><td>Enlarge the target of a standalone destination.</td></tr>
+    </tbody>
+  </table>
   <h2>Pair an image with an invitation</h2>
   <p>Place the media and body inside <code>.jsy-invitation__layout</code>. They sit side by side from 44em of available space. Use the same layout for an illustrated article or a product introduction. Omit the time badge when it adds nothing.</p>
   <p>Replace the destinations with your own. The poster loads as a still image. Playback starts only when a reader uses the player. The gallery handles film selection.</p>
   <a href="./reading-room.html">Explore the reading room →</a>
-</div>
+</article>

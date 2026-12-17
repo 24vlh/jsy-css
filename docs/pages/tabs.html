@@ -1,26 +1,51 @@
 <div class="guide-intro">
   <p>Switch between peer views in one space. If readers need to compare two sections at once, use headings or disclosures.</p>
-  <p>Focus Overview and use Left or Right to switch panels. Archive is unavailable. In the compact list, use Up or Down to move focus and Enter or Space to open the focused panel.</p>
 </div>
-<!-- example -->
-<div class="guide-examples">
-  <section>
-    <h2>Linked sections</h2>
-    <p>Use ordinary links when both sections should stay visible without a tab controller.</p>
-    <template data-example="Linked sections" data-css="link">
-      <nav class="jsy-cluster" aria-label="Report sections">
-        <a class="jsy-link" href="#chart-key">Chart key</a>
-        <a class="jsy-link" href="#chart-source">Data source</a>
-      </nav>
-      <p id="chart-key" tabindex="-1">The line follows the tide.</p>
-      <p id="chart-source" tabindex="-1">Readings come from the pier.</p>
-    </template>
-  </section>
+<div class="jsy-manual__examples">
+  <template data-example="Switch between two panels" data-css="tabs" data-note="Use Left and Right on the tabs to switch panels. With scripts off, both sections remain readable." data-quick data-script="tabs">
+    <form class="jsy-tabs" data-tabs aria-label="Transfer">
+      <div class="jsy-tabs__list" role="tablist" aria-label="Transfer" hidden>
+        <button class="jsy-tabs__tab" type="button" role="tab" id="queue-tab"
+          aria-controls="queue" aria-selected="true">Queue</button>
+        <button class="jsy-tabs__tab" type="button" role="tab" id="sent-tab"
+          aria-controls="sent" aria-selected="false">Sent</button>
+      </div>
+      <section class="jsy-tabs__panel" id="queue"><h3>Queue</h3><p>2 files waiting</p></section>
+      <section class="jsy-tabs__panel" id="sent"><h3>Sent</h3><p>8 files delivered</p></section>
+    </form>
+  </template>
+  <template data-example="Linked sections" data-css="link" data-note="Use ordinary links when both sections should stay visible without a tab controller.">
+    <nav class="jsy-cluster" aria-label="Report sections">
+      <a class="jsy-link" href="#chart-key">Chart key</a>
+      <a class="jsy-link" href="#chart-source">Data source</a>
+    </nav>
+    <p id="chart-key" tabindex="-1">The line follows the tide.</p>
+    <p id="chart-source" tabindex="-1">Readings come from the pier.</p>
+  </template>
+  <template data-example="Switch between station views" data-css="" data-note="Focus Overview and use Left or Right to switch panels. Archive is unavailable. In the compact list, use Up or Down to move focus and Enter or Space to open the focused panel." data-wide data-full>
+    <!-- example -->
+  </template>
 </div>
-<div class="notes">
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Switch between two panels.</strong> Give each tab an ID and set <code>aria-controls</code> to the ID of its panel. Start with one selected tab. The script reveals the controls and keeps one tab in the focus order.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Switch between station views.</strong> Connect each tab and panel by ID. Leave all sections readable until keyboard navigation and selection are ready.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-tabs</code></td><td>Group a tab list with its panels.</td></tr>
+      <tr><td><code>.jsy-tabs__list</code></td><td>Arrange the controls inside the named tablist.</td></tr>
+      <tr><td><code>.jsy-tabs__panel</code></td><td>Place the content of one view in a panel linked to its tab.</td></tr>
+      <tr><td><code>.jsy-tabs__tab</code></td><td>Use on a tab button. Update aria-selected as the active panel changes.</td></tr>
+    </tbody>
+  </table>
   <h2>Match activation to the content</h2>
   <p>Automatic activation works well when panels are already available. Use manual activation when opening a panel may take time. In both lists Home and End reach the first and last available tabs. Tab leaves the list and moves to the visible panel.</p>
   <p>Use <code>.jsy-tabs</code> for the group and <code>.jsy-tabs__list</code> for its named tab list. Connect each <code>.jsy-tabs__tab</code> button to one <code>.jsy-tabs__panel</code> with a unique ID and <code>aria-controls</code>. Mark exactly one available tab selected.</p>
   <p>Save <a href="./example-tabs.js" download>example-tabs.js</a> beside the HTML to enable tab navigation. The example uses <code>aria-orientation="vertical"</code> for the second list and <code>data-activation="manual"</code> to separate focus and selection. Without the script, each section is readable under its own heading.</p>
   <a href="./dialogs.html">Open a dialog →</a>
-</div>
+</article>

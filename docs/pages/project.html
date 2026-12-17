@@ -1,25 +1,48 @@
 <div class="guide-intro">
-  <p>Find a configuration file and see what changed. Filter by <code>config</code>, open <strong>sampling.ini</strong> and compare the old and new intervals. The file tree and table share one filter.</p>
+  <p>Give the project a home link and keep the selected path visible. Use text markers as well as colour to distinguish additions and removals.</p>
 </div>
-<!-- example -->
-<div class="guide-examples">
-  <section>
-    <h2>Project and location</h2>
-    <p>Keep the project identity above the path. Only the final segment identifies the current file.</p>
+<div class="jsy-manual__examples">
+  <template data-example="Project and location" data-css="" data-note="Keep the project identity above the path. Only the final segment identifies the current file." data-quick>
     <!-- demo project-header -->
-  </section>
-  <section>
-    <h2>Changed lines</h2>
-    <p>A minus marks a removal. A plus marks an addition. Both stay readable without colour.</p>
+  </template>
+  <template data-example="Changed lines" data-css="" data-note="A minus marks a removal. A plus marks an addition. Both stay readable without colour.">
     <!-- demo project-diff -->
-  </section>
+  </template>
+  <template data-example="Browse project files and changes" data-css="" data-note="Find a configuration file and see what changed. Filter by config, open sampling.ini and compare the old and new intervals. The file tree and table share one filter." data-wide data-full>
+    <!-- example -->
+  </template>
 </div>
-<div class="notes">
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Project and location.</strong> Keep the project identity above the path. Only the final segment identifies the current file.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Browse project files and changes.</strong> Give the project a home link and keep the selected path visible. Use text markers as well as colour to distinguish additions and removals.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-project</code></td><td>Group a project identity, navigation and working area.</td></tr>
+      <tr><td><code>.jsy-project__diff</code></td><td>Format added and removed lines while preserving their text markers.</td></tr>
+      <tr><td><code>.jsy-project__files</code></td><td>Display a navigable list of files.</td></tr>
+      <tr><td><code>.jsy-project__header</code></td><td>Put the project name and status above navigation.</td></tr>
+      <tr><td><code>.jsy-project__layout</code></td><td>Fit the navigation rail beside the current file or article.</td></tr>
+      <tr><td><code>.jsy-project__rail</code></td><td>Group secondary navigation beside the main content.</td></tr>
+      <tr><td><code>.jsy-project__tabs</code></td><td>Arrange project views and mark the active destination.</td></tr>
+      <tr><td><code>.jsy-project__toggle</code></td><td>Place a control for showing or hiding the navigation.</td></tr>
+      <tr><td><code>.jsy-project__tree</code></td><td>Show a hierarchy of folders and files.</td></tr>
+      <tr><td><code>.jsy-breadcrumbs</code></td><td>Apply to the path navigation. Keep the current page last.</td></tr>
+      <tr><td><code>.jsy-code</code></td><td>Frame a source listing and its optional file controls.</td></tr>
+      <tr><td><code>.jsy-code__filename</code></td><td>Name a file when the listing has no toolbar.</td></tr>
+      <tr><td><code>.jsy-code__source</code></td><td>Apply to the preformatted text. Long lines wrap by default.</td></tr>
+    </tbody>
+  </table>
   <h2>Build a project browser</h2>
-  <p>Use <code>all.css</code> or load the foundation, the component files shown in View code and <code>patterns/project.css</code>. Place <code>.jsy-project</code> inside a <code>.jsy</code> surface.</p>
+  <p>Use <code>all.css</code> or load the foundation, the component files shown in Code and <code>patterns/project.css</code>. Place <code>.jsy-project</code> inside a <code>.jsy</code> surface.</p>
   <p>Use <code>.jsy-project__tabs</code> for links to destinations with a URL. Mark the current link with <code>aria-current="page"</code>. Use the <a href="./tabs.html">Tabs component</a> for a keyboard-controlled tab panel.</p>
   <p>Arrange the rail and content in <code>.jsy-project__layout</code>. Set <code>--jsy-project-rail</code> to adjust the 15em rail. Below 48em the layout stacks. Put the navigation immediately after a <code>.jsy-project__toggle</code> button and update <code>aria-expanded</code> on activation.</p>
   <p>Use native disclosures for folders, links for files and <code>del</code> and <code>ins</code> inside <code>.jsy-project__diff</code> for line changes. On a table with file, change and status columns, <code>.jsy-project__files</code> moves the change below the filename when the table container is narrower than 32em.</p>
   <p>The <a href="./example-project.js" download>optional browser script</a> filters the table, reveals destinations and tracks history. Without it, links lead to sections on the same page.</p>
   <a href="./installation.html">Continue to the installation manual →</a>
-</div>
+</article>

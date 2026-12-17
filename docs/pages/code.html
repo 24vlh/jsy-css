@@ -1,23 +1,39 @@
 <div class="guide-intro">
   <p>Let readers inspect, compare and copy exact source text. Use inline code for short names and values.</p>
-  <p>Compare the formatter with a two-file calculation. Select <strong>mean.js</strong> under Check the mean, then open Full preview. Turn off Wrap lines to inspect long lines at their original length.</p>
 </div>
-<!-- example -->
-<div class="guide-examples">
-  <section>
-    <h2>One expression</h2>
-    <p>Use inline code for short fragments that belong in a sentence. Reserve a code panel for material that needs its original layout.</p>
-    <template data-example="One expression" data-css="prose">
-      <div class="jsy-prose">
-        <p>Skip the reading when <code>height === null</code>. Zero is a valid height.</p>
-      </div>
-    </template>
-  </section>
+<div class="jsy-manual__examples">
+  <template data-example="One expression" data-css="prose" data-note="Use inline code for short fragments that belong in a sentence. Reserve a code panel for material that needs its original layout." data-quick data-wide>
+    <div class="jsy-prose">
+      <p>Skip the reading when <code>height === null</code>. Zero is a valid height.</p>
+    </div>
+  </template>
+  <template data-example="Inspect two source files" data-css="" data-note="Compare the formatter with a two-file calculation. Select mean.js under Check the mean, then open Full preview. Turn off Wrap lines to inspect long lines at their original length." data-wide data-full>
+    <!-- example -->
+  </template>
 </div>
-<div class="notes">
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>One expression.</strong> Use inline code for short fragments that belong in a sentence. Reserve a code panel for material that needs its original layout.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Inspect two source files.</strong> Put literal text in a code element inside a preformatted block. Escape angle brackets and copy the original text so line numbers never become part of a file.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-code</code></td><td>Frame a source listing and its optional file controls.</td></tr>
+      <tr><td><code>.jsy-code__filename</code></td><td>Name a file when the listing has no toolbar.</td></tr>
+      <tr><td><code>.jsy-code__header</code></td><td>Place the filename and actions above the listing.</td></tr>
+      <tr><td><code>.jsy-code__source</code></td><td>Apply to the preformatted text. Long lines wrap by default.</td></tr>
+      <tr><td><code>.jsy-code__tools</code></td><td>Keep actions such as Copy together beside the title.</td></tr>
+      <tr><td><code>.jsy-code__source--scroll</code></td><td>Keep lines intact and scroll horizontally inside the listing.</td></tr>
+      <tr><td><code>.jsy-code__source--numbered</code></td><td>Generate a line number for each child marked with .jsy-code__line.</td></tr>
+    </tbody>
+  </table>
   <h2>Copy the source</h2>
   <p>Give the figure a filename or short description. Put the exact source inside <code>&lt;pre&gt;&lt;code&gt;</code> and escape any HTML. Display wrapping leaves indentation and line breaks intact.</p>
   <p>Save <a href="./example-code.js" download>example-code.js</a> beside the HTML to enable wrapping controls and copying. If clipboard access fails, the example selects the source for manual copying. With scripts disabled, lines wrap and the text remains selectable.</p>
   <p>The selector uses the filename above each source block. Without scripts both files are visible. The full-screen dialog uses the same figure, so file selection, wrapping and copying stay together. Close or Escape returns to the preview button. The example displays source as text and never runs it.</p>
   <p>See how the <a href="./technical.html#check">technical guide</a> pairs the calculation with the measurements it uses.</p>
-</div>
+</article>

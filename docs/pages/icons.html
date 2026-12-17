@@ -1,26 +1,40 @@
 <div class="guide-intro">
   <p>Choose an icon to preview its size and copy the inline SVG. The drawings inherit the text colour. Try a different theme or switch to Contrast.</p>
-  <a href="#sizes">Compare sizes and labelled tools ↓</a>
 </div>
-<!-- example -->
-<div class="guide-examples">
-  <section id="sizes">
-    <h2>Size and status</h2>
-    <p>Compare the same PDF at three sizes. The file type stays the same when the result changes.</p>
+<div class="jsy-manual__examples">
+  <template data-example="Size and status" data-css="" data-note="Compare the same PDF at three sizes. The file type stays the same when the result changes." data-anchor="sizes" data-quick>
     <!-- demo icon-sizes -->
-  </section>
-  <section>
-    <h2>Labelled tools</h2>
-    <p>Open Files or Inspect. Large targets carry a visible name. The small folder link has an accessible name.</p>
+  </template>
+  <template data-example="Labelled tools" data-css="" data-note="Open Files or Inspect. Large targets carry a visible name. The small folder link has an accessible name.">
     <!-- demo icon-tools -->
-  </section>
+  </template>
+  <template data-example="Browse and copy SVG icons" data-css="" data-note="Select an icon to inspect its size and copy the SVG. The strokes take their colour from the surrounding text." data-wide data-full>
+    <!-- example -->
+  </template>
 </div>
-<div class="notes">
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Size and status.</strong> Compare the same PDF at three sizes. The file type stays the same when the result changes.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Browse and copy SVG icons.</strong> Keep the original viewBox and paths when copying an icon. Use the surrounding text for its colour and give a button its own accessible name.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-icon</code></td><td>Use on an inline SVG with a 24-unit viewBox. The default size is 1.3125em.</td></tr>
+      <tr><td><code>.jsy-icon--compact</code></td><td>Use a 0.75em mark alongside a label.</td></tr>
+      <tr><td><code>.jsy-icon--large</code></td><td>Use a 2.625em symbol for prominent tools.</td></tr>
+      <tr><td><code>.jsy-icon--solid</code></td><td>Fill the shape with the current text colour.</td></tr>
+      <tr><td><code>.jsy-button--icon</code></td><td>Reserve a square target for an icon. Supply the action name on the button.</td></tr>
+    </tbody>
+  </table>
   <h2>Use an icon in your page</h2>
   <p>Load <code>foundation.css</code> and <code>components/icon.css</code> or use <code>all.css</code>. Paste the SVG inside a <code>.jsy</code> surface. Keep <code>viewBox="0 0 24 24"</code> and the paths. No icon font or remote sprite is required.</p>
   <p>Use <code>.jsy-icon</code> at 1.3125em, <code>.jsy-icon--compact</code> at 0.75em or <code>.jsy-icon--large</code> at 2.625em. Prefer simple shapes in tight spaces. Add <code>.jsy-icon--solid</code> for filled drawings such as Play.</p>
   <p>Keep <code>aria-hidden="true"</code> beside a label. Name an icon-only action on its button or link. For a meaningful standalone image, remove <code>aria-hidden</code> and give the SVG <code>role="img"</code> and a name.</p>
   <p>Use <strong>Sidebar</strong> in Navigation for a button that shows or hides a side pane. Keep its divider visible in both states. Pair it with a label such as Show list and set <code>aria-expanded</code> and <code>aria-controls</code> on the button.</p>
-  <p>The interactive catalogue uses the <a href="./example-icons.js" download>optional catalogue script</a>, button, field and dialog styles. Without it, open View code to get the labelled drawings. Replace the tool links with your own destinations.</p>
+  <p>The interactive catalogue uses the <a href="./example-icons.js" download>optional catalogue script</a>, button, field and dialog styles. Without it, open Code to get the labelled drawings. Replace the tool links with your own destinations.</p>
   <a href="./inspection.html">Inspect a sample document →</a>
-</div>
+</article>

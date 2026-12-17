@@ -1,5 +1,5 @@
 // Enhance each list separately. Without this script all sections remain readable.
-for (const list of document.querySelectorAll("#sample .jsy-tabs__list")) {
+for (const list of document.querySelectorAll(":is(#sample, [data-tabs]) .jsy-tabs__list")) {
   const tabs = Array.from(list.querySelectorAll('[role="tab"]'));
   const enabled = tabs.filter((tab) => !tab.disabled);
   const initial = enabled.find((tab) => tab.getAttribute("aria-selected") === "true");

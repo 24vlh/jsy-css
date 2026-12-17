@@ -1,46 +1,57 @@
 <div class="guide-intro">
   <p>Work with a table that supports selection across pages. Use a plain table if the reader only needs to inspect values.</p>
-  <p>Select a station, change pages and filter for delayed reports. The count includes hidden selections. Choose Height twice to reverse the sort order. On narrow screens, scroll across to reach it.</p>
 </div>
-<!-- example -->
-<div class="guide-examples">
-  <section>
-    <h2>Compact action rows</h2>
-    <p>Use <code>.jsy-table--actions</code> to reduce padding around controls while keeping their full hit area. If the columns need more room, scroll within the table.</p>
-    <template data-example="Compact action rows" data-css="table button">
-      <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: Keyboard users can scroll the table. -->
-      <section class="jsy-table-scroll" aria-label="Report actions" tabindex="0">
-        <table class="jsy-table jsy-table--actions">
-          <caption>Station reports</caption>
-          <thead><tr><th scope="col">Station</th><th scope="col">View</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">North basin</th><td><a class="jsy-button" href="./trends.html">Trends</a></td></tr>
-            <tr><th scope="row">East channel</th><td><a class="jsy-button" href="./metrics.html">Totals</a></td></tr>
-          </tbody>
-        </table>
-      </section>
-    </template>
-  </section>
-  <section>
-    <h2>Read-only records</h2>
-    <p>Omit selection and pagination when the entire result fits and users only need to read it.</p>
-    <template data-example="Read-only records" data-css="table">
-      <table class="jsy-table">
-        <caption>Reports by shift</caption>
-        <thead><tr><th scope="col">Shift</th><th class="jsy-table__number" scope="col">Reports</th></tr></thead>
+<div class="jsy-manual__examples">
+  <template data-example="Compact action rows" data-css="table button" data-note="Use .jsy-table--actions to reduce padding around controls while keeping their full hit area. If the columns need more room, scroll within the table." data-quick>
+    <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: Keyboard users can scroll the table. -->
+    <section class="jsy-table-scroll" aria-label="Report actions" tabindex="0">
+      <table class="jsy-table jsy-table--actions">
+        <caption>Station reports</caption>
+        <thead><tr><th scope="col">Station</th><th scope="col">View</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Early</th><td class="jsy-table__number">12</td></tr>
-          <tr><th scope="row">Late</th><td class="jsy-table__number">8</td></tr>
+          <tr><th scope="row">North basin</th><td><a class="jsy-button" href="./trends.html">Trends</a></td></tr>
+          <tr><th scope="row">East channel</th><td><a class="jsy-button" href="./metrics.html">Totals</a></td></tr>
         </tbody>
       </table>
-    </template>
-  </section>
+    </section>
+  </template>
+  <template data-example="Read-only records" data-css="table" data-note="Omit selection and pagination when the entire result fits and users only need to read it.">
+    <table class="jsy-table">
+      <caption>Reports by shift</caption>
+      <thead><tr><th scope="col">Shift</th><th class="jsy-table__number" scope="col">Reports</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Early</th><td class="jsy-table__number">12</td></tr>
+        <tr><th scope="row">Late</th><td class="jsy-table__number">8</td></tr>
+      </tbody>
+    </table>
+  </template>
+  <template data-example="Sort and page through records" data-css="" data-note="Select a station, change pages and filter for delayed reports. The count includes hidden selections. Choose Height twice to reverse the sort order. On narrow screens, scroll across to reach it." data-wide data-full>
+    <!-- example -->
+  </template>
 </div>
-<div class="notes">
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Compact action rows.</strong> Use <code>.jsy-table--actions</code> to reduce padding around controls while keeping their full hit area. If the columns need more room, scroll within the table.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Sort and page through records.</strong> Name the table, mark the active sort column and keep the current page visible. Make action names meaningful when read outside a row.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-table</code></td><td>Style a semantic data table. Keep the caption and header associations.</td></tr>
+      <tr><td><code>.jsy-table--actions</code></td><td>Fit short commands beside data in compact rows.</td></tr>
+      <tr><td><code>.jsy-table__number</code></td><td>Align numerical values for comparison.</td></tr>
+      <tr><td><code>.jsy-table__select</code></td><td>Reserve a selection column for row controls.</td></tr>
+      <tr><td><code>.jsy-table-scroll</code></td><td>Limit scrolling to the table and let keyboard users reach the region.</td></tr>
+      <tr><td><code>.jsy-pagination</code></td><td>Group controls for moving between result pages.</td></tr>
+    </tbody>
+  </table>
   <h2>Keep the table and controls in sync</h2>
   <p>Save <a href="./example-records.js" download>example-records.js</a> beside the HTML to try the controls. Without the script all six rows remain visible. The example sorts measurements numerically and local times as zero-padded text within a single day.</p>
   <p>Use a <code>.jsy-table__sort</code> button in each sortable column header. Set <code>aria-sort</code> on the active header only. Add <code>.jsy-table__select</code> to a labelled checkbox to highlight its row. Selection follows each station when the table changes order.</p>
   <p>Group page controls in a named <code>nav.jsy-pagination</code>. Use <code>.jsy-pagination__page</code> for page numbers and <code>aria-current="page"</code> for the current one. Use links for URLs or buttons for in-place updates. Guard actions marked <code>aria-disabled</code> in the handler.</p>
   <p>Here, changing the filter or order returns to the first page. Clear selection keeps the current filters. Reset table restores the original order and clears all choices. The host chooses these behaviours and the page size.</p>
   <a href="./data-states.html">Show loading, missing data and failures →</a>
-</div>
+</article>

@@ -1,84 +1,78 @@
 <div class="guide-intro">
   <p>Collect a value, explain any limits and show a correction beside the control. Use choices when only a few answers are valid.</p>
-  <p>Change the reading limit from 36 to 12 to clear the error. Clear the report name and move focus away to try validation after editing. Restore the defaults to try again.</p>
 </div>
-<!-- example -->
-<div class="guide-examples">
-  <section>
-    <h2>Text with a hint</h2>
-    <p>Connect the hint to the input. The label stays visible as the person types.</p>
-    <template data-example="Text with a hint" data-css="field">
-      <div class="jsy-field">
-        <label class="jsy-field__label" for="list-name">List name</label>
-        <input type="text" class="jsy-text-input" id="list-name" required aria-describedby="list-hint">
-        <small class="jsy-field__hint" id="list-hint">Use a short name for the sidebar.</small>
-      </div>
-    </template>
-  </section>
-  <section>
-    <h2>Select one option</h2>
-    <p>Let the browser provide the picker when the list is short.</p>
-    <template data-example="Select one option" data-css="field">
-      <label class="jsy-field">
-        <span class="jsy-field__label">Unit</span>
-        <select class="jsy-select"><option>Metres</option><option>Centimetres</option></select>
-      </label>
-    </template>
-  </section>
-  <section>
-    <h2>Longer text</h2>
-    <p>Leave room for several lines of notes. Resizing the field should leave the label in place.</p>
-    <template data-example="Longer text" data-css="field">
-      <label class="jsy-field">
-        <span class="jsy-field__label">Observation</span>
-        <textarea class="jsy-textarea" rows="3"></textarea>
-      </label>
-    </template>
-  </section>
-  <section>
-    <h2>Range</h2>
-    <p>Use the arrow keys to make small adjustments. A range suits a setting that can be judged visually.</p>
-    <template data-example="Range" data-css="field">
-      <label class="jsy-field">
-        <span class="jsy-field__label">Preview brightness</span>
-        <input class="jsy-range" type="range" min="0" max="100" value="60">
-      </label>
-    </template>
-  </section>
-  <section>
-    <h2>Read-only value</h2>
-    <p>Select or copy the existing code. A read-only input keeps its place in keyboard navigation.</p>
-    <template data-example="Read-only value" data-css="field">
-      <label class="jsy-field">
-        <span class="jsy-field__label">Reference code</span>
-        <input type="text" class="jsy-text-input" value="Q-024" readonly name="reference">
-      </label>
-    </template>
-  </section>
-  <section>
-    <h2>Disabled input</h2>
-    <p>A disabled control is skipped when tabbing and omitted during submission. Explain what would enable it.</p>
-    <template data-example="Disabled input" data-css="field">
-      <label class="jsy-field">
-        <span class="jsy-field__label">Delivery</span>
-        <select class="jsy-select" disabled aria-describedby="delivery-hint"><option>By email</option></select>
-        <small id="delivery-hint" class="jsy-field__hint">Choose a contact first.</small>
-      </label>
-    </template>
-  </section>
-  <section>
-    <h2>Immediate correction</h2>
-    <p>Change 12 to 8. The native range constraint controls whether the correction is visible.</p>
-    <template data-example="Immediate correction" data-css="field">
-      <div class="jsy-field jsy-field--validate">
-        <label class="jsy-field__label" for="batch-size">Batch size</label>
-        <input type="number" class="jsy-text-input" id="batch-size" required min="1" max="10" value="12" aria-describedby="batch-help">
-        <span class="jsy-field__error" id="batch-help">Choose 1 to 10 items.</span>
-      </div>
-    </template>
-  </section>
+<div class="jsy-manual__examples">
+  <template data-example="Text with a hint" data-css="field" data-note="Connect the hint to the input. The label stays visible as the person types." data-quick>
+    <div class="jsy-field">
+      <label class="jsy-field__label" for="list-name">List name</label>
+      <input type="text" class="jsy-text-input" id="list-name" required aria-describedby="list-hint">
+      <small class="jsy-field__hint" id="list-hint">Use a short name for the sidebar.</small>
+    </div>
+  </template>
+  <template data-example="Select one option" data-css="field" data-note="Let the browser provide the picker when the list is short.">
+    <label class="jsy-field">
+      <span class="jsy-field__label">Unit</span>
+      <select class="jsy-select"><option>Metres</option><option>Centimetres</option></select>
+    </label>
+  </template>
+  <template data-example="Longer text" data-css="field" data-note="Leave room for several lines of notes. Resizing the field should leave the label in place.">
+    <label class="jsy-field">
+      <span class="jsy-field__label">Observation</span>
+      <textarea class="jsy-textarea" rows="3"></textarea>
+    </label>
+  </template>
+  <template data-example="Range" data-css="field" data-note="Use the arrow keys to make small adjustments. A range suits a setting that can be judged visually.">
+    <label class="jsy-field">
+      <span class="jsy-field__label">Preview brightness</span>
+      <input class="jsy-range" type="range" min="0" max="100" value="60">
+    </label>
+  </template>
+  <template data-example="Read-only value" data-css="field" data-note="Select or copy the existing code. A read-only input keeps its place in keyboard navigation.">
+    <label class="jsy-field">
+      <span class="jsy-field__label">Reference code</span>
+      <input type="text" class="jsy-text-input" value="Q-024" readonly name="reference">
+    </label>
+  </template>
+  <template data-example="Disabled input" data-css="field" data-note="A disabled control is skipped when tabbing and omitted during submission. Explain what would enable it.">
+    <label class="jsy-field">
+      <span class="jsy-field__label">Delivery</span>
+      <select class="jsy-select" disabled aria-describedby="delivery-hint"><option>By email</option></select>
+      <small id="delivery-hint" class="jsy-field__hint">Choose a contact first.</small>
+    </label>
+  </template>
+  <template data-example="Immediate correction" data-css="field" data-note="Change 12 to 8. The native range constraint controls whether the correction is visible." data-wide>
+    <div class="jsy-field jsy-field--validate">
+      <label class="jsy-field__label" for="batch-size">Batch size</label>
+      <input type="number" class="jsy-text-input" id="batch-size" required min="1" max="10" value="12" aria-describedby="batch-help">
+      <span class="jsy-field__error" id="batch-help">Choose 1 to 10 items.</span>
+    </div>
+  </template>
+  <template data-example="Validate a station report" data-css="" data-note="Change the reading limit from 36 to 12 to clear the error. Clear the report name and move focus away to try validation after editing. Restore the defaults to try again." data-wide data-full>
+    <!-- example -->
+  </template>
 </div>
-<div class="notes">
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Text with a hint.</strong> Connect the hint to the input. The label stays visible as the person types.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Validate a station report.</strong> Give each control a stable ID and visible label. Keep the hint available while the error message changes and focus the first invalid control on submit.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-field</code></td><td>Group one control with its label, hint and feedback.</td></tr>
+      <tr><td><code>.jsy-field--validate</code></td><td>Reveal a correction when the native input matches the validation state.</td></tr>
+      <tr><td><code>.jsy-field__error</code></td><td>Describe a rejected value and how to correct it.</td></tr>
+      <tr><td><code>.jsy-field__hint</code></td><td>Show persistent guidance. Reference its ID from the control.</td></tr>
+      <tr><td><code>.jsy-field__label</code></td><td>Keep the visible label separate from the editable value.</td></tr>
+      <tr><td><code>.jsy-text-input</code></td><td>Style a native input while keeping its type and constraints.</td></tr>
+      <tr><td><code>.jsy-select</code></td><td>Style a native select without replacing its option picker.</td></tr>
+      <tr><td><code>.jsy-textarea</code></td><td>Style a multiline control and allow its value to wrap.</td></tr>
+      <tr><td><code>.jsy-range</code></td><td>Use on an input of type range with an accessible label.</td></tr>
+    </tbody>
+  </table>
   <h2>Connect a field</h2>
   <p>Use <code>.jsy-field</code> to arrange the label, control and description. Match the label’s <code>for</code> to a unique control <code>id</code>. Reference help or error text by its ID in <code>aria-describedby</code>.</p>
   <dl>
@@ -93,4 +87,4 @@
   <p>Read-only text remains focusable and selectable. A disabled control cannot be edited or submitted. Keep a visible label even when a placeholder is present.</p>
   <p>With JavaScript enabled, the complete example’s code includes your selected interval, reading limit and slider value. The report name and notes keep their original example text when you copy the markup.</p>
   <a href="./choices.html">Group related choices →</a>
-</div>
+</article>

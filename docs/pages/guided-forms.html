@@ -1,24 +1,41 @@
 <div class="guide-intro">
   <p>Split a task into stages when users need to review several decisions before committing. Keep short tasks on one form.</p>
-  <p>Enter a title and choose a format. Try <strong>Simulate an interrupted review</strong>, then retry. Edit the title from review and check that the format stays selected.</p>
 </div>
-<!-- example -->
-<div class="guide-examples">
-  <section>
-    <h2>Review before continuing</h2>
-    <p>Put a concise summary above the next action. Use native details for context that readers can skip.</p>
-    <template data-example="Review before continuing" data-css="disclosure">
-      <details class="jsy-disclosure">
-        <summary>Review report settings</summary>
-        <div class="jsy-disclosure__body">The report covers the last seven days and includes all four stations.</div>
-      </details>
-    </template>
-  </section>
+<div class="jsy-manual__examples">
+  <template data-example="Review before continuing" data-css="disclosure" data-note="Put a concise summary above the next action. Use native details for context that readers can skip." data-quick data-wide>
+    <details class="jsy-disclosure">
+      <summary>Review report settings</summary>
+      <div class="jsy-disclosure__body">The report covers the last seven days and includes all four stations.</div>
+    </details>
+  </template>
+  <template data-example="Review a form before saving" data-css="" data-note="Enter a title and choose a format. Try Simulate an interrupted review, then retry. Edit the title from review and check that the format stays selected." data-wide data-full>
+    <!-- example -->
+  </template>
 </div>
-<div class="notes">
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Review before continuing.</strong> Put a concise summary above the next action. Use native details for context that readers can skip.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Review a form before saving.</strong> Keep the current step explicit. Preserve entered values on Back and summarise them before the final action.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-steps</code></td><td>Show the ordered stages of a task. Mark the current step with aria-current.</td></tr>
+      <tr><td><code>.jsy-steps__number</code></td><td>Show each stage number beside its label.</td></tr>
+      <tr><td><code>.jsy-field</code></td><td>Group one control with its label, hint and feedback.</td></tr>
+      <tr><td><code>.jsy-field__error</code></td><td>Describe a rejected value and how to correct it.</td></tr>
+      <tr><td><code>.jsy-field__label</code></td><td>Keep the visible label separate from the editable value.</td></tr>
+      <tr><td><code>.jsy-choices</code></td><td>Group related choices in a fieldset with a visible legend.</td></tr>
+      <tr><td><code>.jsy-disclosure</code></td><td>Style a native details element. Its first child must be a summary.</td></tr>
+      <tr><td><code>.jsy-disclosure__body</code></td><td>Group the content revealed below the summary.</td></tr>
+    </tbody>
+  </table>
   <h2>Review the current draft</h2>
   <p>Label each step in an ordered <code>.jsy-steps</code> list. Mark the current step with <code>aria-current="step"</code>. Keep the original controls in the form and hide inactive sections. With scripts off, both sets of fields remain available.</p>
   <p>The <a href="./example-guided-forms.js" download>example script</a> focuses invalid fields and names each error with <code>aria-describedby</code>. A successful transition focuses the new heading. If you move away during retry, the form leaves focus where you put it.</p>
   <p>Changing stations before completion returns to details and keeps your entries. The finished report captures the reviewed readings on this page. Start a new report to use a different selection. Reloading clears the draft and report.</p>
   <a href="./desk.html">Use the form with collection filters →</a>
-</div>
+</article>

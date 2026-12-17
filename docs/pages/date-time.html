@@ -1,34 +1,45 @@
 <div class="guide-intro">
   <p>Schedule one visit or set the limits of a reporting period. A date alone is enough when the time is unknown.</p>
-  <p>Check a visit date with or without a time. Try a period of one day, then set the last day before the first. Clear either form to start over.</p>
 </div>
-<!-- example -->
-<div class="guide-examples">
-  <section>
-    <h2>Single day</h2>
-    <p>Let the browser show the date in the reader’s locale. The submitted value stays in year-month-day order.</p>
-    <template data-example="Single day" data-css="field">
-      <label class="jsy-field">
-        <span class="jsy-field__label">Day of visit</span>
-        <input class="jsy-text-input" type="date" name="visit" required>
-      </label>
-    </template>
-  </section>
-  <section>
-    <h2>Optional time</h2>
-    <p>Keep a time separate when it can be unknown. An empty value leaves the hour undecided.</p>
-    <template data-example="Optional time" data-css="field">
-      <label class="jsy-field">
-        <span class="jsy-field__label">Local arrival time</span>
-        <input class="jsy-text-input" type="time" name="arrival">
-      </label>
-    </template>
-  </section>
+<div class="jsy-manual__examples">
+  <template data-example="Single day" data-css="field" data-note="Let the browser show the date in the reader’s locale. The submitted value stays in year-month-day order." data-quick>
+    <label class="jsy-field">
+      <span class="jsy-field__label">Day of visit</span>
+      <input class="jsy-text-input" type="date" name="visit" required>
+    </label>
+  </template>
+  <template data-example="Optional time" data-css="field" data-note="Keep a time separate when it can be unknown. An empty value leaves the hour undecided.">
+    <label class="jsy-field">
+      <span class="jsy-field__label">Local arrival time</span>
+      <input class="jsy-text-input" type="time" name="arrival">
+    </label>
+  </template>
+  <template data-example="Schedule a visit" data-css="" data-note="Check a visit date with or without a time. Try a period of one day, then set the last day before the first. Clear either form to start over." data-wide data-full>
+    <!-- example -->
+  </template>
 </div>
-<div class="notes">
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Single day.</strong> Let the browser show the date in the reader’s locale. The submitted value stays in year-month-day order.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Schedule a visit.</strong> Label the day and time independently. Preserve an empty optional time and identify the time zone used when displaying a saved visit.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-date-time</code></td><td>Place related calendar and time controls together and allow narrow layouts to stack.</td></tr>
+      <tr><td><code>.jsy-field</code></td><td>Group one control with its label, hint and feedback.</td></tr>
+      <tr><td><code>.jsy-field__error</code></td><td>Describe a rejected value and how to correct it.</td></tr>
+      <tr><td><code>.jsy-field__hint</code></td><td>Show persistent guidance. Reference its ID from the control.</td></tr>
+      <tr><td><code>.jsy-field__label</code></td><td>Keep the visible label separate from the editable value.</td></tr>
+      <tr><td><code>.jsy-text-input</code></td><td>Style a native input while keeping its type and constraints.</td></tr>
+    </tbody>
+  </table>
   <h2>Keep calendar days and clock readings separate</h2>
   <p>Group labelled native <code>date</code> and <code>time</code> fields in <code>.jsy-date-time</code>. The fields stack as space gets tight. Use <code>readonly</code> for a fixed value and <code>disabled</code> for an unavailable field. Explain the reason beside it.</p>
   <p>Save <a href="./example-date-time.js" download>example-date-time.js</a> beside the HTML for checks and summaries. The example uses the browser locale to display dates and times, counts calendar days inclusively and focuses the first invalid field. The host sets any scheduling limits and time zone. Native entry and clearing work without scripts.</p>
   <p>Try a departure with an ordered list of visits in <a href="./rounds.html">Station rounds</a>.</p>
   <a href="./reorder.html">Change the visit order →</a>
-</div>
+</article>

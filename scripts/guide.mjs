@@ -8,10 +8,10 @@ import { equipmentExamples } from "./equipment.mjs";
 import { figureExamples, printFiles } from "./figures.mjs";
 import films from "./films.json" with { type: "json" };
 import fonts from "./fonts.json" with { type: "json" };
-import { exampleFiles } from "./guide-files.mjs";
 import { iconExamples } from "./icons.mjs";
 import { journeyExamples } from "./journeys.mjs";
 import { filmInvitation, stationLesson, videoExamples } from "./lessons.mjs";
+import { implementation, manualExample, quickStart } from "./manual.mjs";
 import { guideDirectory, pageDirectories } from "./page-directory.mjs";
 import { detailLinks, detailPanel, placeExamples, profiles } from "./places.mjs";
 import { practiceExamples } from "./practice.mjs";
@@ -28,8 +28,6 @@ async function read(file) {
   // Lint directives describe the source files, not a consumer's HTML.
   return file.endsWith(".html") ? text.replaceAll(/^[ \t]*<!-- biome-ignore.*?-->\n/gm, "") : text;
 }
-const escapeHtml = (text) =>
-  text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 const workspace = ["field", "data", "link", "status"];
 const trends = ["trend", "field", "button", "table", "disclosure", "status"];
 const history = ["timeline", "log", "field", "button"];
@@ -162,8 +160,8 @@ const components = {
   "layout-panel": [...readingStatus, "data"],
   "layout-admin": [...readingStatus, "table"],
   start: ["button"],
-  buttons: ["button", "icon", "popover"],
-  links: ["link", "button", "icon"],
+  buttons: ["button", "icon", "popover", "status"],
+  links: ["link", "button", "icon", "figure"],
   icons: ["icon", "button", "dialog", "field"],
   "icon-sizes": ["icon", "status"],
   "icon-tools": ["icon", "button"],
@@ -528,13 +526,7 @@ export async function guideFiles(packageDir) {
   for (const name of [...stylesheets, ...Object.keys(fonts)]) {
     add(name, await readFile(join(packageDir, name)));
   }
-  for (const name of [
-    "guide.css",
-    "guide.js",
-    "guide-header.js",
-    "guide-navigation.js",
-    "preview.js",
-  ])
+  for (const name of ["guide.css", "guide-header.js", "guide-navigation.js", "preview.js"])
     add(name, await read(name));
   const guideHeader = (await read("guide-header.html")).trim();
   const tools = `<link rel="stylesheet" href="./guide.css">
@@ -542,7 +534,7 @@ export async function guideFiles(packageDir) {
       <script defer src="./guide-search.js"></script>
       <script defer src="./guide-navigation.js"></script>`;
   const shell = await read("guide.html");
-  const demoTemplate = await read("guide-demo.html");
+  add("manual.js", await read("manual.js"));
   const directory = guideDirectory();
   function workspacePage(
     id,
@@ -726,88 +718,27 @@ export async function guideFiles(packageDir) {
       .replaceAll("<!-- context check -->", () => contextCheck);
     return iconExamples(lessons(figures(content(expanded))));
   };
-  // Put the editable sample inside a complete, portable document. Only the
-  // guide uses the preview script, copy controls and navigation.
-  function demo(id, title, sample, standalone = "", optional = "", head = "", mode = "live") {
-    const fullPage = mode === "page";
-    const source = documentPage(
-      id,
-      title,
-      head,
-      fullPage ? "{{markup}}" : `<body>\n{{markup}}\n${optional ? `${optional}\n` : ""}</body>`,
-      false,
-    );
-    return demoTemplate
-      .replaceAll("{{title}}", title)
-      .replace("{{kind}}", standalone || fullPage ? "source" : "snippet")
-      .replace("{{open}}", standalone ? `<a href="./${standalone}">Open example ↗</a>` : "")
-      .replace("{{source}}", () =>
-        escapeHtml(source).replace("{{markup}}", () => `<span>${escapeHtml(sample)}</span>`),
-      )
-      .replace("{{sample}}", () => (mode === "live" ? sample : ""))
-      .replace("{{files}}", () => exampleFiles(source.replace("{{markup}}", () => sample)))
-      .replace("{{optional}}", () => (standalone || mode === "excerpt" ? "" : optional));
-  }
-  const variants = {
-    "passage-pair": "Two excerpts with source links",
-    "optional-invitation": "An invitation with a direct exit",
-    "film-feature": "Film poster and reading link",
-    "film-moment": "Timed invitations in text and captions",
-    "service-scope": "Retained and removed resources",
-    "recovery-evidence": "Recovery evidence by stage",
-    "schedule-table": "Schedules in a narrow table",
-    "review-scope": "Review with a fixed target",
-    "event-pair": "Two events in the same second",
-    "report-excerpt": "Reviewed excerpt",
-    "launcher-list": "Compact launch links",
-    "routine-results": "Routine outcomes",
-    "record-pair": "Two versions of one message",
-    "recovery-receipt": "Copy and original",
-    "setup-checks": "Prerequisite results",
-    "setup-target": "Target identity check",
-    "disk-capacity": "Storage measurements",
-    "disk-selection": "Selection across a filter",
-    "project-header": "Project identity and breadcrumbs",
-    "project-diff": "Changed lines",
-    "manual-requirements": "Prerequisites",
-    "manual-command": "Command and expected result",
-    "tool-parameters": "Parameter table",
-    "tool-fragment": "Reference fragment",
-    "icon-sizes": "Icon sizes and status",
-    "icon-tools": "Labelled tools",
-    "file-input": "Single file input",
-    "file-states": "File states",
-    "inspection-summary": "Document summary",
-    "inspection-evidence": "Signature evidence",
-    "layout-reading": "Reading layout",
-    "layout-media": "Media layout",
-    "layout-manual": "Developer manual layout",
-    "layout-panel": "Control panel layout",
-    "layout-admin": "Administration layout",
-    "choice-single": "Single selection",
-    "choice-multiple": "Multiple selection",
-    "choice-cards": "Choice cards",
-    "choice-disabled": "Disabled choices",
-    "choice-validation": "Validation",
-    "detail-reading": "Chart and reading",
-    "detail-film": "Chart and video",
-  };
-  async function variant(id) {
-    if (!Object.hasOwn(variants, id)) throw new Error(`Unknown guide example: ${id}`);
+  // Bind the live stage and each listing to the same template and dependency list.
+  async function part(key) {
     const place = {
       "detail-reading": profiles["harbour-entrance"],
       "detail-film": profiles["north-basin"],
-    }[id];
-    const sample = place
+    }[key];
+    return place
       ? `<div class="jsy" data-jsy-appearance="light">\n${detailPanel(place)}\n</div>`
-      : await example(id);
-    let optional = "";
-    if (id === "choice-validation") {
-      add("example-choice-validation.js", await read("examples/choice-validation.js"));
-      optional = '<script defer src="./example-choice-validation.js"></script>';
-    }
-    return demo(id, variants[id], sample, "", optional);
+      : example(key);
   }
+  const viewer = {
+    files: [
+      "components/code",
+      "components/link",
+      "components/dialog",
+      "components/icon",
+      "components/button",
+      "patterns/manual",
+    ],
+  };
+  const manualTools = `${tools}<script defer src="./manual.js"></script>`;
   for (const [id, title] of Object.entries(pages)) {
     const sample = await example(id);
     const style = id === "index" ? `<style>\n${await read("examples/overview.css")}</style>` : "";
@@ -854,89 +785,120 @@ export async function guideFiles(packageDir) {
       .join("\n");
     const standalone = `example-${id}.html`;
     add(standalone, documentPage(id, title, style + behaviour, `<body>\n${sample}\n</body>`));
-    let article = await read(`pages/${id}.html`);
-    const demos = [];
-    for (const [marker, key] of article.matchAll(/<!-- demo ([\w-]+) -->/g)) {
-      demos.push(key);
-      const rendered = await variant(key);
-      article = article.replace(marker, () => rendered);
-    }
-    // A small variant can live beside its explanation. Render the same HTML
-    // in the workspace and in a portable document with its own dependencies.
-    article = article.replace(
-      /<template data-example="([^"]+)" data-css="([^"]*)">([\s\S]*?)<\/template>/g,
-      (_, label, css, markup) => {
-        const files = css
-          .split(/\s+/)
+    const article = await read(`pages/${id}.html`);
+    const sheets = [id, viewer];
+    const extra = new Set();
+    const parts = [];
+    let complete, quick;
+    let combined = 0;
+    for (const match of article.matchAll(
+      /<template data-example="([^"]+)" data-css="([^"]*)" data-note="([^"]+)"([^>]*)>([\s\S]*?)<\/template>/g,
+    )) {
+      const [marker, label, css, help, flags, body] = match;
+      const isMain = body.trim() === "<!-- example -->";
+      const anchor = flags.match(/data-anchor="([\w-]+)"/)?.[1];
+      const detail = body.match(/<!-- demo ([\w-]+) -->/)?.[1];
+      const moduleName =
+        flags.match(/data-script="([\w-]+)"/)?.[1] ??
+        (detail === "choice-validation" ? detail : "");
+      let sheet = {
+        files: css
+          .split(/ +/)
           .filter(Boolean)
-          .map((name) => (name.includes("/") ? name : `components/${name}`));
-        const variant = { files };
-        demos.push(variant);
-        return demo(
-          variant,
-          label,
-          `<div class="jsy jsy-stack" data-jsy-appearance="light">\n${markup
-            .trim()
-            .replaceAll("\n      ", "\n")
-            .replace("<!-- native clip -->", () =>
-              stationLesson("South quay", { nativeOnly: true }),
-            )}\n</div>`,
+          .map((name) => (name.includes("/") ? name : `components/${name}`)),
+      };
+      let markup;
+      let script = "";
+      if (isMain) {
+        combined++;
+        markup = sample;
+        sheet = id;
+        script = behaviour;
+      } else if (detail) {
+        sheet = detail;
+        markup = await part(detail);
+      } else {
+        const html = practice(
+          iconExamples(
+            body
+              .replace(/^ +<!-- biome-ignore [^>]+-->\n/gm, "")
+              .trimEnd()
+              .replace(/^\n/, "")
+              .replace(/^ {4}/gm, "")
+              .replace("<!-- native clip -->", () =>
+                stationLesson("South quay", { nativeOnly: true }),
+              ),
+          ),
         );
-      },
-    );
-    // Each answer style is already live in the set. Copy its actual form or
-    // disclosure without mounting another instance of the same question.
-    if (id === "answer-cards") {
-      const disclosures = [...review.matchAll(/<details\b.*?<\/details>/gs)];
-      const cards = new Map([
-        ["expandable", ["Expandable answer", disclosures[0][0]]],
-        ["compact", ["Compact answer", disclosures[1][0]]],
-      ]);
-      for (const [html, mode] of sample.matchAll(/<form [^>]*data-card-set="(\w+)".*?<\/form>/gs)) {
-        const labels = {
-          highlight: "Instant A/B feedback",
-          flip: "A/B feedback after a flip",
-          recall: "Mental recall",
-        };
-        cards.set(mode, [labels[mode], html]);
+        markup = `<div class="jsy jsy-stack" data-jsy-appearance="light">\n${html}\n</div>`;
       }
-      article = article.replaceAll(/<!-- card (\w+) -->/g, (_, mode) => {
-        const [label, html] = cards.get(mode);
-        const interactive = html.startsWith("<form");
-        const sheet = interactive && mode !== "recall" ? id : { files: ["components/answer-card"] };
-        return demo(
-          sheet,
-          label,
-          `<div class="jsy" data-jsy-appearance="light">\n${html}\n</div>`,
-          "",
-          interactive ? behaviour : "",
-          "",
-          "excerpt",
-        );
+      if (moduleName) {
+        const file = `example-${moduleName}.js`;
+        if (!files.has(file)) add(file, await read(`examples/${moduleName}.js`));
+        script = `<script defer src="./${file}"></script>`;
+        if (!behaviour.includes(`src="./${file}"`)) extra.add(script);
+      }
+      if (!isMain) sheets.push(sheet);
+      const document = documentPage(
+        sheet,
+        label,
+        isMain ? style : "",
+        `<body>\n${markup}\n${script ? `${script}\n` : ""}</body>`,
+        false,
+      );
+      if (flags.includes("data-quick")) quick = quickStart(markup, moduleName);
+      if (flags.includes("data-full")) {
+        if (complete) throw new Error(`Duplicate walkthrough on ${id}`);
+        complete = implementation(document);
+      }
+      const related =
+        detail === "detail-reading" || detail === "detail-film"
+          ? `<nav class="jsy-cluster" aria-label="${label} examples">${detailLinks(detail === "detail-film")}</nav>`
+          : "";
+      parts.push({
+        marker,
+        markup,
+        html: manualExample({
+          title: label,
+          help,
+          wide: flags.includes("data-wide"),
+          id: isMain ? "example-source" : `source-${parts.length + 1}`,
+          anchor,
+          sample: markup,
+          related,
+          standalone: isMain ? standalone : "",
+          files,
+          document,
+        }),
       });
     }
-    const guide = article
-      .replace("<!-- reading links -->", () => detailLinks(false))
-      .replace("<!-- film links -->", () => detailLinks(true))
-      .split("<!-- example -->");
-    if (guide.length !== 2) throw new Error(`Expected one example in ${id}`);
-    index[`${id}.html`] = searchEntry(title, guide.join(" "), article + sample);
-    const rendered = demo(id, title, sample, standalone, behaviour, style);
+    if (
+      combined !== 1 ||
+      !complete ||
+      !article.includes("<!-- implementation -->") ||
+      article.includes("<!-- quick -->") !== Boolean(quick)
+    )
+      throw new Error(`Incomplete manual on ${id}`);
+    let content = article
+      .replace("<!-- quick -->", () => quick)
+      .replace("<!-- implementation -->", () => complete);
+    for (const { marker, html } of parts) content = content.replace(marker, () => html);
+    if (content.includes("<template data-example")) throw new Error(`Unresolved example in ${id}`);
+    index[`${id}.html`] = searchEntry(
+      title,
+      article,
+      article + sample + parts.map((p) => p.markup).join(""),
+    );
     const body = shell
       .replace("{{directory}}", () => (id === "index" ? directory : ""))
-      .replace("{{title}}", title)
-      .replace("{{intro}}", () => guide[0])
-      .replace("{{notes}}", () => guide[1])
-      .replace("{{example}}", () => rendered);
+      .replace("{{title}}", () => title)
+      .replace("{{article}}", () => content);
     add(
       `${id}.html`,
       documentPage(
-        [id, ...demos],
+        sheets,
         title,
-        `${style}
-      ${tools}
-      <script defer src="./guide.js"></script>
-      ${behaviour}`,
+        `${style}\n${manualTools}\n${[...extra].join("\n")}\n${behaviour}`,
         workspacePage(id, body),
       ),
     );
@@ -1013,10 +975,27 @@ export async function guideFiles(packageDir) {
     if (!parts) throw new Error(`Expected a full example and skip link in ${id}`);
     const [, attributes, skip, content] = parts;
     const live = `<div${attributes}>${content.replaceAll('href="#sample"', 'href="#guide-top"')}</div>`;
-    const code = demo(entry, title, standalone, "", "", head, "page");
-    const help = walkthrough(entry, pages, code);
-    const guideHead = `${tools}<script defer src="./guide.js"></script>${head}`;
-    add(`${id}.html`, documentPage(entry, title, guideHead, workspacePage(id, help + live, skip)));
+    const document = documentPage(entry, title, head, standalone, false);
+    const { purpose, guide } = walkthrough(entry, pages, implementation(document));
+    const code = manualExample({
+      id: "page-source",
+      title,
+      help: purpose,
+      sample: standalone,
+      files,
+      document,
+      page: true,
+    });
+    const composition = `<div class="jsy-manual">${code}</div>${live}${guide}`;
+    add(
+      `${id}.html`,
+      documentPage(
+        [entry, viewer],
+        title,
+        manualTools + head,
+        workspacePage(id, composition, skip),
+      ),
+    );
   }
   // A classic, relative script also works when opening the export from disk.
   add(

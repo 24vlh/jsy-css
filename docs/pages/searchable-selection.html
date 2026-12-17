@@ -1,28 +1,43 @@
 <div class="guide-intro">
   <p>Let people find one known item in a long list without losing their current choice. For a short list, a native select is often enough.</p>
-  <p>Type <strong>pier</strong> and press Enter to choose Outer pier. Open the list again and press Escape to keep that station. Try an unknown name to see how the field handles an unavailable choice.</p>
 </div>
-<!-- example -->
-<div class="guide-examples">
-  <section>
-    <h2>Native selection</h2>
-    <p>If the list fits on a small screen, use the browser’s built-in picker. No search behaviour is needed.</p>
-    <template data-example="Native selection" data-css="field">
-      <label class="jsy-field">
-        <span class="jsy-field__label">Harbour</span>
-        <select class="jsy-select">
-          <option>North basin</option>
-          <option>Outer pier</option>
-        </select>
-      </label>
-    </template>
-  </section>
+<div class="jsy-manual__examples">
+  <template data-example="Native selection" data-css="field" data-note="If the list fits on a small screen, use the browser’s built-in picker. No search behaviour is needed." data-quick data-wide>
+    <label class="jsy-field">
+      <span class="jsy-field__label">Harbour</span>
+      <select class="jsy-select">
+        <option>North basin</option>
+        <option>Outer pier</option>
+      </select>
+    </label>
+  </template>
+  <template data-example="Find an option by name" data-css="" data-note="Type pier and press Enter to choose Outer pier. Open the list again and press Escape to keep that station. Try an unknown name to see how the field handles an unavailable choice." data-wide data-full>
+    <!-- example -->
+  </template>
 </div>
-<div class="notes">
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Native selection.</strong> If the list fits on a small screen, use the browser’s built-in picker. No search behaviour is needed.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Find an option by name.</strong> Begin with a labelled select. Add a search field and a linked list of results when users need help finding one value.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-combobox</code></td><td>Group a search input with its toggle and result list.</td></tr>
+      <tr><td><code>.jsy-combobox__list</code></td><td>Position the available options below the input. Manage the active option in script.</td></tr>
+      <tr><td><code>.jsy-field</code></td><td>Group one control with its label, hint and feedback.</td></tr>
+      <tr><td><code>.jsy-field__error</code></td><td>Describe a rejected value and how to correct it.</td></tr>
+      <tr><td><code>.jsy-field__hint</code></td><td>Show persistent guidance. Reference its ID from the control.</td></tr>
+      <tr><td><code>.jsy-field__label</code></td><td>Keep the visible label separate from the editable value.</td></tr>
+    </tbody>
+  </table>
   <h2>Keep the current choice while searching</h2>
   <p>The <code>.jsy-combobox</code> groups a text input, a browse button and a list of options. Up and Down move the highlight. Enter accepts the highlighted option or a single match. Tab and Escape dismiss unconfirmed text.</p>
   <p>The input keeps focus. Point <code>aria-controls</code> at the listbox, and set <code>aria-activedescendant</code> to the highlighted option only while the list is open. Keep any error connected through <code>aria-describedby</code>.</p>
   <p>Save <a href="./example-selection.js" download>example-selection.js</a> beside the HTML. The example uses a native select for the accepted value and as a fallback without scripts. The host chooses how to match names and when to accept a choice.</p>
   <p>Try adding several stations in the <a href="./panel.html#station-filters">control panel</a>.</p>
   <a href="./segmented.html">Compare a short set of options →</a>
-</div>
+</article>

@@ -1,27 +1,38 @@
 <div class="guide-intro">
   <p>Expose a few mutually exclusive options when people switch frequently. Use a select if their labels need more room.</p>
-  <p>Choose one status and one view. Tab moves between groups. The arrow keys change the choice within a group and skip disabled options.</p>
 </div>
-<!-- example -->
-<div class="guide-examples">
-  <section>
-    <h2>Short set of views</h2>
-    <p>Move between the two enabled radio buttons with the arrow keys. Shared names keep exactly one view selected.</p>
-    <template data-example="Short set of views" data-css="choice segmented">
-      <fieldset class="jsy-choices">
-        <legend>Chart style</legend>
-        <div class="jsy-segmented">
-          <label><input type="radio" name="chart" value="line" checked>Line</label>
-          <label><input type="radio" name="chart" value="bars">Bars</label>
-        </div>
-      </fieldset>
-    </template>
-  </section>
+<div class="jsy-manual__examples">
+  <template data-example="Short set of views" data-css="choice segmented" data-note="Move between the two enabled radio buttons with the arrow keys. Shared names keep exactly one view selected." data-quick data-wide>
+    <fieldset class="jsy-choices">
+      <legend>Chart style</legend>
+      <div class="jsy-segmented">
+        <label><input type="radio" name="chart" value="line" checked>Line</label>
+        <label><input type="radio" name="chart" value="bars">Bars</label>
+      </div>
+    </fieldset>
+  </template>
+  <template data-example="Choose a report view" data-css="" data-note="Choose one status and one view. Tab moves between groups. The arrow keys change the choice within a group and skip disabled options." data-wide data-full>
+    <!-- example -->
+  </template>
 </div>
-<div class="notes">
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Short set of views.</strong> Move between the two enabled radio buttons with the arrow keys. Shared names keep exactly one view selected.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Choose a report view.</strong> Put the options in one named radio group. Give each label enough room to wrap and explain any unavailable option.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-segmented</code></td><td>Group radio labels as mutually exclusive views.</td></tr>
+      <tr><td><code>.jsy-choices</code></td><td>Group related choices in a fieldset with a visible legend.</td></tr>
+    </tbody>
+  </table>
   <h2>Keep related options together</h2>
   <p>Place a <code>.jsy-segmented</code> group inside a fieldset with a legend. Wrap each native radio and its text in one label. Give the radios a shared name and distinct values. The group wraps when space is tight.</p>
   <p>Use this control for a short set of mutually exclusive choices. Use <a href="./tabs.html">tabs</a> for navigation between panels. Native selection, keyboard movement and reset work without JavaScript.</p>
   <p>Filter the <a href="./panel.html#station-filters">station reports</a> by status and switch to the comparison table.</p>
   <a href="./chips.html">Remove individual filters →</a>
-</div>
+</article>

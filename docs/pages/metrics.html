@@ -1,47 +1,56 @@
 <div class="guide-intro">
   <p>Show a few measurements that readers can compare at a glance. Use a table when they need to compare many records.</p>
-  <p>Read the network totals, then inspect one delayed station. Increase the text size to see the labels move above their values as space runs out.</p>
 </div>
-<!-- example -->
-<div class="guide-examples">
-  <section>
-    <h2>Values with actions</h2>
-    <p>Use <code>.jsy-facts--actions</code> when rows include controls. Wrap a long value in <code>.jsy-facts__value</code> so it can break across lines beside the action. Passive rows use only the space needed by their text. Below 23em the label moves above the action row. Short passive values stay beside their labels down to 11em.</p>
-    <template data-example="Values with actions" data-css="data button popover">
-      <dl class="jsy-facts jsy-facts--actions">
-        <div>
-          <dt>Record</dt>
-          <dd><span class="jsy-facts__value">harbour-all-stations-morning-readings.csv</span><button type="button" class="jsy-button" popovertarget="reading-details">Details</button></dd>
-        </div>
-        <div><dt>Last reading</dt><dd>10:30</dd></div>
-      </dl>
-      <div class="jsy-popover" id="reading-details" popover>Six stations recorded a reading at 10:30.</div>
-    </template>
-  </section>
-  <section>
-    <h2>Key number</h2>
-    <p>Put the quantity beside its label, then add a short interpretation.</p>
-    <template data-example="Key number" data-css="data">
-      <dl class="jsy-metric">
-        <dt>Ready</dt><dd>4 of 6</dd><dd>Two stations are still checking in.</dd>
-      </dl>
-    </template>
-  </section>
-  <section>
-    <h2>Supporting facts</h2>
-    <p>Use a definition list for values with different units or formats.</p>
-    <template data-example="Supporting facts" data-css="data">
-      <dl class="jsy-facts">
-        <div><dt>Recorded</dt><dd>12:30</dd></div>
-        <div><dt>Water level</dt><dd>1.8 m</dd></div>
-      </dl>
-    </template>
-  </section>
+<div class="jsy-manual__examples">
+  <template data-example="Values with actions" data-css="data button popover" data-note="Use .jsy-facts--actions when rows include controls.">
+    <dl class="jsy-facts jsy-facts--actions">
+      <div>
+        <dt>Record</dt>
+        <dd><span class="jsy-facts__value">harbour-all-stations-morning-readings.csv</span><button type="button" class="jsy-button" popovertarget="reading-details">Details</button></dd>
+      </div>
+      <div><dt>Last reading</dt><dd>10:30</dd></div>
+    </dl>
+    <div class="jsy-popover" id="reading-details" popover>Six stations recorded a reading at 10:30.</div>
+  </template>
+  <template data-example="Key number" data-css="data" data-note="Put the quantity beside its label, then add a short interpretation." data-quick>
+    <dl class="jsy-metric">
+      <dt>Ready</dt><dd>4 of 6</dd><dd>Two stations are still checking in.</dd>
+    </dl>
+  </template>
+  <template data-example="Supporting facts" data-css="data" data-note="Use a definition list for values with different units or formats." data-wide>
+    <dl class="jsy-facts">
+      <div><dt>Recorded</dt><dd>12:30</dd></div>
+      <div><dt>Water level</dt><dd>1.8 m</dd></div>
+    </dl>
+  </template>
+  <template data-example="Monitor a station network" data-css="" data-note="Read the network totals, then inspect one delayed station. Increase the text size to see the labels move above their values as space runs out." data-wide data-full>
+    <!-- example -->
+  </template>
 </div>
-<div class="notes">
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Key number.</strong> Put the quantity beside its label, then add a short interpretation.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Monitor a station network.</strong> Pair every measurement with a label and unit. Use a definition list for supporting values and reserve controls for the rows that need them.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-metric</code></td><td>Emphasise a single measurement and its label.</td></tr>
+      <tr><td><code>.jsy-metric--positive</code></td><td>Highlight a favourable result with its text description.</td></tr>
+      <tr><td><code>.jsy-metric--warning</code></td><td>Call out a value that requires attention.</td></tr>
+      <tr><td><code>.jsy-facts</code></td><td>Use on a definition list for paired terms and values.</td></tr>
+      <tr><td><code>.jsy-facts--actions</code></td><td>Align optional controls with the values while keeping passive rows short.</td></tr>
+      <tr><td><code>.jsy-facts__value</code></td><td>Wrap long strings independently of a neighbouring button.</td></tr>
+    </tbody>
+  </table>
   <h2>Pair a value with its meaning</h2>
   <p>Use a <code>dl.jsy-metric</code> for a single measure. Put its label in a <code>dt</code>, the value in the first <code>dd</code> and optional context in a second <code>dd</code>. Group related measures with <code>.jsy-grid</code>. The column width here scales with the text.</p>
   <p>Use <code>.jsy-metric--positive</code> or <code>.jsy-metric--warning</code> only when the label also conveys the meaning. The application defines the reporting interval and calculates the totals.</p>
   <p>For one object, group each term and value in a <code>div</code> inside <code>dl.jsy-facts</code>. Pairs wrap independently of the page width. Add <code>.jsy-facts--stacked</code> to keep values below their labels.</p>
   <a href="./tables.html">Compare several stations in a table →</a>
-</div>
+  <h2>Using the examples</h2>
+  <p>Use <code>.jsy-facts--actions</code> when rows include controls. Wrap a long value in <code>.jsy-facts__value</code> so it can break across lines beside the action. Passive rows use only the space needed by their text. Below 23em the label moves above the action row. Short passive values stay beside their labels down to 11em.</p>
+</article>

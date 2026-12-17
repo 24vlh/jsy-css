@@ -2,6 +2,7 @@
 for (const carousel of document.querySelectorAll(".jsy-carousel")) {
   const track = carousel.querySelector(".jsy-carousel__track");
   const controls = carousel.querySelector(".jsy-carousel__controls");
+  if (!controls) continue;
   const previous = controls.querySelector("[data-previous]");
   const next = controls.querySelector("[data-next]");
   const count = controls.querySelector("output");

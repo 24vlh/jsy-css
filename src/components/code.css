@@ -56,3 +56,42 @@
     }
   }
 }
+
+@layer jsy.components {
+  :where(.jsy .jsy-code__source--numbered) {
+    counter-reset: source-line;
+    padding: 0.85em 0;
+    line-height: 1.65;
+    font-variant-ligatures: none;
+  }
+  :where(.jsy .jsy-code__source--numbered > code) {
+    white-space: normal;
+  }
+  :where(.jsy .jsy-code__line) {
+    white-space: pre-wrap;
+    display: block;
+    padding-inline: 4.25em 1em;
+    position: relative;
+    min-block-size: 1lh;
+    counter-increment: source-line;
+  }
+  :where(.jsy .jsy-code__line)::before {
+    content: counter(source-line);
+    position: absolute;
+    inset-inline-start: 0;
+    inline-size: 3em;
+    text-align: end;
+    color: var(--jsy-color-text-muted);
+    user-select: none;
+  }
+  :where(.jsy .jsy-code__keyword) {
+    color: var(--jsy-color-action);
+    font-weight: 600;
+  }
+  :where(.jsy .jsy-code__literal) {
+    color: var(--jsy-color-positive);
+  }
+  :where(.jsy .jsy-code__comment) {
+    color: var(--jsy-color-text-muted);
+  }
+}

@@ -67,6 +67,7 @@ async function directory(page, origin, enhanced) {
   await root.locator("[data-order]").selectOption("za");
   assert.equal((await names())[0], "Western inlet");
   await input.fill("temporary search");
+  await page.locator('[commandfor="example-source"]').click();
   await page.locator(".source summary").click();
   const source = await page.locator(".source code").textContent();
   assert.doesNotMatch(source, /temporary search|jsy-card--horizontal/);

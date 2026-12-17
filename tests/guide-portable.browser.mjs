@@ -9,8 +9,36 @@ function documents(html) {
   const page = document.createElement("template");
   page.innerHTML = html;
   const blocks = page.content.querySelectorAll(".guide-demo");
+  const guide = page.content.querySelector("article.jsy-manual__body");
+  const headings = Array.from(guide.querySelectorAll(":scope > h2"), (h) => h.textContent);
+  const quick = guide.querySelector(".manual-quick code, :scope > pre code");
+  const full = guide.querySelector(".manual-page code");
+  const application = guide.classList.contains("guide-build");
+  if (!full?.textContent.startsWith("<!doctype html>")) throw new Error("Missing full document");
+  if (application) {
+    if (
+      headings.join("|") !== "How it works|Build this page" ||
+      !page.content.querySelector("#sample")
+    )
+      throw new Error("Missing application walkthrough");
+  } else if (
+    headings.slice(0, 3).join("|") !== "Quick implementation|Full implementation|Class reference" ||
+    !quick?.textContent.trim() ||
+    !guide.querySelector(".jsy-manual__table tbody td") ||
+    blocks.length < 2
+  )
+    throw new Error("Missing example, implementation or class reference");
+  for (const match of full.textContent.matchAll(
+    /(?:src|href|poster)="(\.\/[\w./-]+)(?:#[^"]*)?"/g,
+  )) {
+    const path = match[1];
+    if (!path.endsWith(".html") && !guide.querySelector(`a[download][href="${path}"]`))
+      throw new Error(`Missing download for ${path}`);
+  }
   return Array.from(blocks, (demo) => {
-    const source = demo.querySelector(".guide-code code").textContent;
+    if (!application && !demo.querySelector(".jsy-manual__stage > .jsy"))
+      throw new Error("Missing live example");
+    const source = demo.querySelector(".manual-document code").textContent;
     const doc = new DOMParser().parseFromString(source, "text/html");
     // The film player only mounts after a visitor chooses a clip.
     for (const nested of doc.querySelectorAll("template")) nested.replaceWith(nested.content);
@@ -43,7 +71,7 @@ function documents(html) {
       a.getAttribute("href"),
     );
     return {
-      label: demo.querySelector(".copy").getAttribute("aria-label"),
+      label: demo.querySelector(".jsy-manual__heading button").getAttribute("aria-label"),
       source,
       assets: [...assets],
       listed,
@@ -59,12 +87,14 @@ async function checkScopedCopy(page, consumer, origin) {
   await page.goto(`${origin}/fields.html${query}`);
   const example = page.locator(".guide-demo").filter({ has: page.locator("#batch-size") });
   await page.locator("#report-title").fill("Unpublished title");
+  await example.locator(".jsy-manual__heading button").click();
+  await example.locator(".manual-document summary").click();
   await example.locator(".guide-files > summary").click();
   assert.equal(await page.locator(".guide-files[open]").count(), 1);
-  await example.locator(".copy").click();
+  await example.locator(".manual-document [data-copy]").click();
   await example.locator("output").filter({ hasText: "Copied" }).waitFor();
   const source = await page.evaluate(() => navigator.clipboard.readText());
-  assert.equal(source, await example.locator("code").textContent());
+  assert.equal(source, await example.locator(".manual-document code").textContent());
   assert.doesNotMatch(source, /report-title|Unpublished title/);
   assert.doesNotMatch(await page.locator(".source code").textContent(), /Unpublished title/);
   await consumer.setContent(source);
@@ -75,8 +105,9 @@ async function checkScopedCopy(page, consumer, origin) {
   await page.goto(`${origin}/reading-room.html${query}`);
   const draft = page.locator("#sample textarea");
   await draft.fill("Unpublished observation");
-  await page.locator(".guide-build > summary").click();
-  await page.locator(".source .copy").click();
+  await page.locator(".guide-composition button[commandfor]").click();
+  await page.locator(".source summary").click();
+  await page.locator(".source [data-copy]").click();
   await page.locator(".source output").filter({ hasText: "Copied" }).waitFor();
   const html = await page.evaluate(() => navigator.clipboard.readText());
   assert.doesNotMatch(html, /Unpublished observation|\?appearance=|preview\.js|guide\.js/);

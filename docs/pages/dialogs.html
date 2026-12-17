@@ -1,74 +1,85 @@
 <div class="guide-intro">
   <p>Ask for a decision in a separate layer when the task cannot continue without it. Use a non-modal preview when the rest of the page should stay available.</p>
-  <p>Preview the report and try Tab, Shift + Tab and Escape. The preview blocks interaction outside it. The optional reading key lets you keep using the page while it stays open.</p>
 </div>
-<!-- example -->
-<div class="guide-examples">
-  <section>
-    <h2>Scrollable editor</h2>
-    <p>Open the editor and reduce the window height. Use Tab to reach the last field. The title and actions stay available while the body scrolls. Discard edits resets the fields. Close keeps the draft on this page.</p>
-    <template data-example="Scrollable editor" data-css="dialog button field choice steps">
-      <div>
-        <button type="button" class="jsy-button" commandfor="reading-editor" command="show-modal" aria-haspopup="dialog">Edit reading</button>
-        <dialog id="reading-editor" class="jsy-dialog jsy-dialog--scroll" aria-labelledby="edit-reading-title">
-          <header class="jsy-dialog__header"><h3 id="edit-reading-title" class="jsy-dialog__title">Edit reading</h3></header>
-          <form id="reading-fields" method="dialog" class="jsy-dialog__body jsy-stack">
-            <ol class="jsy-steps jsy-steps--compact" aria-label="Report stages">
-              <li aria-current="step"><span class="jsy-steps__number">1</span> Edit</li>
-              <li><span class="jsy-steps__number">2</span> Review</li>
-            </ol>
-            <fieldset class="jsy-choices jsy-stack">
-              <legend>Location</legend>
-              <label class="jsy-field">Station<input class="jsy-text-input" value="North basin"></label>
-              <label class="jsy-field">Gauge<input class="jsy-text-input" value="Outer wall"></label>
-            </fieldset>
-            <fieldset class="jsy-choices jsy-stack">
-              <legend>Measurement</legend>
-              <label class="jsy-field">Recorded<input type="time" class="jsy-text-input" value="08:00"></label>
-              <label class="jsy-field">Level (m)<input type="number" step="0.1" class="jsy-text-input" value="3"></label>
-              <label class="jsy-field">Notes<textarea rows="4" class="jsy-textarea">Calm water</textarea></label>
-            </fieldset>
-          </form>
-          <footer class="jsy-dialog__footer">
-            <button type="reset" form="reading-fields" class="jsy-button jsy-button--negative">Discard edits</button>
-            <button type="submit" form="reading-fields" formnovalidate class="jsy-button">Close</button>
-          </footer>
-        </dialog>
-      </div>
-    </template>
-    <p>Add <code>.jsy-dialog--scroll</code> with header, body and footer as direct children. Associate external buttons with the form ID. The whole dialog can scroll when enlarged controls need the extra space. The compact step list describes progress and leaves navigation to the application.</p>
-  </section>
-  <section>
-    <h2>Native modal</h2>
-    <p>In browsers with dialog commands, open the window, press Escape and check that focus returns to the button.</p>
-    <template data-example="Native modal" data-css="dialog button">
-      <div>
-        <button type="button" class="jsy-button" commandfor="paper-size" command="show-modal" aria-haspopup="dialog">Page size</button>
-        <dialog class="jsy-dialog jsy-dialog--compact" id="paper-size" aria-label="Page size">
-          <div class="jsy-dialog__body jsy-stack">
-            <p>The printed report uses A4 paper.</p>
-            <form method="dialog"><button class="jsy-button" type="submit">Done</button></form>
-          </div>
-        </dialog>
-      </div>
-    </template>
-  </section>
-  <section>
-    <h2>Inline alternative</h2>
-    <p>When readers can leave the information open, a disclosure keeps the rest of the page available.</p>
-    <template data-example="Inline alternative" data-css="disclosure">
-      <details class="jsy-disclosure">
-        <summary>Printing details</summary>
-        <div class="jsy-disclosure__body">The report includes a one-page chart and a table.</div>
-      </details>
-    </template>
-  </section>
+<div class="jsy-manual__examples">
+  <template data-example="Scrollable editor" data-css="dialog button field choice steps" data-note="Open the editor and reduce the window height. Use Tab to reach the last field. The title and actions stay available while the body scrolls. Discard edits resets the fields. Close keeps the draft on this page." data-wide>
+    <div>
+      <button type="button" class="jsy-button" commandfor="reading-editor" command="show-modal" aria-haspopup="dialog">Edit reading</button>
+      <dialog id="reading-editor" class="jsy-dialog jsy-dialog--scroll" aria-labelledby="edit-reading-title">
+        <header class="jsy-dialog__header"><h3 id="edit-reading-title" class="jsy-dialog__title">Edit reading</h3></header>
+        <form id="reading-fields" method="dialog" class="jsy-dialog__body jsy-stack">
+          <ol class="jsy-steps jsy-steps--compact" aria-label="Report stages">
+            <li aria-current="step"><span class="jsy-steps__number">1</span> Edit</li>
+            <li><span class="jsy-steps__number">2</span> Review</li>
+          </ol>
+          <fieldset class="jsy-choices jsy-stack">
+            <legend>Location</legend>
+            <label class="jsy-field">Station<input class="jsy-text-input" value="North basin"></label>
+            <label class="jsy-field">Gauge<input class="jsy-text-input" value="Outer wall"></label>
+          </fieldset>
+          <fieldset class="jsy-choices jsy-stack">
+            <legend>Measurement</legend>
+            <label class="jsy-field">Recorded<input type="time" class="jsy-text-input" value="08:00"></label>
+            <label class="jsy-field">Level (m)<input type="number" step="0.1" class="jsy-text-input" value="3"></label>
+            <label class="jsy-field">Notes<textarea rows="4" class="jsy-textarea">Calm water</textarea></label>
+          </fieldset>
+        </form>
+        <footer class="jsy-dialog__footer">
+          <button type="reset" form="reading-fields" class="jsy-button jsy-button--negative">Discard edits</button>
+          <button type="submit" form="reading-fields" formnovalidate class="jsy-button">Close</button>
+        </footer>
+      </dialog>
+    </div>
+  </template>
+  <template data-example="Native modal" data-css="dialog button" data-note="In browsers with dialog commands, open the window, press Escape and check that focus returns to the button." data-quick data-wide>
+    <div>
+      <button type="button" class="jsy-button" commandfor="paper-size" command="show-modal" aria-haspopup="dialog">Page size</button>
+      <dialog class="jsy-dialog jsy-dialog--compact" id="paper-size" aria-label="Page size">
+        <div class="jsy-dialog__body jsy-stack">
+          <p>The printed report uses A4 paper.</p>
+          <form method="dialog"><button class="jsy-button" type="submit">Done</button></form>
+        </div>
+      </dialog>
+    </div>
+  </template>
+  <template data-example="Inline alternative" data-css="disclosure" data-note="When readers can leave the information open, a disclosure keeps the rest of the page available." data-wide>
+    <details class="jsy-disclosure">
+      <summary>Printing details</summary>
+      <div class="jsy-disclosure__body">The report includes a one-page chart and a table.</div>
+    </details>
+  </template>
+  <template data-example="Review a report" data-css="" data-note="Preview the report and try Tab, Shift + Tab and Escape. The preview blocks interaction outside it. The optional reading key lets you keep using the page while it stays open." data-wide data-full>
+    <!-- example -->
+  </template>
 </div>
-<div class="notes">
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Native modal.</strong> In browsers with dialog commands, open the window, press Escape and check that focus returns to the button.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Review a report.</strong> Give the dialog a visible title and a matching accessible name. Open it from a button and provide a keyboard-accessible close action.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-dialog</code></td><td>Style a native dialog and its backdrop. Use a modal opener for modal behaviour.</td></tr>
+      <tr><td><code>.jsy-dialog--compact</code></td><td>Reduce the spacing around the dialog content.</td></tr>
+      <tr><td><code>.jsy-dialog--scroll</code></td><td>Confine scrolling to the body while leaving the header and footer accessible.</td></tr>
+      <tr><td><code>.jsy-dialog__body</code></td><td>Wrap the main content or form. This region scrolls in a scrollable dialog.</td></tr>
+      <tr><td><code>.jsy-dialog__footer</code></td><td>Keep confirmation and dismissal controls together below the content.</td></tr>
+      <tr><td><code>.jsy-dialog__header</code></td><td>Place the title and optional close control above the body.</td></tr>
+      <tr><td><code>.jsy-dialog__title</code></td><td>Style the visible heading referenced by aria-labelledby.</td></tr>
+      <tr><td><code>.jsy-button</code></td><td>Give a button or action link a consistent target and focus treatment.</td></tr>
+      <tr><td><code>.jsy-button--primary</code></td><td>Emphasise the main available action.</td></tr>
+    </tbody>
+  </table>
   <h2>Choose how the dialog opens</h2>
   <p>Use <code>dialog.jsy-dialog</code> and reference a visible title with <code>aria-labelledby</code>. Use <code>.jsy-dialog__header</code>, <code>.jsy-dialog__body</code> and <code>.jsy-dialog__footer</code> for layout. Add <code>.jsy-dialog--compact</code> or <code>.jsy-dialog--wide</code> when the content needs a different width.</p>
   <p>The preview uses <code>command="show-modal"</code> and <code>commandfor</code> pointing to the dialog ID. A host can also call <code>showModal()</code>. The browser makes the rest of the page inert. Use <code>show()</code> for a non-modal reference.</p>
   <p>Save <a href="./example-dialogs.js" download>example-dialogs.js</a> beside the HTML for the reading key and a fallback for browsers without command buttons. Open the dialog from a focusable control and keep a visible close action inside it. Submitting a form with <code>method="dialog"</code> closes it without sending data.</p>
   <p>The host chooses the initial focus, handles any confirmation and restores focus to a sensible destination if the opener disappears. Escape dismisses these examples without committing changes.</p>
   <a href="./drawers.html">Open a side panel →</a>
-</div>
+  <h2>Using the examples</h2>
+  <p>Add <code>.jsy-dialog--scroll</code> with header, body and footer as direct children. Associate external buttons with the form ID. The whole dialog can scroll when enlarged controls need the extra space. The compact step list describes progress and leaves navigation to the application.</p>
+</article>

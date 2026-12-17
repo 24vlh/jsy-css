@@ -1,38 +1,51 @@
 <div class="guide-intro">
   <p>Keep a long passage readable and let someone check evidence without losing the sentence that led there.</p>
-  <p>Follow either numbered citation to its source. Use the return links to go back to the exact passage. Try a larger text size to see how the reading column adapts.</p>
 </div>
-<!-- example -->
-<div class="guide-examples">
-  <section>
-    <h2>Attributed quotation</h2>
-    <p>Keep the source with the quoted passage as the column changes width.</p>
-    <template data-example="Attributed quotation" data-css="prose">
-      <div class="jsy-prose">
-        <blockquote>The last step disappeared at six.
-          <footer class="jsy-prose__credit">Field notebook · South quay</footer>
-        </blockquote>
-      </div>
-    </template>
-  </section>
-  <section>
-    <h2>Reference and return</h2>
-    <p>Give each citation a destination and a way back. Follow the number and return to the same sentence.</p>
-    <template data-example="Reference and return" data-css="prose link">
-      <div class="jsy-prose">
-        <p>The gauge reached three metres <a class="jsy-link" href="#quay-record" id="quay-mark">[1]</a>.</p>
-        <ol class="jsy-prose__references">
-          <li id="quay-record" tabindex="-1">Evening observation. <a class="jsy-link" href="#quay-mark">Return to the reading</a></li>
-        </ol>
-      </div>
-    </template>
-  </section>
+<div class="jsy-manual__examples">
+  <template data-example="Attributed quotation" data-css="prose" data-note="Keep the source with the quoted passage as the column changes width." data-quick>
+    <div class="jsy-prose">
+      <blockquote>The last step disappeared at six.
+        <footer class="jsy-prose__credit">Field notebook · South quay</footer>
+      </blockquote>
+    </div>
+  </template>
+  <template data-example="Reference and return" data-css="prose link" data-note="Give each citation a destination and a way back. Follow the number and return to the same sentence.">
+    <div class="jsy-prose">
+      <p>The gauge reached three metres <a class="jsy-link" href="#quay-record" id="quay-mark">[1]</a>.</p>
+      <ol class="jsy-prose__references">
+        <li id="quay-record" tabindex="-1">Evening observation. <a class="jsy-link" href="#quay-mark">Return to the reading</a></li>
+      </ol>
+    </div>
+  </template>
+  <template data-example="Follow an article and its references" data-css="" data-note="Follow either numbered citation to its source. Use the return links to go back to the exact passage. Try a larger text size to see how the reading column adapts." data-wide data-full>
+    <!-- example -->
+  </template>
 </div>
-<div class="notes">
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Attributed quotation.</strong> Keep the source with the quoted passage as the column changes width.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Follow an article and its references.</strong> Keep the text column narrow enough for sustained reading. Pair each citation with a link back to its place in the article.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-reading</code></td><td>Limit a passage to 66ch and give its lines extra breathing room.</td></tr>
+      <tr><td><code>.jsy-prose</code></td><td>Apply a consistent text rhythm to an article.</td></tr>
+      <tr><td><code>.jsy-prose__citation</code></td><td>Style a short reference to a source.</td></tr>
+      <tr><td><code>.jsy-prose__credit</code></td><td>Identify the source or author of a quotation.</td></tr>
+      <tr><td><code>.jsy-prose__lead</code></td><td>Emphasise the introductory paragraph.</td></tr>
+      <tr><td><code>.jsy-prose__meta</code></td><td>Use for dates, reading time and secondary information.</td></tr>
+      <tr><td><code>.jsy-prose__note</code></td><td>Distinguish a supporting note from the main text.</td></tr>
+      <tr><td><code>.jsy-prose__references</code></td><td>Group the sources cited in the text.</td></tr>
+    </tbody>
+  </table>
   <h2>Set a comfortable line length</h2>
   <p>Use <code>.jsy-reading</code> from the foundation for a measure of 66ch and a line height of 1.8. Change <code>--jsy-reading-measure</code> on a single column. A <code>ch</code> is the width of the font’s zero, so the character count varies with the text.</p>
   <p>Add <code>.jsy-prose</code> to space paragraphs, headings, quotes, lists and notes. Apply it to individual sections when a document also contains tables or controls. Keep the introductory paragraph short and make the section headings useful on their own.</p>
   <h2>Let readers check the source</h2>
   <p>Use <code>cite</code> for a work’s title and a credit line for attribution. Use <code>mark</code> to show matching text in context. Give each citation its own ID, even when several link to the same entry in the reference list.</p>
   <p>Use ordinary links in both directions. A reference with <code>tabindex="-1"</code> can receive focus without adding a Tab stop. Try the <a href="./article.html#references">article references</a> and the <a href="./document.html">reading controls</a>.</p>
-</div>
+</article>

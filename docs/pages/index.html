@@ -1,36 +1,48 @@
 <div class="guide-intro">
-  <p>Explore JSY CSS in plain HTML. Start with a <a href="./start.html">first page</a>, browse <a href="#catalogue">all patterns</a> or open a <a href="./panel.html">working control panel</a>. Change the colour or type weight to compare the two surfaces.</p>
+  <p>Explore JSY CSS in plain HTML. Build a <a href="./start.html">first page</a> or browse <a href="#catalogue">all patterns</a>.</p>
 </div>
-<!-- example -->
-<div class="guide-examples">
-  <section>
-    <h2>A nested appearance</h2>
-    <p>Place a dark workspace inside a light page. Its text size and accent continue to follow the surrounding region.</p>
-    <template data-example="A nested appearance" data-css="">
-      <div class="jsy" data-jsy-appearance="dark" style="background:var(--jsy-color-canvas);padding:var(--jsy-inset)">
-        <strong style="color:var(--jsy-color-action)">Journal</strong>
-        <p>Two entries are ready for review.</p>
-      </div>
-    </template>
-  </section>
-  <section>
-    <h2>An independent accent</h2>
-    <p>Keep the page appearance and select a different accent for one region. Contrast mode still uses its own action colour.</p>
-    <template data-example="An independent accent" data-css="button">
-      <div class="jsy" data-jsy-theme="teal">
-        <a class="jsy-button jsy-button--primary" href="./colour.html">Inspect the colour roles</a>
-      </div>
-    </template>
-  </section>
+<div class="jsy-manual__examples">
+  <template data-example="A nested appearance" data-css="" data-note="Place a dark workspace inside a light page. Its text size and accent continue to follow the surrounding region." data-quick>
+    <div class="jsy" data-jsy-appearance="dark" style="background:var(--jsy-color-canvas);padding:var(--jsy-inset)">
+      <strong style="color:var(--jsy-color-action)">Journal</strong>
+      <p>Two entries are ready for review.</p>
+    </div>
+  </template>
+  <template data-example="An independent accent" data-css="button" data-note="Keep the page appearance and select a different accent for one region. Contrast mode still uses its own action colour.">
+    <div class="jsy" data-jsy-theme="teal">
+      <a class="jsy-button jsy-button--primary" href="./colour.html">Inspect the colour roles</a>
+    </div>
+  </template>
+  <template data-example="Compare a reading page and a dashboard" data-css="" data-note="Switch the theme colour or type weight to compare the two surfaces." data-wide data-full>
+    <!-- example -->
+  </template>
 </div>
-<div class="notes">
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>A nested appearance.</strong> Place a dark workspace inside a light page. Its text size and accent continue to follow the surrounding region.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Compare a reading page and a dashboard.</strong> Choose a common appearance at the outer surface. Override just the settings that need to differ inside a nested region.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy</code></td><td>Set on the body or a parent region to scope JSY typography, colours and spacing.</td></tr>
+      <tr><td><code>.jsy-grid</code></td><td>Fit as many columns as the available width allows. Change --jsy-column-min on the grid to adjust the preferred width.</td></tr>
+      <tr><td><code>.jsy-stack</code></td><td>Arrange direct children vertically with the shared block gap.</td></tr>
+      <tr><td><code>data-jsy-appearance</code></td><td>Choose light, dark, contrast or system on a surface.</td></tr>
+      <tr><td><code>data-jsy-theme</code></td><td>Set the accent to rust, blue, green, teal, indigo or violet. Keep status colours independent.</td></tr>
+      <tr><td><code>data-jsy-scale</code></td><td>Set 100, 125, 150 or 200 on the surface. Keep controls usable at the largest size.</td></tr>
+    </tbody>
+  </table>
   <h2>Using the preview</h2>
   <p>Pick a topic in the sidebar or open <strong>Browse</strong> on small screens. <a href="#catalogue">All pages</a> groups the guide by task. Above each page, follow the section link to its group, move to a neighbouring topic with the arrows or open <strong>Variants</strong> where available.</p>
-  <p>In a full example, expand <strong>How it works</strong> to find the building blocks and copy the whole page. Choose <strong>Standalone</strong> to give the example the entire window. Use your browser’s Back button to return.</p>
-  <p>The top bar stays in reach as you scroll. On a narrow or short screen, open <strong>Display</strong> to change the settings shown there. Text size scales the example. Open <strong>View code</strong> to see the attributes to use.</p>
+  <p>In a full example, choose <strong>Code</strong> for the whole page or read the implementation guide after the example. Choose <strong>Standalone</strong> to give the example the entire window. Use your browser’s Back button to return.</p>
+  <p>The top bar stays in reach as you scroll. On a narrow or short screen, open <strong>Display</strong> to change the settings shown there. Text size scales the example. Open <strong>Code</strong> to see the attributes to use.</p>
   <p>Follow a link or search the guide to carry your settings to another page. The JSY Design System logo returns here with the same settings.</p>
   <p><strong>Reset</strong> restores Light, Rust, Regular and 100%. On a component page it also restores the sample controls. In a full example such as the control panel, it leaves your work in place.</p>
   <p>The type specimen and network panel share an accent. The panel switches to the opposite appearance so you can compare the same theme on two backgrounds. Contrast mode applies to both.</p>
   <p>The chart uses sample data. Its drawing and the specimen layout are example styles included in the source. The guide script measures the colour values and text size.</p>
   <a href="./start.html">Get started with plain HTML →</a>
-</div>
+</article>

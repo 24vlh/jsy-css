@@ -1,25 +1,40 @@
 <div class="guide-intro">
   <p>Browse a hierarchy and select several items without confusing selection with opening an item.</p>
-  <p>Tick a guide to select it. Follow its name to open it. Collapse a folder and reopen it to see that the selection stays in place.</p>
 </div>
-<!-- example -->
-<div class="guide-examples">
-  <section>
-    <h2>One level</h2>
-    <p>Keep the checkbox separate from the destination. Ticking the row leaves the page in place.</p>
-    <template data-example="One level" data-css="collection choice">
-      <ul class="jsy-collection">
-        <li class="jsy-collection__row">
-          <label class="jsy-collection__mark"><input type="checkbox" class="jsy-checkbox" aria-label="Select chart notes"></label>
-          <a class="jsy-collection__item" href="./article.html">Chart notes</a>
-        </li>
-      </ul>
-    </template>
-  </section>
+<div class="jsy-manual__examples">
+  <template data-example="One level" data-css="collection choice" data-note="Keep the checkbox separate from the destination. Ticking the row leaves the page in place." data-quick data-wide>
+    <ul class="jsy-collection">
+      <li class="jsy-collection__row">
+        <label class="jsy-collection__mark"><input type="checkbox" class="jsy-checkbox" aria-label="Select chart notes"></label>
+        <a class="jsy-collection__item" href="./article.html">Chart notes</a>
+      </li>
+    </ul>
+  </template>
+  <template data-example="Explore nested items" data-css="" data-note="Tick a guide to select it. Follow its name to open it. Collapse a folder and reopen it to see that the selection stays in place." data-wide data-full>
+    <!-- example -->
+  </template>
 </div>
-<div class="notes">
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>One level.</strong> Keep the checkbox separate from the destination. Ticking the row leaves the page in place.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Explore nested items.</strong> Use nested lists for levels. Separate the action that opens an item from the control that expands its children.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-collection</code></td><td>Present a list of individually selectable records.</td></tr>
+      <tr><td><code>.jsy-collection--branch</code></td><td>Indent a nested collection to show the parent relationship.</td></tr>
+      <tr><td><code>.jsy-collection__item</code></td><td>Make the entry a full-size destination within the row.</td></tr>
+      <tr><td><code>.jsy-collection__mark</code></td><td>Reserve room for the selection control.</td></tr>
+      <tr><td><code>.jsy-collection__row</code></td><td>Align the selection control and item action on the same row.</td></tr>
+      <tr><td><code>.jsy-disclosure</code></td><td>Style a native details element. Its first child must be a summary.</td></tr>
+    </tbody>
+  </table>
   <h2>Keep inspection separate from selection</h2>
   <p>Use a list for each level. Add <code>.jsy-collection--branch</code> to a nested list for indentation and a guide line. A native <code>details</code> element handles expansion.</p>
   <p>Inside each <code>.jsy-collection__row</code>, place the labelled checkbox beside the link. A checked box tints its row. The outline follows <code>aria-current="true"</code> on the inspected item. These states can occur together.</p>
   <p>The checkboxes in this sample demonstrate local selection. See the <a href="./explorer.html">resource explorer</a> for search, counts and a destination review.</p>
-</div>
+</article>

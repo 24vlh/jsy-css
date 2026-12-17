@@ -82,7 +82,7 @@ async function navigation(page, enhanced) {
 async function resize(page, divider) {
   const value = () => divider.getAttribute("aria-valuenow");
   const slider = page.getByRole("slider", { name: "List width" });
-  const list = page.locator(".jsy-workspace__list");
+  const list = page.locator("#sample .jsy-workspace__list");
   const size = async () => (await list.boundingBox()).width;
   const initial = await size();
   await divider.press("ArrowRight");
@@ -93,12 +93,12 @@ async function resize(page, divider) {
   assert.equal(await value(), "28");
   await divider.press("End");
   assert.equal(await value(), "60");
-  await page.locator(".jsy-workspace").evaluate((el) => {
+  await page.locator("#sample .jsy-workspace").evaluate((el) => {
     el.dir = "rtl";
   });
   await divider.press("ArrowRight");
   assert.equal(await value(), "58");
-  await page.locator(".jsy-workspace").evaluate((el) => {
+  await page.locator("#sample .jsy-workspace").evaluate((el) => {
     el.dir = "ltr";
   });
   await slider.click({ position: { x: 12, y: 12 } });
@@ -123,7 +123,7 @@ async function resize(page, divider) {
   await focused(divider);
   await page.setViewportSize({ width: 390, height: 844 });
   await divider.waitFor({ state: "hidden" });
-  await page.locator(".jsy-workspace__item[aria-current]:focus").waitFor();
+  await page.locator("#sample .jsy-workspace__item[aria-current]:focus").waitFor();
   assert.ok(await slider.isHidden());
   await page.setViewportSize({ width: 1360, height: 940 });
   await divider.waitFor();
@@ -131,7 +131,7 @@ async function resize(page, divider) {
 }
 
 async function workspace(page, enhanced) {
-  const detail = page.locator(".jsy-workspace__detail");
+  const detail = page.locator("#sample .jsy-workspace__detail");
   const search = page.locator("#environment-search");
   const build = page.locator('[href="#env-build"]');
   const divider = page.getByRole("separator", { name: "Environment list width" });
@@ -152,7 +152,7 @@ async function workspace(page, enhanced) {
   await page.emulateMedia({ forcedColors: "none" });
   await resize(page, divider);
   await search.fill(" BUILD ");
-  assert.equal(await page.locator(".jsy-workspace__item:visible").count(), 1);
+  assert.equal(await page.locator("#sample .jsy-workspace__item:visible").count(), 1);
   assert.ok(await page.locator("#env-build").isVisible());
   await search.fill("nothing matches");
   assert.ok(await detail.isHidden());
@@ -186,7 +186,7 @@ async function desktop(page, enhanced) {
     return;
   }
   await build.click();
-  await page.locator(".jsy-workspace__divider").press("ArrowLeft");
+  await page.locator("#sample .jsy-workspace__divider").press("ArrowLeft");
   assert.equal(await running.textContent(), "2 of 5 running");
   await power.click();
   assert.equal(await running.textContent(), "3 of 5 running");
@@ -206,7 +206,10 @@ async function desktop(page, enhanced) {
   await page.locator('#activity [href="#environments"]').click();
   await power.waitFor();
   assert.equal(await power.textContent(), "Stop sample");
-  assert.equal(await page.locator(".jsy-workspace__divider").getAttribute("aria-valuenow"), "34");
+  assert.equal(
+    await page.locator("#sample .jsy-workspace__divider").getAttribute("aria-valuenow"),
+    "34",
+  );
   await power.click();
   assert.equal(await running.textContent(), "2 of 5 running");
   await page.reload();

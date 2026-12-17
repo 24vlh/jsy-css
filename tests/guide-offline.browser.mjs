@@ -22,12 +22,14 @@ async function findAndOpen(page, root) {
   await search.getByRole("link", { name: "Fields", exact: true }).click();
   await page.waitForURL("**/fields.html*");
   const demo = page.locator(".guide-demo").filter({ has: page.locator("#batch-size") });
-  await demo.locator(".guide-code summary").press("Enter");
+  await demo.locator(".jsy-manual__heading button").press("Enter");
   await demo.locator(".guide-files > summary").press("Enter");
-  assert.match(await demo.locator("code").innerText(), /data-jsy-scale="125"/);
+  assert.match(await demo.locator(".manual-markup code").innerText(), /data-jsy-scale="125"/);
   assert.ok(await demo.getByText("components/field.css", { exact: true }).isVisible());
   assert.equal(await page.locator(".guide-files[open]").count(), 1);
   await fits(page);
+  await page.keyboard.press("Escape");
+  await page.locator('[commandfor="example-source"]').click();
   await page.locator(".source a").click();
   await page.waitForURL("**/example-fields.html*");
   assert.equal(await page.locator("#sample").getAttribute("data-jsy-theme"), "blue");

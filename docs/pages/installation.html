@@ -1,24 +1,48 @@
 <div class="guide-intro">
-  <p>Choose a setup route, inspect the prerequisites and copy an example. In the manual route, change the kit name, look up the disk list and come back. Your draft and your place in the manual should survive the detour.</p>
+  <p>List prerequisites before commands. Pair each command with its expected result and a next step when that result differs.</p>
 </div>
-<!-- example -->
-<div class="guide-examples">
-  <section>
-    <h2>Prerequisites</h2>
-    <p>Separate required inputs from optional resources. Give readers an explicit way to check them.</p>
+<div class="jsy-manual__examples">
+  <template data-example="Prerequisites" data-css="" data-note="Separate required inputs from optional resources. Give readers an explicit way to check them." data-quick>
     <!-- demo manual-requirements -->
-  </section>
-  <section>
-    <h2>Command and result</h2>
-    <p>Name the environment and show the expected output separately so readers can copy the command alone.</p>
+  </template>
+  <template data-example="Command and result" data-css="" data-note="Name the environment and show the expected output separately so readers can copy the command alone.">
     <!-- demo manual-command -->
-  </section>
+  </template>
+  <template data-example="Follow a setup manual" data-css="" data-note="Choose a setup route, inspect the prerequisites and copy an example. In the manual route, change the kit name, look up the disk list and come back. Your draft and your place in the manual should survive the detour." data-wide data-full>
+    <!-- example -->
+  </template>
 </div>
-<div class="notes">
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Prerequisites.</strong> Separate required inputs from optional resources. Give readers an explicit way to check them.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Follow a setup manual.</strong> List prerequisites before commands. Pair each command with its expected result and a next step when that result differs.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-project</code></td><td>Group a project identity, navigation and working area.</td></tr>
+      <tr><td><code>.jsy-project__header</code></td><td>Put the project name and status above navigation.</td></tr>
+      <tr><td><code>.jsy-project__layout</code></td><td>Fit the navigation rail beside the current file or article.</td></tr>
+      <tr><td><code>.jsy-project__rail</code></td><td>Group secondary navigation beside the main content.</td></tr>
+      <tr><td><code>.jsy-project__tabs</code></td><td>Arrange project views and mark the active destination.</td></tr>
+      <tr><td><code>.jsy-project__toggle</code></td><td>Place a control for showing or hiding the navigation.</td></tr>
+      <tr><td><code>.jsy-project__tree</code></td><td>Show a hierarchy of folders and files.</td></tr>
+      <tr><td><code>.jsy-code</code></td><td>Frame a source listing and its optional file controls.</td></tr>
+      <tr><td><code>.jsy-code__filename</code></td><td>Name a file when the listing has no toolbar.</td></tr>
+      <tr><td><code>.jsy-code__header</code></td><td>Place the filename and actions above the listing.</td></tr>
+      <tr><td><code>.jsy-code__source</code></td><td>Apply to the preformatted text. Long lines wrap by default.</td></tr>
+      <tr><td><code>.jsy-code__tools</code></td><td>Keep actions such as Copy together beside the title.</td></tr>
+      <tr><td><code>.jsy-disclosure</code></td><td>Style a native details element. Its first child must be a summary.</td></tr>
+      <tr><td><code>.jsy-disclosure__body</code></td><td>Group the content revealed below the summary.</td></tr>
+    </tbody>
+  </table>
   <h2>Build the manual</h2>
-  <p>Use <code>all.css</code> or load the foundation, component files in View code and <code>patterns/project.css</code>. Save <a href="./example-installation.js" download>example-installation.js</a> beside the HTML to enable the interactive draft, tool lookup, preview and copying. With scripts off the manual remains a linked document.</p>
+  <p>Use <code>all.css</code> or load the foundation, component files in Code and <code>patterns/project.css</code>. Save <a href="./example-installation.js" download>example-installation.js</a> beside the HTML to enable the interactive draft, tool lookup, preview and copying. With scripts off the manual remains a linked document.</p>
   <p>Use <code>.jsy-project__tree</code> for the steps, <code>aria-current="step"</code> for the active link and a stable fragment for every step and article. Keep visits to Tools in the current document. Return restores the action that opened the reference.</p>
   <p>Import the two-disk example, then try the conflict. The previous plan stays available. Choose the empty list to confirm it adds no disks. Changing the route, inputs or prerequisites voids a recorded review. Use Simulate expiry to require a fresh prerequisite check.</p>
   <p>The host owns draft lifetime, validation, permissions and execution. This example keeps drafts in memory until reload. Only the current section goes into the address. It never runs a command, accesses a disk or installs software.</p>
   <a href="./tool-reference.html">Browse the tool reference independently →</a>
-</div>
+</article>

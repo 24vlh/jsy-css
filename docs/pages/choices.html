@@ -1,48 +1,58 @@
 <div class="guide-intro">
-  <p>Let people compare a short list before they choose. Use radio buttons for one answer and checkboxes for any number. For a single yes or no, one checkbox is enough.</p>
+  <p>Use one fieldset per question and a common name for mutually exclusive inputs. Give independent options their own checkboxes.</p>
   <a href="#combined">Jump to the complete form ↓</a>
 </div>
-<div class="guide-examples">
-  <section id="single">
-    <h2>Single selection</h2>
-    <p>Choose Oldest first. The other radio clears because both inputs share a name.</p>
+<div class="jsy-manual__examples">
+  <template data-example="Single selection" data-css="" data-note="Choose Oldest first. The other radio clears because both inputs share a name." data-anchor="single" data-quick data-wide>
     <!-- demo choice-single -->
-  </section>
-  <section id="multiple">
-    <h2>Multiple selection</h2>
-    <p>Turn on Data labels. Leave both boxes checked or clear them independently.</p>
+  </template>
+  <template data-example="Multiple selection" data-css="" data-note="Turn on Data labels. Leave both boxes checked or clear them independently." data-anchor="multiple">
     <!-- demo choice-multiple -->
-  </section>
-  <section id="cards">
-    <h2>Choice cards</h2>
-    <p>Use a card when a short label needs context. Tap the description to move the selection.</p>
+  </template>
+  <template data-example="Choice cards" data-css="" data-note="Use a card when a short label needs context. Tap the description to move the selection." data-anchor="cards">
     <!-- demo choice-cards -->
-  </section>
-  <section id="disabled">
-    <h2>Disabled choices</h2>
-    <p>Try the shared folder. It stays unavailable while the other choice still works.</p>
+  </template>
+  <template data-example="Disabled choices" data-css="" data-note="Try the shared folder. It stays unavailable while the other choice still works." data-anchor="disabled">
     <!-- demo choice-disabled -->
-  </section>
-  <section id="validation">
-    <h2>Validation</h2>
-    <p>Press Check format with neither option selected. The browser focuses the missing choice. Select a format and try again.</p>
+  </template>
+  <template data-example="Validation" data-css="" data-note="Press Check format with neither option selected. The browser focuses the missing choice. Select a format and try again." data-anchor="validation" data-wide>
     <!-- demo choice-validation -->
-    <p>The browser enforces <code>required</code>. Save the <a href="./example-choice-validation.js" download>optional script</a> beside the HTML to report a valid choice in place. Without it, a valid submission reloads this page with the format in the URL.</p>
-  </section>
+  </template>
+  <template data-example="Report preferences" data-css="" data-note="Let people compare a short list before they choose. Use radio buttons for one answer and checkboxes for any number. For a single yes or no, one checkbox is enough." data-wide data-full>
+    <!-- example -->
+  </template>
 </div>
-<div class="notes">
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Single selection.</strong> Choose Oldest first. The other radio clears because both inputs share a name.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Report preferences.</strong> Use one fieldset per question and a common name for mutually exclusive inputs. Give independent options their own checkboxes.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-choices</code></td><td>Group related choices in a fieldset with a visible legend.</td></tr>
+      <tr><td><code>.jsy-choice</code></td><td>Align an input and its label, including text that wraps.</td></tr>
+      <tr><td><code>.jsy-choice--card</code></td><td>Frame the complete label as a selectable option.</td></tr>
+      <tr><td><code>.jsy-radio</code></td><td>Style a native radio input. A shared name makes the group exclusive.</td></tr>
+      <tr><td><code>.jsy-checkbox</code></td><td>Style a native checkbox. Wrap it in a label to enlarge the target.</td></tr>
+      <tr><td><code>.jsy-field__hint</code></td><td>Show persistent guidance. Reference its ID from the control.</td></tr>
+    </tbody>
+  </table>
   <h2>Keyboard and touch</h2>
   <p>Tab into a group, move between radios with the arrow keys and press Space to toggle a checkbox. Tab skips disabled inputs. Keep the focus outline visible and wrap each input and its text in one label so the whole row responds to a tap.</p>
   <h2>Handle missing choices and errors</h2>
   <p>While options load, explain the wait and disable the fieldset. If none are available, say why and offer a next step. A disabled input contributes no value when the form is submitted.</p>
   <p>After a failed submission, keep the selections. Point the affected inputs to a visible correction with <code>aria-describedby</code>, set <code>aria-invalid="true"</code> and focus the first error. Clear the error when corrected. The application decides which values it accepts and saves.</p>
   <h2 id="combined">Build the complete form</h2>
-  <p>Start with <code>foundation.css</code> and <code>components/choice.css</code>. Add <code>components/field.css</code> for hints and <code>components/button.css</code> for reset. The last link, <code>fonts.css</code>, needs <code>assets/fonts/</code> and is optional. You can replace the foundation and component links with <code>all.css</code>.</p>
+  <p>Start with <code>foundation.css</code> and <code>components/choice.css</code>. Add <code>components/field.css</code> for hints and <code>components/button.css</code> for reset. The optional <code>fonts.css</code> needs <code>assets/fonts/</code>. You can replace the foundation and component links with <code>all.css</code>.</p>
   <p>Group each question in a <code>fieldset</code> with a <code>legend</code>. Give each radio group a different name and each option a value. Keep hint IDs unique across the page. Add <code>jsy-choice--card</code> to the label to frame it.</p>
-  <p>Try changing the report format, contents and time independently. Restore defaults resets all three groups without JavaScript. With scripts enabled, Copy makes your current selections the starting values in your own HTML file. Without scripts, View code shows the original defaults.</p>
-</div>
-<!-- example -->
-<div class="notes">
+  <p>Try changing the report format, contents and time independently. Restore defaults resets all three groups without JavaScript. With scripts enabled, Copy makes your current selections the starting values in your own HTML file. Without scripts, Code shows the original defaults.</p>
+
   <h2>Related examples</h2>
   <p>For a long list, try <a href="./searchable-selection.html">searchable selection</a>. See how <a href="./filters.html">filters</a> narrow a list in the <a href="./desk.html">report desk</a>.</p>
-</div>
+  <h2>Using the examples</h2>
+  <p>The browser enforces <code>required</code>. Save the <a href="./example-choice-validation.js" download>optional script</a> beside the HTML to report a valid choice in place. Without it, a valid submission reloads this page with the format in the URL.</p>
+</article>

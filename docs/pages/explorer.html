@@ -1,26 +1,46 @@
 <div class="guide-intro">
   <p>Inspect snapshots, choose a set and check a destination before copying. Use a simple list when the task ends at selection.</p>
-  <p>Open a snapshot by name. Tick Build runner and choose <strong>Review destination</strong>. The archive already has an earlier version. Decide whether to keep both, replace the earlier copy or skip it.</p>
 </div>
-<!-- example -->
-<div class="guide-examples">
-  <section>
-    <h2>Persistent destination</h2>
-    <p>Keep the destination visible and label the checked set independently of the open item.</p>
-    <template data-example="Persistent destination" data-css="data">
-      <dl class="jsy-facts">
-        <div><dt>Open item</dt><dd>March report</dd></div>
-        <div><dt>Selected</dt><dd>April and May reports</dd></div>
-        <div><dt>Destination</dt><dd>Field archive</dd></div>
-      </dl>
-    </template>
-  </section>
+<div class="jsy-manual__examples">
+  <template data-example="Persistent destination" data-css="data" data-note="Keep the destination visible and label the checked set independently of the open item." data-quick data-wide>
+    <dl class="jsy-facts">
+      <div><dt>Open item</dt><dd>March report</dd></div>
+      <div><dt>Selected</dt><dd>April and May reports</dd></div>
+      <div><dt>Destination</dt><dd>Field archive</dd></div>
+    </dl>
+  </template>
+  <template data-example="Choose resources and review an action" data-css="" data-note="Open a snapshot by name. Tick Build runner and choose Review destination. The archive already has an earlier version. Decide whether to keep both, replace the earlier copy or skip it." data-wide data-full>
+    <!-- example -->
+  </template>
 </div>
-<div class="notes">
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Persistent destination.</strong> Keep the destination visible and label the checked set independently of the open item.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Choose resources and review an action.</strong> Use persistent IDs for the selection. Show the destination and scope together before the user commits a change.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-workspace</code></td><td>Scope a list and a detail view that share the available width.</td></tr>
+      <tr><td><code>.jsy-workspace__detail</code></td><td>Place the selected record’s content in the detail region.</td></tr>
+      <tr><td><code>.jsy-workspace__list</code></td><td>Contain the selectable records.</td></tr>
+      <tr><td><code>.jsy-workspace__panes</code></td><td>Lay out the two panes using --jsy-workspace-list for list width.</td></tr>
+      <tr><td><code>.jsy-collection</code></td><td>Present a list of individually selectable records.</td></tr>
+      <tr><td><code>.jsy-collection--branch</code></td><td>Indent a nested collection to show the parent relationship.</td></tr>
+      <tr><td><code>.jsy-collection__item</code></td><td>Make the entry a full-size destination within the row.</td></tr>
+      <tr><td><code>.jsy-collection__mark</code></td><td>Reserve room for the selection control.</td></tr>
+      <tr><td><code>.jsy-collection__row</code></td><td>Align the selection control and item action on the same row.</td></tr>
+      <tr><td><code>.jsy-toolbar</code></td><td>Arrange related commands across a row that can wrap.</td></tr>
+      <tr><td><code>.jsy-toolbar__group</code></td><td>Keep a subset of related controls together.</td></tr>
+    </tbody>
+  </table>
   <h2>Review the whole selection</h2>
   <p>Select records from both folders, then narrow the search. The review includes selected items hidden by the search or a closed folder. Switch destinations to check the names again. Try a duplicate name or simulate another change before confirming.</p>
   <p>This example combines <a href="./collection.html">collections</a>, a <a href="./workspace.html">split workspace</a> and <a href="./versions.html">version history</a>. Load <a href="./example-review-context.js" download>example-review-context.js</a> before <a href="./example-explorer.js" download>example-explorer.js</a> to enable simulated copies. Without scripts, the links lead to the full records below the list.</p>
   <p>Choose a simulated outcome per record or try the prepared <a href="./transfers.html">transfer recovery example</a>. Inspect lost replies before retrying selected failures. Switching machines or workspaces expires the previous decision.</p>
   <p>All copies stay in this document until reload. Real applications supply the data, naming rules, permissions and storage. They must check the selected revisions and the destination again when applying a decision.</p>
   <p>Open the <a href="./desktop.html#resource-docs">Documentation snapshot</a> or the <a href="./panel.html#reports">station report archive</a>. After copying, follow <strong>View activity</strong>. Search for the new name or version and follow the original name back to its record. Opening a record leaves your checkboxes alone.</p>
-</div>
+</article>

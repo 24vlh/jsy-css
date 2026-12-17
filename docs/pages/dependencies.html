@@ -1,25 +1,44 @@
 <div class="guide-intro">
   <p>Explain what prevents an operation and who else would be affected. A short reason next to the control is enough for one isolated dependency.</p>
-  <p>Follow the connection from the gateway to the gauges. Expand the blocked gauge to see its impact and a place to investigate.</p>
 </div>
-<!-- example -->
-<div class="guide-examples">
-  <section>
-    <h2>Explain one blocker</h2>
-    <p>For a single dependency, offer the reason and the next check in one short message.</p>
-    <template data-example="Explain one blocker" data-css="notice">
-      <div class="jsy-notice jsy-notice--warning">
-        <div class="jsy-notice__content">
-          <strong class="jsy-notice__title">Waiting for storage</strong>
-          <p class="jsy-notice__message">Check the connection to the archive before retrying.</p>
-        </div>
+<div class="jsy-manual__examples">
+  <template data-example="Explain one blocker" data-css="notice" data-note="For a single dependency, offer the reason and the next check in one short message." data-quick data-wide>
+    <div class="jsy-notice jsy-notice--warning">
+      <div class="jsy-notice__content">
+        <strong class="jsy-notice__title">Waiting for storage</strong>
+        <p class="jsy-notice__message">Check the connection to the archive before retrying.</p>
       </div>
-    </template>
-  </section>
+    </div>
+  </template>
+  <template data-example="Trace blocked work" data-css="" data-note="Follow the connection from the gateway to the gauges. Expand the blocked gauge to see its impact and a place to investigate." data-wide data-full>
+    <!-- example -->
+  </template>
 </div>
-<div class="notes">
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Explain one blocker.</strong> For a single dependency, offer the reason and the next check in one short message.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Trace blocked work.</strong> List the blocking requirement under its dependent task. State which action can resolve it and who can perform that action.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-dependencies</code></td><td>Group tasks with their requirements.</td></tr>
+      <tr><td><code>.jsy-dependencies__children</code></td><td>Nest the requirements that belong to one parent.</td></tr>
+      <tr><td><code>.jsy-status</code></td><td>Present a short state in text with an accompanying indicator.</td></tr>
+      <tr><td><code>.jsy-status--positive</code></td><td>Identify a successful or healthy state.</td></tr>
+      <tr><td><code>.jsy-status--warning</code></td><td>Identify a condition that needs attention.</td></tr>
+      <tr><td><code>.jsy-notice</code></td><td>Frame feedback with an optional icon and actions.</td></tr>
+      <tr><td><code>.jsy-notice--warning</code></td><td>Explain a condition before the reader continues.</td></tr>
+      <tr><td><code>.jsy-notice__content</code></td><td>Group the title, message and available actions.</td></tr>
+      <tr><td><code>.jsy-notice__message</code></td><td>Describe what happened and any next step.</td></tr>
+      <tr><td><code>.jsy-notice__title</code></td><td>Put the result first in the heading.</td></tr>
+    </tbody>
+  </table>
   <h2>Make prerequisites explicit</h2>
   <p>Use a list with <code>.jsy-dependencies</code> for providers. Nest <code>.jsy-dependencies__children</code> for the items that need each provider. Branches follow the reading direction and preserve the structure of the HTML lists.</p>
   <p>Explain what is waiting, why and what the user can do next. State when the dependency information is unavailable. The application determines which checks block a particular operation.</p>
   <a href="./plan.html">Prepare and confirm a change →</a>
-</div>
+</article>

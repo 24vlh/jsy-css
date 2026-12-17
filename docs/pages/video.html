@@ -1,21 +1,40 @@
 <div class="guide-intro">
   <p>Explain a change with one captioned clip. Keep the sequence available in text when the reader cannot hear or play it.</p>
-  <p>Play the chart with or without sound. Open <strong>Transcript</strong> and choose a time to jump to a crest. Use <strong>Simulate load failure</strong> to try the retry action.</p>
 </div>
-<!-- example -->
-<div class="guide-examples">
-  <section>
-    <h2>Native player</h2>
-    <p>Use native controls and a transcript when readers only need to watch or read. The caption track travels with the HTML.</p>
-    <template data-example="Native player" data-css="figure video disclosure">
-      <!-- native clip -->
-    </template>
-  </section>
+<div class="jsy-manual__examples">
+  <template data-example="Native player" data-css="figure video disclosure" data-note="Use native controls and a transcript when readers only need to watch or read. The caption track travels with the HTML." data-quick data-wide>
+    <!-- native clip -->
+  </template>
+  <template data-example="Watch a clip with its transcript" data-css="" data-note="Play the chart with or without sound. Open Transcript and choose a time to jump to a crest. Use Simulate load failure to try the retry action." data-wide data-full>
+    <!-- example -->
+  </template>
 </div>
-<div class="notes">
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Native player.</strong> Use native controls and a transcript when readers only need to watch or read. The caption track travels with the HTML.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Watch a clip with its transcript.</strong> Give the player a title and reserve its dimensions. Include captions and a transcript with labelled times so the information survives playback failure.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-video</code></td><td>Group the player with its heading and accessible alternatives.</td></tr>
+      <tr><td><code>.jsy-video__cue</code></td><td>Present one caption or transcript passage.</td></tr>
+      <tr><td><code>.jsy-video__description</code></td><td>Provide a short summary of the clip.</td></tr>
+      <tr><td><code>.jsy-video__duration</code></td><td>Show the time commitment before playback.</td></tr>
+      <tr><td><code>.jsy-video__heading</code></td><td>Group the title and running time.</td></tr>
+      <tr><td><code>.jsy-video__state</code></td><td>Report the player state in words.</td></tr>
+      <tr><td><code>.jsy-video__time</code></td><td>Align the cue time with the corresponding passage.</td></tr>
+      <tr><td><code>.jsy-video__title</code></td><td>Identify the film with a visible heading.</td></tr>
+      <tr><td><code>.jsy-video__transcript</code></td><td>Keep the transcript accessible alongside the player.</td></tr>
+      <tr><td><code>.jsy-media</code></td><td>Reserve the media frame and preserve the original proportions by default.</td></tr>
+    </tbody>
+  </table>
   <h2>Make the lesson work without sound</h2>
   <p>The moving marker represents one fictional day. A chime marks each high point. Select English captions in the browser’s video controls or read the same cues below the player.</p>
   <p>Place a <code>video</code> with <code>controls</code>, <code>playsinline</code> and the recording’s dimensions inside <code>.jsy-media</code>. Keep the poster at the same aspect ratio. The browser handles playback, volume, seeking, captions and full screen where available.</p>
   <p>The short WebVTT track travels inside the markup. Save <a href="./example-video.js" download>example-video.js</a> beside the HTML for time buttons, status and retry. Remove the simulation button in a product.</p>
   <p>Compare the <a href="./article.html#watch">article</a> with the <a href="./playlist.html">three-part playlist</a>.</p>
-</div>
+</article>

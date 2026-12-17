@@ -59,7 +59,7 @@ async function recovery(page, origin) {
   assert.equal(await page.locator(".jsy-video__time:disabled").count(), 4);
   await page.locator("[data-retry]").click();
   await page.waitForFunction(() => {
-    const video = document.querySelector("video");
+    const video = document.querySelector("#sample video");
     return !video.error && video.paused && video.readyState >= 2 && video.matches(":focus");
   });
   assert.equal(await page.locator(".jsy-video__time:disabled").count(), 0);

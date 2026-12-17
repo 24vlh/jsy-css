@@ -1,26 +1,42 @@
 <div class="guide-intro">
   <p>Provide quick links for common destinations and a larger directory for visitors who need to explore.</p>
-  <p>Use Films or Prints to jump straight to a collection. Open <strong>Browse the coast</strong> for a full-screen guide with related articles, places and a featured station. Try the same menu in the <a href="./gallery.html">station gallery</a>.</p>
 </div>
-<!-- example -->
-<div class="guide-examples">
-  <section>
-    <h2>Native navigation</h2>
-    <p>A small group of links can use an ordinary disclosure. Open it with Enter and press Tab to reach the destinations.</p>
-    <template data-example="Native navigation" data-css="disclosure link">
-      <details class="jsy-disclosure">
-        <summary>Field notes</summary>
-        <div class="jsy-disclosure__body"><nav class="jsy-cluster" aria-label="Field notes">
-          <a class="jsy-link" href="./journal.html">Journal</a>
-          <a class="jsy-link" href="./coast.html">Places</a>
-        </nav></div>
-      </details>
-    </template>
-  </section>
+<div class="jsy-manual__examples">
+  <template data-example="Native navigation" data-css="disclosure link" data-note="A small group of links can use an ordinary disclosure. Open it with Enter and press Tab to reach the destinations." data-quick data-wide>
+    <details class="jsy-disclosure">
+      <summary>Field notes</summary>
+      <div class="jsy-disclosure__body"><nav class="jsy-cluster" aria-label="Field notes">
+        <a class="jsy-link" href="./journal.html">Journal</a>
+        <a class="jsy-link" href="./coast.html">Places</a>
+      </nav></div>
+    </details>
+  </template>
+  <template data-example="Open site navigation" data-css="" data-note="Use Films or Prints to jump straight to a collection. Open Browse the coast for a full-screen guide with related articles, places and a featured station. Try the same menu in the station gallery." data-wide data-full>
+    <!-- example -->
+  </template>
 </div>
-<div class="notes">
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Native navigation.</strong> A small group of links can use an ordinary disclosure. Open it with Enter and press Tab to reach the destinations.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Open site navigation.</strong> Group destinations under visible headings. Keep an ordinary list available if the scripted menu cannot open.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-link-groups</code></td><td>Arrange named groups of links in reading order.</td></tr>
+      <tr><td><code>.jsy-link-groups__feature</code></td><td>Emphasise one destination within the group.</td></tr>
+      <tr><td><code>.jsy-link-groups__title</code></td><td>Apply to the heading that names a group.</td></tr>
+      <tr><td><code>.jsy-dialog</code></td><td>Style a native dialog and its backdrop. Use a modal opener for modal behaviour.</td></tr>
+      <tr><td><code>.jsy-dialog--full</code></td><td>Use the available viewport for an immersive panel.</td></tr>
+      <tr><td><code>.jsy-dialog__body</code></td><td>Wrap the main content or form. This region scrolls in a scrollable dialog.</td></tr>
+      <tr><td><code>.jsy-dialog__header</code></td><td>Place the title and optional close control above the body.</td></tr>
+    </tbody>
+  </table>
   <h2>Choose the destinations for this page</h2>
   <p>Keep frequent destinations beside the page title. Give each navigation region a distinct name. Use the <a href="./masthead.html">site header</a> for links that belong on every page.</p>
   <p>Save <a href="./example-site-menu.js" download>example-site-menu.js</a> beside the HTML to open the full-screen dialog. Close or Escape returns to the button. Without dialog support or scripts, the shortcuts and full directory remain available.</p>
   <p>The menu loads it on first use. While it loads or if it fails, its destination stays available as text. Use Retry illustration to request the image again.</p>
-</div>
+</article>

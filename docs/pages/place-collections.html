@@ -1,34 +1,51 @@
 <div class="guide-intro">
   <p>Let visitors narrow a directory by area or landmark before they open an individual page.</p>
-  <p>Choose <strong>Waterfront</strong> and search for <strong>crane</strong>. Switch to the list and follow the station name to its profile.</p>
 </div>
-<!-- example -->
-<div class="guide-examples">
-  <section>
-    <h2>Browse a short list</h2>
-    <p>Skip filters when a reader can scan all the available places at once.</p>
-    <template data-example="Browse a short list" data-css="collection">
-      <ul class="jsy-collection">
-        <li><a class="jsy-collection__item" href="./north-basin.html">North basin <small>Lighthouse</small></a></li>
-        <li><a class="jsy-collection__item" href="./outer-pier.html">Outer pier <small>Wave marker</small></a></li>
-      </ul>
-    </template>
-  </section>
-  <section>
-    <h2>Highlight one place</h2>
-    <p>Give a single destination a short description when it needs more context than a list entry.</p>
-    <template data-example="Highlight one place" data-css="card link">
-      <article class="jsy-card">
-        <div class="jsy-card__body">
-          <span class="jsy-card__meta">Open coast · Watch for spray near high tide</span>
-          <h3 class="jsy-card__title"><a class="jsy-link" href="./outer-pier.html">Outer pier</a></h3>
-        </div>
-      </article>
-    </template>
-  </section>
+<div class="jsy-manual__examples">
+  <template data-example="Browse a short list" data-css="collection" data-note="Skip filters when a reader can scan all the available places at once." data-quick>
+    <ul class="jsy-collection">
+      <li><a class="jsy-collection__item" href="./north-basin.html">North basin <small>Lighthouse</small></a></li>
+      <li><a class="jsy-collection__item" href="./outer-pier.html">Outer pier <small>Wave marker</small></a></li>
+    </ul>
+  </template>
+  <template data-example="Highlight one place" data-css="card link" data-note="Give a single destination a short description when it needs more context than a list entry.">
+    <article class="jsy-card">
+      <div class="jsy-card__body">
+        <span class="jsy-card__meta">Open coast · Watch for spray near high tide</span>
+        <h3 class="jsy-card__title"><a class="jsy-link" href="./outer-pier.html">Outer pier</a></h3>
+      </div>
+    </article>
+  </template>
+  <template data-example="Find a place by its features" data-css="" data-note="Choose Waterfront and search for crane. Switch to the list and follow the station name to its profile." data-wide data-full>
+    <!-- example -->
+  </template>
 </div>
-<div class="notes">
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Browse a short list.</strong> Skip filters when a reader can scan all the available places at once.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Find a place by its features.</strong> Keep the name and a distinguishing feature in each entry. Give every result a destination that works without filtering.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-directory</code></td><td>Combine collection filters and a result grid.</td></tr>
+      <tr><td><code>.jsy-directory__filter</code></td><td>Allow individual filters to wrap at narrow widths.</td></tr>
+      <tr><td><code>.jsy-directory__filters</code></td><td>Group search and filter controls above the results.</td></tr>
+      <tr><td><code>.jsy-directory__list</code></td><td>Arrange the visible result items in a responsive grid.</td></tr>
+      <tr><td><code>.jsy-directory__search</code></td><td>Reserve flexible width for the text search.</td></tr>
+      <tr><td><code>.jsy-collection</code></td><td>Present a list of individually selectable records.</td></tr>
+      <tr><td><code>.jsy-collection__item</code></td><td>Make the entry a full-size destination within the row.</td></tr>
+      <tr><td><code>.jsy-card</code></td><td>Frame one item or group of related actions.</td></tr>
+      <tr><td><code>.jsy-card__body</code></td><td>Wrap the heading, summary and controls in a padded content region.</td></tr>
+      <tr><td><code>.jsy-card__media</code></td><td>Reserve the image region at the edge of the card.</td></tr>
+      <tr><td><code>.jsy-card__meta</code></td><td>Show secondary information such as date or duration.</td></tr>
+      <tr><td><code>.jsy-card__title</code></td><td>Apply the card heading size without changing its semantic level.</td></tr>
+    </tbody>
+  </table>
   <h2>Start with a linked list</h2>
   <p>Use the <a href="./directory.html">directory</a> for a collection readers can narrow by area. Each card has one heading link. The <a href="./coast.html">full collection</a> and its profiles remain available without scripts.</p>
   <p>The optional <a href="./example-directory.js" download>example-directory.js</a> adds search, ordering and layout controls. Save it beside the HTML. Search reads the name and description. The area selector matches the category on each list item. Clear filters restores the original order and keeps the selected layout.</p>
-</div>
+</article>

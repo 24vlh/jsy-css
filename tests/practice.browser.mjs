@@ -26,10 +26,19 @@ async function checkCards(page) {
 async function checkCardGuide(page, origin, scripts) {
   await page.goto(`${origin}/answer-cards.html`);
   await page.evaluate(() => document.fonts.ready);
-  const cards = page.locator("form.jsy-answer-card--pick");
+  const examples = page.locator(".jsy-manual__stage > .jsy:not(#sample)");
+  assert.equal(await examples.count(), 5);
+  for (const card of await examples.locator("form.jsy-answer-card--pick").all()) {
+    await card.getByRole("radio").first().press("Space");
+    if (scripts) {
+      await card.locator(".jsy-question__option--correct").waitFor();
+      await card.getByRole("button", { name: "Try again" }).press("Enter");
+    } else await card.locator("summary").click();
+  }
+  const cards = page.locator("#sample form.jsy-answer-card--pick");
   const crest = cards.first();
   const tide = cards.last();
-  const recall = page.locator('[data-card-set="recall"]');
+  const recall = page.locator('#sample [data-card-set="recall"]');
   assert.equal(await cards.count(), 2);
   for (const card of [crest, tide]) {
     assert.equal(await card.locator("fieldset").count(), 1);

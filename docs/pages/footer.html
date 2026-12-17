@@ -1,22 +1,40 @@
 <div class="guide-intro">
   <p>Help someone who has reached the end of a page continue elsewhere without scrolling back through the content.</p>
-  <p>Find a field guide or return to the top. Change the text size to see the link groups move below the site identity.</p>
 </div>
-<!-- example -->
-<div class="guide-examples">
-  <section>
-    <h2>End of a short page</h2>
-    <p>Offer one route back to the publication and a second to its directory.</p>
-    <template data-example="End of a short page" data-css="link">
-      <footer class="jsy-cluster">
-        <a class="jsy-link" href="./site.html">Field guide home</a>
-        <a class="jsy-link" href="./contents.html">Find a page</a>
-      </footer>
-    </template>
-  </section>
+<div class="jsy-manual__examples">
+  <template data-example="End of a short page" data-css="link" data-note="Offer one route back to the publication and a second to its directory." data-quick data-wide>
+    <footer class="jsy-cluster">
+      <a class="jsy-link" href="./site.html">Field guide home</a>
+      <a class="jsy-link" href="./contents.html">Find a page</a>
+    </footer>
+  </template>
+  <template data-example="Close a publication" data-css="" data-note="Find a field guide or return to the top. Change the text size to see the link groups move below the site identity." data-wide data-full>
+    <!-- example -->
+  </template>
 </div>
-<div class="notes">
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>End of a short page.</strong> Offer one route back to the publication and a second to its directory.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Close a publication.</strong> Use a footer landmark and a heading for each group of destinations. Place legal links and attribution after the main groups.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-footer</code></td><td>Scope the final navigation and publication information.</td></tr>
+      <tr><td><code>.jsy-footer__base</code></td><td>Separate the final attribution and policy links.</td></tr>
+      <tr><td><code>.jsy-footer__intro</code></td><td>Group the publication name and short description.</td></tr>
+      <tr><td><code>.jsy-footer__links</code></td><td>Keep related destinations together.</td></tr>
+      <tr><td><code>.jsy-footer__main</code></td><td>Arrange the identity and navigation groups.</td></tr>
+      <tr><td><code>.jsy-identity</code></td><td>Align a name and a mark in a single link.</td></tr>
+      <tr><td><code>.jsy-identity__mark</code></td><td>Size the visual mark independently of its text label.</td></tr>
+      <tr><td><code>.jsy-link-groups</code></td><td>Arrange named groups of links in reading order.</td></tr>
+      <tr><td><code>.jsy-link-groups__title</code></td><td>Apply to the heading that names a group.</td></tr>
+    </tbody>
+  </table>
   <h2>Build the closing section from the links readers need</h2>
   <p>Use one page footer after the main content. Give its navigation a distinct name. The identity, grouped links and utility row can stand alone. For a short page, keep only the utility row. Point Back to top at the beginning of the page.</p>
   <p>The <a href="./site.html">website example</a> shares the masthead’s identity and reuses the same link groups in the footer. Set <code>--jsy-link-column</code> on a group to adjust its preferred minimum column width. Theme and density come from the surrounding surface.</p>
-</div>
+</article>

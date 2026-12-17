@@ -1,24 +1,40 @@
 <div class="guide-intro">
-  <p>Put frequent tasks one click away. Search for project and choose between files and disks. Bookmark a tool or change the order without opening anything.</p>
+  <p>Use a list of named destinations. Keep pin or reorder actions separate from the link that launches a tool.</p>
 </div>
-<!-- example -->
-<div class="guide-examples">
-  <section>
-    <h2>Compact list</h2>
-    <p>Use the same labelled links when descriptions need more room. Keep the action in the label so similar names are easy to tell apart.</p>
+<div class="jsy-manual__examples">
+  <template data-example="Compact list" data-css="" data-note="Use the same labelled links when descriptions need more room. Keep the action in the label so similar names are easy to tell apart." data-quick>
     <!-- demo launcher-list -->
-  </section>
-  <section>
-    <h2>Routine results</h2>
-    <p>When one shortcut starts several tasks, show what finished and what still needs attention. Keep independent actions available.</p>
+  </template>
+  <template data-example="Routine results" data-css="" data-note="When one shortcut starts several tasks, show what finished and what still needs attention. Keep independent actions available.">
     <!-- demo routine-results -->
-  </section>
+  </template>
+  <template data-example="Organise desktop tools" data-css="" data-note="Put frequent tasks one click away. Search for project and choose between files and disks. Bookmark a tool or change the order without opening anything." data-wide data-full>
+    <!-- example -->
+  </template>
 </div>
-<div class="notes">
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Compact list.</strong> Use the same labelled links when descriptions need more room. Keep the action in the label so similar names are easy to tell apart.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Organise desktop tools.</strong> Use a list of named destinations. Keep pin or reorder actions separate from the link that launches a tool.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-launcher</code></td><td>Organise named tools into a responsive set of targets.</td></tr>
+      <tr><td><code>.jsy-launcher--list</code></td><td>Show one tool per row.</td></tr>
+      <tr><td><code>.jsy-launcher__link</code></td><td>Make the symbol and text one destination.</td></tr>
+      <tr><td><code>.jsy-launcher__pin</code></td><td>Reserve a separate control for changing the pinned state.</td></tr>
+      <tr><td><code>.jsy-launcher__symbol</code></td><td>Place an icon in a consistent visual slot.</td></tr>
+      <tr><td><code>.jsy-icon--large</code></td><td>Use a 2.625em symbol for prominent tools.</td></tr>
+    </tbody>
+  </table>
   <h2>Build a launcher</h2>
-  <p>Load <code>all.css</code> or use the individual stylesheets in View code. Save <a href="./example-launcher.js" download>example-launcher.js</a> beside the copied HTML to enable the interactive example.</p>
+  <p>Load <code>all.css</code> or use the individual stylesheets in Code. Save <a href="./example-launcher.js" download>example-launcher.js</a> beside the copied HTML to enable the interactive example.</p>
   <p>Place one ordinary link per item in <code>.jsy-launcher</code>. Wrap its icon in <code>.jsy-launcher__symbol</code>. Put the bookmark button beside the link so it gets its own tab stop. Use <code>.jsy-launcher--list</code> for rows and <code>--jsy-launcher-min</code> to adjust the preferred tile width.</p>
   <p>Links work without scripts. Point them to your destinations. With the example script, drag a handle or use Up and Down in Arrange. Escape discards the draft. Save order applies it to All tools and Favourites. Recent stays in launch order.</p>
   <p>The example remembers tool IDs, favourites and order in this tab when session storage is available. The host chooses how to launch, store preferences and handle failures.</p>
   <a href="./project-disks.html">Plan project storage →</a>
-</div>
+</article>

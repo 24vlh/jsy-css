@@ -274,7 +274,7 @@ async function touch(browser, origin) {
     page.setDefaultTimeout(5000);
     await page.goto(`${origin}/rounds.html?density=compact`);
     await page.evaluate(() => document.fonts.ready);
-    const list = page.locator(".jsy-reorder");
+    const list = page.locator("#sample .jsy-reorder");
     await list.evaluate((el) => el.scrollIntoView());
     const handles = list.locator(".jsy-reorder__handle");
     const labels = list.locator("strong");

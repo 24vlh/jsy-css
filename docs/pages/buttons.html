@@ -1,100 +1,111 @@
 <div class="guide-intro">
-  <p>Use a button to perform an action where the user is. Use a link to take them to another page.</p>
-  <p>Open a report or the station list. Change the density and compare the same actions in the toolbar, which stays compact. The last two controls show disabled and busy states.</p>
+  <p>Use a button to run a command, submit a form or change what’s on screen.</p>
 </div>
-<!-- example -->
-<div class="guide-examples">
-  <section>
-    <h2>Destructive action</h2>
-    <p>Edit the report title, then discard your edits to restore the saved title. Name the consequence in the button label.</p>
-    <template data-example="Destructive action" data-css="button field">
+<div class="jsy-manual__examples">
+  <template data-example="Primary and secondary actions" data-css="button popover" data-note="Preview opens the draft. Details shows its file information. Press Escape to dismiss either panel.">
+      <div class="jsy-cluster">
+        <button type="button" class="jsy-button jsy-button--primary"
+                popovertarget="preview">Preview</button>
+        <button type="button" class="jsy-button"
+                popovertarget="metadata">Details</button>
+      </div>
+      <div id="preview" class="jsy-popover" popover>
+        <strong>Across the inlet</strong>
+        <p>At first light, the ferry slips past the old stone pier.</p>
+      </div>
+      <div id="metadata" class="jsy-popover" popover>
+        Across the inlet · Draft · 11 words
+      </div>
+  </template>
+  <template data-example="Icon and label" data-css="icon button popover" data-note="The playlist symbol reinforces the action. The square help button gets its name from an accessible label.">
+      <div class="jsy-cluster">
+        <button type="button" class="jsy-button jsy-button--ink"
+                popovertarget="chapters">
+          <!-- glyph Playlist --> View chapters
+        </button>
+        <button type="button" aria-label="About chapters"
+                class="jsy-button jsy-button--icon jsy-button--quiet"
+                popovertarget="help">
+          <!-- glyph Help -->
+        </button>
+      </div>
+      <div class="jsy-popover" id="chapters" popover>
+        <strong>Chapters</strong>
+        <ol><li>Departure · 0:00</li><li>The crossing · 2:30</li></ol>
+      </div>
+      <div class="jsy-popover" id="help" popover>
+        Chapter times are measured from the start of the film.
+      </div>
+  </template>
+  <template data-example="Discard unsaved changes" data-css="field button" data-note="Change the title, then discard your edits. The form restores its original value without sending a request.">
       <form class="jsy-stack">
         <label class="jsy-field">
           <span class="jsy-field__label">Report title</span>
           <input class="jsy-text-input" value="Morning readings">
         </label>
-        <div><button type="reset" class="jsy-button jsy-button--negative">Discard title edits</button></div>
+        <div>
+          <button type="reset" class="jsy-button jsy-button--negative">
+            Discard title edits
+          </button>
+        </div>
       </form>
-    </template>
-  </section>
-  <section>
-    <h2>Primary action</h2>
-    <p>Use one strong accent for the action that moves the task forward. Press Escape to dismiss the preview.</p>
-    <template data-example="Primary action" data-css="button popover">
-      <div>
-        <button type="button" class="jsy-button jsy-button--primary" popovertarget="run-sheet">Preview summary</button>
-        <div id="run-sheet" class="jsy-popover" popover>Two charts and a summary.</div>
+  </template>
+  <template data-example="Busy and disabled states" data-css="button" data-note="Prepare a sample export, then save the CSV. During the simulated wait, neither command can run again." data-script="export" data-full>
+      <div class="jsy-stack" data-export>
+        <strong>Daily readings · CSV</strong>
+        <output>3 readings ready to export</output>
+        <div class="jsy-cluster">
+          <button type="button" class="jsy-button jsy-button--primary"
+                  disabled>Prepare file</button>
+          <!-- biome-ignore lint/a11y/useValidAnchor: the download URL exists only after preparation -->
+          <a class="jsy-button" aria-disabled="true">Download</a>
+        </div>
+        <noscript>Preparing the export requires JavaScript.</noscript>
       </div>
-    </template>
-  </section>
-  <section>
-    <h2>Secondary action</h2>
-    <p>Keep a supporting action visible without giving it the strongest emphasis.</p>
-    <template data-example="Secondary action" data-css="button popover">
-      <div>
-        <button type="button" class="jsy-button" popovertarget="route-menu">View route</button>
-        <div id="route-menu" class="jsy-popover" popover>North basin to South quay.</div>
-      </div>
-    </template>
-  </section>
-  <section>
-    <h2>Quiet action</h2>
-    <p>Use text for a low-priority action that still needs a button’s keyboard behaviour.</p>
-    <template data-example="Quiet action" data-css="button popover">
-      <div>
-        <button type="button" class="jsy-button jsy-button--quiet" popovertarget="about-drafts">About drafts</button>
-        <div id="about-drafts" class="jsy-popover" popover>Drafts stay in this example.</div>
-      </div>
-    </template>
-  </section>
-  <section>
-    <h2>Neutral emphasis</h2>
-    <p>Use the ink fill when a strong action needs to remain independent of the theme colour.</p>
-    <template data-example="Neutral emphasis" data-css="button popover">
-      <div>
-        <button type="button" class="jsy-button jsy-button--ink" popovertarget="draft-info">Draft details</button>
-        <div id="draft-info" class="jsy-popover" popover>Drafts stay in this example.</div>
-      </div>
-    </template>
-  </section>
-  <section>
-    <h2>Icon only</h2>
-    <p>A small control needs a full accessible name. Press Enter to open the note.</p>
-    <template data-example="Icon only" data-css="button icon popover">
-      <div>
-        <button type="button" class="jsy-button jsy-button--icon" aria-label="About this chart" popovertarget="chart-info">
-          <svg class="jsy-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-5m0-4v1"/></svg>
-        </button>
-        <div id="chart-info" class="jsy-popover" popover>The daily chart uses local time.</div>
-      </div>
-    </template>
-  </section>
-  <section>
-    <h2>Unavailable or busy</h2>
-    <p>Both buttons prevent activation. Only the second describes work in progress.</p>
-    <template data-example="Unavailable or busy" data-css="button">
-      <div class="jsy-cluster">
-        <button class="jsy-button" type="button" disabled>Archive</button>
-        <button class="jsy-button" type="button" aria-busy="true" disabled>Saving…</button>
-      </div>
-    </template>
-  </section>
+  </template>
+  <template data-example="Report toolbar" data-css="" data-note="Preview the report or inspect the reporting stations. The controls wrap when space runs out." data-wide>
+    <!-- example -->
+  </template>
 </div>
-<div class="notes">
-  <h2>Choose an action</h2>
-  <p>Use a native button for an action. Set <code>type="button"</code> unless the action submits or resets a form. The browser handles the example popovers and their Escape key behaviour.</p>
-  <dl>
-    <dt>Secondary</dt><dd><code>.jsy-button</code> gives a standard outlined action.</dd>
-    <dt>Primary</dt><dd>Add <code>.jsy-button--primary</code> to emphasise the main action in the current theme.</dd>
-    <dt>Quiet</dt><dd>Add <code>.jsy-button--quiet</code> for a lower emphasis action.</dd>
-    <dt>Destructive</dt><dd>Use <code>.jsy-button--negative</code> for an action that deletes or discards data. Keep the consequence clear in the label even without colour.</dd>
-    <dt>Ink</dt><dd>Add <code>.jsy-button--ink</code> for a strong neutral fill. It follows the appearance.</dd>
-    <dt>Icon only</dt><dd>Add <code>.jsy-button--icon</code> and give the button an accessible name. Hide the decorative SVG from assistive technology.</dd>
-  </dl>
-  <h2>State belongs to the page</h2>
-  <p>Use <code>disabled</code> to prevent activation. For work in progress, change the text and set <code>aria-busy="true"</code>. The spinner becomes static when motion is reduced. Busy alone leaves the action available.</p>
-  <p>For a toggle, keep the same accessible name and update <code>aria-pressed</code> after the state changes. The page supplies the handler.</p>
-  <pre><code>&lt;button type="button" class="jsy-button" aria-pressed="true"&gt;Pin report&lt;/button&gt;</code></pre>
-  <p>Set density on a surrounding <code>.jsy</code> region. The button grows if text wraps. The same classes work on an anchor with a real destination.</p>
-  <a href="./links.html">Compare action links →</a>
-</div>
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <ol>
+    <li>Load <code>all.css</code> in the page head. For a smaller build, load <code>foundation.css</code> followed by <code>components/button.css</code>. Add <code>components/icon.css</code> if you use the SVG icons.</li>
+    <li>Put <code>class="jsy"</code> on a parent such as <code>main</code>. Add <code>jsy-button</code> and, optionally, one emphasis class to each button.</li>
+  </ol>
+  <pre><code>&lt;form class="jsy" action="/reports" method="post"&gt;
+  &lt;button type="submit" class="jsy-button jsy-button--primary"&gt;
+    Create report
+  &lt;/button&gt;
+&lt;/form&gt;</code></pre>
+  <p>Replace <code>/reports</code> with your endpoint. For a local action, attach a click listener or use <code>popovertarget</code> with the matching panel ID. To navigate to another page, use a <a class="jsy-link" href="./links.html">navigation link</a>.</p>
+  <h2>Full implementation</h2>
+  <p><strong>Prepare a CSV export.</strong> Start with an unavailable download. The Prepare file button becomes available when the script loads. It blocks repeat requests until the file is ready.</p>
+  <!-- implementation -->
+  <h3>Connect the action</h3>
+  <p>The <code>data-export</code> container gives each export its own button, status and download link. The script sets <code>aria-busy</code> during preparation, then assigns the CSV address and filename to the link. The CSS controls the appearance of each state.</p>
+  <p><strong>Check the result.</strong> Open <code>index.html</code>, choose Prepare file and wait for “Ready to download”. Download should save <code>readings.csv</code> with a header and three readings. Choose Prepare again to see the old download become unavailable.</p>
+  <p>For a real export, replace the timer and sample CSV with your data request. If it fails, leave the download unavailable, show the error in the output and enable another attempt.</p>
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class</th><th>When to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-button</code></td><td>Base class. An outlined action such as Details. Works on a button or an anchor with a destination.</td></tr>
+      <tr><td><code>.jsy-button--primary</code></td><td>Theme fill. Give the main action in a group the strongest emphasis.</td></tr>
+      <tr><td><code>.jsy-button--quiet</code></td><td>Transparent background and border. Use for a secondary command such as Help.</td></tr>
+      <tr><td><code>.jsy-button--ink</code></td><td>Solid neutral fill that follows light and dark appearance. Useful next to artwork.</td></tr>
+      <tr><td><code>.jsy-button--negative</code></td><td>Destructive action. Name what will be lost. Provide confirmation or undo for permanent changes.</td></tr>
+      <tr><td><code>.jsy-button--icon</code></td><td>Square control. Combine with one emphasis class. Give the button an <code>aria-label</code> and hide decorative SVG with <code>aria-hidden="true"</code>.</td></tr>
+    </tbody>
+  </table>
+  <h2>State and interaction</h2>
+  <p>Use <code>type="button"</code> for a command, <code>submit</code> for a form submission and <code>reset</code> to restore every field in a form. A button without a type can submit its form unexpectedly.</p>
+  <h3>Prevent duplicate submissions</h3>
+  <p>During a request set <code>disabled</code> and <code>aria-busy="true"</code>, then change the label to the active verb. Busy adds the progress indicator. Only disabled prevents native activation. Restore the label and clear both attributes on success or failure. Announce the result near the form.</p>
+  <h3>Keep a command in the tab order</h3>
+  <p>Use <code>aria-disabled="true"</code> when someone needs to focus the button to discover why it is unavailable. Explain the reason with <code>aria-describedby</code>. Your application must guard activation, including keyboard activation.</p>
+  <h3>Toggle a setting</h3>
+  <p>Set <code>aria-pressed="false"</code> initially. On each successful change, reflect the new value with <code>true</code> or <code>false</code>. Keep the same label, such as “Pin report”, in both states. Omit the attribute for one-time actions.</p>
+  <h3>Group commands</h3>
+  <p>Use <code>.jsy-cluster</code> for wrapping controls. Set <code>data-jsy-density="compact"</code> on the nearest <code>.jsy</code> container for a denser desktop toolbar. Tab moves through enabled buttons in source order. Both Enter and Space activate a focused button.</p>
+</article>

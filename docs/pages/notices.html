@@ -1,62 +1,68 @@
 <div class="guide-intro">
   <p>Explain a change where it affects the task. Keep instructions in view when the user needs them to recover.</p>
-  <p>Compare information, success, warning and error messages. Try dismissing the schedule and bringing it back. The other messages each describe an independent situation.</p>
 </div>
-<!-- example -->
-<div class="guide-examples">
-  <section>
-    <h2>Information</h2>
-    <p>Describe a routine event without requiring an acknowledgement.</p>
-    <template data-example="Information" data-css="notice">
-      <div class="jsy-notice">
-        <div class="jsy-notice__content">
-          <strong class="jsy-notice__title">Next report</strong>
-          <p class="jsy-notice__message">Readings update at noon.</p>
-        </div>
+<div class="jsy-manual__examples">
+  <template data-example="Information" data-css="notice" data-note="Describe a routine event without requiring an acknowledgement." data-quick>
+    <div class="jsy-notice">
+      <div class="jsy-notice__content">
+        <strong class="jsy-notice__title">Next report</strong>
+        <p class="jsy-notice__message">Readings update at noon.</p>
       </div>
-    </template>
-  </section>
-  <section>
-    <h2>Success</h2>
-    <p>Report a result only when the operation has been confirmed.</p>
-    <template data-example="Success" data-css="notice">
-      <div class="jsy-notice jsy-notice--success">
-        <div class="jsy-notice__content">
-          <strong class="jsy-notice__title">Export complete</strong>
-          <p class="jsy-notice__message">All four files are in the archive.</p>
-        </div>
+    </div>
+  </template>
+  <template data-example="Success" data-css="notice" data-note="Report a result only when the operation has been confirmed.">
+    <div class="jsy-notice jsy-notice--success">
+      <div class="jsy-notice__content">
+        <strong class="jsy-notice__title">Export complete</strong>
+        <p class="jsy-notice__message">All four files are in the archive.</p>
       </div>
-    </template>
-  </section>
-  <section>
-    <h2>Warning</h2>
-    <p>Name the possible consequence while the task can still continue.</p>
-    <template data-example="Warning" data-css="notice">
-      <div class="jsy-notice jsy-notice--warning">
-        <div class="jsy-notice__content">
-          <strong class="jsy-notice__title">One entry missing</strong>
-          <p class="jsy-notice__message">The average covers five stations.</p>
-        </div>
+    </div>
+  </template>
+  <template data-example="Warning" data-css="notice" data-note="Name the possible consequence while the task can still continue.">
+    <div class="jsy-notice jsy-notice--warning">
+      <div class="jsy-notice__content">
+        <strong class="jsy-notice__title">One entry missing</strong>
+        <p class="jsy-notice__message">The average covers five stations.</p>
       </div>
-    </template>
-  </section>
-  <section>
-    <h2>Error</h2>
-    <p>Describe what failed and how to recover without losing work.</p>
-    <template data-example="Error" data-css="notice">
-      <div class="jsy-notice jsy-notice--error">
-        <div class="jsy-notice__content">
-          <strong class="jsy-notice__title">Could not save</strong>
-          <p class="jsy-notice__message">Keep this page open and reconnect before retrying.</p>
-        </div>
+    </div>
+  </template>
+  <template data-example="Error" data-css="notice" data-note="Describe what failed and how to recover without losing work.">
+    <div class="jsy-notice jsy-notice--error">
+      <div class="jsy-notice__content">
+        <strong class="jsy-notice__title">Could not save</strong>
+        <p class="jsy-notice__message">Keep this page open and reconnect before retrying.</p>
       </div>
-    </template>
-  </section>
+    </div>
+  </template>
+  <template data-example="Respond to a change" data-css="" data-note="Compare information, success, warning and error messages. Try dismissing the schedule and bringing it back. The other messages each describe an independent situation." data-wide data-full>
+    <!-- example -->
+  </template>
 </div>
-<div class="notes">
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Information.</strong> Describe a routine event without requiring an acknowledgement.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Respond to a change.</strong> Lead with the result, add a short explanation and offer an action only when the reader can do something useful.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-notice</code></td><td>Frame feedback with an optional icon and actions.</td></tr>
+      <tr><td><code>.jsy-notice--error</code></td><td>Report a failure and how to recover.</td></tr>
+      <tr><td><code>.jsy-notice--success</code></td><td>Confirm that an action succeeded.</td></tr>
+      <tr><td><code>.jsy-notice--warning</code></td><td>Explain a condition before the reader continues.</td></tr>
+      <tr><td><code>.jsy-notice__actions</code></td><td>Group actions that resolve or dismiss the notice.</td></tr>
+      <tr><td><code>.jsy-notice__content</code></td><td>Group the title, message and available actions.</td></tr>
+      <tr><td><code>.jsy-notice__icon</code></td><td>Reserve a space for a decorative status symbol.</td></tr>
+      <tr><td><code>.jsy-notice__message</code></td><td>Describe what happened and any next step.</td></tr>
+      <tr><td><code>.jsy-notice__title</code></td><td>Put the result first in the heading.</td></tr>
+    </tbody>
+  </table>
   <h2>Make the next action clear</h2>
   <p>Use <code>.jsy-notice</code> for information. Add <code>.jsy-notice--success</code>, <code>.jsy-notice--warning</code> or <code>.jsy-notice--error</code> to reflect the outcome. State what happened in <code>.jsy-notice__title</code> and explain what to do in <code>.jsy-notice__message</code>.</p>
   <p>Group links and buttons in <code>.jsy-notice__actions</code>. Use a real destination or supply a handler. The optional <a href="./example-notices.js" download>example-notices.js</a> demonstrates dismissal and focus return without saving preferences.</p>
   <p>Static notices need no live region. For updates, place <code>role="status"</code> on the message region before changing its text. Reserve <code>role="alert"</code> for urgent interruptions. Keep critical information available until the user can act.</p>
   <a href="./notifications.html">Queue and dismiss notifications →</a>
-</div>
+</article>

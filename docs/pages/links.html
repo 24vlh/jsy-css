@@ -1,46 +1,88 @@
 <div class="guide-intro">
-  <p>Make a destination clear before someone follows it. Keep links in prose easy to distinguish from actions in a toolbar.</p>
-  <p>Each example below goes to a real page in this guide. Replace these paths with your own when copying.</p>
+  <p>Give readers a clear destination, whether it’s a reference, a file or the next page.</p>
 </div>
-<!-- example -->
-<div class="guide-examples">
-  <section>
-    <h2>In a sentence</h2>
-    <p>Keep the underline where readers need to distinguish a link from ordinary text.</p>
-    <template data-example="In a sentence" data-css="link">
-      <p>Read the <a class="jsy-link" href="./article.html">field notes</a> before opening the chart.</p>
-    </template>
-  </section>
-  <section>
-    <h2>Action link</h2>
-    <p>Give a prominent destination a clear verb. The arrow is decorative.</p>
-    <template data-example="Action link" data-css="link icon">
-      <div><a class="jsy-link jsy-link--action" href="./gallery.html">See the gallery <svg aria-hidden="true" class="jsy-icon" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
-    </template>
-  </section>
-  <section>
-    <h2>Current page</h2>
-    <p>Use a quiet link for a secondary destination and indicate the current page programmatically.</p>
-    <template data-example="Current page" data-css="link">
-      <nav class="jsy-cluster" aria-label="Reference">
-        <a class="jsy-link jsy-link--quiet" href="./start.html">First page</a>
-        <a class="jsy-link" aria-current="page" href="./links.html">Link styles</a>
+<div class="jsy-manual__examples">
+  <template data-example="Links in a paragraph" data-css="link" data-note="The main reference stands out in the sentence. The source stays visible with a quieter underline.">
+      <p>Compare the morning and evening peaks in the
+        <a class="jsy-link" href="./article.html">tide chart guide</a>.
+      </p>
+      <a class="jsy-link jsy-link--quiet" href="./images.html">
+        Source illustrations
+      </a>
+  </template>
+  <template data-example="Previous, current and next" data-css="link icon" data-note="The double underline marks the current topic. The arrow has a destination name for screen readers.">
+      <nav class="jsy-cluster" aria-label="Actions and icons">
+        <a class="jsy-link jsy-link--quiet" href="./buttons.html">
+          <!-- glyph Arrow left --> Buttons
+        </a>
+        <a class="jsy-link" href="./links.html" aria-current="page">Links</a>
+        <a class="jsy-link jsy-link--round" href="./icons.html" rel="next">
+          <span class="jsy-sr-only">Next page, icons</span>
+          <!-- glyph Arrow right -->
+        </a>
       </nav>
-    </template>
-  </section>
-  <section>
-    <h2>Next page</h2>
-    <p>Use a round link for repeated navigation in a familiar layout. Supply text for assistive technology.</p>
-    <template data-example="Next page" data-css="link icon">
-      <div><a class="jsy-link jsy-link--round" href="./fields.html"><span class="jsy-sr-only">Next topic, fields</span><svg aria-hidden="true" class="jsy-icon" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
-    </template>
-  </section>
+  </template>
+  <template data-example="Download an illustration" data-css="link icon" data-note="The same file supports two tasks. Open it in the browser or save it under a readable filename." data-full>
+      <div class="jsy-stack">
+        <strong>Western inlet · SVG · 1800 × 830</strong>
+        <div class="jsy-cluster">
+          <a class="jsy-link jsy-link--action" href="./images/western-inlet.svg"
+             download="Western inlet.svg">
+            <!-- glyph Download --> Download SVG
+          </a>
+          <a class="jsy-link" href="./images/western-inlet.svg">View original</a>
+        </div>
+      </div>
+  </template>
+  <template data-example="A destination that is not ready" data-css="link" data-note="Only the available report is a tab stop. The second item explains when its destination will be available.">
+      <div class="jsy-stack">
+        <strong>Monitoring reports</strong>
+        <div class="jsy-cluster">
+          <a class="jsy-link" href="./panel.html">Live readings</a>
+          <!-- biome-ignore lint/a11y/useValidAnchor: placeholder has no destination until publication -->
+          <a class="jsy-link" aria-disabled="true">Weekly report</a>
+        </div>
+        <small>The weekly report is available on Monday.</small>
+      </div>
+  </template>
+  <template data-example="Featured story and next steps" data-css="" data-note="Both actions navigate. The filled link leads to the reading guide and the text action opens the collection." data-wide>
+    <!-- example -->
+  </template>
 </div>
-<div class="notes">
-  <h2>Match the context</h2>
-  <p>Use <code>.jsy-link</code> for underlined text in a paragraph. Add <code>.jsy-link--quiet</code> for a secondary reference. Long words can break across lines.</p>
-  <p>Use <code>.jsy-link--action</code> for a standalone label, or <code>.jsy-link--round</code> with an accessible name for an icon destination. Both follow surface density.</p>
-  <p>For a filled call to action, apply <code>.jsy-button</code> and a button variant to an anchor. Choose one class family per anchor so the presentation has one owner.</p>
-  <p>Identify the current destination with <code>aria-current="page"</code>. If a destination is unavailable, omit its <code>href</code> and explain why. <code>aria-disabled</code> alone leaves a link navigable.</p>
-  <a href="./icons.html">Browse the icons →</a>
-</div>
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <ol>
+    <li>Load <code>all.css</code>, or load <code>foundation.css</code> and then <code>components/link.css</code>. Put <code>class="jsy"</code> on a parent element.</li>
+    <li>Use an anchor with a real <code>href</code>. Choose text that still tells someone where they will go when read on its own. Replace the sample path with a route or file that exists in your application.</li>
+    <li>Add <code>.jsy-link</code> for a text link. For a prominent destination, use the button classes on the anchor and load <code>components/button.css</code>. Keep one class family per anchor.</li>
+  </ol>
+  <pre><code>&lt;p class="jsy"&gt;
+  Read the &lt;a class="jsy-link" href="/guide"&gt;installation guide&lt;/a&gt;.
+&lt;/p&gt;</code></pre>
+  <p>Use a <a class="jsy-link" href="./buttons.html">button</a> for a local command such as opening a menu. A link with a URL preserves browser actions such as copying the address and opening it in a new tab.</p>
+  <h2>Full implementation</h2>
+  <p><strong>Offer a preview and a download.</strong> Both links point to one illustration. Readers can inspect the original before they decide to save it.</p>
+  <!-- implementation -->
+  <h3>Use your own file</h3>
+  <p>Replace both <code>href</code> values with the same file URL. Give the first link a <code>download</code> filename with the right extension. Keep the second link free of that attribute. Update the title, format and dimensions to match your asset.</p>
+  <p><strong>Check the result.</strong> Serve the folder over HTTP. View original should display the SVG. Download SVG should offer <code>Western inlet.svg</code>. Try both with Tab and Enter.</p>
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class</th><th>Presentation and use</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-link</code></td><td>Underlined theme colour. Long text wraps within its container.</td></tr>
+      <tr><td><code>.jsy-link--quiet</code></td><td>Add to the base class for a muted footnote, attribution or supporting reference.</td></tr>
+      <tr><td><code>.jsy-link--action</code></td><td>Standalone destination with a larger hit area. Pairs a label with an optional icon. Avoid it mid-sentence because it increases the line height.</td></tr>
+      <tr><td><code>.jsy-link--round</code></td><td>Round icon target. Add <code>.jsy-sr-only</code> text or an <code>aria-label</code>. Load <code>components/icon.css</code> for JSY icons.</td></tr>
+      <tr><td><code>.jsy-button.jsy-button--primary</code></td><td>Two classes on one anchor for a filled destination. Its native role is still link.</td></tr>
+    </tbody>
+  </table>
+  <h2>Navigation and files</h2>
+  <h3>Mark the current page</h3>
+  <p>Give a group of links a named <code>nav</code>. Set <code>aria-current="page"</code> on one link. When the route changes, move that attribute to the new destination. Omit it on the other links.</p>
+  <h3>Handle unavailable destinations</h3>
+  <p>Remove <code>href</code> and show a reason alongside the item. <code>aria-disabled="true"</code> changes its appearance but leaves a supplied URL active. When the page is ready, restore the URL and remove the disabled state.</p>
+  <h3>Offer a file</h3>
+  <p>Use <code>download</code> on a same-origin file. Its optional value suggests a filename. Give the file type and size if known. If the file is hosted elsewhere, configure the download response on that server. Leave off <code>download</code> for a normal preview.</p>
+  <p>Check that Tab reaches each available link and Enter follows it. Keep icons decorative with <code>aria-hidden="true"</code> when the text already names the destination.</p>
+</article>

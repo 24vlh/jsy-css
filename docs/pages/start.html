@@ -1,40 +1,52 @@
 <div class="guide-intro">
   <p>Build a first page with two links and a small set of styles. Use the same setup for a whole site or one part of an existing page.</p>
-  <p>Pick a theme colour, then switch between Light and Dark to see both shades on the first button. For a spacing comparison, select Regular and expand the example below.</p>
 </div>
-<!-- example -->
-<div class="guide-examples">
-  <section>
-    <h2>Style one region</h2>
-    <p>Wrap a small part of an existing page in .jsy. Follow the link to see an action in context.</p>
-    <template data-example="Style one region" data-css="button">
-      <div><a class="jsy-button jsy-button--primary" href="./actions.html">Choose a next step</a></div>
-    </template>
-  </section>
-  <section>
-    <h2>Keep one group compact</h2>
-    <p>Change the density in the top bar. The nested group keeps its own spacing while the text follows the page.</p>
-    <template data-example="Keep one group compact" data-css="button">
-      <nav class="jsy jsy-cluster" data-jsy-density="compact" aria-label="First examples">
-        <a class="jsy-button" href="./colour.html">Colour</a>
-        <a class="jsy-button" href="./spacing.html">Spacing</a>
-      </nav>
-    </template>
-  </section>
+<div class="jsy-manual__examples">
+  <template data-example="Style one region" data-css="button" data-note="Wrap a small part of an existing page in .jsy. Follow the link to see an action in context." data-quick>
+    <div><a class="jsy-button jsy-button--primary" href="./actions.html">Choose a next step</a></div>
+  </template>
+  <template data-example="Keep one group compact" data-css="button" data-note="Change the density in the top bar. The nested group keeps its own spacing while the text follows the page.">
+    <nav class="jsy jsy-cluster" data-jsy-density="compact" aria-label="First examples">
+      <a class="jsy-button" href="./colour.html">Colour</a>
+      <a class="jsy-button" href="./spacing.html">Spacing</a>
+    </nav>
+  </template>
+  <template data-example="Your first JSY page" data-css="" data-note="Pick a theme colour, then switch between Light and Dark to see both shades on the first button. For a spacing comparison, select Regular and expand the example below." data-wide data-full>
+    <!-- example -->
+  </template>
 </div>
-<div class="notes">
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Style one region.</strong> Wrap a small part of an existing page in .jsy. Follow the link to see an action in context.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Your first JSY page.</strong> Place the stylesheet links in the document head and wrap the content in a JSY surface. Replace the sample destinations with your own pages.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy</code></td><td>Set on the body or a parent region to scope JSY typography, colours and spacing.</td></tr>
+      <tr><td><code>.jsy-cluster</code></td><td>Let short controls or labels wrap together with an inline gap.</td></tr>
+      <tr><td><code>.jsy-button</code></td><td>Give a button or action link a consistent target and focus treatment.</td></tr>
+      <tr><td><code>.jsy-button--primary</code></td><td>Emphasise the main available action.</td></tr>
+      <tr><td><code>data-jsy-appearance</code></td><td>Choose light, dark, contrast or system on a surface.</td></tr>
+      <tr><td><code>data-jsy-theme</code></td><td>Set the accent to rust, blue, green, teal, indigo or violet. Keep status colours independent.</td></tr>
+      <tr><td><code>data-jsy-density</code></td><td>Use regular or compact on a surface to change spacing and control sizes together.</td></tr>
+    </tbody>
+  </table>
   <h2>Use the example in your page</h2>
   <ol>
     <li>Run <code>pnpm build</code> in the repository. Copy <code>foundation.css</code> and <code>components/button.css</code> from <code>dist/jsy-css/</code> beside your HTML file. Keep the <code>components/</code> directory.</li>
-    <li>Choose <strong>Copy</strong> to get a complete document, or open <strong>View code</strong> and select the HTML. Replace the two link destinations with your own. Put <code>class="jsy"</code> on the body or a single region.</li>
+    <li>Copy the complete HTML under Full implementation. Replace the two link destinations with your own. Put <code>class="jsy"</code> on the body or a single region.</li>
     <li>For system fonts, remove the link to <code>fonts.css</code>. For IBM Plex Sans, copy <code>fonts.css</code> and <code>assets/fonts/</code> including the licence.</li>
   </ol>
   <h2>Choose what to load</h2>
-  <p>For the foundation and all components, replace both the foundation and button stylesheets with <code>all.css</code>. To load just the styles used here with a bundler, import them from the installed preview.</p>
+  <p>For the foundation and all components, replace both the foundation and button stylesheets with <code>all.css</code>. To load just the styles used here with a bundler, import them from your CSS package.</p>
   <pre><code>@import "@24vlh/jsy-css/foundation.css";
 @import "@24vlh/jsy-css/components/button.css";</code></pre>
   <h2>Choose a surface</h2>
   <p>The outermost region defaults to the system appearance, rust, regular spacing and 100% text. This guide starts in light mode for comparison. Add a <code>data-jsy-*</code> attribute to a nested <code>.jsy</code> to change one setting. The other choices carry through.</p>
   <p>The page owns its controls and preferences. HTML handles the disclosure above. The CSS has no script dependency.</p>
   <a href="./colour.html">Choose colour roles →</a>
-</div>
+</article>

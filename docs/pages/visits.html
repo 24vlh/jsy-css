@@ -1,32 +1,40 @@
 <div class="guide-intro">
   <p>Distinguish repeated visits to the same location and link each one to its record.</p>
-  <p>Choose an entry to open that moment in the <a href="./logbook.html">coastal logbook</a>. Two visits on the same day have different times and destinations.</p>
 </div>
-<!-- example -->
-<div class="guide-examples">
-  <section>
-    <h2>Open a dated note</h2>
-    <p>Link the entire row when the date and title lead to a single record.</p>
-    <template data-example="Open a dated note" data-css="visits icon">
-      <ol class="jsy-visits">
-        <li><a href="./logbook.html#visit-north-basin">
-          <time datetime="2025-09-01T07:15">1 Sep</time>
-          <span class="jsy-visits__entry"><strong>The first stripe of red</strong><span>North basin · <bdi dir="ltr">07:15</bdi></span></span>
-          <svg aria-hidden="true" class="jsy-icon jsy-visits__direction" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
-        </a></li>
-      </ol>
-    </template>
-  </section>
-  <section>
-    <h2>Jump to a place</h2>
-    <p>Use a direct link when the reader needs the station itself instead of the earlier observation.</p>
-    <template data-example="Jump to a place" data-css="link">
-      <a class="jsy-link jsy-link--action" href="./north-basin.html">North basin station</a>
-    </template>
-  </section>
+<div class="jsy-manual__examples">
+  <template data-example="Open a dated note" data-css="visits icon" data-note="Link the entire row when the date and title lead to a single record." data-quick>
+    <ol class="jsy-visits">
+      <li><a href="./logbook.html#visit-north-basin">
+        <time datetime="2025-09-01T07:15">1 Sep</time>
+        <span class="jsy-visits__entry"><strong>The first stripe of red</strong><span>North basin · <bdi dir="ltr">07:15</bdi></span></span>
+        <svg aria-hidden="true" class="jsy-icon jsy-visits__direction" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+      </a></li>
+    </ol>
+  </template>
+  <template data-example="Jump to a place" data-css="link" data-note="Use a direct link when the reader needs the station itself instead of the earlier observation.">
+    <a class="jsy-link jsy-link--action" href="./north-basin.html">North basin station</a>
+  </template>
+  <template data-example="Review a visit history" data-css="" data-note="Choose an entry to open that moment in the coastal logbook. Two visits on the same day have different times and destinations." data-wide data-full>
+    <!-- example -->
+  </template>
 </div>
-<div class="notes">
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Open a dated note.</strong> Link the entire row when the date and title lead to a single record.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Review a visit history.</strong> Use one dated entry per visit. Keep links to places and movement between dates distinct so each action has a predictable destination.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-visits</code></td><td>Group dated records of previous visits.</td></tr>
+      <tr><td><code>.jsy-visits__direction</code></td><td>Identify the next or previous visit.</td></tr>
+      <tr><td><code>.jsy-visits__entry</code></td><td>Pair each date with its note and place.</td></tr>
+    </tbody>
+  </table>
   <h2>Link the date and entry together</h2>
   <p>Use one link per visit. Include the full date and local time in <code>datetime</code>. Let the title, location and time distinguish entries. Below 24em of list width the date moves above the title.</p>
   <p>Arrange visits in the order that suits your readers. Here the history follows the journey from the first morning to the last evening. Each entry links back to the corresponding <a href="./itinerary.html">numbered stop</a>.</p>
-</div>
+</article>

@@ -1,25 +1,61 @@
 <div class="guide-intro">
   <p>Let people arrange an ordered list without requiring a drag gesture.</p>
-  <p>Move East channel up with its arrow button. Use Enter or Space to keep moving the same station. Try dragging the dotted handle and releasing it over another station.</p>
 </div>
-<!-- example -->
-<div class="guide-examples">
-  <section>
-    <h2>Show a fixed order</h2>
-    <p>When readers may only inspect the sequence, an ordered list conveys position without adding inactive controls.</p>
-    <template data-example="Show a fixed order" data-css="">
-      <ol>
-        <li>Collect readings</li>
-        <li>Check for gaps</li>
-        <li>Prepare summary</li>
+<div class="jsy-manual__examples">
+  <template data-example="Move a task to the top" data-css="reorder button" data-note="Choose Move up on the second or third task. The position and spoken confirmation change together." data-quick data-script="priorities">
+    <div class="jsy-stack" data-priorities>
+      <ol class="jsy-reorder">
+        <li>
+          <span class="jsy-reorder__position" aria-hidden="true">1</span>
+          <strong class="jsy-reorder__label">Back up files</strong>
+          <button class="jsy-button" type="button" hidden>Move up<span class="jsy-sr-only"> Back up files</span></button>
+        </li>
+        <li>
+          <span class="jsy-reorder__position" aria-hidden="true">2</span>
+          <strong class="jsy-reorder__label">Export report</strong>
+          <button class="jsy-button" type="button" hidden>Move up<span class="jsy-sr-only"> Export report</span></button>
+        </li>
+        <li>
+          <span class="jsy-reorder__position" aria-hidden="true">3</span>
+          <strong class="jsy-reorder__label">Sync photos</strong>
+          <button class="jsy-button" type="button" hidden>Move up<span class="jsy-sr-only"> Sync photos</span></button>
+        </li>
       </ol>
-    </template>
-  </section>
+      <output></output>
+    </div>
+  </template>
+  <template data-example="Show a fixed order" data-css="" data-note="When readers may only inspect the sequence, an ordered list conveys position without adding inactive controls.">
+    <ol>
+      <li>Collect readings</li>
+      <li>Check for gaps</li>
+      <li>Prepare summary</li>
+    </ol>
+  </template>
+  <template data-example="Edit the order of a list" data-css="" data-note="Move East channel up with its arrow button. Use Enter or Space to keep moving the same station. Try dragging the dotted handle and releasing it over another station." data-wide data-full>
+    <!-- example -->
+  </template>
 </div>
-<div class="notes">
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Move a task to the top.</strong> Use an ordered list and name each action after the task it moves. The script moves the existing list item, reassigns position labels and keeps keyboard focus on an available control.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Edit the order of a list.</strong> Use an ordered list and name every move action. Keep the saved sequence separate from the working order until the user accepts it.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-reorder</code></td><td>Display items in the current draft order.</td></tr>
+      <tr><td><code>.jsy-reorder__actions</code></td><td>Align movement controls with their row.</td></tr>
+      <tr><td><code>.jsy-reorder__handle</code></td><td>Reserve a pointer drag target. Keep the keyboard controls alongside it.</td></tr>
+      <tr><td><code>.jsy-reorder__label</code></td><td>Let the visible name wrap without covering the actions.</td></tr>
+      <tr><td><code>.jsy-reorder__position</code></td><td>Show the current ordinal in a consistent column.</td></tr>
+    </tbody>
+  </table>
   <h2>Offer the same move without dragging</h2>
   <p>Use <code>.jsy-reorder</code> on an ordered list. Each item has a visible position, a label and buttons named for the item and direction. Only the handle takes over touch gestures, leaving the rest of the row available for scrolling.</p>
   <p>The <a href="./example-reorder.js" download>example script</a> moves the original row, announces its new position and keeps focus on a usable button in that row. Escape or releasing outside the list cancels the drag. Without scripts the original list stays readable.</p>
   <p>The host can cancel the <code>reorder</code> event before the example moves a row. Its detail includes a stable ID and zero-based <code>from</code> and <code>to</code> positions. The <code>reordered</code> event follows an accepted move. Saving the order belongs to the application.</p>
   <a href="./rounds.html">Plan a station round →</a>
-</div>
+</article>

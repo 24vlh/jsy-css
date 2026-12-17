@@ -1,37 +1,45 @@
 <div class="guide-intro">
   <p>Show a short group of links beside the control that opens it. Use a modal dialog when the user must make a decision first.</p>
-  <p>Open the report links and press Tab to reach the first link. Try Escape, the close button and a click outside. Opening the time note also closes the links.</p>
 </div>
-<!-- example -->
-<div class="guide-examples">
-  <section>
-    <h2>Short note</h2>
-    <p>Use the same trigger to show and hide an ordinary popover. Click outside to dismiss it.</p>
-    <template data-example="Short note" data-css="button popover">
-      <div>
-        <button class="jsy-button" type="button" popovertarget="map-key">Map key</button>
-        <div class="jsy-popover" id="map-key" popover>Dots mark the six stations.</div>
-      </div>
-    </template>
-  </section>
-  <section>
-    <h2>Choose a destination</h2>
-    <p>Tab from the trigger to the first link. A navigation list needs no menu keyboard model.</p>
-    <template data-example="Choose a destination" data-css="button popover link">
-      <div>
-        <button class="jsy-button" type="button" popovertarget="reading-links">Where to read</button>
-        <nav class="jsy-popover" id="reading-links" popover aria-label="Read next">
-          <a class="jsy-link" href="./article.html">Tide charts</a>
-          <a class="jsy-link" href="./essay.html">The bay</a>
-        </nav>
-      </div>
-    </template>
-  </section>
+<div class="jsy-manual__examples">
+  <template data-example="Short note" data-css="button popover" data-note="Use the same trigger to show and hide an ordinary popover. Click outside to dismiss it." data-quick>
+    <div>
+      <button class="jsy-button" type="button" popovertarget="map-key">Map key</button>
+      <div class="jsy-popover" id="map-key" popover>Dots mark the six stations.</div>
+    </div>
+  </template>
+  <template data-example="Choose a destination" data-css="button popover link" data-note="Tab from the trigger to the first link. A navigation list needs no menu keyboard model.">
+    <div>
+      <button class="jsy-button" type="button" popovertarget="reading-links">Where to read</button>
+      <nav class="jsy-popover" id="reading-links" popover aria-label="Read next">
+        <a class="jsy-link" href="./article.html">Tide charts</a>
+        <a class="jsy-link" href="./essay.html">The bay</a>
+      </nav>
+    </div>
+  </template>
+  <template data-example="Open contextual information" data-css="" data-note="Open the report links and press Tab to reach the first link. Try Escape, the close button and a click outside. Opening the time note also closes the links." data-wide data-full>
+    <!-- example -->
+  </template>
 </div>
-<div class="notes">
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Short note.</strong> Use the same trigger to show and hide an ordinary popover. Click outside to dismiss it.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Open contextual information.</strong> Connect a button to the popover by ID. Keep the opening control in a predictable position after light dismissal.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-popover</code></td><td>Style a native popover. Match the trigger’s popovertarget to its ID.</td></tr>
+      <tr><td><code>.jsy-button</code></td><td>Give a button or action link a consistent target and focus treatment.</td></tr>
+      <tr><td><code>.jsy-button--primary</code></td><td>Emphasise the main available action.</td></tr>
+    </tbody>
+  </table>
   <h2>Keep actions in context</h2>
   <p>Match the button’s <code>popovertarget</code> to the ID of an element with <code>popover</code> and <code>.jsy-popover</code>. Use <code>popovertargetaction="hide"</code> for a dedicated close button. The browser manages visibility and dismissal.</p>
   <p>Place layout classes on a child inside the popover. The surface must stay hidden until opened. Give a group of links a meaningful name and use ordinary link navigation.</p>
   <p>On wide screens with CSS anchor positioning the surface follows the button and can flip to the opposite side. It opens in the centre on narrow screens or when neither side has room. Use a modal dialog when the rest of the page must be unavailable.</p>
   <a href="./metrics.html">Summarise readings and show details →</a>
-</div>
+</article>

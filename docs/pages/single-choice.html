@@ -1,36 +1,52 @@
 <div class="guide-intro">
   <p>Ask for one answer and let the learner check the reasoning before trying again.</p>
-  <p>Choose an interval, then check your answer. Read the explanation or try again. The chart and the description give the same clues.</p>
 </div>
-<!-- example -->
-<div class="guide-examples">
-  <section>
-    <h2>Short answers</h2>
-    <p>Use one radio group. Pick a direction, then change it with the arrow keys.</p>
-    <template data-example="Short answers" data-css="choice">
-      <fieldset class="jsy-choices">
-        <legend>What follows low tide?</legend>
-        <label class="jsy-choice"><input type="radio" class="jsy-radio" name="after-low" value="1"> Rising water</label>
-        <label class="jsy-choice"><input type="radio" class="jsy-radio" name="after-low" value="2"> Falling water</label>
-      </fieldset>
-    </template>
-  </section>
-  <section>
-    <h2>Larger targets</h2>
-    <p>Try clicking the border around an answer. The whole label activates its radio button.</p>
-    <template data-example="Larger targets" data-css="choice">
-      <fieldset class="jsy-choices">
-        <legend>Which measurement is a height?</legend>
-        <label class="jsy-choice jsy-choice--card"><input type="radio" class="jsy-radio" name="units" value="1"> Two metres</label>
-        <label class="jsy-choice jsy-choice--card"><input type="radio" class="jsy-radio" name="units" value="2"> Two hours</label>
-      </fieldset>
-    </template>
-  </section>
+<div class="jsy-manual__examples">
+  <template data-example="Short answers" data-css="choice" data-note="Use one radio group. Pick a direction, then change it with the arrow keys." data-quick>
+    <fieldset class="jsy-choices">
+      <legend>What follows low tide?</legend>
+      <label class="jsy-choice"><input type="radio" class="jsy-radio" name="after-low" value="1"> Rising water</label>
+      <label class="jsy-choice"><input type="radio" class="jsy-radio" name="after-low" value="2"> Falling water</label>
+    </fieldset>
+  </template>
+  <template data-example="Larger targets" data-css="choice" data-note="Try clicking the border around an answer. The whole label activates its radio button.">
+    <fieldset class="jsy-choices">
+      <legend>Which measurement is a height?</legend>
+      <label class="jsy-choice jsy-choice--card"><input type="radio" class="jsy-radio" name="units" value="1"> Two metres</label>
+      <label class="jsy-choice jsy-choice--card"><input type="radio" class="jsy-radio" name="units" value="2"> Two hours</label>
+    </fieldset>
+  </template>
+  <template data-example="Check one answer" data-css="" data-note="Choose an interval, then check your answer. Read the explanation or try again. The chart and the description give the same clues." data-wide data-full>
+    <!-- example -->
+  </template>
 </div>
-<div class="notes">
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Short answers.</strong> Use one radio group. Pick a direction, then change it with the arrow keys.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Check one answer.</strong> Give the options one shared name and distinct values. Present the explanation alongside the selected answer so the learner can review the choice.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-question</code></td><td>Group the question, context and answer region.</td></tr>
+      <tr><td><code>.jsy-question__body</code></td><td>Keep the prompt and choices together.</td></tr>
+      <tr><td><code>.jsy-question__context</code></td><td>Contain the figure or passage needed to answer the question.</td></tr>
+      <tr><td><code>.jsy-question__layout</code></td><td>Place context beside the response area when space permits.</td></tr>
+      <tr><td><code>.jsy-question__option</code></td><td>Present one answer and its feedback in the same row.</td></tr>
+      <tr><td><code>.jsy-question__options</code></td><td>Group the available answers.</td></tr>
+      <tr><td><code>.jsy-question__prompt</code></td><td>Style the legend that asks the question.</td></tr>
+      <tr><td><code>.jsy-question__result</code></td><td>Place the outcome next to the relevant answer.</td></tr>
+      <tr><td><code>.jsy-choice</code></td><td>Align an input and its label, including text that wraps.</td></tr>
+      <tr><td><code>.jsy-choice--card</code></td><td>Frame the complete label as a selectable option.</td></tr>
+      <tr><td><code>.jsy-radio</code></td><td>Style a native radio input. A shared name makes the group exclusive.</td></tr>
+    </tbody>
+  </table>
   <h2>One answer per question</h2>
   <p>Use a fieldset and legend, then give the radio buttons one shared name within the form. Tab to the group and use arrow keys to change your choice. Checking is a separate action so moving through the options never commits a guess.</p>
   <p>The <code>.jsy-question__context</code> area is optional. At 46em the context and form share a row. At 24em of form width, the choices use two columns. Copy the <a href="./images/north-basin.svg" download>illustration</a> into <code>images/</code> and the optional <a href="./example-questions.js" download>practice script</a> beside your page.</p>
   <p>Without scripts, open the explanation to check your own work. The sample answers are visible in the HTML. Use your own validation for an assessment.</p>
   <a href="./practice.html">Explore tide chart practice →</a>
-</div>
+</article>

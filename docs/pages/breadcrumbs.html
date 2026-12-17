@@ -1,31 +1,39 @@
 <div class="guide-intro">
   <p>Show where a reader is in a hierarchy and how to move to a parent. Keep previous and next links for an ordered sequence.</p>
-  <p>Follow the parent link back to the gallery or compare North basin with a nearby station. The breadcrumb shows where the page sits in the site.</p>
 </div>
-<!-- example -->
-<div class="guide-examples">
-  <section>
-    <h2>A short path</h2>
-    <p>Use an ordered list. Keep the final destination as text so it cannot lead back to itself.</p>
-    <template data-example="A short path" data-css="navigation">
-      <nav class="jsy-breadcrumbs" aria-label="Field journal path">
-        <ol><li><a href="./site.html">Home</a></li><li><span aria-current="page">Journal</span></li></ol>
-      </nav>
-    </template>
-  </section>
-  <section>
-    <h2>Peer destinations</h2>
-    <p>Use separate links for adjacent places. They do not form the parent path.</p>
-    <template data-example="Peer destinations" data-css="link">
-      <nav aria-label="Other places" class="jsy-cluster">
-        <a class="jsy-link jsy-link--action" href="./outer-pier.html">Outer pier</a>
-        <a class="jsy-link jsy-link--action" href="./east-channel.html">East channel</a>
-      </nav>
-    </template>
-  </section>
+<div class="jsy-manual__examples">
+  <template data-example="A short path" data-css="navigation" data-note="Use an ordered list. Keep the final destination as text so it cannot lead back to itself." data-quick>
+    <nav class="jsy-breadcrumbs" aria-label="Field journal path">
+      <ol><li><a href="./site.html">Home</a></li><li><span aria-current="page">Journal</span></li></ol>
+    </nav>
+  </template>
+  <template data-example="Peer destinations" data-css="link" data-note="Use separate links for adjacent places. They do not form the parent path.">
+    <nav aria-label="Other places" class="jsy-cluster">
+      <a class="jsy-link jsy-link--action" href="./outer-pier.html">Outer pier</a>
+      <a class="jsy-link jsy-link--action" href="./east-channel.html">East channel</a>
+    </nav>
+  </template>
+  <template data-example="Navigate a section" data-css="" data-note="Follow the parent link back to the gallery or compare North basin with a nearby station. The breadcrumb shows where the page sits in the site." data-wide data-full>
+    <!-- example -->
+  </template>
 </div>
-<div class="notes">
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>A short path.</strong> Use an ordered list. Keep the final destination as text so it cannot lead back to itself.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Navigate a section.</strong> Start with a named navigation region and an ordered list. Give ancestors real URLs and mark only the final destination as current.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-breadcrumbs</code></td><td>Apply to the path navigation. Keep the current page last.</td></tr>
+      <tr><td><code>.jsy-link</code></td><td>Style an inline destination with a visible underline.</td></tr>
+      <tr><td><code>.jsy-link--action</code></td><td>Enlarge the target of a standalone destination.</td></tr>
+    </tbody>
+  </table>
   <h2>Separate location and related destinations</h2>
   <p>Use an ordered list inside a named navigation region. Link each parent to its own page and mark the last item with <code>aria-current="page"</code>. The separators follow the text direction. Long labels wrap with the trail.</p>
   <p>Put related destinations in a separately named group or link directly from the paragraph. On the <a href="./article.html">article page</a> the breadcrumb leads home, the contents link to headings and the next link continues the series.</p>
-</div>
+</article>

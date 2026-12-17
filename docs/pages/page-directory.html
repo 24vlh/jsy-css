@@ -1,23 +1,39 @@
 <div class="guide-intro">
   <p>Give readers an overview of related destinations when a single row of navigation links is too short.</p>
-  <p>Browse related pages by topic. Each row is one link. The stripe and <strong>Current page</strong> label mark your place. Try the <a href="./contents.html">Coastal field notes directory</a> for a complete site example.</p>
 </div>
-<!-- example -->
-<div class="guide-examples">
-  <section>
-    <h2>Single topic</h2>
-    <p>Use a short list for a group that needs no description or current-page marker.</p>
-    <template data-example="Single topic" data-css="link">
-      <nav aria-label="Reading examples"><ul>
-        <li><a class="jsy-link" href="./article.html">Read the tide chart</a></li>
-        <li><a class="jsy-link" href="./technical.html">Handle a missing value</a></li>
-      </ul></nav>
-    </template>
-  </section>
+<div class="jsy-manual__examples">
+  <template data-example="Single topic" data-css="link" data-note="Use a short list for a group that needs no description or current-page marker." data-quick data-wide>
+    <nav aria-label="Reading examples"><ul>
+      <li><a class="jsy-link" href="./article.html">Read the tide chart</a></li>
+      <li><a class="jsy-link" href="./technical.html">Handle a missing value</a></li>
+    </ul></nav>
+  </template>
+  <template data-example="Browse grouped destinations" data-css="" data-note="Browse related pages by topic. Each row is one link. The stripe and Current page label mark your place. Try the Coastal field notes directory for a complete site example." data-wide data-full>
+    <!-- example -->
+  </template>
 </div>
-<div class="notes">
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Single topic.</strong> Use a short list for a group that needs no description or current-page marker.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Browse grouped destinations.</strong> Group links by the task they support. Use a short title and a separate description so each destination is easy to scan.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-page-directory</code></td><td>Lay out an index of grouped page links.</td></tr>
+      <tr><td><code>.jsy-page-directory__current</code></td><td>Add a visible current-page marker beside the link.</td></tr>
+      <tr><td><code>.jsy-page-directory__description</code></td><td>Explain a destination without extending the link name.</td></tr>
+      <tr><td><code>.jsy-page-directory__group</code></td><td>Keep a section heading and its destinations together.</td></tr>
+      <tr><td><code>.jsy-page-directory__heading</code></td><td>Label a section of the directory.</td></tr>
+      <tr><td><code>.jsy-page-directory__link</code></td><td>Make one directory entry a single target.</td></tr>
+      <tr><td><code>.jsy-page-directory__list</code></td><td>Arrange the links within a group.</td></tr>
+    </tbody>
+  </table>
   <h2>Group pages by the reader’s task</h2>
   <p>Give the navigation a name and each group a heading. Use a short title for the link’s accessible name. Connect any context and summary with <code>aria-describedby</code>. The optional arrow follows the reading direction.</p>
   <p>Set <code>aria-current="page"</code> on the current destination and include a visible label in the reader’s language. The host supplies the links, the order and the active page.</p>
   <p>Lists use two columns when the directory has at least 44em of room. Keep one column with <code>.jsy-page-directory__list--single</code>. Use the <a href="./directory.html">searchable directory</a> for a collection of records with filters and sorting.</p>
-</div>
+</article>

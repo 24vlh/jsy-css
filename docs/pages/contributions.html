@@ -1,33 +1,46 @@
 <div class="guide-intro">
   <p>Give contributors space to work on an idea privately before deciding whether to share it.</p>
-  <p>Preview a note, edit it and clear it. The draft stays in this page. No text is sent or published.</p>
 </div>
-<!-- example -->
-<div class="guide-examples">
-  <section>
-    <h2>Draft a short observation</h2>
-    <p>Type a few words. The field limits the length and sends nothing.</p>
-    <template data-example="Draft a short observation" data-css="field">
-      <label class="jsy-field">
-        <span class="jsy-field__label">What did you notice?</span>
-        <textarea class="jsy-textarea" rows="3" maxlength="160" placeholder="Up to 160 characters"></textarea>
-      </label>
-    </template>
-  </section>
-  <section>
-    <h2>Choose how to be credited</h2>
-    <p>Offer a separate, optional attribution field. The host must explain where the credit will appear.</p>
-    <template data-example="Choose how to be credited" data-css="field">
-      <label class="jsy-field">
-        <span class="jsy-field__label">Public credit (optional)</span>
-        <input class="jsy-text-input" type="text" autocomplete="off" maxlength="50">
-      </label>
-    </template>
-  </section>
+<div class="jsy-manual__examples">
+  <template data-example="Draft a short observation" data-css="field" data-note="Type a few words. The field limits the length and sends nothing." data-quick>
+    <label class="jsy-field">
+      <span class="jsy-field__label">What did you notice?</span>
+      <textarea class="jsy-textarea" rows="3" maxlength="160" placeholder="Up to 160 characters"></textarea>
+    </label>
+  </template>
+  <template data-example="Choose how to be credited" data-css="field" data-note="Offer a separate, optional attribution field. The host must explain where the credit will appear.">
+    <label class="jsy-field">
+      <span class="jsy-field__label">Public credit (optional)</span>
+      <input class="jsy-text-input" type="text" autocomplete="off" maxlength="50">
+    </label>
+  </template>
+  <template data-example="Submit a field observation" data-css="" data-note="Preview a note, edit it and clear it. The draft stays in this page. No text is sent or published." data-wide data-full>
+    <!-- example -->
+  </template>
 </div>
-<div class="notes">
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Draft a short observation.</strong> Type a few words. The field limits the length and sends nothing.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Submit a field observation.</strong> Give the contribution its own labelled field. Ask separately how the writer wants to be credited and explain what will be published.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-invitation</code></td><td>Group an offer and its next action.</td></tr>
+      <tr><td><code>.jsy-invitation__aside</code></td><td>Set secondary material beside the main offer.</td></tr>
+      <tr><td><code>.jsy-invitation__body</code></td><td>Group the title, explanation and primary destination.</td></tr>
+      <tr><td><code>.jsy-invitation__layout</code></td><td>Arrange the text and optional supporting region.</td></tr>
+      <tr><td><code>.jsy-invitation__title</code></td><td>Style the heading that describes the offer.</td></tr>
+      <tr><td><code>.jsy-field</code></td><td>Group one control with its label, hint and feedback.</td></tr>
+      <tr><td><code>.jsy-field__label</code></td><td>Keep the visible label separate from the editable value.</td></tr>
+      <tr><td><code>.jsy-textarea</code></td><td>Style a multiline control and allow its value to wrap.</td></tr>
+    </tbody>
+  </table>
   <h2>Make the outcome explicit</h2>
   <p>The invitation pairs its body with <code>.jsy-invitation__aside</code>. The prompt and example link work on their own. Save the optional <a href="./example-contributions.js" download>draft script</a> beside your page.</p>
   <p>The example script reveals the form, checks for a non-blank note and renders the preview as plain text. Editing clears the old preview. A service that accepts contributions must explain where they go, ask before publishing and handle validation and moderation itself.</p>
   <a href="./reading-room.html">Explore the reading room →</a>
-</div>
+</article>

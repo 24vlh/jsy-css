@@ -1,25 +1,42 @@
 <div class="guide-intro">
-  <p>Plan storage without connecting anything. Import two disks, change Pier to an existing file and filter by Pier. Review both checked disks and resume the one that pauses.</p>
+  <p>Show available capacity, the chosen destination and whether the file already exists. Keep creation and connection as separate choices.</p>
 </div>
-<!-- example -->
-<div class="guide-examples">
-  <section>
-    <h2>Capacity and free space</h2>
-    <p>A virtual maximum describes the disk limit. Host allocation describes space already occupied. Free space inside a project can be zero even when the host still has room.</p>
+<div class="jsy-manual__examples">
+  <template data-example="Capacity and free space" data-css="" data-note="A virtual maximum describes the disk limit. Host allocation describes space already occupied. Free space inside a project can be zero even when the host still has room." data-wide>
     <!-- demo disk-capacity -->
-  </section>
-  <section>
-    <h2>Hidden selections</h2>
-    <p>Keep the count visible across filters. Make the full set available for review before a batch action.</p>
+  </template>
+  <template data-example="Hidden selections" data-css="" data-note="Keep the count visible across filters. Make the full set available for review before a batch action." data-quick data-wide>
     <!-- demo disk-selection -->
-  </section>
+  </template>
+  <template data-example="Plan storage for a workspace" data-css="" data-note="Plan storage without connecting anything. Import two disks, change Pier to an existing file and filter by Pier. Review both checked disks and resume the one that pauses." data-wide data-full>
+    <!-- example -->
+  </template>
 </div>
-<div class="notes">
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Hidden selections.</strong> Keep the count visible across filters. Make the full set available for review before a batch action.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Plan storage for a workspace.</strong> Show available capacity, the chosen destination and whether the file already exists. Keep creation and connection as separate choices.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-comparison</code></td><td>Group rows that compare the same property across alternatives.</td></tr>
+      <tr><td><code>.jsy-comparison__field</code></td><td>Label the property being compared.</td></tr>
+      <tr><td><code>.jsy-comparison__row</code></td><td>Keep a single field and its values together when columns stack.</td></tr>
+      <tr><td><code>.jsy-comparison__values</code></td><td>Lay out the values for one property.</td></tr>
+      <tr><td><code>.jsy-comparison__values--pair</code></td><td>Use two value slots for the original and proposed values.</td></tr>
+      <tr><td><code>.jsy-choice</code></td><td>Align an input and its label, including text that wraps.</td></tr>
+      <tr><td><code>.jsy-icon--large</code></td><td>Use a 2.625em symbol for prominent tools.</td></tr>
+    </tbody>
+  </table>
   <h2>Build a disk manager</h2>
-  <p>Load <code>all.css</code> or use the individual stylesheets in View code. Save <a href="./example-project-disks.js" download>example-project-disks.js</a> beside the copied HTML to enable the interactive example.</p>
+  <p>Load <code>all.css</code> or use the individual stylesheets in Code. Save <a href="./example-project-disks.js" download>example-project-disks.js</a> beside the copied HTML to enable the interactive example.</p>
   <p>Choose <strong>Use no disks</strong> to record an explicit empty list. Reset practice returns to an undecided plan. Add disk lets you create a new file or locate an existing one in Bay or Dune. Both existing files have the same name but different IDs.</p>
   <p>Use labelled selects for source and mount point. Choose the same existing file or mount point twice to see why the review is blocked. Remove from plan drops a draft entry without deleting a file.</p>
   <p>Inspect one disk for capacity. Review checked disks to locate existing files or simulate creating new ones. Check an unknown result before continuing. Registration, connection and access checks are separate. Close and reopen the review to continue from each result.</p>
   <p>Try the Dune file to see a full disk after verification. Reset practice clears this page’s sample data. Without scripts the measurements and filter example remain readable. The host handles identity, storage, permissions and recovery. No system or file access takes place.</p>
   <a href="./setup-manager.html">Explore setup and recovery →</a>
-</div>
+</article>

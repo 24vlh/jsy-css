@@ -1,40 +1,49 @@
 <div class="guide-intro">
   <p>Let people inspect extra detail without leaving the page. Keep information needed for a decision visible outside the disclosure.</p>
-  <p>Open the report details, then open two chart questions in turn. The report stays open. Each chart question closes the previous one.</p>
 </div>
-<!-- example -->
-<div class="guide-examples">
-  <section>
-    <h2>Independent details</h2>
-    <p>Open one note without changing the state of any other disclosure.</p>
-    <template data-example="Independent details" data-css="disclosure">
-      <details class="jsy-disclosure">
-        <summary>About these times</summary>
-        <div class="jsy-disclosure__body">The station records local time.</div>
-      </details>
-    </template>
-  </section>
-  <section>
-    <h2>Exclusive group</h2>
-    <p>Open the second question. A shared name closes the first when the browser supports grouped disclosures.</p>
-    <template data-example="Exclusive group" data-css="disclosure">
-      <div class="jsy-accordion">
-        <details class="jsy-disclosure" name="reading-help">
-        <summary>Which readings count?</summary>
-        <div class="jsy-disclosure__body">All confirmed readings.</div>
-      </details>
-        <details class="jsy-disclosure" name="reading-help">
-        <summary>When is the report ready?</summary>
-        <div class="jsy-disclosure__body">At the end of the shift.</div>
-      </details>
-      </div>
-    </template>
-  </section>
+<div class="jsy-manual__examples">
+  <template data-example="Independent details" data-css="disclosure" data-note="Open one note without changing the state of any other disclosure." data-quick>
+    <details class="jsy-disclosure">
+      <summary>About these times</summary>
+      <div class="jsy-disclosure__body">The station records local time.</div>
+    </details>
+  </template>
+  <template data-example="Exclusive group" data-css="disclosure" data-note="Open the second question. A shared name closes the first when the browser supports grouped disclosures.">
+    <div class="jsy-accordion">
+      <details class="jsy-disclosure" name="reading-help">
+      <summary>Which readings count?</summary>
+      <div class="jsy-disclosure__body">All confirmed readings.</div>
+    </details>
+      <details class="jsy-disclosure" name="reading-help">
+      <summary>When is the report ready?</summary>
+      <div class="jsy-disclosure__body">At the end of the shift.</div>
+    </details>
+    </div>
+  </template>
+  <template data-example="Group related questions" data-css="" data-note="Open the report details, then open two chart questions in turn. The report stays open. Each chart question closes the previous one." data-wide data-full>
+    <!-- example -->
+  </template>
 </div>
-<div class="notes">
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Independent details.</strong> Open one note without changing the state of any other disclosure.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Group related questions.</strong> Place a short summary first in each details element. Use a shared name only if opening one answer should close another.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-disclosure</code></td><td>Style a native details element. Its first child must be a summary.</td></tr>
+      <tr><td><code>.jsy-disclosure__body</code></td><td>Group the content revealed below the summary.</td></tr>
+      <tr><td><code>.jsy-accordion</code></td><td>Group adjacent details elements with shared dividers.</td></tr>
+      <tr><td><code>.jsy-accordion--contained</code></td><td>Add an outer frame to the group.</td></tr>
+    </tbody>
+  </table>
   <h2>Choose what can stay open</h2>
   <p>Give <code>details</code> the class <code>.jsy-disclosure</code>. Put a short, descriptive <code>summary</code> first. Keep links and buttons inside <code>.jsy-disclosure__body</code> so the summary has just one action.</p>
   <p>Use <code>.jsy-accordion</code> to group related items. Add <code>.jsy-accordion--contained</code> for a frame. Give the details elements a shared, unique <code>name</code> to keep at most one open. Omit the name to let people compare several answers.</p>
   <p>The browser handles the open state, Enter and Space. Omit <code>open</code> to start collapsed. Use a different name for every independent group on the page.</p>
   <a href="./tabs.html">Switch between related panels →</a>
-</div>
+</article>

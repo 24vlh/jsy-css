@@ -1,34 +1,45 @@
 <div class="guide-intro">
   <p>Combine one required item with optional accessories and make the consequences of each choice visible.</p>
-  <p>Pick one recorder and any accessories. The packing list shows the weight of each selection and the total. Reset the kit to restore the initial choices.</p>
 </div>
-<!-- example -->
-<div class="guide-examples">
-  <section>
-    <h2>One base item</h2>
-    <p>Choose a model. The shared radio name ensures only one can be packed.</p>
-    <template data-example="One base item" data-css="choice">
-      <fieldset class="jsy-choices">
-        <legend>Recorder (required)</legend>
-        <label class="jsy-choice jsy-choice--card"><input type="radio" required class="jsy-radio" name="base-model" value="1"> Pocket 1</label>
-        <label class="jsy-choice jsy-choice--card"><input type="radio" class="jsy-radio" name="base-model" value="2"> Field 2</label>
-      </fieldset>
-    </template>
-  </section>
-  <section>
-    <h2>Optional extras</h2>
-    <p>Check both items, then clear either one. Each accessory can be chosen independently.</p>
-    <template data-example="Optional extras" data-css="choice">
-      <fieldset class="jsy-choices">
-        <legend>Accessories</legend>
-        <label class="jsy-choice"><input type="checkbox" class="jsy-checkbox" name="add-ons" value="1"> Windshield</label>
-        <label class="jsy-choice"><input type="checkbox" class="jsy-checkbox" name="add-ons" value="2"> Tripod</label>
-      </fieldset>
-    </template>
-  </section>
+<div class="jsy-manual__examples">
+  <template data-example="One base item" data-css="choice" data-note="Choose a model. The shared radio name ensures only one can be packed." data-quick>
+    <fieldset class="jsy-choices">
+      <legend>Recorder (required)</legend>
+      <label class="jsy-choice jsy-choice--card"><input type="radio" required class="jsy-radio" name="base-model" value="1"> Pocket 1</label>
+      <label class="jsy-choice jsy-choice--card"><input type="radio" class="jsy-radio" name="base-model" value="2"> Field 2</label>
+    </fieldset>
+  </template>
+  <template data-example="Optional extras" data-css="choice" data-note="Check both items, then clear either one. Each accessory can be chosen independently.">
+    <fieldset class="jsy-choices">
+      <legend>Accessories</legend>
+      <label class="jsy-choice"><input type="checkbox" class="jsy-checkbox" name="add-ons" value="1"> Windshield</label>
+      <label class="jsy-choice"><input type="checkbox" class="jsy-checkbox" name="add-ons" value="2"> Tripod</label>
+    </fieldset>
+  </template>
+  <template data-example="Build a kit" data-css="" data-note="Pick one recorder and any accessories. The packing list shows the weight of each selection and the total. Reset the kit to restore the initial choices." data-wide data-full>
+    <!-- example -->
+  </template>
 </div>
-<div class="notes">
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>One base item.</strong> Choose a model. The shared radio name ensures only one can be packed.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Build a kit.</strong> Keep mutually exclusive base models in one radio group. Treat optional extras independently and recompute the summary after each change.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-setup</code></td><td>Set the container for a selection with a summary.</td></tr>
+      <tr><td><code>.jsy-setup__layout</code></td><td>Position the main content beside the summary when space allows.</td></tr>
+      <tr><td><code>.jsy-setup__summary</code></td><td>Group the current choice, totals or measurements.</td></tr>
+      <tr><td><code>.jsy-choice</code></td><td>Align an input and its label, including text that wraps.</td></tr>
+      <tr><td><code>.jsy-choice--card</code></td><td>Frame the complete label as a selectable option.</td></tr>
+      <tr><td><code>.jsy-facts</code></td><td>Use on a definition list for paired terms and values.</td></tr>
+    </tbody>
+  </table>
   <h2>Make each choice understandable</h2>
   <p>Use a fieldset and legend for each group. Radios select one item. Checkboxes allow any combination of extras. Each label includes its own weight so the checklist still works without scripts.</p>
   <p>The optional <a href="./example-kits.js" download>packing script</a> adds the gram values in the checked inputs and updates a native output. The example uses fictional figures. The application owns the starting selection, units, compatibility and any purchasing rules. See the <a href="./equipment.html">complete equipment guide</a>.</p>
-</div>
+</article>

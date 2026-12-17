@@ -1,27 +1,43 @@
 <div class="guide-intro">
   <p>Distinguish a reachable service from a current, reliable reading. Show the evidence behind a warning before offering a repair.</p>
-  <p>Open each sample report. The connection tells you whether the gateway responds. Check the time of each reading separately.</p>
 </div>
-<!-- example -->
-<div class="guide-examples">
-  <section>
-    <h2>Connection</h2>
-    <p>Name the scope of the check. A successful connection only describes reachability.</p>
-    <template data-example="Connection" data-css="status">
-      <span class="jsy-status jsy-status--positive">Gateway reachable</span>
-    </template>
-  </section>
-  <section>
-    <h2>Freshness</h2>
-    <p>Give the last confirmed time so the reader can judge an old reading.</p>
-    <template data-example="Freshness" data-css="status">
-      <span class="jsy-status jsy-status--warning">Last report at 06:30 · delayed</span>
-    </template>
-  </section>
+<div class="jsy-manual__examples">
+  <template data-example="Connection" data-css="status" data-note="Name the scope of the check. A successful connection only describes reachability." data-quick>
+    <span class="jsy-status jsy-status--positive">Gateway reachable</span>
+  </template>
+  <template data-example="Freshness" data-css="status" data-note="Give the last confirmed time so the reader can judge an old reading.">
+    <span class="jsy-status jsy-status--warning">Last report at 06:30 · delayed</span>
+  </template>
+  <template data-example="Check status and freshness" data-css="" data-note="Open each sample report. The connection tells you whether the gateway responds. Check the time of each reading separately." data-wide data-full>
+    <!-- example -->
+  </template>
 </div>
-<div class="notes">
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Connection.</strong> Name the scope of the check. A successful connection only describes reachability.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Check status and freshness.</strong> Report the state and when it was observed. If a reading is late, keep the last known value and label it as such.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-status</code></td><td>Present a short state in text with an accompanying indicator.</td></tr>
+      <tr><td><code>.jsy-status--negative</code></td><td>Mark a failed or unavailable state.</td></tr>
+      <tr><td><code>.jsy-status--positive</code></td><td>Identify a successful or healthy state.</td></tr>
+      <tr><td><code>.jsy-status--warning</code></td><td>Identify a condition that needs attention.</td></tr>
+      <tr><td><code>.jsy-notice</code></td><td>Frame feedback with an optional icon and actions.</td></tr>
+      <tr><td><code>.jsy-notice--warning</code></td><td>Explain a condition before the reader continues.</td></tr>
+      <tr><td><code>.jsy-notice__content</code></td><td>Group the title, message and available actions.</td></tr>
+      <tr><td><code>.jsy-notice__message</code></td><td>Describe what happened and any next step.</td></tr>
+      <tr><td><code>.jsy-notice__title</code></td><td>Put the result first in the heading.</td></tr>
+      <tr><td><code>.jsy-disclosure</code></td><td>Style a native details element. Its first child must be a summary.</td></tr>
+      <tr><td><code>.jsy-disclosure__body</code></td><td>Group the content revealed below the summary.</td></tr>
+    </tbody>
+  </table>
   <h2>Explain what the system knows</h2>
   <p>Combine a labelled <code>.jsy-status</code> with a <code>.jsy-notice</code> for the overall impact. Use <code>.jsy-facts</code> to pair each affected source with its last observation and time. Give the reader an action they can take.</p>
   <p>The station report considers a reading more than 15 minutes old stale. Each application chooses its own interval and decides when to show cached data. Keep the observation time visible when the connection drops. If no reading exists, explain why.</p>
   <a href="./capacity.html">Show usage and reserves →</a>
-</div>
+</article>

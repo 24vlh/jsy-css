@@ -238,8 +238,10 @@ export async function verifyInspection(page, origin, scripts) {
     await page.goto(`${origin}/inspection.html`);
     assert.ok(await page.locator("#inspection-fallback").isVisible());
     assert.ok(await page.locator("#inspection-demo").isHidden());
-    await page.locator(".guide-examples .jsy-disclosure summary").press("Enter");
-    assert.ok(await page.locator(".guide-examples .jsy-facts").isVisible());
+    await page
+      .locator(".jsy-manual__example:not(:has(#sample)) .jsy-disclosure summary")
+      .press("Enter");
+    assert.ok(await page.locator(".jsy-manual__example:not(:has(#sample)) .jsy-facts").isVisible());
     return;
   }
   const test = await page

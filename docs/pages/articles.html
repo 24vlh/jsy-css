@@ -1,24 +1,40 @@
 <div class="guide-intro">
   <p>Present a whole issue in a consistent order so readers can choose by subject or time available.</p>
-  <p>Scan the titles and compare the time or material each story involves. Try the <a href="./journal.html#stories">complete issue</a> to see the list in context.</p>
 </div>
-<!-- example -->
-<div class="guide-examples">
-  <section>
-    <h2>Text entry</h2>
-    <p>Keep the title actionable even when no thumbnail or author image is available.</p>
-    <template data-example="Text entry" data-css="story">
-      <article class="jsy-story">
-        <div class="jsy-story__copy">
-          <h3 class="jsy-story__title"><a href="./essay.html">At the water’s edge</a></h3>
-          <p>See how a small boat can change the apparent scale of a bay.</p>
-        </div>
-      </article>
-    </template>
-  </section>
+<div class="jsy-manual__examples">
+  <template data-example="Text entry" data-css="story" data-note="Keep the title actionable even when no thumbnail or author image is available." data-quick data-wide>
+    <article class="jsy-story">
+      <div class="jsy-story__copy">
+        <h3 class="jsy-story__title"><a href="./essay.html">At the water’s edge</a></h3>
+        <p>See how a small boat can change the apparent scale of a bay.</p>
+      </div>
+    </article>
+  </template>
+  <template data-example="Browse the latest stories" data-css="" data-note="Scan the titles and compare the time or material each story involves. Try the complete issue to see the list in context." data-wide data-full>
+    <!-- example -->
+  </template>
 </div>
-<div class="notes">
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Text entry.</strong> Keep the title actionable even when no thumbnail or author image is available.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Browse the latest stories.</strong> Put each headline in its own link. Group the summary and publication date with that headline so each entry makes sense in isolation.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-article-list</code></td><td>Arrange related story entries in reading order.</td></tr>
+      <tr><td><code>.jsy-story</code></td><td>Group the headline, supporting text and optional image for a story.</td></tr>
+      <tr><td><code>.jsy-story--row</code></td><td>Place the image beside the text where space allows.</td></tr>
+      <tr><td><code>.jsy-story__copy</code></td><td>Group the title, summary and metadata.</td></tr>
+      <tr><td><code>.jsy-story__media</code></td><td>Reserve an area for the illustration.</td></tr>
+      <tr><td><code>.jsy-story__meta</code></td><td>Show the publication date or reading time.</td></tr>
+      <tr><td><code>.jsy-story__title</code></td><td>Identify the linked headline within the story.</td></tr>
+    </tbody>
+  </table>
   <h2>Keep one destination per title</h2>
   <p>Use a list of articles. Each title is a heading with its own link. The summary and metadata remain selectable. A date goes in <code>time</code> with a machine-readable <code>datetime</code>. The sample dates belong to a fictional issue.</p>
   <p>Add <code>.jsy-story--row</code> for a thumbnail beside the summary. When the two no longer fit, the image moves above the text. Omit the media wrapper or the metadata list when the story has none. The <a href="./featured.html">featured selection</a> includes text-only stories.</p>
-</div>
+</article>

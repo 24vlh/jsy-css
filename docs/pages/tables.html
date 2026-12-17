@@ -1,45 +1,55 @@
 <div class="guide-intro">
   <p>Line up comparable values under stable row and column headings. Use a list for records that share no common columns.</p>
-  <p>Change density to adjust the totals table. The comparison below stays compact. Scroll down inside it to keep the column headings in view, then across to follow a station.</p>
 </div>
-<!-- example -->
-<div class="guide-examples">
-  <section>
-    <h2>Small table</h2>
-    <p>Use row and column headers so each count has two meaningful coordinates.</p>
-    <template data-example="Small table" data-css="table">
+<div class="jsy-manual__examples">
+  <template data-example="Small table" data-css="table" data-note="Use row and column headers so each count has two meaningful coordinates." data-quick>
+    <table class="jsy-table">
+      <caption>Reports by shift</caption>
+      <thead><tr><th scope="col">Shift</th><th class="jsy-table__number" scope="col">Reports</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Early</th><td class="jsy-table__number">12</td></tr>
+        <tr><th scope="row">Late</th><td class="jsy-table__number">8</td></tr>
+      </tbody>
+    </table>
+  </template>
+  <template data-example="Compact table" data-css="table" data-note="Change density on a local surface to fit more rows without shrinking the surrounding text.">
+    <div class="jsy" data-jsy-density="compact">
       <table class="jsy-table">
-        <caption>Reports by shift</caption>
-        <thead><tr><th scope="col">Shift</th><th class="jsy-table__number" scope="col">Reports</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Early</th><td class="jsy-table__number">12</td></tr>
-          <tr><th scope="row">Late</th><td class="jsy-table__number">8</td></tr>
-        </tbody>
-      </table>
-    </template>
-  </section>
-  <section>
-    <h2>Compact table</h2>
-    <p>Change density on a local surface to fit more rows without shrinking the surrounding text.</p>
-    <template data-example="Compact table" data-css="table">
-      <div class="jsy" data-jsy-density="compact">
-        <table class="jsy-table">
-        <caption>Compact shift summary</caption>
-        <thead><tr><th scope="col">Shift</th><th class="jsy-table__number" scope="col">Reports</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Early</th><td class="jsy-table__number">12</td></tr>
-          <tr><th scope="row">Late</th><td class="jsy-table__number">8</td></tr>
-        </tbody>
-      </table>
-      </div>
-    </template>
-  </section>
+      <caption>Compact shift summary</caption>
+      <thead><tr><th scope="col">Shift</th><th class="jsy-table__number" scope="col">Reports</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Early</th><td class="jsy-table__number">12</td></tr>
+        <tr><th scope="row">Late</th><td class="jsy-table__number">8</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </template>
+  <template data-example="Read a wide table on a small screen" data-css="" data-note="Change density to adjust the totals table. The comparison below stays compact. Scroll down inside it to keep the column headings in view, then across to follow a station." data-wide data-full>
+    <!-- example -->
+  </template>
 </div>
-<div class="notes">
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Small table.</strong> Use row and column headers so each count has two meaningful coordinates.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Read a wide table on a small screen.</strong> Give the table a caption and identify column headings. Contain horizontal scrolling within the table region so the page stays readable.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-table</code></td><td>Style a semantic data table. Keep the caption and header associations.</td></tr>
+      <tr><td><code>.jsy-table--pinned</code></td><td>Keep the identifying column in view while scrolling.</td></tr>
+      <tr><td><code>.jsy-table__number</code></td><td>Align numerical values for comparison.</td></tr>
+      <tr><td><code>.jsy-table-scroll</code></td><td>Limit scrolling to the table and let keyboard users reach the region.</td></tr>
+      <tr><td><code>.jsy-table-scroll--sticky</code></td><td>Keep column headings visible as the table scrolls.</td></tr>
+    </tbody>
+  </table>
   <h2>Keep columns comparable</h2>
   <p>Use <code>table.jsy-table</code> with a caption or accessible name and scoped row and column headers. Mark measurements and their headings with <code>.jsy-table__number</code> for aligned digits. Keep units in the heading or beside the value.</p>
   <p>Wrap wide tables in <code>.jsy-table-scroll</code>. Give the region a name and a keyboard stop. Set <code>--jsy-table-min</code> to the minimum readable width of this data. It accepts a CSS length and defaults to <code>auto</code>.</p>
   <p>For one row of column headings, <code>.jsy-table-scroll--sticky</code> limits the region to 16em and keeps headings visible. Short screens under 36rem tall use normal page scrolling.</p>
   <p>Use <code>.jsy-table--pinned</code> with a row header first in every row. It reserves up to 12em for the first column and divides the rest evenly. Give the table enough minimum width for all columns. Below 32em of available space the first column scrolls with the rest.</p>
   <a href="./records.html">Sort, filter and select rows →</a>
-</div>
+</article>

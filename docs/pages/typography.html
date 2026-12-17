@@ -1,29 +1,38 @@
 <div class="guide-intro">
   <p>Set a hierarchy that lets people scan headings and read a paragraph without losing their line.</p>
-  <p>Use the text size control to test 100%, 125%, 150% and 200%. Each step scales from the document root. A second surface inherits that scale unless it sets its own.</p>
 </div>
-<!-- example -->
-<div class="guide-examples">
-  <section>
-    <h2>Reading measure</h2>
-    <p>For a paragraph in an article, give the lines room to breathe.</p>
-    <template data-example="Reading measure" data-css="">
-      <div class="jsy-reading">
-        <p>As the water recedes, a second set of steps appears below the landing. The last step remains submerged until noon.</p>
-      </div>
-    </template>
-  </section>
-  <section>
-    <h2>Labels and values</h2>
-    <p>Keep the value prominent and put secondary context in the smaller type size.</p>
-    <template data-example="Labels and values" data-css="">
-      <p><strong style="font-size:var(--jsy-type-heading)">2.4 m</strong><br>
-        <small>Morning reading · 06:00</small>
-      </p>
-    </template>
-  </section>
+<div class="jsy-manual__examples">
+  <template data-example="Reading measure" data-css="" data-note="For a paragraph in an article, give the lines room to breathe." data-quick>
+    <div class="jsy-reading">
+      <p>As the water recedes, a second set of steps appears below the landing. The last step remains submerged until noon.</p>
+    </div>
+  </template>
+  <template data-example="Labels and values" data-css="" data-note="Keep the value prominent and put secondary context in the smaller type size.">
+    <p><strong style="font-size:var(--jsy-type-heading)">2.4 m</strong><br>
+      <small>Morning reading · 06:00</small>
+    </p>
+  </template>
+  <template data-example="Read a chart explanation" data-css="" data-note="Use the text size control to test 100%, 125%, 150% and 200%. Each step scales from the document root. A second surface inherits that scale unless it sets its own." data-wide data-full>
+    <!-- example -->
+  </template>
 </div>
-<div class="notes">
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Reading measure.</strong> For a paragraph in an article, give the lines room to breathe.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Read a chart explanation.</strong> Choose headings by their place in the document. Use text roles for supporting labels and let the reading column limit line length.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy</code></td><td>Set on the body or a parent region to scope JSY typography, colours and spacing.</td></tr>
+      <tr><td><code>.jsy-reading</code></td><td>Limit a passage to 66ch and give its lines extra breathing room.</td></tr>
+      <tr><td><code>.jsy-stack</code></td><td>Arrange direct children vertically with the shared block gap.</td></tr>
+      <tr><td><code>data-jsy-scale</code></td><td>Set 100, 125, 150 or 200 on the surface. Keep controls usable at the largest size.</td></tr>
+    </tbody>
+  </table>
   <h2>Set the reading rhythm</h2>
   <p>Body text uses a line height of 1.55. A paragraph is at most 70ch wide. The <code>.jsy-reading</code> class narrows the measure to 66ch and increases the line height to 1.8.</p>
   <p>Headings use weight 600 and a 1.12 line height. The display and title sizes adapt to viewport width. Keep the heading level that fits the document outline.</p>
@@ -34,4 +43,4 @@
   </dl>
   <p>IBM Plex Sans includes Regular 400, Semibold 600 and Bold 700. Try the weight controls on the <a href="./index.html">overview</a> or read the <a href="./article.html">full article</a>.</p>
   <a href="./spacing.html">Compare spacing →</a>
-</div>
+</article>

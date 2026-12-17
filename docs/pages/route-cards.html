@@ -1,34 +1,48 @@
 <div class="guide-intro">
   <p>Help visitors decide whether an outing suits them before they read every stop.</p>
-  <p>Give readers the start, finish, number of stops and duration before they open the <a href="./route.html">full itinerary</a>.</p>
 </div>
-<!-- example -->
-<div class="guide-examples">
-  <section>
-    <h2>Text preview</h2>
-    <p>Omit the picture and lead with the route length when space is limited.</p>
-    <template data-example="Text preview" data-css="card link">
-      <article class="jsy-card">
-        <div class="jsy-card__body">
-          <span class="jsy-card__meta">3 days · 6 stops</span>
-          <h3 class="jsy-card__title"><a class="jsy-link" href="./route.html">From lighthouse to bridge</a></h3>
-        </div>
-      </article>
-    </template>
-  </section>
-  <section>
-    <h2>Plan or record</h2>
-    <p>Offer the route and the field notes separately when the trip has already taken place.</p>
-    <template data-example="Plan or record" data-css="actions button link">
-      <div class="jsy-actions">
-        <a class="jsy-button jsy-button--primary" href="./route.html">See the route</a>
-        <a class="jsy-link jsy-link--action" href="./logbook.html">Read the notes</a>
+<div class="jsy-manual__examples">
+  <template data-example="Text preview" data-css="card link" data-note="Omit the picture and lead with the route length when space is limited." data-quick>
+    <article class="jsy-card">
+      <div class="jsy-card__body">
+        <span class="jsy-card__meta">3 days · 6 stops</span>
+        <h3 class="jsy-card__title"><a class="jsy-link" href="./route.html">From lighthouse to bridge</a></h3>
       </div>
-    </template>
-  </section>
+    </article>
+  </template>
+  <template data-example="Plan or record" data-css="actions button link" data-note="Offer the route and the field notes separately when the trip has already taken place.">
+    <div class="jsy-actions">
+      <a class="jsy-button jsy-button--primary" href="./route.html">See the route</a>
+      <a class="jsy-link jsy-link--action" href="./logbook.html">Read the notes</a>
+    </div>
+  </template>
+  <template data-example="Offer a route and its history" data-css="" data-note="Give readers the start, finish, number of stops and duration before they open the full itinerary." data-wide data-full>
+    <!-- example -->
+  </template>
 </div>
-<div class="notes">
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Text preview.</strong> Omit the picture and lead with the route length when space is limited.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Offer a route and its history.</strong> Include the start, scope and duration before the main link. Distinguish planning a route from reading a previous visit.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-card</code></td><td>Frame one item or group of related actions.</td></tr>
+      <tr><td><code>.jsy-card--horizontal</code></td><td>Place the media beside the card body when space permits.</td></tr>
+      <tr><td><code>.jsy-card__body</code></td><td>Wrap the heading, summary and controls in a padded content region.</td></tr>
+      <tr><td><code>.jsy-card__media</code></td><td>Reserve the image region at the edge of the card.</td></tr>
+      <tr><td><code>.jsy-card__meta</code></td><td>Show secondary information such as date or duration.</td></tr>
+      <tr><td><code>.jsy-card__title</code></td><td>Apply the card heading size without changing its semantic level.</td></tr>
+      <tr><td><code>.jsy-actions</code></td><td>Group primary and supporting destinations. Preserve the intended reading order in the markup.</td></tr>
+      <tr><td><code>.jsy-facts</code></td><td>Use on a definition list for paired terms and values.</td></tr>
+      <tr><td><code>.jsy-facts--grid</code></td><td>Let short label and value pairs share a row.</td></tr>
+    </tbody>
+  </table>
   <h2>Build the summary from a card and facts</h2>
   <p>Use a <a href="./cards.html">horizontal card</a> with a single heading link. Put the duration by the title and use a <a href="./place.html">facts grid</a> for the endpoints. Omit the media wrapper for a text-only route.</p>
   <p>Replace the link with your own route. The example uses fictional locations.</p>
-</div>
+</article>

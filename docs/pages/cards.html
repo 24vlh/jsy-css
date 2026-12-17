@@ -1,76 +1,87 @@
 <div class="guide-intro">
   <p>Offer a short preview of each destination. Give separate actions their own controls when a card does more than open a page.</p>
-  <p>These cards offer a chart, a short guide and a report. Open <strong>About</strong> to check what the report covers before following its link.</p>
 </div>
-<!-- example -->
-<div class="guide-examples">
-  <section>
-    <h2>Application panel</h2>
-    <p>Use one shell for the application. Put a short title and a frequent action in the header. Open <strong>Menu</strong> for secondary destinations. The panel body fills its column and the panel stops at its content height.</p>
-    <template data-example="Application panel" data-css="patterns/shell card button link data">
-      <div class="jsy-shell jsy-shell--framed">
-        <header class="jsy-shell__header">
-          <h3 class="jsy-shell__title">Station desk</h3>
-          <a class="jsy-button" href="./records.html">All readings</a>
-        </header>
-        <div class="jsy-shell__body">
-          <details class="jsy-shell__sidebar">
-            <summary>Menu</summary>
-            <nav class="jsy-stack" aria-label="Station desk">
-              <a class="jsy-link" href="./trends.html">Trends</a>
-              <a class="jsy-link" href="./metrics.html">Totals</a>
-            </nav>
-          </details>
-          <div class="jsy-shell__content">
-            <article class="jsy-card jsy-card--panel">
-              <header class="jsy-card__header">
-                <h4 class="jsy-card__title">North basin</h4>
-                <div class="jsy-card__actions"><a class="jsy-button jsy-button--quiet" href="./trends.html">Compare</a></div>
-              </header>
-              <div class="jsy-card__body">
-                <dl class="jsy-facts jsy-facts--actions">
-                  <div><dt>Recorded</dt><dd>08:00</dd></div>
-                  <div><dt>Level</dt><dd>3 m</dd></div>
-                  <div><dt>Report</dt><dd><span class="jsy-facts__value">north-basin-weekly-comparison.csv</span><a class="jsy-button" href="./records.html">Open</a></dd></div>
-                </dl>
-              </div>
-            </article>
-          </div>
+<div class="jsy-manual__examples">
+  <template data-example="Application panel" data-css="patterns/shell card button link data" data-note="Use one shell for the application. Put a short title and a frequent action in the header. Open Menu for secondary destinations. The panel body fills its column and the panel stops at its content height." data-wide>
+    <div class="jsy-shell jsy-shell--framed">
+      <header class="jsy-shell__header">
+        <h3 class="jsy-shell__title">Station desk</h3>
+        <a class="jsy-button" href="./records.html">All readings</a>
+      </header>
+      <div class="jsy-shell__body">
+        <details class="jsy-shell__sidebar">
+          <summary>Menu</summary>
+          <nav class="jsy-stack" aria-label="Station desk">
+            <a class="jsy-link" href="./trends.html">Trends</a>
+            <a class="jsy-link" href="./metrics.html">Totals</a>
+          </nav>
+        </details>
+        <div class="jsy-shell__content">
+          <article class="jsy-card jsy-card--panel">
+            <header class="jsy-card__header">
+              <h4 class="jsy-card__title">North basin</h4>
+              <div class="jsy-card__actions"><a class="jsy-button jsy-button--quiet" href="./trends.html">Compare</a></div>
+            </header>
+            <div class="jsy-card__body">
+              <dl class="jsy-facts jsy-facts--actions">
+                <div><dt>Recorded</dt><dd>08:00</dd></div>
+                <div><dt>Level</dt><dd>3 m</dd></div>
+                <div><dt>Report</dt><dd><span class="jsy-facts__value">north-basin-weekly-comparison.csv</span><a class="jsy-button" href="./records.html">Open</a></dd></div>
+              </dl>
+            </div>
+          </article>
         </div>
       </div>
-    </template>
-    <p>Use <code>.jsy-shell__title</code> on the application heading. Pair <code>.jsy-card--panel</code> with <code>.jsy-card__header</code> and <code>.jsy-card__body</code>. Use Compact density on the containing surface for closer spacing. Keep the primary action available when the menu closes.</p>
-  </section>
-  <section>
-    <h2>Text first</h2>
-    <p>Use a heading and one destination for a short reference. The rest of the card remains selectable text.</p>
-    <template data-example="Text first" data-css="card link">
-      <article class="jsy-card">
-        <div class="jsy-card__body">
-          <strong class="jsy-card__title">The higher tide</strong>
-          <p>Follow two readings through a day at the quay.</p>
-          <div class="jsy-card__actions"><a class="jsy-link jsy-link--action" href="./reading-journey.html">Read more about the higher tide</a></div>
-        </div>
-      </article>
-    </template>
-  </section>
-  <section>
-    <h2>Soft surface</h2>
-    <p>Separate a supporting item from the main destination with a quieter background.</p>
-    <template data-example="Soft surface" data-css="card link">
-      <article class="jsy-card jsy-card--soft">
-        <div class="jsy-card__body">
-          <strong class="jsy-card__title">The route</strong>
-          <p>Find out when the next visit starts.</p>
-          <div class="jsy-card__actions"><a class="jsy-link jsy-link--action" href="./itinerary.html">Read more about the route</a></div>
-        </div>
-      </article>
-    </template>
-  </section>
+    </div>
+  </template>
+  <template data-example="Text first" data-css="card link" data-note="Use a heading and one destination for a short reference. The rest of the card remains selectable text." data-quick data-wide>
+    <article class="jsy-card">
+      <div class="jsy-card__body">
+        <strong class="jsy-card__title">The higher tide</strong>
+        <p>Follow two readings through a day at the quay.</p>
+        <div class="jsy-card__actions"><a class="jsy-link jsy-link--action" href="./reading-journey.html">Read more about the higher tide</a></div>
+      </div>
+    </article>
+  </template>
+  <template data-example="Soft surface" data-css="card link" data-note="Separate a supporting item from the main destination with a quieter background." data-wide>
+    <article class="jsy-card jsy-card--soft">
+      <div class="jsy-card__body">
+        <strong class="jsy-card__title">The route</strong>
+        <p>Find out when the next visit starts.</p>
+        <div class="jsy-card__actions"><a class="jsy-link jsy-link--action" href="./itinerary.html">Read more about the route</a></div>
+      </div>
+    </article>
+  </template>
+  <template data-example="Browse a collection" data-css="" data-note="These cards offer a chart, a short guide and a report. Open About to check what the report covers before following its link." data-wide data-full>
+    <!-- example -->
+  </template>
 </div>
-<div class="notes">
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Text first.</strong> Use a heading and one destination for a short reference. The rest of the card remains selectable text.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Browse a collection.</strong> Group each item under one heading. Put navigation on the title and keep independent actions outside its link.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-card</code></td><td>Frame one item or group of related actions.</td></tr>
+      <tr><td><code>.jsy-card--panel</code></td><td>Use the full width for an operational panel with a separate heading row.</td></tr>
+      <tr><td><code>.jsy-card--soft</code></td><td>Use a quieter surface to separate supporting content.</td></tr>
+      <tr><td><code>.jsy-card__actions</code></td><td>Group actions at the end of the card.</td></tr>
+      <tr><td><code>.jsy-card__body</code></td><td>Wrap the heading, summary and controls in a padded content region.</td></tr>
+      <tr><td><code>.jsy-card__header</code></td><td>Pair a panel title with its controls above the body.</td></tr>
+      <tr><td><code>.jsy-card__media</code></td><td>Reserve the image region at the edge of the card.</td></tr>
+      <tr><td><code>.jsy-card__meta</code></td><td>Show secondary information such as date or duration.</td></tr>
+      <tr><td><code>.jsy-card__title</code></td><td>Apply the card heading size without changing its semantic level.</td></tr>
+    </tbody>
+  </table>
   <h2>Choose the parts that serve the content</h2>
   <p>A <code>.jsy-card</code> can contain media, a body and a group of actions. Place the metadata and an appropriately levelled heading inside <code>.jsy-card__body</code>. The action group aligns to the bottom when the card has spare space.</p>
   <p>Use a link for a destination and a button for a separate action. Keep them beside each other so each has its own accessible name and focus target. The landscape here is decorative. Supply alternative text for images that carry information.</p>
   <p>Try the same media card in a <a href="./directory.html">searchable directory</a> and a <a href="./carousel.html">carousel</a>.</p>
-</div>
+  <h2>Using the examples</h2>
+  <p>Use <code>.jsy-shell__title</code> on the application heading. Pair <code>.jsy-card--panel</code> with <code>.jsy-card__header</code> and <code>.jsy-card__body</code>. Use Compact density on the containing surface for closer spacing. Keep the primary action available when the menu closes.</p>
+</article>

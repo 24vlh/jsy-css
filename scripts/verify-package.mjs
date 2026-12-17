@@ -80,6 +80,7 @@ const exports = [
   "patterns/gallery.css",
   "patterns/playlist.css",
   "patterns/document.css",
+  "patterns/manual.css",
   "patterns/masthead.css",
   "patterns/footer.css",
   "patterns/cover.css",

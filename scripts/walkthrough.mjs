@@ -123,13 +123,15 @@ export function walkthrough(id, pages, code) {
     if (!Object.hasOwn(pages, slug)) throw new Error(`Unknown pattern ${slug}`);
     return `<a href="./${slug}.html">${pages[slug]}</a>`;
   });
-  return `<details class="guide-build">
-    <summary><strong>How it works</strong><span>${purpose}</span></summary>
-    <div>
-      <p>${tryIt}</p>
-      <p>${build}</p>
-      <nav aria-label="Build with these patterns">${related.join("\n")}</nav>
-      ${code}
-    </div>
-  </details>`;
+  return {
+    purpose,
+    guide: `<article class="jsy-manual jsy-manual__body guide-build">
+    <h2>How it works</h2>
+    <p>${purpose}</p><p>${tryIt}</p>
+    <h2>Build this page</h2>
+    <p>${build}</p>
+    <nav class="jsy-cluster" aria-label="Build with these patterns">${related.join("\n")}</nav>
+    ${code}
+  </article>`,
+  };
 }

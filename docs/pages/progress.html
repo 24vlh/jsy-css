@@ -1,39 +1,46 @@
 <div class="guide-intro">
   <p>Show how much work remains when there is a reliable total. Use a short activity message for a brief wait.</p>
-  <p>The first example has a known total. The second shows work with no reliable estimate. The last reserves space for content. These are sample states and start no background work.</p>
 </div>
-<!-- example -->
-<div class="guide-examples">
-  <section>
-    <h2>Known total</h2>
-    <p>Provide a maximum and a current value. Include the same numbers in text.</p>
-    <template data-example="Known total" data-css="progress">
-      <label for="draft-count">Drafts ready · 3 of 8</label>
-      <progress class="jsy-progress" id="draft-count" value="3" max="8">3 of 8</progress>
-    </template>
-  </section>
-  <section>
-    <h2>Unknown total</h2>
-    <p>Leave out the value until the application has a reliable count.</p>
-    <template data-example="Unknown total" data-css="progress">
-      <label for="finding-files">Finding files</label>
-      <progress class="jsy-progress" id="finding-files">Finding files</progress>
-    </template>
-  </section>
-  <section>
-    <h2>Placeholder</h2>
-    <p>Reserve space for a value while it loads. Hide the decorative shape from assistive technology.</p>
-    <template data-example="Placeholder" data-css="progress">
-      <span>Loading the latest reading</span>
-      <span class="jsy-skeleton" style="width:60%" aria-hidden="true"></span>
-    </template>
-  </section>
+<div class="jsy-manual__examples">
+  <template data-example="Known total" data-css="progress" data-note="Provide a maximum and a current value. Include the same numbers in text." data-quick>
+    <label for="draft-count">Drafts ready · 3 of 8</label>
+    <progress class="jsy-progress" id="draft-count" value="3" max="8">3 of 8</progress>
+  </template>
+  <template data-example="Unknown total" data-css="progress" data-note="Leave out the value until the application has a reliable count.">
+    <label for="finding-files">Finding files</label>
+    <progress class="jsy-progress" id="finding-files">Finding files</progress>
+  </template>
+  <template data-example="Placeholder" data-css="progress" data-note="Reserve space for a value while it loads. Hide the decorative shape from assistive technology." data-wide>
+    <span>Loading the latest reading</span>
+    <span class="jsy-skeleton" style="width:60%" aria-hidden="true"></span>
+  </template>
+  <template data-example="Track a batch of reports" data-css="" data-note="The first example has a known total. The second shows work with no reliable estimate. The last reserves space for content. These are sample states and start no background work." data-wide data-full>
+    <!-- example -->
+  </template>
 </div>
-<div class="notes">
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Known total.</strong> Provide a maximum and a current value. Include the same numbers in text.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Track a batch of reports.</strong> Pair a progress element with a visible label. Supply a maximum only when the total is known and announce the final outcome.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-progress</code></td><td>Use on a progress element. Omit value while the completed amount is unknown.</td></tr>
+      <tr><td><code>.jsy-spinner</code></td><td>Show ongoing activity alongside a text status.</td></tr>
+      <tr><td><code>.jsy-spinner--paused</code></td><td>Stop the indicator while work is paused.</td></tr>
+      <tr><td><code>.jsy-skeleton</code></td><td>Reserve space for content while it loads. Hide the placeholder from assistive technology.</td></tr>
+      <tr><td><code>.jsy-skeleton--block</code></td><td>Represent a larger rectangular region.</td></tr>
+      <tr><td><code>.jsy-skeleton--circle</code></td><td>Reserve space for a circular image.</td></tr>
+    </tbody>
+  </table>
   <h2>Show what you can measure</h2>
   <p>Give <code>progress.jsy-progress</code> a visible label, a positive <code>max</code> and the current <code>value</code>. Zero means no work completed. Omit <code>value</code> when the total is unknown. Show the count in text and announce meaningful updates.</p>
   <p>Use <code>.jsy-spinner</code> alongside a description. Add <code>.jsy-spinner--large</code> for a larger ring, <code>.jsy-spinner--inherit</code> for the surrounding colour or <code>.jsy-spinner--paused</code> to stop rotation.</p>
   <p>Use <code>.jsy-skeleton</code> for a line or add the <code>--circle</code> or <code>--block</code> modifier. Pulsing is optional with <code>.jsy-skeleton--pulse</code>. Hide these shapes from assistive technology. Mark the region being updated busy only while the host is replacing its contents.</p>
   <p>Save <a href="./example-progress.js" download>example-progress.js</a> beside the HTML to advance the sample and pause the indicators. Reduced motion stops both animations automatically.</p>
   <a href="./notices.html">Explain an outcome with a notice →</a>
-</div>
+</article>

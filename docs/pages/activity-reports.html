@@ -1,24 +1,42 @@
 <div class="guide-intro">
-  <p>Copy selected events from a changing report. Check E101, review the excerpt and receive another event. E101 leaves the list, but its message stays in the preview until you clear it.</p>
+  <p>Keep the time, source and outcome on each line. Build the excerpt from the selected records and let the reader check its contents before copying.</p>
 </div>
-<!-- example -->
-<div class="guide-examples">
-  <section>
-    <h2>Same second, different events</h2>
-    <p>Use an independent event ID. Sorting, refreshing or removing an older entry must never move a check to a different message.</p>
+<div class="jsy-manual__examples">
+  <template data-example="Same second, different events" data-css="" data-note="Use an independent event ID. Sorting, refreshing or removing an older entry must never move a check to a different message." data-quick>
     <!-- demo event-pair -->
-  </section>
-  <section>
-    <h2>Short excerpt</h2>
-    <p>Show the reviewed text before copying. Keep the report version visible outside the excerpt.</p>
+  </template>
+  <template data-example="Short excerpt" data-css="" data-note="Show the reviewed text before copying. Keep the report version visible outside the excerpt.">
     <!-- demo report-excerpt -->
-  </section>
+  </template>
+  <template data-example="Build a report from events" data-css="" data-note="Copy selected events from a changing report. Check E101, review the excerpt and receive another event. E101 leaves the list, but its message stays in the preview until you clear it." data-wide data-full>
+    <!-- example -->
+  </template>
 </div>
-<div class="notes">
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Same second, different events.</strong> Use an independent event ID. Sorting, refreshing or removing an older entry must never move a check to a different message.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Build a report from events.</strong> Keep the time, source and outcome on each line. Build the excerpt from the selected records and let the reader check its contents before copying.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-log</code></td><td>Present a chronological stream of events.</td></tr>
+      <tr><td><code>.jsy-log__entry</code></td><td>Keep the time, condition and message for one event together.</td></tr>
+      <tr><td><code>.jsy-code</code></td><td>Frame a source listing and its optional file controls.</td></tr>
+      <tr><td><code>.jsy-code__filename</code></td><td>Name a file when the listing has no toolbar.</td></tr>
+      <tr><td><code>.jsy-code__header</code></td><td>Place the filename and actions above the listing.</td></tr>
+      <tr><td><code>.jsy-code__source</code></td><td>Apply to the preformatted text. Long lines wrap by default.</td></tr>
+      <tr><td><code>.jsy-status</code></td><td>Present a short state in text with an accompanying indicator.</td></tr>
+      <tr><td><code>.jsy-status--warning</code></td><td>Identify a condition that needs attention.</td></tr>
+    </tbody>
+  </table>
   <h2>Build an activity report</h2>
-  <p>Use <code>all.css</code> or the individual files in View code. Save <a href="./example-activity-reports.js" download>example-activity-reports.js</a> beside the HTML for the rolling report. The two static examples remain readable without scripts.</p>
+  <p>Use <code>all.css</code> or the individual files in Code. Save <a href="./example-activity-reports.js" download>example-activity-reports.js</a> beside the HTML for the rolling report. The two static examples remain readable without scripts.</p>
   <p>Use <code>.jsy-log__entry</code> for each event. Pause keeps the displayed rows in place while new entries arrive. Resume shows the latest four. The filter applies to the displayed report only. Clear selection drops the excerpt and keeps the events.</p>
   <p>Bind the preview to a revision and a set of event IDs. A refresh requires another review, including when paused. Only the displayed time, event ID and message enter the short copy. If clipboard access fails, the example selects that same text for manual copying.</p>
   <p>The host supplies access rules, permitted fields, history and retention. This example uses a deterministic sample feed independent of workspace changes.</p>
   <a href="./administration.html">Follow a schedule change through Activity →</a>
-</div>
+</article>

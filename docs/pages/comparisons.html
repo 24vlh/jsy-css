@@ -1,44 +1,56 @@
 <div class="guide-intro">
   <p>Help buyers see which differences between models matter to their decision. For one model, a specification list is enough.</p>
-  <p>Compare the same specification across three products. Try showing only the differences, then increase the text size. Each value keeps its model name.</p>
 </div>
-<!-- example -->
-<div class="guide-examples">
-  <section>
-    <h2>Compare one feature</h2>
-    <p>Keep both names in view when one measurement can settle the decision.</p>
-    <template data-example="Compare one feature" data-css="comparison">
-      <div class="jsy-comparison jsy-comparison--options">
-        <div class="jsy-comparison__row">
-          <strong>Weight</strong>
-          <dl class="jsy-comparison__values jsy-comparison__values--pair" aria-label="Weight">
-            <div><dt>Pocket 1</dt><dd>86 g</dd></div>
-            <div><dt>Field 2</dt><dd>164 g</dd></div>
-          </dl>
-        </div>
+<div class="jsy-manual__examples">
+  <template data-example="Compare one feature" data-css="comparison" data-note="Keep both names in view when one measurement can settle the decision." data-quick>
+    <div class="jsy-comparison jsy-comparison--options">
+      <div class="jsy-comparison__row">
+        <strong>Weight</strong>
+        <dl class="jsy-comparison__values jsy-comparison__values--pair" aria-label="Weight">
+          <div><dt>Pocket 1</dt><dd>86 g</dd></div>
+          <div><dt>Field 2</dt><dd>164 g</dd></div>
+        </dl>
       </div>
-    </template>
-  </section>
-  <section>
-    <h2>Scan by column</h2>
-    <p>Use a table to follow a model across several rows. On a small screen, scroll the table within its region.</p>
-    <template data-example="Scan by column" data-css="table">
-      <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: Keyboard users can scroll the table within its region. -->
-      <section class="jsy-table-scroll" tabindex="0" aria-label="Recorder specifications">
-        <table class="jsy-table">
-          <thead><tr><th scope="col">Feature</th><th scope="col">Pocket 1</th><th scope="col">Field 2</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Weight</th><td>86 g</td><td>164 g</td></tr>
-            <tr><th scope="row">Battery life</th><td>14 h</td><td>10 h</td></tr>
-          </tbody>
-        </table>
-      </section>
-    </template>
-  </section>
+    </div>
+  </template>
+  <template data-example="Scan by column" data-css="table" data-note="Use a table to follow a model across several rows. On a small screen, scroll the table within its region.">
+    <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: Keyboard users can scroll the table within its region. -->
+    <section class="jsy-table-scroll" tabindex="0" aria-label="Recorder specifications">
+      <table class="jsy-table">
+        <thead><tr><th scope="col">Feature</th><th scope="col">Pocket 1</th><th scope="col">Field 2</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Weight</th><td>86 g</td><td>164 g</td></tr>
+          <tr><th scope="row">Battery life</th><td>14 h</td><td>10 h</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </template>
+  <template data-example="Compare models by feature" data-css="" data-note="Compare the same specification across three products. Try showing only the differences, then increase the text size. Each value keeps its model name." data-wide data-full>
+    <!-- example -->
+  </template>
 </div>
-<div class="notes">
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Compare one feature.</strong> Keep both names in view when one measurement can settle the decision.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Compare models by feature.</strong> Make a feature the row heading. Keep model names above the values and explain any unavailable feature in words.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-comparison</code></td><td>Group rows that compare the same property across alternatives.</td></tr>
+      <tr><td><code>.jsy-comparison--options</code></td><td>Arrange values for several alternatives within each row.</td></tr>
+      <tr><td><code>.jsy-comparison__field</code></td><td>Label the property being compared.</td></tr>
+      <tr><td><code>.jsy-comparison__row</code></td><td>Keep a single field and its values together when columns stack.</td></tr>
+      <tr><td><code>.jsy-comparison__values</code></td><td>Lay out the values for one property.</td></tr>
+      <tr><td><code>.jsy-comparison__values--pair</code></td><td>Use two value slots for the original and proposed values.</td></tr>
+      <tr><td><code>.jsy-table-scroll</code></td><td>Limit scrolling to the table and let keyboard users reach the region.</td></tr>
+    </tbody>
+  </table>
   <h2>Keep alternatives on equal terms</h2>
   <p>Add <code>.jsy-comparison--options</code> to a <a href="./changes.html">comparison</a> when each value deserves equal emphasis. Use <code>.jsy-comparison__values--pair</code> for two options. For larger sets with many columns, use a <a href="./tables.html">table</a> with row and column headers.</p>
   <p>The guide marks equal rows with <code>data-shared</code> from its sample data. The optional <a href="./example-comparisons.js" download>comparison script</a> toggles those rows and reports the visible count. All specifications remain visible without it. The host decides whether two measurements are equivalent.</p>
   <a href="./equipment.html">Explore field recording kit →</a>
-</div>
+</article>

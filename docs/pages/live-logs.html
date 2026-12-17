@@ -1,24 +1,41 @@
 <div class="guide-intro">
   <p>Follow incoming events while leaving an older line in view for investigation. Use a static history for a completed run.</p>
-  <p>Choose <strong>Start feed</strong> for a simulated batch every three seconds, or use <strong>Add batch</strong> to advance one batch at a time. Scroll up or select text while new messages arrive. The visible lines stay still until you resume.</p>
 </div>
-<!-- example -->
-<div class="guide-examples">
-  <section>
-    <h2>Follow state</h2>
-    <p>Keep the state of the view separate from the connection. A reader who pauses scrolling can still receive new records.</p>
-    <template data-example="Follow state" data-css="status">
-      <div class="jsy-cluster">
-        <span class="jsy-status jsy-status--positive">Receiving records</span>
-        <span class="jsy-badge jsy-badge--outlined">Auto-scroll paused</span>
-      </div>
-    </template>
-  </section>
+<div class="jsy-manual__examples">
+  <template data-example="Follow state" data-css="status" data-note="Keep the state of the view separate from the connection. A reader who pauses scrolling can still receive new records." data-quick data-wide>
+    <div class="jsy-cluster">
+      <span class="jsy-status jsy-status--positive">Receiving records</span>
+      <span class="jsy-badge jsy-badge--outlined">Auto-scroll paused</span>
+    </div>
+  </template>
+  <template data-example="Follow incoming events" data-css="" data-note="Choose Start feed for a simulated batch every three seconds, or use Add batch to advance one batch at a time. Scroll up or select text while new messages arrive. The visible lines stay still until you resume." data-wide data-full>
+    <!-- example -->
+  </template>
 </div>
-<div class="notes">
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Follow state.</strong> Keep the state of the view separate from the connection. A reader who pauses scrolling can still receive new records.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Follow incoming events.</strong> Append entries in time order. Pause automatic scrolling while someone reads older messages and make the number of newer entries visible.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-log</code></td><td>Present a chronological stream of events.</td></tr>
+      <tr><td><code>.jsy-log__entry</code></td><td>Keep the time, condition and message for one event together.</td></tr>
+      <tr><td><code>.jsy-status</code></td><td>Present a short state in text with an accompanying indicator.</td></tr>
+      <tr><td><code>.jsy-status--positive</code></td><td>Identify a successful or healthy state.</td></tr>
+      <tr><td><code>.jsy-status--warning</code></td><td>Identify a condition that needs attention.</td></tr>
+      <tr><td><code>.jsy-badge</code></td><td>Show a compact count, category or short label inline.</td></tr>
+      <tr><td><code>.jsy-badge--outlined</code></td><td>Draw a boundary around a neutral label.</td></tr>
+      <tr><td><code>.jsy-badge--subtle</code></td><td>Use a quieter fill for secondary metadata.</td></tr>
+    </tbody>
+  </table>
   <h2>Read a stable set of messages</h2>
   <p>Pause keeps the visible messages and the end of the time range fixed. You can still search, change the source and copy the matching lines. Disconnect stops the simulated feed. Resume shows the latest messages. Switching machines starts a fresh sample and clears the previous filters.</p>
   <p>Use a named, keyboard-scrollable <code>.jsy-log</code>. Each <code>.jsy-log__entry</code> contains a time, source and message. The <a href="./example-live-logs.js" download>example script</a> orders incoming messages by sequence, removes duplicates and retains the most recent 60. If the browser declines clipboard access, copy from the text field.</p>
   <p>Try copying a snapshot in the <a href="./desktop.html#snapshots">desktop manager</a> or changing the interval in the <a href="./panel.html#schedule">control panel</a>. Open Live log to see the outcome on the original machine. Reloading restores the sample.</p>
   <a href="./history.html">Compare a fixed report with a live log →</a>
-</div>
+</article>

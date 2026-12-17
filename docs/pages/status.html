@@ -1,34 +1,49 @@
 <div class="guide-intro">
   <p>Help readers distinguish the condition of an item from a label or count.</p>
-  <p>Change the appearance and check that the words and marker shapes still distinguish the states.</p>
 </div>
-<!-- example -->
-<div class="guide-examples">
-  <section>
-    <h2>Condition</h2>
-    <p>A marker and text describe the current state. Keep the time in the label when freshness matters.</p>
-    <template data-example="Condition" data-css="status">
-      <div class="jsy-cluster">
-        <span class="jsy-status jsy-status--positive">Updated at 08:15</span>
-        <span class="jsy-status jsy-status--warning">One check overdue</span>
-      </div>
-    </template>
-  </section>
-  <section>
-    <h2>Category or count</h2>
-    <p>Use a compact badge beside the thing it qualifies.</p>
-    <template data-example="Category or count" data-css="status">
-      <div class="jsy-cluster">
-        <strong>Field notes</strong>
-        <span class="jsy-badge jsy-badge--outlined">6 drafts</span>
-      </div>
-    </template>
-  </section>
+<div class="jsy-manual__examples">
+  <template data-example="Condition" data-css="status" data-note="A marker and text describe the current state. Keep the time in the label when freshness matters." data-quick>
+    <div class="jsy-cluster">
+      <span class="jsy-status jsy-status--positive">Updated at 08:15</span>
+      <span class="jsy-status jsy-status--warning">One check overdue</span>
+    </div>
+  </template>
+  <template data-example="Category or count" data-css="status" data-note="Use a compact badge beside the thing it qualifies.">
+    <div class="jsy-cluster">
+      <strong>Field notes</strong>
+      <span class="jsy-badge jsy-badge--outlined">6 drafts</span>
+    </div>
+  </template>
+  <template data-example="Distinguish a state from a count" data-css="" data-note="Change the appearance and check that the words and marker shapes still distinguish the states." data-wide data-full>
+    <!-- example -->
+  </template>
 </div>
-<div class="notes">
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Condition.</strong> A marker and text describe the current state. Keep the time in the label when freshness matters.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Distinguish a state from a count.</strong> Name the condition in text. Give counts a unit or visible context so they remain meaningful outside their colour treatment.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-status</code></td><td>Present a short state in text with an accompanying indicator.</td></tr>
+      <tr><td><code>.jsy-status--negative</code></td><td>Mark a failed or unavailable state.</td></tr>
+      <tr><td><code>.jsy-status--positive</code></td><td>Identify a successful or healthy state.</td></tr>
+      <tr><td><code>.jsy-status--warning</code></td><td>Identify a condition that needs attention.</td></tr>
+      <tr><td><code>.jsy-badge</code></td><td>Show a compact count, category or short label inline.</td></tr>
+      <tr><td><code>.jsy-badge--negative</code></td><td>Identify an error count or failure category in text.</td></tr>
+      <tr><td><code>.jsy-badge--outlined</code></td><td>Draw a boundary around a neutral label.</td></tr>
+      <tr><td><code>.jsy-badge--positive</code></td><td>Use a positive tone with a short success label.</td></tr>
+      <tr><td><code>.jsy-badge--subtle</code></td><td>Use a quieter fill for secondary metadata.</td></tr>
+      <tr><td><code>.jsy-badge--warning</code></td><td>Mark a count or label that needs attention.</td></tr>
+    </tbody>
+  </table>
   <h2>Make the meaning visible</h2>
   <p>Use <code>.jsy-status</code> for a neutral marker. Add <code>--positive</code>, <code>--warning</code> or <code>--negative</code> to the class name as a second class. Supply a visible label. The application decides when a station is delayed.</p>
   <p>Use <code>.jsy-badge</code> for the current theme colour, with <code>.jsy-badge--outlined</code> or <code>.jsy-badge--subtle</code> for less emphasis. The same three status modifiers are available for counts. Include what you counted.</p>
   <p>Both are passive. Place an actionable label inside a real link or button. For live updates, announce meaningful changes in one appropriate region.</p>
   <a href="./progress.html">Show progress and loading →</a>
-</div>
+</article>

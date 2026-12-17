@@ -1,21 +1,36 @@
 <div class="guide-intro">
   <p>Follow a batch after confirmation. Show which items arrived and which still need a decision or a retry.</p>
-  <p>Four snapshots are selected for <strong>Handoff</strong>. Choose <strong>Review destination</strong>, then <strong>Confirm copy</strong>. Watch the first copy succeed, two fail and the last lose its response. Everything runs in this page.</p>
 </div>
-<!-- example -->
-<div class="guide-examples">
-  <section>
-    <h2>Partial completion</h2>
-    <p>Report each confirmed outcome separately and identify which item still needs attention.</p>
-    <template data-example="Partial completion" data-css="status">
-      <ul>
-        <li><span class="jsy-status jsy-status--positive">April report copied</span></li>
-        <li><span class="jsy-status jsy-status--warning">May report awaiting confirmation</span></li>
-      </ul>
-    </template>
-  </section>
+<div class="jsy-manual__examples">
+  <template data-example="Partial completion" data-css="status" data-note="Report each confirmed outcome separately and identify which item still needs attention." data-quick data-wide>
+    <ul>
+      <li><span class="jsy-status jsy-status--positive">April report copied</span></li>
+      <li><span class="jsy-status jsy-status--warning">May report awaiting confirmation</span></li>
+    </ul>
+  </template>
+  <template data-example="Inspect a partial transfer" data-css="" data-note="Four snapshots are selected for Handoff. Choose Review destination, then Confirm copy. Watch the first copy succeed, two fail and the last lose its response. Everything runs in this page." data-wide data-full>
+    <!-- example -->
+  </template>
 </div>
-<div class="notes">
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Partial completion.</strong> Report each confirmed outcome separately and identify which item still needs attention.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Inspect a partial transfer.</strong> Keep one result per item. Show the completed work separately and identify exactly which items a retry will include.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-outcomes</code></td><td>Group individual results under a common task.</td></tr>
+      <tr><td><code>.jsy-outcomes__progress</code></td><td>Keep the batch count and progress indicator together.</td></tr>
+      <tr><td><code>.jsy-progress</code></td><td>Use on a progress element. Omit value while the completed amount is unknown.</td></tr>
+      <tr><td><code>.jsy-status</code></td><td>Present a short state in text with an accompanying indicator.</td></tr>
+      <tr><td><code>.jsy-status--positive</code></td><td>Identify a successful or healthy state.</td></tr>
+      <tr><td><code>.jsy-status--warning</code></td><td>Identify a condition that needs attention.</td></tr>
+    </tbody>
+  </table>
   <h2>Inspect before retrying</h2>
   <p>Choose <strong>Inspect this transfer</strong> to read back the missing result. Select either failed item, choose <strong>Review retry</strong> and confirm. The other failure remains available. The destination stays fixed during a retry. Each retry gets a new number that references the original transfer.</p>
   <p>Change the simulated outcome in each row to try other combinations. A machine, workspace or permission change expires the review. Restore the original connection and refresh before copying. A switch during a transfer leaves verified copies intact and stops further writes.</p>
@@ -23,4 +38,4 @@
   <p>Load the <a href="./example-review-context.js" download>connection example</a> before the <a href="./example-explorer.js" download>explorer script</a>. Without scripts, the records and a static result remain readable. Applications own identity, checks, durable receipts and retry rules.</p>
   <p>Try a batch in <a href="./desktop.html#snapshots">Snapshots</a> or the <a href="./panel.html#reports">report archive</a>. Activity preserves the attempt number, destination, names, versions and outcomes.</p>
   <a href="./explorer.html">Explore resource explorer →</a>
-</div>
+</article>

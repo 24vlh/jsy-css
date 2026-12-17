@@ -1,25 +1,43 @@
 <div class="guide-intro">
-  <p>Change delivery for selected reports across pages. Open Review schedule and switch from Harbour to Lagoon and back. Review again, then follow the three different results in Activity.</p>
+  <p>Use a caption to name the collection. Carry the selected item and its original values into the review so a changed record cannot silently become the target.</p>
 </div>
-<!-- example -->
-<div class="guide-examples">
-  <section>
-    <h2>Compact records</h2>
-    <p>Keep a report name with its values as the table narrows. Last verified is the last observation, even if an update was requested later.</p>
+<div class="jsy-manual__examples">
+  <template data-example="Compact records" data-css="" data-note="Keep a report name with its values as the table narrows. Last verified is the last observation, even if an update was requested later." data-quick>
     <!-- demo schedule-table -->
-  </section>
-  <section>
-    <h2>Review scope</h2>
-    <p>Keep the original workspace, account, revision and consequences visible. A return to the same workspace still requires a fresh review.</p>
+  </template>
+  <template data-example="Review scope" data-css="" data-note="Keep the original workspace, account, revision and consequences visible. A return to the same workspace still requires a fresh review.">
     <!-- demo review-scope -->
-  </section>
+  </template>
+  <template data-example="Review a schedule change" data-css="" data-note="Change delivery for selected reports across pages. Open Review schedule and switch from Harbour to Lagoon and back. Review again, then follow the three different results in Activity." data-wide data-full>
+    <!-- example -->
+  </template>
 </div>
-<div class="notes">
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Compact records.</strong> Keep a report name with its values as the table narrows. Last verified is the last observation, even if an update was requested later.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Review a schedule change.</strong> Use a caption to name the collection. Carry the selected item and its original values into the review so a changed record cannot silently become the target.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-table</code></td><td>Style a semantic data table. Keep the caption and header associations.</td></tr>
+      <tr><td><code>.jsy-table--stacked</code></td><td>Present rows as labelled groups on a narrow screen.</td></tr>
+      <tr><td><code>.jsy-table__label</code></td><td>Repeat the column label beside a value in stacked mode.</td></tr>
+      <tr><td><code>.jsy-table__select</code></td><td>Reserve a selection column for row controls.</td></tr>
+      <tr><td><code>.jsy-plan</code></td><td>Group the scope, steps and review of an operation.</td></tr>
+      <tr><td><code>.jsy-plan__actions</code></td><td>Keep confirmation and cancellation controls together.</td></tr>
+      <tr><td><code>.jsy-plan__checks</code></td><td>Present prerequisites as a list of verifiable conditions.</td></tr>
+      <tr><td><code>.jsy-plan__layout</code></td><td>Fit the working area beside a summary when space allows.</td></tr>
+    </tbody>
+  </table>
   <h2>Build a workspace review</h2>
-  <p>Use <code>all.css</code> or the individual files in View code. Save <a href="./example-administration.js" download>example-administration.js</a> beside the HTML to run the exercise. The table and scope examples work without scripts.</p>
+  <p>Use <code>all.css</code> or the individual files in Code. Save <a href="./example-administration.js" download>example-administration.js</a> beside the HTML to run the exercise. The table and scope examples work without scripts.</p>
   <p>Wrap <code>.jsy-table--stacked</code> in <code>.jsy-table-scroll</code>. Use column and row headers. Repeat the column name in each data cell with <code>.jsy-table__label</code> and <code>aria-hidden="true"</code>. Below 34em of container width, each row reads as one record. Keep a wide comparison scrollable when readers need to compare columns directly.</p>
   <p>Open a report name for details. The checkbox controls membership independently. Filtering and paging keep the checked set. Clear hidden checks narrows it to the current page. Switch accounts to try view-only access or an unconfirmed sign-out.</p>
   <p>Place the frozen selection beside <code>.jsy-plan__checks</code>. Change the revision or expire the review to clear confirmation. Escape cancels before submission. After submission, use Activity to reopen the same receipt. Check availability before reviewing a retry. A missing reply requires a matching report and a separate verification.</p>
   <p>This exercise holds fictional accounts and changes in memory until reset or reload. The application supplies authorisation, validation, deadlines, durable receipts and the evidence needed to update a verified value.</p>
   <a href="./activity-reports.html">Review an excerpt from a changing report →</a>
-</div>
+</article>

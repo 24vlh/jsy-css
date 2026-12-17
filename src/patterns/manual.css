@@ -1,0 +1,186 @@
+@import "../layers.css";
+
+/* Examples keep their own typography and density. Only the documentation
+   around them uses the compact headings, rules and tables of a technical manual. */
+@layer jsy.patterns {
+  :where(.jsy .jsy-manual) {
+    display: block;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+    color: var(--jsy-color-text);
+    line-height: 1.55;
+  }
+  :where(.jsy .jsy-manual__title) {
+    margin-block: 0 0.5rem;
+    font-size: clamp(2rem, 3vw, 2.625rem);
+  }
+  :where(.jsy .jsy-manual__title + p) {
+    margin: 0;
+  }
+  :where(.jsy .jsy-manual__examples) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, max(25rem, 40%)), 1fr));
+    gap: var(--jsy-gap);
+    margin-block: var(--jsy-gap) calc(var(--jsy-gap) * 1.75);
+    align-items: stretch;
+  }
+  :where(.jsy .jsy-manual__example) {
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+    border: 1px solid var(--jsy-color-border);
+    border-radius: var(--jsy-radius-panel);
+    background: var(--jsy-color-canvas);
+  }
+  :where(.jsy .jsy-manual__example--wide) {
+    grid-column: 1 / -1;
+  }
+  :where(.jsy .jsy-manual__heading) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.25em 0.75em;
+    background: var(--jsy-color-surface-soft);
+    padding: 0.275em 0.625em 0.275em 1.125em;
+    border-block-end: 1px solid var(--jsy-color-border);
+    border-start-start-radius: inherit;
+    border-start-end-radius: inherit;
+  }
+  :where(.jsy .jsy-manual__heading > :is(h2, h3, h4)) {
+    margin: 0;
+    min-inline-size: 0;
+    font: inherit;
+    font-weight: 600;
+    letter-spacing: normal;
+    padding-block: 0.3em;
+  }
+  :where(.jsy .jsy-manual__heading > button) {
+    flex-shrink: 0;
+  }
+  :where(.jsy .jsy-manual__stage) {
+    flex: auto;
+    padding: clamp(0.875em, 2vw, var(--jsy-inset));
+    min-inline-size: 0;
+  }
+  :where(.jsy .jsy-manual__note) {
+    margin: 0;
+    font-size: 0.9375em;
+    color: var(--jsy-color-text-muted);
+    padding: 0 clamp(0.875em, 2vw, var(--jsy-inset)) 1.1em;
+  }
+  :where(.jsy .jsy-manual__body) {
+    min-inline-size: 0;
+  }
+  :where(.jsy .jsy-manual__body > :is(h2, h3, h4)) {
+    margin: 1.55em 0 0.65em;
+    line-height: 1.3;
+    font-weight: 600;
+    font-size: 1.2em;
+    letter-spacing: -0.012em;
+  }
+  :where(.jsy .jsy-manual__body > h2) {
+    padding-block-end: 0.38em;
+    border-block-end: 1px solid var(--jsy-color-border);
+    font-size: 1.55em;
+  }
+  :where(.jsy .jsy-manual__body > :is(p, ol, ul)) {
+    margin-block: 0.65em 1em;
+    max-inline-size: 80ch;
+  }
+  :where(.jsy .jsy-manual__body :is(li, dd) + :is(li, dd)) {
+    margin-block-start: 0.45em;
+  }
+  :where(.jsy .jsy-manual__body :is(p, li, td, th, dt, dd) > code) {
+    padding: 0.15em 0.34em;
+    background: var(--jsy-color-surface);
+    border-radius: 0.28em;
+    font-size: 0.9em;
+    overflow-wrap: anywhere;
+  }
+  :where(.jsy .jsy-manual__body > pre) {
+    margin-block: 1em;
+    padding: 1em;
+    background: var(--jsy-color-surface-soft);
+    border-radius: var(--jsy-radius-default);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: 0.9em;
+  }
+  :where(.jsy .jsy-manual__table) {
+    inline-size: 100%;
+    border-collapse: collapse;
+    text-align: start;
+    font-size: 0.9375em;
+  }
+  :where(.jsy .jsy-manual__table :is(th, td)) {
+    border: 1px solid var(--jsy-color-border);
+    vertical-align: top;
+    padding: 0.65em 0.85em;
+    text-align: start;
+    overflow-wrap: anywhere;
+  }
+  :where(.jsy .jsy-manual__table tr:nth-child(even), .jsy .jsy-manual__table thead) {
+    background: var(--jsy-color-surface-soft);
+  }
+  :where(.jsy .jsy-manual__table th) {
+    font-weight: 600;
+  }
+  :where(.jsy .jsy-manual__table td:first-child) {
+    inline-size: 31%;
+  }
+  /* A file filling a tab panel shares its frame. Keep the line width for code. */
+  :where(.jsy .jsy-manual .jsy-tabs__panel:has(> .jsy-code:only-child)) {
+    padding: 0;
+  }
+  :where(.jsy .jsy-manual .jsy-tabs__panel > .jsy-code:only-child) {
+    border: 0;
+    border-block-start: 1px solid var(--jsy-color-border);
+    border-start-start-radius: 0;
+    border-start-end-radius: 0;
+  }
+  :where(.jsy dialog.jsy-manual__source) {
+    inline-size: 72rem;
+    block-size: min(54rem, 90dvh);
+  }
+  :where(.jsy .jsy-manual__source > .jsy-dialog__header) {
+    padding-block: 0.7em;
+    gap: 0.4em;
+  }
+  :where(.jsy .jsy-manual__source .jsy-dialog__title) {
+    font-size: 1.25em;
+    flex: 1 1 10ch;
+  }
+  :where(.jsy .jsy-manual__source > .jsy-dialog__body) {
+    padding-block-start: 1.15em;
+  }
+  :where(.jsy .jsy-manual__source p) {
+    max-inline-size: 78ch;
+    margin: 0;
+  }
+  @media (max-width: 40rem) {
+    :where(.jsy .jsy-manual__heading) {
+      padding-inline: 0.8em 0.4em;
+      gap: 0.35em;
+    }
+    :where(.jsy .jsy-manual__heading > button) {
+      padding-inline: 0.55em;
+    }
+    :where(.jsy .jsy-manual .jsy-code__line) {
+      padding-inline: 2.9em 0.55em;
+    }
+    :where(.jsy .jsy-manual .jsy-code__line)::before {
+      inline-size: 2.15em;
+    }
+    :where(.jsy .jsy-manual__table :is(td, th)) {
+      padding: 0.5em;
+    }
+    :where(.jsy dialog.jsy-manual__source) {
+      max-inline-size: calc(100% - 1rem);
+      block-size: calc(100dvh - 1rem);
+      max-block-size: calc(100dvh - 1rem);
+    }
+    :where(.jsy .jsy-manual__source > :is(.jsy-dialog__header, .jsy-dialog__body)) {
+      padding-inline: 0.85em;
+    }
+  }
+}

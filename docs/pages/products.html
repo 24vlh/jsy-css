@@ -1,36 +1,49 @@
 <div class="guide-intro">
   <p>Help visitors judge whether a product meets their needs before opening the full specification.</p>
-  <p>Try the two paths into the <a href="./equipment.html">field recording guide</a>.</p>
 </div>
-<!-- example -->
-<div class="guide-examples">
-  <section>
-    <h2>Compact summary</h2>
-    <p>Keep the main benefit and model name together when the picture is already visible elsewhere.</p>
-    <template data-example="Compact summary" data-css="patterns/cover">
-      <header class="jsy-cover">
-        <div class="jsy-cover__layout">
-          <div class="jsy-cover__copy">
-            <h3 class="jsy-cover__title">Field 2 recorder</h3>
-            <p>Two microphones let you hear a wave travel from left to right.</p>
-          </div>
+<div class="jsy-manual__examples">
+  <template data-example="Compact summary" data-css="patterns/cover" data-note="Keep the main benefit and model name together when the picture is already visible elsewhere." data-quick>
+    <header class="jsy-cover">
+      <div class="jsy-cover__layout">
+        <div class="jsy-cover__copy">
+          <h3 class="jsy-cover__title">Field 2 recorder</h3>
+          <p>Two microphones let you hear a wave travel from left to right.</p>
         </div>
-      </header>
-    </template>
-  </section>
-  <section>
-    <h2>Two buying paths</h2>
-    <p>Send undecided visitors to the comparison. Give people who already chose a model a shortcut to accessories.</p>
-    <template data-example="Two buying paths" data-css="actions button link">
-      <div class="jsy-actions">
-        <a class="jsy-button jsy-button--primary" href="./equipment.html#compare">Compare models</a>
-        <a class="jsy-link jsy-link--action" href="./equipment.html#kit">Choose accessories</a>
       </div>
-    </template>
-  </section>
+    </header>
+  </template>
+  <template data-example="Two buying paths" data-css="actions button link" data-note="Send undecided visitors to the comparison. Give people who already chose a model a shortcut to accessories.">
+    <div class="jsy-actions">
+      <a class="jsy-button jsy-button--primary" href="./equipment.html#compare">Compare models</a>
+      <a class="jsy-link jsy-link--action" href="./equipment.html#kit">Choose accessories</a>
+    </div>
+  </template>
+  <template data-example="Choose a product" data-css="" data-note="Try the two paths into the field recording guide." data-wide data-full>
+    <!-- example -->
+  </template>
 </div>
-<div class="notes">
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Compact summary.</strong> Keep the main benefit and model name together when the picture is already visible elsewhere.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Choose a product.</strong> Describe the product before presenting buying paths. Give each destination a distinct label and keep comparable figures together.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-cover</code></td><td>Establish a responsive region for an opening headline and illustration.</td></tr>
+      <tr><td><code>.jsy-cover__copy</code></td><td>Group the heading, introduction and main action.</td></tr>
+      <tr><td><code>.jsy-cover__layout</code></td><td>Arrange copy and media in the available width.</td></tr>
+      <tr><td><code>.jsy-cover__media</code></td><td>Reserve the illustration region.</td></tr>
+      <tr><td><code>.jsy-cover__title</code></td><td>Apply the opening headline scale to the appropriate heading.</td></tr>
+      <tr><td><code>.jsy-actions</code></td><td>Group primary and supporting destinations. Preserve the intended reading order in the markup.</td></tr>
+      <tr><td><code>.jsy-facts</code></td><td>Use on a definition list for paired terms and values.</td></tr>
+      <tr><td><code>.jsy-facts--grid</code></td><td>Let short label and value pairs share a row.</td></tr>
+    </tbody>
+  </table>
   <h2>Start with the decision</h2>
   <p>Put the use case before the numbers. Here a reader can compare recorders or go straight to packing. Use an ordinary link for each destination, even when it looks like a button.</p>
   <p>The <a href="./cover.html">cover</a> pairs the copy with a drawing. A <a href="./metrics.html">facts grid</a> keeps each number with its unit and label. Let the facts and <a href="./actions.html">actions</a> stretch across the copy column so they can wrap independently. The inline illustration travels with the HTML.</p>
-</div>
+</article>

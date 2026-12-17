@@ -1,29 +1,39 @@
 <div class="guide-intro">
   <p>Pick colours that keep text, actions and feedback readable across backgrounds.</p>
-  <p>A warning keeps its meaning when the accent changes. Compare the messages below in light, dark and contrast modes.</p>
 </div>
-<!-- example -->
-<div class="guide-examples">
-  <section>
-    <h2>Action on a soft surface</h2>
-    <p>An action inherits the theme. Switch the accent and check that the link keeps its underline.</p>
-    <template data-example="Action on a soft surface" data-css="link">
-      <div style="background:var(--jsy-color-action-soft);padding:var(--jsy-gap)">
-        <a class="jsy-link" href="./actions.html">Choose an action</a>
-      </div>
-    </template>
-  </section>
-  <section>
-    <h2>Fixed meaning</h2>
-    <p>A low reserve stays a warning across all six themes. The words identify the problem even without colour.</p>
-    <template data-example="Fixed meaning" data-css="">
-      <p style="color:var(--jsy-color-warning);background:var(--jsy-color-warning-soft);padding:var(--jsy-gap)">
-        <strong>Low reserve</strong> · Only 4 GB remain.
-      </p>
-    </template>
-  </section>
+<div class="jsy-manual__examples">
+  <template data-example="Action on a soft surface" data-css="link" data-note="An action inherits the theme. Switch the accent and check that the link keeps its underline." data-quick>
+    <div style="background:var(--jsy-color-action-soft);padding:var(--jsy-gap)">
+      <a class="jsy-link" href="./actions.html">Choose an action</a>
+    </div>
+  </template>
+  <template data-example="Fixed meaning" data-css="" data-note="A low reserve stays a warning across all six themes. The words identify the problem even without colour.">
+    <p style="color:var(--jsy-color-warning);background:var(--jsy-color-warning-soft);padding:var(--jsy-gap)">
+      <strong>Low reserve</strong> · Only 4 GB remain.
+    </p>
+  </template>
+  <template data-example="Feedback on coloured surfaces" data-css="" data-note="A warning keeps its meaning when the accent changes. Compare the messages below in light, dark and contrast modes." data-wide data-full>
+    <!-- example -->
+  </template>
 </div>
-<div class="notes">
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Action on a soft surface.</strong> An action inherits the theme. Switch the accent and check that the link keeps its underline.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Feedback on coloured surfaces.</strong> Pair each foreground with its matching surface token. Switch to a different theme and check that warning and success text retain their meaning.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy</code></td><td>Set on the body or a parent region to scope JSY typography, colours and spacing.</td></tr>
+      <tr><td><code>.jsy-grid</code></td><td>Fit as many columns as the available width allows. Change --jsy-column-min on the grid to adjust the preferred width.</td></tr>
+      <tr><td><code>.jsy-link</code></td><td>Style an inline destination with a visible underline.</td></tr>
+      <tr><td><code>data-jsy-appearance</code></td><td>Choose light, dark, contrast or system on a surface.</td></tr>
+      <tr><td><code>data-jsy-theme</code></td><td>Set the accent to rust, blue, green, teal, indigo or violet. Keep status colours independent.</td></tr>
+    </tbody>
+  </table>
   <h2>Pair foregrounds and backgrounds</h2>
   <p>Use the <code>--jsy-color-</code> prefix for these roles. For instance, <code>var(--jsy-color-border-strong)</code> draws an essential boundary.</p>
   <dl>
@@ -40,4 +50,4 @@
   --jsy-theme-on-action: light-dark(white, #21183d);
 }</code></pre>
   <a href="./typography.html">Explore typography →</a>
-</div>
+</article>

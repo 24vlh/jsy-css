@@ -208,7 +208,7 @@ export async function verifyAdministration(page, origin, scripts) {
     if (!scripts) {
       assert.ok(await root.locator("p:visible").first().isVisible());
       assert.equal(await root.locator(":is(input,button,select):visible").count(), 0);
-      assert.equal(await page.locator(".guide-examples .jsy:visible").count(), 2);
+      assert.equal(await page.locator(".jsy-manual__stage > .jsy:visible:not(#sample)").count(), 2);
     } else if (id === "administration") {
       await scope(page, root);
       await attempts(page, root);

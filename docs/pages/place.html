@@ -1,39 +1,51 @@
 <div class="guide-intro">
   <p>Give visitors a quick summary before they decide whether to explore a place in depth.</p>
-  <p>Open the full print or follow the station link to explore the tide.</p>
 </div>
-<!-- example -->
-<div class="guide-examples">
-  <section>
-    <h2>Identity and landmark</h2>
-    <p>Use a title and one distinguishing clue when a small illustration gives enough context.</p>
-    <template data-example="Identity and landmark" data-css="figure patterns/place">
-      <div class="jsy-place">
-        <div class="jsy-place__layout">
-          <div class="jsy-place__media jsy-media jsy-media--crop">
-            <img src="./images/north-basin.svg" width="1800" height="830" alt="Striped lighthouse on the point">
-          </div>
-          <div class="jsy-place__body">
-            <h3 class="jsy-place__title">North basin</h3>
-            <p>Look for the red band on the tower.</p>
-          </div>
+<div class="jsy-manual__examples">
+  <template data-example="Identity and landmark" data-css="figure patterns/place" data-note="Use a title and one distinguishing clue when a small illustration gives enough context." data-quick>
+    <div class="jsy-place">
+      <div class="jsy-place__layout">
+        <div class="jsy-place__media jsy-media jsy-media--crop">
+          <img src="./images/north-basin.svg" width="1800" height="830" alt="Striped lighthouse on the point">
+        </div>
+        <div class="jsy-place__body">
+          <h3 class="jsy-place__title">North basin</h3>
+          <p>Look for the red band on the tower.</p>
         </div>
       </div>
-    </template>
-  </section>
-  <section>
-    <h2>Observation only</h2>
-    <p>Use a labelled list when the reader already knows the location. Keep the unit beside its measurement.</p>
-    <template data-example="Observation only" data-css="data">
-      <dl class="jsy-facts">
-        <div><dt>Recorded</dt><dd>12:30</dd></div>
-        <div><dt>Water level</dt><dd>1.8 m</dd></div>
-      </dl>
-    </template>
-  </section>
+    </div>
+  </template>
+  <template data-example="Observation only" data-css="data" data-note="Use a labelled list when the reader already knows the location. Keep the unit beside its measurement.">
+    <dl class="jsy-facts">
+      <div><dt>Recorded</dt><dd>12:30</dd></div>
+      <div><dt>Water level</dt><dd>1.8 m</dd></div>
+    </dl>
+  </template>
+  <template data-example="Present a place with facts" data-css="" data-note="Open the full print or follow the station link to explore the tide." data-wide data-full>
+    <!-- example -->
+  </template>
 </div>
-<div class="notes">
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Identity and landmark.</strong> Use a title and one distinguishing clue when a small illustration gives enough context.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Present a place with facts.</strong> Pair a short identity and landmark with a few comparable facts. Include the unit and observation time for measurements.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-place</code></td><td>Frame the introductory information about a location.</td></tr>
+      <tr><td><code>.jsy-place__body</code></td><td>Group the name, description and supporting facts.</td></tr>
+      <tr><td><code>.jsy-place__layout</code></td><td>Fit a landmark illustration and its summary side by side when possible.</td></tr>
+      <tr><td><code>.jsy-place__media</code></td><td>Reserve room for the landmark image.</td></tr>
+      <tr><td><code>.jsy-place__title</code></td><td>Apply to the heading identifying the place.</td></tr>
+      <tr><td><code>.jsy-facts</code></td><td>Use on a definition list for paired terms and values.</td></tr>
+      <tr><td><code>.jsy-facts--grid</code></td><td>Let short label and value pairs share a row.</td></tr>
+    </tbody>
+  </table>
   <h2>Let the available space decide</h2>
   <p>The picture and details sit side by side when <code>.jsy-place</code> has at least 46em. Omit <code>.jsy-place__media</code> for a text summary. Use <code>.jsy-media--crop</code> only when the edges can be trimmed. Here <code>--jsy-media-position</code> keeps the lighthouse in view.</p>
   <p>Use a heading that fits the page hierarchy. Group each term and value in a <code>div</code> inside the description list. <code>.jsy-facts--grid</code> keeps pairs together when longer values wrap. Adjust the preferred column width with <code>--jsy-fact-column</code>.</p>
-</div>
+</article>

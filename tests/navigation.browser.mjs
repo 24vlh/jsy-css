@@ -18,9 +18,12 @@ async function disclosures(page) {
 }
 
 async function tabs(page, enhanced) {
-  assert.equal(await page.getByRole("tablist").count(), enhanced ? 2 : 0);
-  assert.equal(await page.locator(".jsy-tabs__panel:visible").count(), enhanced ? 2 : 7);
+  assert.equal(await page.getByRole("tablist").count(), enhanced ? 3 : 0);
+  assert.equal(await page.locator(".jsy-tabs__panel:visible").count(), enhanced ? 3 : 9);
   if (!enhanced) return;
+  await page.locator("#queue-tab").press("ArrowRight");
+  await page.locator("#sent:visible").waitFor();
+  await focused(page, "#sent-tab");
   const selected = async (id) => {
     const tab = page.locator(`#${id}-tab`);
     assert.equal(await tab.getAttribute("aria-selected"), "true");
@@ -28,8 +31,8 @@ async function tabs(page, enhanced) {
     const panel = page.locator(`#${id}`);
     assert.ok(await panel.isVisible());
     assert.equal(await panel.getAttribute("aria-labelledby"), `${id}-tab`);
-    assert.equal(await page.getByRole("tabpanel").count(), 2);
-    assert.equal(await page.locator('[role="tab"][tabindex="0"]').count(), 2);
+    assert.equal(await page.getByRole("tabpanel").count(), 3);
+    assert.equal(await page.locator('[role="tab"][tabindex="0"]').count(), 3);
   };
   await page.locator("#current-tab").focus();
   for (const [key, id] of [

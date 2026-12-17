@@ -1,29 +1,38 @@
 <div class="guide-intro">
   <p>Make the usable space and any reserve clear before someone adds more data.</p>
-  <p>Compare the used space, the total and the reserve. Open <a href="./desktop.html#storage">Storage</a> to see which environments contribute to disk usage.</p>
 </div>
-<!-- example -->
-<div class="guide-examples">
-  <section>
-    <h2>Known limit</h2>
-    <p>Supply a real total and show the units next to the meter.</p>
-    <template data-example="Known limit" data-css="meter">
-      <label for="used-space">Storage · 6 of 10 GB used</label>
-      <meter class="jsy-meter" id="used-space" min="0" max="10" value="6">60%</meter>
-    </template>
-  </section>
-  <section>
-    <h2>Unreported limit</h2>
-    <p>Keep the known amount visible without inventing a percentage.</p>
-    <template data-example="Unreported limit" data-css="data">
-      <dl class="jsy-facts"><div><dt>Storage</dt><dd>6 GB used · total unknown</dd></div></dl>
-    </template>
-  </section>
+<div class="jsy-manual__examples">
+  <template data-example="Known limit" data-css="meter" data-note="Supply a real total and show the units next to the meter." data-quick>
+    <label for="used-space">Storage · 6 of 10 GB used</label>
+    <meter class="jsy-meter" id="used-space" min="0" max="10" value="6">60%</meter>
+  </template>
+  <template data-example="Unreported limit" data-css="data" data-note="Keep the known amount visible without inventing a percentage.">
+    <dl class="jsy-facts"><div><dt>Storage</dt><dd>6 GB used · total unknown</dd></div></dl>
+  </template>
+  <template data-example="Check disk and cache limits" data-css="" data-note="Compare the used space, the total and the reserve. Open Storage to see which environments contribute to disk usage." data-wide data-full>
+    <!-- example -->
+  </template>
 </div>
-<div class="notes">
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Known limit.</strong> Supply a real total and show the units next to the meter.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Check disk and cache limits.</strong> Supply the used amount and capacity in the same unit. Set the warning threshold separately and print the amount remaining beside the gauge.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-meter</code></td><td>Show the current value within a known range.</td></tr>
+      <tr><td><code>.jsy-meter--warning</code></td><td>Mark a value near a limit. Print the threshold or remaining capacity too.</td></tr>
+      <tr><td><code>.jsy-metric</code></td><td>Emphasise a single measurement and its label.</td></tr>
+      <tr><td><code>.jsy-status--warning</code></td><td>Identify a condition that needs attention.</td></tr>
+    </tbody>
+  </table>
   <h2>Use a meter for a known range</h2>
   <p>Apply <code>.jsy-meter</code> to a labelled <code>meter</code>. Provide a valid range, a value, units and a visible text equivalent. Use <a href="./progress.html">progress</a> for work in progress.</p>
   <p>The host supplies any thresholds and can add <code>.jsy-meter--warning</code> or <code>.jsy-meter--negative</code> alongside an explanation. The disk reserves 4 GB of its 64 GB. With 48 GB in use, 12 GB remain available.</p>
   <p>Omit the meter for unknown totals, missing readings or values outside the range. Show the reported numbers so the reader can investigate.</p>
   <a href="./trends.html">Explore a time series →</a>
-</div>
+</article>

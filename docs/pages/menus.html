@@ -1,24 +1,46 @@
 <div class="guide-intro">
   <p>Group related commands behind a button and keep the frequent action one click away. Use ordinary links for navigation.</p>
-  <p>Open the arrow beside <strong>Select page</strong> and choose <strong>Add by status</strong>, then <strong>Delayed</strong>. Only Harbour entrance should be checked. Use <strong>Select page</strong> to add the other two stations.</p>
 </div>
-<!-- example -->
-<div class="guide-examples">
-  <section>
-    <h2>Two direct actions</h2>
-    <p>If both commands fit, keep them visible. Selecting a format and restoring the original choice need no menu.</p>
-    <template data-example="Two direct actions" data-css="button choice">
-      <form class="jsy-cluster">
-        <label class="jsy-choice"><input class="jsy-checkbox" type="checkbox" checked> Include chart</label>
-        <button class="jsy-button" type="reset">Reset format</button>
-      </form>
-    </template>
-  </section>
+<div class="jsy-manual__examples">
+  <template data-example="Open secondary actions" data-css="menu popover button" data-note="Open the gallery directly or use More to choose a different view. Escape closes the popup." data-quick>
+    <div class="jsy-split-button">
+      <a class="jsy-button jsy-button--primary" href="./gallery.html">Open gallery</a>
+      <button class="jsy-button jsy-button--primary" type="button" popovertarget="views">More</button>
+    </div>
+    <nav id="views" class="jsy-popover jsy-menu jsy-stack" popover aria-label="More views">
+      <a class="jsy-button" href="./north-basin.html">North basin</a>
+      <a class="jsy-button" href="./south-quay.html">South quay</a>
+    </nav>
+  </template>
+  <template data-example="Two direct actions" data-css="button choice" data-note="If both commands fit, keep them visible. Selecting a format and restoring the original choice need no menu.">
+    <form class="jsy-cluster">
+      <label class="jsy-choice"><input class="jsy-checkbox" type="checkbox" checked> Include chart</label>
+      <button class="jsy-button" type="reset">Reset format</button>
+    </form>
+  </template>
+  <template data-example="Apply a selection command" data-css="" data-note="Open the arrow beside Select page and choose Add by status, then Delayed. Only Harbour entrance should be checked. Use Select page to add the other two stations." data-wide data-full>
+    <!-- example -->
+  </template>
 </div>
-<div class="notes">
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Open secondary actions.</strong> Use a link for the main destination. Pair the second button’s <code>popovertarget</code> with the ID of a native popover. Keep ordinary links in Tab order. The full command menu below adds arrow keys and nested actions.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Apply a selection command.</strong> Leave the frequent action directly available. Put secondary commands behind a labelled button and return focus when the menu closes.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-split-button</code></td><td>Align a frequent action with a separate menu trigger.</td></tr>
+      <tr><td><code>.jsy-menu</code></td><td>Lay out a set of commands. Implement arrow-key movement and dismissal in script.</td></tr>
+      <tr><td><code>.jsy-popover</code></td><td>Style a native popover. Match the trigger’s popovertarget to its ID.</td></tr>
+    </tbody>
+  </table>
   <h2>Keep the frequent action one click away</h2>
   <p>Group two independent buttons in <code>.jsy-split-button</code>. Give the arrow its own accessible name. Use <code>.jsy-menu</code> with a native <a href="./popovers.html">popover</a> for commands. Keep links to destinations in ordinary navigation.</p>
   <p>Open with Enter, Space, Up or Down. Up and Down wrap, Home and End jump, and typing searches this level. Right enters the submenu, Left or Escape returns to its parent. Left and Right swap in a right-to-left layout. Escape at the top returns to the arrow. Tab leaves the menu.</p>
   <p>The <a href="./example-menus.js" download>example script</a> keeps disabled actions discoverable and prevents activation. It sends a <code>selectionaction</code> event to the example form. The host chooses how to handle each command. Without scripts, check stations individually.</p>
   <a href="./desk.html">Try selection across pages in Report desk →</a>
-</div>
+</article>

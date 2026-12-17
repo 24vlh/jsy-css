@@ -1,23 +1,43 @@
 <div class="guide-intro">
-  <p>Look up a tool without starting setup. Search for <strong>storage</strong>, compare the two results, then return to All tools. Your search stays in place. Open Check a manual version to try a missing or outdated reference.</p>
+  <p>Give each command a stable section ID. Put the arguments, expected output and failure cases together.</p>
 </div>
-<!-- example -->
-<div class="guide-examples">
-  <section>
-    <h2>Parameter table</h2>
-    <p>Give each input a name and a practical effect. Spell out what an empty value means.</p>
+<div class="jsy-manual__examples">
+  <template data-example="Parameter table" data-css="" data-note="Give each input a name and a practical effect. Spell out what an empty value means.">
     <!-- demo tool-parameters -->
-  </section>
-  <section>
-    <h2>Reference fragment</h2>
-    <p>Label an incomplete example. Leave out the run and copy controls when the reader needs only the shape of a field.</p>
+  </template>
+  <template data-example="Reference fragment" data-css="" data-note="Label an incomplete example. Leave out the run and copy controls when the reader needs only the shape of a field." data-quick>
     <!-- demo tool-fragment -->
-  </section>
+  </template>
+  <template data-example="Look up a command" data-css="" data-note="Look up a tool without starting setup. Search for storage, compare the two results, then return to All tools. Your search stays in place. Open Check a manual version to try a missing or outdated reference." data-wide data-full>
+    <!-- example -->
+  </template>
 </div>
-<div class="notes">
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Reference fragment.</strong> Label an incomplete example. Leave out the run and copy controls when the reader needs only the shape of a field.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Look up a command.</strong> Give each command a stable section ID. Put the arguments, expected output and failure cases together.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-project</code></td><td>Group a project identity, navigation and working area.</td></tr>
+      <tr><td><code>.jsy-project__header</code></td><td>Put the project name and status above navigation.</td></tr>
+      <tr><td><code>.jsy-project__layout</code></td><td>Fit the navigation rail beside the current file or article.</td></tr>
+      <tr><td><code>.jsy-project__rail</code></td><td>Group secondary navigation beside the main content.</td></tr>
+      <tr><td><code>.jsy-project__toggle</code></td><td>Place a control for showing or hiding the navigation.</td></tr>
+      <tr><td><code>.jsy-project__tree</code></td><td>Show a hierarchy of folders and files.</td></tr>
+      <tr><td><code>.jsy-table</code></td><td>Style a semantic data table. Keep the caption and header associations.</td></tr>
+      <tr><td><code>.jsy-code</code></td><td>Frame a source listing and its optional file controls.</td></tr>
+      <tr><td><code>.jsy-code__filename</code></td><td>Name a file when the listing has no toolbar.</td></tr>
+      <tr><td><code>.jsy-code__source</code></td><td>Apply to the preformatted text. Long lines wrap by default.</td></tr>
+    </tbody>
+  </table>
   <h2>Build a reference browser</h2>
-  <p>Load <code>all.css</code> or use the foundation, component imports shown in View code and <code>patterns/project.css</code>. Use links in <code>.jsy-project__tree</code> and give each article a stable ID. A reader can link to <a href="#disk-list">Disk list</a> directly.</p>
+  <p>Load <code>all.css</code> or use the foundation, component imports shown in Code and <code>patterns/project.css</code>. Use links in <code>.jsy-project__tree</code> and give each article a stable ID. A reader can link to <a href="#disk-list">Disk list</a> directly.</p>
   <p>Put the table inside <code>.jsy-table-scroll</code> so a wide field list scrolls within the article. Set the minimum width with <code>--jsy-table-min</code>. Use <code>.jsy-code</code> for a labelled fragment.</p>
   <p>The <a href="./example-tool-reference.js" download>optional reference script</a> filters the index and keeps the selected article open. A search affects the list alone. Reading an article never runs a command. Without scripts all four articles are available through anchors.</p>
   <a href="./installation.html">Use the same reference during setup →</a>
-</div>
+</article>

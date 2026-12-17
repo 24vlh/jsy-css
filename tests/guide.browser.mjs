@@ -58,6 +58,67 @@ async function fits(page) {
   assert.equal(overflow, 0, `Horizontal overflow on ${page.url()}`);
 }
 
+async function checkManual(page, origin, scripts) {
+  for (const id of ["buttons", "links", "figures"]) {
+    await page.goto(`${origin}/${id}.html?appearance=contrast&scale=200`);
+    await fits(page);
+    const examples = page.locator(".jsy-manual__example");
+    assert.equal(await examples.count(), 5, id);
+    const headings = await page.locator(".jsy-manual__body > h2").allTextContents();
+    assert.deepEqual(headings.slice(0, 3), [
+      "Quick implementation",
+      "Full implementation",
+      "Class reference",
+    ]);
+    const html = await page.locator(".manual-page code").textContent();
+    assert.match(html, /^<!doctype html>/);
+    const paths = await page
+      .locator(".manual-resources a[download]")
+      .evaluateAll((links) => links.map((link) => link.getAttribute("href")));
+    const required = Array.from(html.matchAll(/(?:src|href)="(\.\/[^"]+)"/g), ([, path]) => path);
+    assert.deepEqual(paths, [...new Set(required)]);
+    if (scripts) {
+      await page.locator(".manual-page [data-copy]").click();
+      await page.locator(".manual-page output").getByText("Copied").waitFor();
+      assert.equal(await page.evaluate(() => navigator.clipboard.readText()), html);
+    }
+    if (id === "buttons" && scripts) {
+      const prepare = page.getByRole("button", { name: "Prepare file" });
+      await prepare.click();
+      await page.locator('[data-export] button[aria-busy="true"]:disabled').waitFor();
+      const link = page.getByRole("link", { name: "Download", exact: true });
+      await link.waitFor();
+      assert.equal(await link.getAttribute("download"), "readings.csv");
+      assert.match(decodeURIComponent(await link.getAttribute("href")), /06:00,2.0/);
+    }
+    for (const example of await examples.all()) {
+      const trigger = example.getByRole("button", { name: /^Code for / });
+      await trigger.click();
+      const dialog = example.locator(".jsy-manual__source:modal");
+      await dialog.waitFor();
+      const listing = dialog.locator(".manual-markup code");
+      const source = await listing.textContent();
+      assert.ok((await dialog.locator(".manual-document code").textContent()).includes(source));
+      assert.ok(await dialog.locator(".guide-download > p").first().isHidden());
+      if (scripts) {
+        await dialog.locator(".manual-markup [data-copy]").click();
+        await dialog.locator(".manual-markup output").getByText("Copied").waitFor();
+        assert.equal(await page.evaluate(() => navigator.clipboard.readText()), source);
+      }
+      await dialog.locator(".manual-document summary").click();
+      await dialog.locator(".guide-download > summary").click();
+      assert.ok(
+        await dialog
+          .locator(".jsy-dialog__body")
+          .evaluate((el) => el.clientWidth >= el.scrollWidth - 1),
+      );
+      await page.keyboard.press("Escape");
+      await dialog.waitFor({ state: "hidden" });
+      assert.ok(await trigger.evaluate((el) => el === document.activeElement));
+    }
+  }
+}
+
 async function checkExamples(page, origin) {
   const separate = await page.context().newPage();
   for (const [id, title] of Object.entries(pages)) {
@@ -171,7 +232,7 @@ async function checkControls(page, origin) {
   await page.getByRole("combobox", { name: "Example text size" }).selectOption("150");
   assert.equal(await page.locator(".swatches small").first().textContent(), "#9DCFFF");
   assert.equal(await page.locator("#network").getAttribute("data-jsy-appearance"), "light");
-  for (const selector of [".source a", ".sidebar a", ".notes a"]) {
+  for (const selector of [".source a", ".sidebar a", ".jsy-manual__body > a"]) {
     const state = new URL(
       await page
         .locator(selector)
@@ -193,8 +254,9 @@ async function checkControls(page, origin) {
     await page.locator("#sample").evaluate((el) => getComputedStyle(el).fontSize),
     "24px",
   );
+  await page.locator('[commandfor="example-source"]').click();
   await page.locator(".source summary").click();
-  await page.locator(".source .copy").click();
+  await page.locator(".source [data-copy]").click();
   await page.waitForFunction(
     () => document.querySelector(".source output").textContent === "Copied",
   );
@@ -202,6 +264,7 @@ async function checkControls(page, origin) {
     await page.evaluate(() => navigator.clipboard.readText()),
     await page.locator(".source code").textContent(),
   );
+  await page.keyboard.press("Escape");
   await page.locator(".sidebar").getByRole("link", { name: "Spacing", exact: true }).click();
   // The deferred preview script applies the selected density after the HTML is parsed.
   await page.waitForURL("**/spacing.html*", { waitUntil: "domcontentloaded" });
@@ -244,7 +307,8 @@ async function checkComponentExamples(page, origin, javaScriptEnabled) {
       .evaluateAll((buttons) => buttons.map((el) => el.getBoundingClientRect().height));
   assert.deepEqual(await visibleHeights(), [46, 38]);
   if (javaScriptEnabled) {
-    await page.locator(".guide-display").click();
+    const display = page.locator(".guide-display");
+    if (await display.isVisible()) await display.click();
     await page.getByRole("radio", { name: "Compact", exact: true }).click();
     assert.deepEqual(await visibleHeights(), [38, 38]);
     await page.getByRole("button", { name: "Reset" }).click();
@@ -452,8 +516,10 @@ export async function verifyGuide(browser, packageDir) {
       } else {
         await checkPage(page, origin, pages.index);
         assert.equal(await page.locator("#options").isVisible(), false);
+        await page.locator('[commandfor="example-source"]').click();
         await page.locator(".source summary").click();
         assert.equal(await page.locator(".source code").isVisible(), true);
+        await page.keyboard.press("Escape");
         await page.locator(".sidebar").getByRole("link", { name: "Layout", exact: true }).click();
         assert.equal(
           await page.locator("#sample").evaluate((el) => getComputedStyle(el).display),
@@ -496,9 +562,12 @@ export async function verifyGuide(browser, packageDir) {
       await verifyCatalogue(page, origin, javaScriptEnabled);
       await checkCompositions(page, origin);
       await page.setViewportSize({ width: 320, height: 740 });
+      await checkManual(page, origin, javaScriptEnabled);
       for (const [id, title] of Object.entries({ ...pages, ...compositions })) {
         await checkPage(page, `${origin}/${id}.html?scale=200&appearance=contrast`, title);
         if (id in pages) {
+          await page.locator('[commandfor="example-source"]').click();
+          assert.ok(await page.locator("#example-source .manual-markup").isVisible());
           await page.locator(".source summary").click();
           await fits(page);
         }

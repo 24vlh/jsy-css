@@ -1,33 +1,53 @@
 <div class="guide-intro">
-  <p>Give one item a page when readers need evidence before they act. If a name, image and link are enough, keep it in a <a href="./cards.html">card</a>.</p>
+  <p>Begin with the station identity, then pair the measurement with evidence and a text alternative. Link the next step beside the result.</p>
   <a href="#complete">Jump to the complete page ↓</a>
 </div>
-<div class="notes">
+<div class="jsy-manual__examples">
+  <template data-example="Chart and reading" data-css="" data-note="Use links for deeper study. Compare charts opens the matching chart in the gallery." data-anchor="reading" data-quick data-wide>
+    <!-- demo detail-reading -->
+  </template>
+  <template data-example="Chart and video" data-css="" data-note="Use motion to explain a change. Play the clip or open Transcript to follow the same events in text." data-anchor="film" data-wide>
+    <!-- demo detail-film -->
+  </template>
+  <template data-example="Inspect a station" data-css="" data-note="Give one item a page when readers need evidence before they act. If a name, image and link are enough, keep it in a card." data-wide data-full>
+    <!-- example -->
+  </template>
+</div>
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Chart and reading.</strong> Use links for deeper study. Compare charts opens the matching chart in the gallery.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Inspect a station.</strong> Begin with the station identity, then pair the measurement with evidence and a text alternative. Link the next step beside the result.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-place</code></td><td>Frame the introductory information about a location.</td></tr>
+      <tr><td><code>.jsy-place__body</code></td><td>Group the name, description and supporting facts.</td></tr>
+      <tr><td><code>.jsy-place__layout</code></td><td>Fit a landmark illustration and its summary side by side when possible.</td></tr>
+      <tr><td><code>.jsy-place__media</code></td><td>Reserve room for the landmark image.</td></tr>
+      <tr><td><code>.jsy-place__title</code></td><td>Apply to the heading identifying the place.</td></tr>
+      <tr><td><code>.jsy-figure</code></td><td>Keep an illustration and its caption together.</td></tr>
+      <tr><td><code>.jsy-figure__caption</code></td><td>Place the explanation inside the figure after the image.</td></tr>
+      <tr><td><code>.jsy-media</code></td><td>Reserve the media frame and preserve the original proportions by default.</td></tr>
+      <tr><td><code>.jsy-media--crop</code></td><td>Fill a fixed frame. Choose a focus point to protect the subject.</td></tr>
+      <tr><td><code>.jsy-facts</code></td><td>Use on a definition list for paired terms and values.</td></tr>
+      <tr><td><code>.jsy-facts--grid</code></td><td>Let short label and value pairs share a row.</td></tr>
+      <tr><td><code>.jsy-video</code></td><td>Group the player with its heading and accessible alternatives.</td></tr>
+      <tr><td><code>.jsy-video__cue</code></td><td>Present one caption or transcript passage.</td></tr>
+      <tr><td><code>.jsy-video__description</code></td><td>Provide a short summary of the clip.</td></tr>
+      <tr><td><code>.jsy-video__duration</code></td><td>Show the time commitment before playback.</td></tr>
+      <tr><td><code>.jsy-video__heading</code></td><td>Group the title and running time.</td></tr>
+      <tr><td><code>.jsy-video__time</code></td><td>Align the cue time with the corresponding passage.</td></tr>
+      <tr><td><code>.jsy-video__title</code></td><td>Identify the film with a visible heading.</td></tr>
+      <tr><td><code>.jsy-video__transcript</code></td><td>Keep the transcript accessible alongside the player.</td></tr>
+    </tbody>
+  </table>
   <h2>One structure, two layouts</h2>
   <p>Start with the item’s name, an illustration and key facts. Follow with the evidence and a next step. Here both layouts show a chart with a text summary. Compare what comes after it.</p>
-</div>
-<div class="guide-examples">
-  <section id="reading">
-    <h2>Chart and reading</h2>
-    <p>Use links for deeper study. Compare charts opens the matching chart in the gallery.</p>
-    <!-- demo detail-reading -->
-    <p>Keep the article and gallery beside this file or replace the two links with your own destinations.</p>
-    <nav aria-label="Chart and reading examples">
-      <strong>Full pages</strong>
-      <!-- reading links -->
-    </nav>
-  </section>
-  <section id="film">
-    <h2>Chart and video</h2>
-    <p>Use motion to explain a change. Play the clip or open Transcript to follow the same events in text.</p>
-    <!-- demo detail-film -->
-    <nav aria-label="Chart and video examples">
-      <strong>Full pages</strong>
-      <!-- film links -->
-    </nav>
-  </section>
-</div>
-<div class="notes">
+
   <h2>Keep the evidence accessible</h2>
   <p>Tab to a link and press Enter, or tap its label. The chart link in the complete example moves focus to the heading. Use native playback controls and open Transcript with Enter, Space or a tap. Narrow layouts put the chart first.</p>
   <p>Reserve space with image and video dimensions while media loads. Describe the chart in its caption. If readings are missing, say so and omit the curve. If playback fails, keep the transcript available. An application can offer a retry and report missing captions as in the <a href="./video.html">video player</a>.</p>
@@ -36,9 +56,9 @@
   <p>Wrap the summary and study area in an <code>article</code>. Use a heading for the item, a <code>dl</code> for its facts and a link to the chart heading’s unique ID. Use a level-one heading for the item when it titles the document. The application supplies the facts, descriptions, media and destinations.</p>
   <p>The chart, captions and transcript are inline. No JavaScript is required.</p>
   <p>Choose Study the tide to jump from the summary to the chart. Compare the second peak with the first in the film.</p>
-</div>
-<!-- example -->
-<div class="notes">
+
   <h2>Related examples</h2>
   <p>Explore the <a href="./place.html">summary layout</a>, then follow an item from the <a href="./coast.html">place directory</a> through a detail page to the next item on the <a href="./route.html">route</a>.</p>
-</div>
+  <h2>Using the examples</h2>
+  <p>Keep the article and gallery beside this file or replace the two links with your own destinations.</p>
+</article>

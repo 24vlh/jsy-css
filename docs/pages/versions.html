@@ -1,23 +1,40 @@
 <div class="guide-intro">
   <p>Help a reviewer compare an earlier snapshot with a later one and identify gaps in the evidence.</p>
-  <p>Compare a saved snapshot with an earlier revision. Open the oldest comparison to see how an incomplete record affects the result.</p>
 </div>
-<!-- example -->
-<div class="guide-examples">
-  <section>
-    <h2>Unverified differences</h2>
-    <p>Keep an incomplete comparison explicit. A missing value cannot establish that the earlier version was empty.</p>
-    <template data-example="Unverified differences" data-css="status">
-      <div>
-        <span class="jsy-status jsy-status--warning">Earlier revision unavailable</span>
-        <p>Current size · 8 GB. Change in size unknown.</p>
-      </div>
-    </template>
-  </section>
+<div class="jsy-manual__examples">
+  <template data-example="Unverified differences" data-css="status" data-note="Keep an incomplete comparison explicit. A missing value cannot establish that the earlier version was empty." data-quick data-wide>
+    <div>
+      <span class="jsy-status jsy-status--warning">Earlier revision unavailable</span>
+      <p>Current size · 8 GB. Change in size unknown.</p>
+    </div>
+  </template>
+  <template data-example="Compare versions over time" data-css="" data-note="Compare a saved snapshot with an earlier revision. Open the oldest comparison to see how an incomplete record affects the result." data-wide data-full>
+    <!-- example -->
+  </template>
 </div>
-<div class="notes">
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Unverified differences.</strong> Keep an incomplete comparison explicit. A missing value cannot establish that the earlier version was empty.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Compare versions over time.</strong> Label each version with its source and time. Distinguish a verified difference from a comparison that has yet to run.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-timeline</code></td><td>Show an ordered history of changes.</td></tr>
+      <tr><td><code>.jsy-comparison</code></td><td>Group rows that compare the same property across alternatives.</td></tr>
+      <tr><td><code>.jsy-comparison__field</code></td><td>Label the property being compared.</td></tr>
+      <tr><td><code>.jsy-comparison__row</code></td><td>Keep a single field and its values together when columns stack.</td></tr>
+      <tr><td><code>.jsy-comparison__values</code></td><td>Lay out the values for one property.</td></tr>
+      <tr><td><code>.jsy-comparison__values--pair</code></td><td>Use two value slots for the original and proposed values.</td></tr>
+      <tr><td><code>.jsy-disclosure</code></td><td>Style a native details element. Its first child must be a summary.</td></tr>
+      <tr><td><code>.jsy-disclosure__body</code></td><td>Group the content revealed below the summary.</td></tr>
+    </tbody>
+  </table>
   <h2>Compare known values</h2>
   <p>Add <code>.jsy-comparison__values--pair</code> to a <a href="./changes.html">comparison</a> with two values. Keep both version labels beside every field so the comparison reads in order when stacked.</p>
   <p>The host supplies revision identifiers, history and differences. An unknown value means the evidence is incomplete. Only mark a field as removed when the source confirms its removal.</p>
   <p>Open the <a href="./explorer.html">resource explorer</a> to inspect more records. Its destination review always uses the latest snapshot.</p>
-</div>
+</article>

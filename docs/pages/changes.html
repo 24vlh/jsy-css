@@ -1,45 +1,60 @@
 <div class="guide-intro">
   <p>Help a reviewer distinguish a new edit from a change that already happened elsewhere.</p>
-  <p>Compare the saved plan with the current settings and proposed changes. Find the value that changed after the plan was saved.</p>
 </div>
-<!-- example -->
-<div class="guide-examples">
-  <section>
-    <h2>Proposed change</h2>
-    <p>When saved and current values agree, the last column shows what the operator intends to change.</p>
-    <template data-example="Proposed change" data-css="comparison">
-      <div class="jsy-comparison">
-        <div class="jsy-comparison__row">
-          <div class="jsy-comparison__field"><strong>Storage limit</strong></div>
-          <dl class="jsy-comparison__values" aria-label="Storage limit">
-            <div><dt>Saved</dt><dd>8 GB</dd></div>
-            <div><dt>Current</dt><dd>8 GB</dd></div>
-            <div><dt>Proposed</dt><dd>16 GB</dd></div>
-          </dl>
-        </div>
+<div class="jsy-manual__examples">
+  <template data-example="Proposed change" data-css="comparison" data-note="When saved and current values agree, the last column shows what the operator intends to change." data-quick>
+    <div class="jsy-comparison">
+      <div class="jsy-comparison__row">
+        <div class="jsy-comparison__field"><strong>Storage limit</strong></div>
+        <dl class="jsy-comparison__values" aria-label="Storage limit">
+          <div><dt>Saved</dt><dd>8 GB</dd></div>
+          <div><dt>Current</dt><dd>8 GB</dd></div>
+          <div><dt>Proposed</dt><dd>16 GB</dd></div>
+        </dl>
       </div>
-    </template>
-  </section>
-  <section>
-    <h2>Conflict</h2>
-    <p>When the current value differs from the saved one, name the conflict before asking for a decision.</p>
-    <template data-example="Conflict" data-css="comparison">
-      <div class="jsy-comparison">
-        <div class="jsy-comparison__row jsy-comparison__row--conflict">
-          <div class="jsy-comparison__field"><strong>Changed since review</strong></div>
-          <dl class="jsy-comparison__values" aria-label="Storage limit">
-            <div><dt>Saved</dt><dd>8 GB</dd></div>
-            <div><dt>Current</dt><dd>12 GB</dd></div>
-            <div><dt>Proposed</dt><dd>16 GB</dd></div>
-          </dl>
-        </div>
+    </div>
+  </template>
+  <template data-example="Conflict" data-css="comparison" data-note="When the current value differs from the saved one, name the conflict before asking for a decision.">
+    <div class="jsy-comparison">
+      <div class="jsy-comparison__row jsy-comparison__row--conflict">
+        <div class="jsy-comparison__field"><strong>Changed since review</strong></div>
+        <dl class="jsy-comparison__values" aria-label="Storage limit">
+          <div><dt>Saved</dt><dd>8 GB</dd></div>
+          <div><dt>Current</dt><dd>12 GB</dd></div>
+          <div><dt>Proposed</dt><dd>16 GB</dd></div>
+        </dl>
       </div>
-    </template>
-  </section>
+    </div>
+  </template>
+  <template data-example="Compare proposed values" data-css="" data-note="Compare the saved plan with the current settings and proposed changes. Find the value that changed after the plan was saved." data-wide data-full>
+    <!-- example -->
+  </template>
 </div>
-<div class="notes">
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Proposed change.</strong> When saved and current values agree, the last column shows what the operator intends to change.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Compare proposed values.</strong> Align the old and proposed values under their field name. Mark a conflict on the affected row and explain how to resolve it in text.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-comparison</code></td><td>Group rows that compare the same property across alternatives.</td></tr>
+      <tr><td><code>.jsy-comparison__field</code></td><td>Label the property being compared.</td></tr>
+      <tr><td><code>.jsy-comparison__row</code></td><td>Keep a single field and its values together when columns stack.</td></tr>
+      <tr><td><code>.jsy-comparison__row--conflict</code></td><td>Draw attention to a conflicting row. Explain what changed beside the value.</td></tr>
+      <tr><td><code>.jsy-comparison__values</code></td><td>Lay out the values for one property.</td></tr>
+      <tr><td><code>.jsy-badge</code></td><td>Show a compact count, category or short label inline.</td></tr>
+      <tr><td><code>.jsy-badge--subtle</code></td><td>Use a quieter fill for secondary metadata.</td></tr>
+      <tr><td><code>.jsy-badge--warning</code></td><td>Mark a count or label that needs attention.</td></tr>
+      <tr><td><code>.jsy-status</code></td><td>Present a short state in text with an accompanying indicator.</td></tr>
+      <tr><td><code>.jsy-status--warning</code></td><td>Identify a condition that needs attention.</td></tr>
+    </tbody>
+  </table>
   <h2>Show what changed and when</h2>
   <p>Within <code>.jsy-comparison</code>, give each <code>.jsy-comparison__row</code> a named field and a labelled definition list. Keep the saved, current and proposed values in reading order. At narrow widths the labels stay beside their own values.</p>
   <p>The host classifies each difference. Pair <code>.jsy-comparison__row--conflict</code> with a visible explanation. Label unknown values explicitly. Omit protected values from the HTML entirely, including the copied source.</p>
   <a href="./dependencies.html">Check which services depend on a change →</a>
-</div>
+</article>

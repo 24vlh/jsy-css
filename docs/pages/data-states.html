@@ -1,39 +1,56 @@
 <div class="guide-intro">
   <p>Tell readers whether to wait, broaden a search or retry a request. A missing reading and a zero need different treatment.</p>
-  <p>Compare a missing value with a request that failed. These states are simulated. Retry sample restores the three local readings without contacting a server.</p>
 </div>
-<!-- example -->
-<div class="guide-examples">
-  <section>
-    <h2>Empty collection</h2>
-    <p>An empty result is a valid response. Tell readers how they can widen the search.</p>
-    <template data-example="Empty collection" data-css="notice">
-      <div class="jsy-notice">
-        <div class="jsy-notice__content">
-          <strong class="jsy-notice__title">No visits in this period</strong>
-          <p class="jsy-notice__message">Choose a longer period or include other stations.</p>
-        </div>
+<div class="jsy-manual__examples">
+  <template data-example="Empty collection" data-css="notice" data-note="An empty result is a valid response. Tell readers how they can widen the search." data-quick>
+    <div class="jsy-notice">
+      <div class="jsy-notice__content">
+        <strong class="jsy-notice__title">No visits in this period</strong>
+        <p class="jsy-notice__message">Choose a longer period or include other stations.</p>
       </div>
-    </template>
-  </section>
-  <section>
-    <h2>Failed request</h2>
-    <p>Keep a failed request distinct from a confirmed empty result.</p>
-    <template data-example="Failed request" data-css="notice">
-      <div class="jsy-notice jsy-notice--error">
-        <div class="jsy-notice__content">
-          <strong class="jsy-notice__title">Visits unavailable</strong>
-          <p class="jsy-notice__message">Try again once the connection returns.</p>
-        </div>
+    </div>
+  </template>
+  <template data-example="Failed request" data-css="notice" data-note="Keep a failed request distinct from a confirmed empty result.">
+    <div class="jsy-notice jsy-notice--error">
+      <div class="jsy-notice__content">
+        <strong class="jsy-notice__title">Visits unavailable</strong>
+        <p class="jsy-notice__message">Try again once the connection returns.</p>
       </div>
-    </template>
-  </section>
+    </div>
+  </template>
+  <template data-example="Load a report table" data-css="" data-note="Compare a missing value with a request that failed. These states are simulated. Retry sample restores the three local readings without contacting a server." data-wide data-full>
+    <!-- example -->
+  </template>
 </div>
-<div class="notes">
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Empty collection.</strong> An empty result is a valid response. Tell readers how they can widen the search.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Load a report table.</strong> Name the collection before loading it. Keep errors distinct from a successful empty response and offer a retry when a request fails.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-notice</code></td><td>Frame feedback with an optional icon and actions.</td></tr>
+      <tr><td><code>.jsy-notice--error</code></td><td>Report a failure and how to recover.</td></tr>
+      <tr><td><code>.jsy-notice--warning</code></td><td>Explain a condition before the reader continues.</td></tr>
+      <tr><td><code>.jsy-notice__actions</code></td><td>Group actions that resolve or dismiss the notice.</td></tr>
+      <tr><td><code>.jsy-notice__content</code></td><td>Group the title, message and available actions.</td></tr>
+      <tr><td><code>.jsy-notice__message</code></td><td>Describe what happened and any next step.</td></tr>
+      <tr><td><code>.jsy-notice__title</code></td><td>Put the result first in the heading.</td></tr>
+      <tr><td><code>.jsy-table</code></td><td>Style a semantic data table. Keep the caption and header associations.</td></tr>
+      <tr><td><code>.jsy-table__number</code></td><td>Align numerical values for comparison.</td></tr>
+      <tr><td><code>.jsy-skeleton</code></td><td>Reserve space for content while it loads. Hide the placeholder from assistive technology.</td></tr>
+      <tr><td><code>.jsy-skeleton--pulse</code></td><td>Animate the placeholder when motion preferences allow.</td></tr>
+      <tr><td><code>.jsy-spinner</code></td><td>Show ongoing activity alongside a text status.</td></tr>
+    </tbody>
+  </table>
   <h2>Show what is known</h2>
   <p>Save <a href="./example-data-states.js" download>example-data-states.js</a> beside the HTML to switch states. Without the script, the table and sample messages appear together.</p>
   <p>During loading, set <code>aria-busy</code> on the changing region and keep the status announcement outside it. Use a short visible message alongside any decorative placeholders.</p>
   <p>An empty result means the request succeeded. An unavailable measurement belongs in its cell so other values remain useful. Keep a measured zero distinct from a missing reading.</p>
   <p>For a failed request, describe the affected operation. In a connected application, retry that request with its original parameters and preserve the rest of the page.</p>
   <a href="./shells.html">Build an application shell →</a>
-</div>
+</article>

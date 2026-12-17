@@ -1,81 +1,87 @@
 <div class="guide-intro">
   <p>Let people inspect detail in a collection and get back to the exact print they opened. For a single static illustration, a figure is enough.</p>
-  <p>Click a print with the zoom cursor or tap the arrow button in its corner to see the full coastline. Compare the three <a href="./figures.html#enlargement">indicator settings</a>.</p>
-  <p>Swipe or use the arrow keys to browse. Choose <strong>Full detail</strong> to pan across a print. Escape returns to the image you opened.</p>
 </div>
-<!-- example -->
-<div class="guide-examples">
-  <section>
-    <h2>Cursor on the image</h2>
-    <p>With a mouse, the zoom cursor covers the image. On touch screens the arrow stays visible. These links open the original illustration directly.</p>
-    <template data-example="Cursor on the image" data-css="figure icon">
-      <figure class="jsy-figure">
-        <div class="jsy-media">
-          <img src="./images/south-quay.svg" alt="A small boat below the red roofs of the quay." width="1800" height="830">
-          <a class="jsy-media__expand" data-jsy-expand="false" href="./images/south-quay.svg"><span class="jsy-sr-only">Enlarge the quay illustration</span>
-            <svg class="jsy-icon" aria-hidden="true" viewBox="0 0 24 24">
-              <path data-arrows d="M14 4h6v6M20 4l-7 7M10 20H4v-6m0 6 7-7"/>
-            </svg>
-          </a>
-        </div>
-        <figcaption class="jsy-figure__caption">South quay at sunset</figcaption>
-      </figure>
-    </template>
-  </section>
-  <section>
-    <h2>Arrow on hover</h2>
-    <p>Hover or focus to reveal the control. Only the button opens the full illustration.</p>
-    <template data-example="Arrow on hover" data-css="figure icon">
-      <figure class="jsy-figure">
-        <div class="jsy-media">
-          <img src="./images/south-quay.svg" alt="A small boat below the red roofs of the quay." width="1800" height="830">
-          <a class="jsy-media__expand" data-jsy-expand="true" href="./images/south-quay.svg"><span class="jsy-sr-only">Enlarge the quay illustration</span>
-            <svg class="jsy-icon" aria-hidden="true" viewBox="0 0 24 24">
-              <path data-arrows d="M14 4h6v6M20 4l-7 7M10 20H4v-6m0 6 7-7"/>
-            </svg>
-          </a>
-        </div>
-        <figcaption class="jsy-figure__caption">South quay at sunset</figcaption>
-      </figure>
-    </template>
-  </section>
-  <section>
-    <h2>Permanent arrow</h2>
-    <p>Leave the enlargement action visible. Clicking the image beside the control leaves the page in place.</p>
-    <template data-example="Permanent arrow" data-css="figure icon">
-      <figure class="jsy-figure">
-        <div class="jsy-media">
-          <img src="./images/south-quay.svg" alt="A small boat below the red roofs of the quay." width="1800" height="830">
-          <a class="jsy-media__expand" data-jsy-expand="always" href="./images/south-quay.svg"><span class="jsy-sr-only">Enlarge the quay illustration</span>
-            <svg class="jsy-icon" aria-hidden="true" viewBox="0 0 24 24">
-              <path data-arrows d="M14 4h6v6M20 4l-7 7M10 20H4v-6m0 6 7-7"/>
-            </svg>
-          </a>
-        </div>
-        <figcaption class="jsy-figure__caption">South quay at sunset</figcaption>
-      </figure>
-    </template>
-  </section>
-  <section>
-    <h2>Permanent magnifier</h2>
-    <p>Change just the symbol while keeping the same dedicated action and accessible name.</p>
-    <template data-example="Permanent magnifier" data-css="figure icon">
-      <figure class="jsy-figure">
-        <div class="jsy-media">
-          <img src="./images/south-quay.svg" alt="A small boat below the red roofs of the quay." width="1800" height="830">
-          <a class="jsy-media__expand" data-jsy-expand="always" data-jsy-expand-icon="magnifier" href="./images/south-quay.svg"><span class="jsy-sr-only">Enlarge the quay illustration</span>
-            <svg class="jsy-icon" aria-hidden="true" viewBox="0 0 24 24">
-              <g data-magnifier><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></g>
-            </svg>
-          </a>
-        </div>
-        <figcaption class="jsy-figure__caption">South quay at sunset</figcaption>
-      </figure>
-    </template>
-  </section>
+<div class="jsy-manual__examples">
+  <template data-example="Cursor on the image" data-css="figure icon" data-note="With a mouse, the zoom cursor covers the image. On touch screens the arrow stays visible. These links open the original illustration directly." data-quick>
+    <figure class="jsy-figure">
+      <div class="jsy-media">
+        <img src="./images/south-quay.svg" alt="A small boat below the red roofs of the quay." width="1800" height="830">
+        <a class="jsy-media__expand" data-jsy-expand="false" href="./images/south-quay.svg"><span class="jsy-sr-only">Enlarge the quay illustration</span>
+          <svg class="jsy-icon" aria-hidden="true" viewBox="0 0 24 24">
+            <path data-arrows d="M14 4h6v6M20 4l-7 7M10 20H4v-6m0 6 7-7"/>
+          </svg>
+        </a>
+      </div>
+      <figcaption class="jsy-figure__caption">South quay at sunset</figcaption>
+    </figure>
+  </template>
+  <template data-example="Arrow on hover" data-css="figure icon" data-note="Hover or focus to reveal the control. Only the button opens the full illustration.">
+    <figure class="jsy-figure">
+      <div class="jsy-media">
+        <img src="./images/south-quay.svg" alt="A small boat below the red roofs of the quay." width="1800" height="830">
+        <a class="jsy-media__expand" data-jsy-expand="true" href="./images/south-quay.svg"><span class="jsy-sr-only">Enlarge the quay illustration</span>
+          <svg class="jsy-icon" aria-hidden="true" viewBox="0 0 24 24">
+            <path data-arrows d="M14 4h6v6M20 4l-7 7M10 20H4v-6m0 6 7-7"/>
+          </svg>
+        </a>
+      </div>
+      <figcaption class="jsy-figure__caption">South quay at sunset</figcaption>
+    </figure>
+  </template>
+  <template data-example="Permanent arrow" data-css="figure icon" data-note="Leave the enlargement action visible. Clicking the image beside the control leaves the page in place.">
+    <figure class="jsy-figure">
+      <div class="jsy-media">
+        <img src="./images/south-quay.svg" alt="A small boat below the red roofs of the quay." width="1800" height="830">
+        <a class="jsy-media__expand" data-jsy-expand="always" href="./images/south-quay.svg"><span class="jsy-sr-only">Enlarge the quay illustration</span>
+          <svg class="jsy-icon" aria-hidden="true" viewBox="0 0 24 24">
+            <path data-arrows d="M14 4h6v6M20 4l-7 7M10 20H4v-6m0 6 7-7"/>
+          </svg>
+        </a>
+      </div>
+      <figcaption class="jsy-figure__caption">South quay at sunset</figcaption>
+    </figure>
+  </template>
+  <template data-example="Permanent magnifier" data-css="figure icon" data-note="Change just the symbol while keeping the same dedicated action and accessible name.">
+    <figure class="jsy-figure">
+      <div class="jsy-media">
+        <img src="./images/south-quay.svg" alt="A small boat below the red roofs of the quay." width="1800" height="830">
+        <a class="jsy-media__expand" data-jsy-expand="always" data-jsy-expand-icon="magnifier" href="./images/south-quay.svg"><span class="jsy-sr-only">Enlarge the quay illustration</span>
+          <svg class="jsy-icon" aria-hidden="true" viewBox="0 0 24 24">
+            <g data-magnifier><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></g>
+          </svg>
+        </a>
+      </div>
+      <figcaption class="jsy-figure__caption">South quay at sunset</figcaption>
+    </figure>
+  </template>
+  <template data-example="Inspect a collection of prints" data-css="" data-note="Click a print with the zoom cursor or tap the arrow button in its corner to see the full coastline. Compare the three indicator settings. Swipe or use the arrow keys to browse. Choose Full detail to pan across a print. Escape returns to the image you opened." data-wide data-full>
+    <!-- example -->
+  </template>
 </div>
-<div class="notes">
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Cursor on the image.</strong> With a mouse, the zoom cursor covers the image. On touch screens the arrow stays visible. These links open the original illustration directly.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Inspect a collection of prints.</strong> Link a thumbnail to its original image. Enhance that link with a labelled viewer, previous and next actions, and a way to return to the same print.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-gallery</code></td><td>Arrange a collection of prints in a responsive grid.</td></tr>
+      <tr><td><code>.jsy-media</code></td><td>Reserve the media frame and preserve the original proportions by default.</td></tr>
+      <tr><td><code>.jsy-media--crop</code></td><td>Fill a fixed frame. Choose a focus point to protect the subject.</td></tr>
+      <tr><td><code>.jsy-media__expand</code></td><td>Use on the link or button that opens the full image.</td></tr>
+      <tr><td><code>.jsy-viewer</code></td><td>Set up the region for inspecting an enlarged image.</td></tr>
+      <tr><td><code>.jsy-viewer__arrow</code></td><td>Provide previous and next controls with accessible names.</td></tr>
+      <tr><td><code>.jsy-viewer__caption</code></td><td>Keep the image description with the enlarged view.</td></tr>
+      <tr><td><code>.jsy-viewer__controls</code></td><td>Group close, scale and movement controls.</td></tr>
+      <tr><td><code>.jsy-viewer__position</code></td><td>Show the current image and total count.</td></tr>
+      <tr><td><code>.jsy-viewer__stage</code></td><td>Reserve the viewport for the enlarged image.</td></tr>
+    </tbody>
+  </table>
   <h2>Keep each image reachable</h2>
   <p>Each thumbnail links to its full image. Use <code>--jsy-gallery-column</code> to set the preferred minimum column width. It defaults to <code>16em</code> and shrinks to fit smaller spaces. The <a href="./article.html#compare">article</a> pairs two prints. In the <a href="./gallery.html#prints">station gallery</a>, <code>.jsy-gallery--featured</code> gives the first print a full row.</p>
   <p>Save <a href="./example-images.js" download>example-images.js</a> beside the HTML to open the links in a native dialog. Home and End go to the first and last prints. In full detail, use the arrows to pan and choose <strong>Fit image</strong> to resume browsing. The buttons work in either mode.</p>
-</div>
+</article>

@@ -1,33 +1,41 @@
 <div class="guide-intro">
   <p>Help visitors recognise a place quickly when they know what it looks like but cannot recall its name.</p>
-  <p>Find a station by its name, landmark or illustration. Each row of the overview responds to the space available.</p>
 </div>
-<!-- example -->
-<div class="guide-examples">
-  <section>
-    <h2>Choose a destination</h2>
-    <p>Use links for every entry on a landing page. Read the label without relying on the picture.</p>
-    <template data-example="Choose a destination" data-css="overview">
-      <ol class="jsy-overview">
-        <li><a href="./north-basin.html"><img class="jsy-overview__image" src="./images/north-basin.svg" alt="" width="1800" height="830"><span class="jsy-overview__label">North basin<small>Lighthouse</small></span></a></li>
-        <li><a href="./outer-pier.html"><img class="jsy-overview__image" src="./images/outer-pier.svg" alt="" width="1800" height="830"><span class="jsy-overview__label">Outer pier<small>Wave marker</small></span></a></li>
-      </ol>
-    </template>
-  </section>
-  <section>
-    <h2>Locate the current entry</h2>
-    <p>On a detail page, mark the current entry with text and leave it out of the tab order.</p>
-    <template data-example="Locate the current entry" data-css="overview">
-      <ol class="jsy-overview">
-        <li><span aria-current="page"><img class="jsy-overview__image" src="./images/north-basin.svg" alt="" width="1800" height="830"><span class="jsy-overview__label">North basin<small>Current station</small></span></span></li>
-        <li><a href="./outer-pier.html"><img class="jsy-overview__image" src="./images/outer-pier.svg" alt="" width="1800" height="830"><span class="jsy-overview__label">Outer pier<small>Wave marker</small></span></a></li>
-      </ol>
-    </template>
-  </section>
+<div class="jsy-manual__examples">
+  <template data-example="Choose a destination" data-css="overview" data-note="Use links for every entry on a landing page. Read the label without relying on the picture." data-quick>
+    <ol class="jsy-overview">
+      <li><a href="./north-basin.html"><img class="jsy-overview__image" src="./images/north-basin.svg" alt="" width="1800" height="830"><span class="jsy-overview__label">North basin<small>Lighthouse</small></span></a></li>
+      <li><a href="./outer-pier.html"><img class="jsy-overview__image" src="./images/outer-pier.svg" alt="" width="1800" height="830"><span class="jsy-overview__label">Outer pier<small>Wave marker</small></span></a></li>
+    </ol>
+  </template>
+  <template data-example="Locate the current entry" data-css="overview" data-note="On a detail page, mark the current entry with text and leave it out of the tab order.">
+    <ol class="jsy-overview">
+      <li><span aria-current="page"><img class="jsy-overview__image" src="./images/north-basin.svg" alt="" width="1800" height="830"><span class="jsy-overview__label">North basin<small>Current station</small></span></span></li>
+      <li><a href="./outer-pier.html"><img class="jsy-overview__image" src="./images/outer-pier.svg" alt="" width="1800" height="830"><span class="jsy-overview__label">Outer pier<small>Wave marker</small></span></a></li>
+    </ol>
+  </template>
+  <template data-example="Locate a point on a map" data-css="" data-note="Find a station by its name, landmark or illustration. Each row of the overview responds to the space available." data-wide data-full>
+    <!-- example -->
+  </template>
 </div>
-<div class="notes">
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Choose a destination.</strong> Use links for every entry on a landing page. Read the label without relying on the picture.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Locate a point on a map.</strong> Give each point an accessible name and a destination. Provide a text route to the same information for readers who skip the illustration.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-overview</code></td><td>Present a set of visual destinations in one list.</td></tr>
+      <tr><td><code>.jsy-overview__image</code></td><td>Give each thumbnail a consistent image area.</td></tr>
+      <tr><td><code>.jsy-overview__label</code></td><td>Keep the destination name visible below the thumbnail.</td></tr>
+    </tbody>
+  </table>
   <h2>Keep each destination easy to identify</h2>
   <p>Use one link per item with a short label and an optional detail. Leave decorative thumbnails out of the link name with <code>alt=""</code>. For a text-only list, omit the images. Set <code>--jsy-overview-column</code> to adjust the preferred minimum width.</p>
   <p>On a <a href="./south-quay.html#stations">station page</a> the current entry becomes a labelled <code>span</code> with <code>aria-current="page"</code>. The other five entries remain links. Keep a separate sequence for readers moving in order.</p>
   <a href="./coast.html">Explore six stations along the coast →</a>
-</div>
+</article>

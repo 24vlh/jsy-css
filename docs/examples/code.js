@@ -1,4 +1,4 @@
-for (const figure of document.querySelectorAll(".jsy-code")) {
+for (const figure of document.querySelectorAll("figure.jsy-code")) {
   const tools = figure.querySelector(".jsy-code__tools");
   if (!tools) continue;
   const files = Array.from(figure.querySelectorAll("pre"));

@@ -1,24 +1,54 @@
 <div class="guide-intro">
   <p>Inspect one item while keeping its neighbours available for comparison. On a narrow screen, move between the list and the detail view.</p>
-  <p>Select an environment to inspect its properties. Click the List width slider, drag the divider or focus the divider and press Left or Right. Home and End reach the limits. Enter restores the default width.</p>
 </div>
-<!-- example -->
-<div class="guide-examples">
-  <section>
-    <h2>Single inspector</h2>
-    <p>When the selection never changes, present just the properties and omit the adjustable divider.</p>
-    <template data-example="Single inspector" data-css="data">
-      <dl class="jsy-facts">
-        <div><dt>Recorded</dt><dd>12:30</dd></div>
-        <div><dt>Water level</dt><dd>1.8 m</dd></div>
-      </dl>
-    </template>
-  </section>
+<div class="jsy-manual__examples">
+  <template data-example="Browse a two-pane reference" data-css="patterns/workspace" data-note="Follow a heading from the left pane. When the space is narrow the detail pane moves below the list." data-quick data-wide>
+    <div class="jsy-workspace">
+      <div class="jsy-workspace__panes">
+        <nav class="jsy-workspace__list" aria-label="Storage topics">
+          <a class="jsy-workspace__item" href="#used-space">Used space</a>
+          <a class="jsy-workspace__item" href="#free-space">Free space</a>
+        </nav>
+        <div class="jsy-workspace__detail jsy-stack">
+          <section id="used-space" tabindex="-1"><h3>Used space</h3><p>24 GB of documents and images.</p></section>
+          <section id="free-space" tabindex="-1"><h3>Free space</h3><p>8 GB available for new files.</p></section>
+        </div>
+      </div>
+    </div>
+  </template>
+  <template data-example="Single inspector" data-css="data" data-note="When the selection never changes, present just the properties and omit the adjustable divider." data-wide>
+    <dl class="jsy-facts">
+      <div><dt>Recorded</dt><dd>12:30</dd></div>
+      <div><dt>Water level</dt><dd>1.8 m</dd></div>
+    </dl>
+  </template>
+  <template data-example="Resize the list and inspector" data-css="" data-note="Select an environment to inspect its properties. Click the List width slider, drag the divider or focus the divider and press Left or Right. Home and End reach the limits. Enter restores the default width." data-wide data-full>
+    <!-- example -->
+  </template>
 </div>
-<div class="notes">
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Browse a two-pane reference.</strong> Place the list and details side by side in <code>.jsy-workspace__panes</code>. Use unique fragment targets to make the links work in both the wide and stacked layouts.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Resize the list and inspector.</strong> Keep the list and detail region in reading order. Offer keyboard resizing alongside pointer dragging and stack the regions at narrow widths.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-workspace</code></td><td>Scope a list and a detail view that share the available width.</td></tr>
+      <tr><td><code>.jsy-workspace__detail</code></td><td>Place the selected record’s content in the detail region.</td></tr>
+      <tr><td><code>.jsy-workspace__divider</code></td><td>Mark the boundary between the panes.</td></tr>
+      <tr><td><code>.jsy-workspace__item</code></td><td>Make a record selectable within the list.</td></tr>
+      <tr><td><code>.jsy-workspace__list</code></td><td>Contain the selectable records.</td></tr>
+      <tr><td><code>.jsy-workspace__panes</code></td><td>Lay out the two panes using --jsy-workspace-list for list width.</td></tr>
+      <tr><td><code>.jsy-workspace__sizing</code></td><td>Group controls that change the pane width.</td></tr>
+    </tbody>
+  </table>
   <h2>Keep a selection in context</h2>
   <p>Place <code>.jsy-workspace__list</code> and <code>.jsy-workspace__detail</code> inside <code>.jsy-workspace__panes</code> within a <code>.jsy-workspace</code> container. Use a named link for each <code>.jsy-workspace__item</code>. Without scripts each link leads to a visible properties section.</p>
   <p>Save <a href="./example-workspace.js" download>example-workspace.js</a> beside the HTML to filter the list, show one selection and resize the panes. This example keeps the selected item when it matches the filter. Otherwise the first match becomes current. No match hides the old properties.</p>
   <p>Set <code>--jsy-workspace-list</code> on the panes to a percentage. The default is 36%. The example allows 28% to 60%. Its optional <code>.jsy-workspace__divider</code> becomes a focusable separator with the current percentage. Below 42em of available space the list and details stack. Follow a link to the details and use Back to list to return.</p>
   <a href="./desktop.html">Open the desktop manager →</a>
-</div>
+</article>

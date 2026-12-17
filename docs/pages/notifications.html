@@ -1,21 +1,40 @@
 <div class="guide-intro">
   <p>Report background activity without interrupting the current task. Keep problems that need a response in a persistent notice.</p>
-  <p>Choose the four sample events. Three messages fit in the active queue. Dismiss one to show the waiting message. Try <strong>Pause timers</strong> before adding another reading.</p>
 </div>
-<!-- example -->
-<div class="guide-examples">
-  <section>
-    <h2>Persistent result</h2>
-    <p>Keep the latest outcome beside the task even after the notification disappears.</p>
-    <template data-example="Persistent result" data-css="status">
-      <p class="jsy-status jsy-status--positive" role="status">Saved at 10:14</p>
-    </template>
-  </section>
+<div class="jsy-manual__examples">
+  <template data-example="Persistent result" data-css="status" data-note="Keep the latest outcome beside the task even after the notification disappears." data-quick data-wide>
+    <p class="jsy-status jsy-status--positive" role="status">Saved at 10:14</p>
+  </template>
+  <template data-example="Report simultaneous results" data-css="" data-note="Choose the four sample events. Three messages fit in the active queue. Dismiss one to show the waiting message. Try Pause timers before adding another reading." data-wide data-full>
+    <!-- example -->
+  </template>
 </div>
-<div class="notes">
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Persistent result.</strong> Keep the latest outcome beside the task even after the notification disappears.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Report simultaneous results.</strong> Keep the live region mounted before announcing a change. Retain the result on the page if someone needs to refer to it later.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-toast-region</code></td><td>Position transient feedback in a dedicated region.</td></tr>
+      <tr><td><code>.jsy-toast-region__stack</code></td><td>Stack simultaneous results while preserving the order of announcements.</td></tr>
+      <tr><td><code>.jsy-notice</code></td><td>Frame feedback with an optional icon and actions.</td></tr>
+      <tr><td><code>.jsy-notice--error</code></td><td>Report a failure and how to recover.</td></tr>
+      <tr><td><code>.jsy-notice--success</code></td><td>Confirm that an action succeeded.</td></tr>
+      <tr><td><code>.jsy-notice--warning</code></td><td>Explain a condition before the reader continues.</td></tr>
+      <tr><td><code>.jsy-notice__actions</code></td><td>Group actions that resolve or dismiss the notice.</td></tr>
+      <tr><td><code>.jsy-notice__content</code></td><td>Group the title, message and available actions.</td></tr>
+      <tr><td><code>.jsy-notice__message</code></td><td>Describe what happened and any next step.</td></tr>
+      <tr><td><code>.jsy-notice__title</code></td><td>Put the result first in the heading.</td></tr>
+    </tbody>
+  </table>
   <h2>Give people time to respond</h2>
   <p>New readings and saves expire after eight seconds of visible time. Pointing at the stack, moving keyboard focus inside it or leaving the window pauses the timers. Messages with an action stay until dismissed. Try <strong>Failed export</strong> and dismiss its notification. The explanation stays on the page.</p>
   <p>Use a named <code>.jsy-toast-region</code> with a <code>.jsy-toast-region__stack</code> of <a href="./notices.html">notices</a>. Adjust <code>--jsy-toast-limit</code> to bound the scroll area. For a floating stack, add <code>.jsy-toast-region--viewport</code>. The default corner is at the bottom, inline end. Add <code>--top</code>, <code>--start</code> or <code>--center</code> to the region class to change placement.</p>
   <p>Save <a href="./example-notifications.js" download>example-notifications.js</a> beside the HTML to try the queue. Without it, the examples stay visible. The host chooses how long each message lasts, how to handle repeats and which changes need an immediate announcement. Reserve alerts for urgent information.</p>
   <a href="./rounds.html">Preview a station round →</a>
-</div>
+</article>

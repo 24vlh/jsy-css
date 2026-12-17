@@ -1,38 +1,49 @@
 <div class="guide-intro">
   <p>Pair a practical feature with precise values and the conditions under which they were measured.</p>
-  <p>Open the disclosure to see the assumptions behind the numbers.</p>
 </div>
-<!-- example -->
-<div class="guide-examples">
-  <section>
-    <h2>Explain the benefits</h2>
-    <p>Use an ordered list for a short demonstration. The numbers follow the reading order.</p>
-    <template data-example="Explain the benefits" data-css="features">
-      <ol class="jsy-features">
-        <li><h3>Check the level</h3><p>Watch the peak indicator as a wave breaks.</p></li>
-        <li><h3>Mark the sound</h3><p>Add a marker to find the wave later.</p></li>
-      </ol>
-    </template>
-  </section>
-  <section>
-    <h2>Qualify the figures</h2>
-    <p>Put optional conditions after the measurements. Open the disclosure to see how battery life was estimated.</p>
-    <template data-example="Qualify the figures" data-css="data disclosure">
-      <dl class="jsy-facts jsy-facts--grid">
-        <div><dt>Battery life</dt><dd>10 h</dd></div>
-        <div><dt>Weight</dt><dd>164 g</dd></div>
-      </dl>
-      <details class="jsy-disclosure">
-        <summary>Test conditions</summary>
-        <p class="jsy-disclosure__body">Continuous recording with the display off.</p>
-      </details>
-    </template>
-  </section>
+<div class="jsy-manual__examples">
+  <template data-example="Explain the benefits" data-css="features" data-note="Use an ordered list for a short demonstration. The numbers follow the reading order." data-quick>
+    <ol class="jsy-features">
+      <li><h3>Check the level</h3><p>Watch the peak indicator as a wave breaks.</p></li>
+      <li><h3>Mark the sound</h3><p>Add a marker to find the wave later.</p></li>
+    </ol>
+  </template>
+  <template data-example="Qualify the figures" data-css="data disclosure" data-note="Put optional conditions after the measurements. Open the disclosure to see how battery life was estimated.">
+    <dl class="jsy-facts jsy-facts--grid">
+      <div><dt>Battery life</dt><dd>10 h</dd></div>
+      <div><dt>Weight</dt><dd>164 g</dd></div>
+    </dl>
+    <details class="jsy-disclosure">
+      <summary>Test conditions</summary>
+      <p class="jsy-disclosure__body">Continuous recording with the display off.</p>
+    </details>
+  </template>
+  <template data-example="Read features alongside measurements" data-css="" data-note="Open the disclosure to see the assumptions behind the numbers." data-wide data-full>
+    <!-- example -->
+  </template>
 </div>
-<div class="notes">
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Explain the benefits.</strong> Use an ordered list for a short demonstration. The numbers follow the reading order.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Read features alongside measurements.</strong> Keep the benefits in reading order. Use labelled facts for measurements and put test conditions immediately after the values.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-features</code></td><td>Style an ordered list of benefits with automatic numbering.</td></tr>
+      <tr><td><code>.jsy-setup</code></td><td>Set the container for a selection with a summary.</td></tr>
+      <tr><td><code>.jsy-setup__layout</code></td><td>Position the main content beside the summary when space allows.</td></tr>
+      <tr><td><code>.jsy-setup__summary</code></td><td>Group the current choice, totals or measurements.</td></tr>
+      <tr><td><code>.jsy-facts</code></td><td>Use on a definition list for paired terms and values.</td></tr>
+      <tr><td><code>.jsy-facts--grid</code></td><td>Let short label and value pairs share a row.</td></tr>
+    </tbody>
+  </table>
   <h2>Pair features with supporting details</h2>
   <p>Use an ordered list with <code>.jsy-features</code> for numbered points. The browser supplies the numbers. Use a definition list for label and value pairs. Include units in the values and explain any conditions that affect a measurement.</p>
   <p>Place the disclosure directly after <code>.jsy-facts</code>. Its top border separates the notes from the last row, even when the facts wrap into a single column.</p>
   <p>Inside <code>.jsy-setup</code>, place the main content and <code>.jsy-setup__summary</code> in a single <code>.jsy-setup__layout</code>. Below 46em of container width the summary follows the main content. Leave it out to use the whole width for the list. See the same pattern in the <a href="./kits.html">kit builder</a>.</p>
   <a href="./equipment.html">Explore field recording kit →</a>
-</div>
+</article>

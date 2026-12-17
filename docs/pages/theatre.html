@@ -1,20 +1,43 @@
 <div class="guide-intro">
-  <p>Choose a poster to play a film or its title to read the station page. Search for <strong>crest</strong> and open South quay’s evening chapter at <strong>0:13</strong>. Load the earlier and later films, then close the theatre to return to the same chapter.</p>
+  <p>Give each film a direct link, duration and summary. Keep its transcript available alongside playback and retain the selection during search.</p>
 </div>
-<!-- example -->
-<div class="guide-examples">
-  <section>
-    <h2>Feature with a reading link</h2>
-    <p>Label the public preview and keep the written destination available beside it. The example only offers the short clip.</p>
+<div class="jsy-manual__examples">
+  <template data-example="Feature with a reading link" data-css="" data-note="Label the public preview and keep the written destination available beside it. The example only offers the short clip." data-quick>
     <!-- demo film-feature -->
-  </section>
-  <section>
-    <h2>Moments in a passage</h2>
-    <p>These two invitations lead to the same time. Close the player and notice which link has focus.</p>
+  </template>
+  <template data-example="Moments in a passage" data-css="" data-note="These two invitations lead to the same time. Close the player and notice which link has focus.">
     <!-- demo film-moment -->
-  </section>
+  </template>
+  <template data-example="Find a film and return to it" data-css="" data-note="Choose a poster to play a film or its title to read the station page. Search for crest and open South quay’s evening chapter at 0:13. Load the earlier and later films, then close the theatre to return to the same chapter." data-wide data-full>
+    <!-- example -->
+  </template>
 </div>
-<div class="notes">
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Feature with a reading link.</strong> Label the public preview and keep the written destination available beside it. The example only offers the short clip.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Find a film and return to it.</strong> Give each film a direct link, duration and summary. Keep its transcript available alongside playback and retain the selection during search.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-theatre</code></td><td>Frame a collection of films with playback and browsing controls.</td></tr>
+      <tr><td><code>.jsy-poster</code></td><td>Place a play affordance over a still frame.</td></tr>
+      <tr><td><code>.jsy-poster__duration</code></td><td>Show the running time before playback starts.</td></tr>
+      <tr><td><code>.jsy-poster__play</code></td><td>Indicate that the linked destination is playable.</td></tr>
+      <tr><td><code>.jsy-video</code></td><td>Group the player with its heading and accessible alternatives.</td></tr>
+      <tr><td><code>.jsy-video__cue</code></td><td>Present one caption or transcript passage.</td></tr>
+      <tr><td><code>.jsy-video__description</code></td><td>Provide a short summary of the clip.</td></tr>
+      <tr><td><code>.jsy-video__duration</code></td><td>Show the time commitment before playback.</td></tr>
+      <tr><td><code>.jsy-video__heading</code></td><td>Group the title and running time.</td></tr>
+      <tr><td><code>.jsy-video__state</code></td><td>Report the player state in words.</td></tr>
+      <tr><td><code>.jsy-video__time</code></td><td>Align the cue time with the corresponding passage.</td></tr>
+      <tr><td><code>.jsy-video__title</code></td><td>Identify the film with a visible heading.</td></tr>
+      <tr><td><code>.jsy-video__transcript</code></td><td>Keep the transcript accessible alongside the player.</td></tr>
+    </tbody>
+  </table>
   <h2>Build the shelf and theatre</h2>
   <p>Use <code>all.css</code> or the imports in each example. Put a play control and duration inside <code>.jsy-poster</code>. Set <code>--jsy-media-ratio</code> on the poster to crop the illustration. Leave the video at its original proportions. Omit the duration when unknown.</p>
   <p>Use <code>.jsy-carousel</code> for a shelf. Each title is a separate link. The poster has a normal film destination when scripts are off. In the enhanced example a single <code>.jsy-dialog.jsy-theatre</code> hosts the player and <code>.jsy-playlist</code>. Loading more films keeps the current clip. Playback stops at the end until the viewer chooses what to do.</p>
@@ -24,4 +47,4 @@
   <h2>Run it locally</h2>
   <p>Save <a href="./example-theatre.js" download>example-theatre.js</a> beside the main example. Captions are included. Point the station and moment links at your own pages when adapting the example.</p>
   <a href="./gallery.html#lessons">Compare the inline playlist →</a>
-</div>
+</article>

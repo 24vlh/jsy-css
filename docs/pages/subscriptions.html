@@ -1,31 +1,43 @@
 <div class="guide-intro">
   <p>Let readers compare a free publication with a membership before choosing whether to continue.</p>
-  <p>Preview a sample letter or explore the field club. Both are examples. They collect no contact details and create no accounts or subscriptions.</p>
 </div>
-<!-- example -->
-<div class="guide-examples">
-  <section>
-    <h2>Choose the format</h2>
-    <p>Choose one edition. The selection stays local and creates no subscription.</p>
-    <template data-example="Choose the format" data-css="choice">
-      <fieldset class="jsy-choices">
-        <legend>Monthly letter</legend>
-        <label class="jsy-choice"><input type="radio" class="jsy-radio" name="letter-format" value="1"> Journal highlights</label>
-        <label class="jsy-choice"><input type="radio" class="jsy-radio" name="letter-format" value="2"> Film of the month</label>
-      </fieldset>
-    </template>
-  </section>
-  <section>
-    <h2>Read first</h2>
-    <p>Give visitors a way to evaluate a sample before making a commitment.</p>
-    <template data-example="Read first" data-css="link">
-      <a class="jsy-link jsy-link--action" href="./journal.html">Read the current issue</a>
-    </template>
-  </section>
+<div class="jsy-manual__examples">
+  <template data-example="Choose the format" data-css="choice" data-note="Choose one edition. The selection stays local and creates no subscription." data-quick>
+    <fieldset class="jsy-choices">
+      <legend>Monthly letter</legend>
+      <label class="jsy-choice"><input type="radio" class="jsy-radio" name="letter-format" value="1"> Journal highlights</label>
+      <label class="jsy-choice"><input type="radio" class="jsy-radio" name="letter-format" value="2"> Film of the month</label>
+    </fieldset>
+  </template>
+  <template data-example="Read first" data-css="link" data-note="Give visitors a way to evaluate a sample before making a commitment.">
+    <a class="jsy-link jsy-link--action" href="./journal.html">Read the current issue</a>
+  </template>
+  <template data-example="Choose a subscription" data-css="" data-note="Preview a sample letter or explore the field club. Both are examples. They collect no contact details and create no accounts or subscriptions." data-wide data-full>
+    <!-- example -->
+  </template>
 </div>
-<div class="notes">
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Choose the format.</strong> Choose one edition. The selection stays local and creates no subscription.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Choose a subscription.</strong> Explain what will arrive and how often. Let the reader choose a format and continue reading without subscribing.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-invitation</code></td><td>Group an offer and its next action.</td></tr>
+      <tr><td><code>.jsy-invitation--accent</code></td><td>Emphasise the invitation with the selected theme colour.</td></tr>
+      <tr><td><code>.jsy-invitation__body</code></td><td>Group the title, explanation and primary destination.</td></tr>
+      <tr><td><code>.jsy-invitation__layout</code></td><td>Arrange the text and optional supporting region.</td></tr>
+      <tr><td><code>.jsy-invitation__title</code></td><td>Style the heading that describes the offer.</td></tr>
+      <tr><td><code>.jsy-choices</code></td><td>Group related choices in a fieldset with a visible legend.</td></tr>
+      <tr><td><code>.jsy-radio</code></td><td>Style a native radio input. A shared name makes the group exclusive.</td></tr>
+    </tbody>
+  </table>
   <h2>Let readers see what they would receive</h2>
   <p>Use a labelled radio group for a single choice. The optional <a href="./example-subscriptions.js" download>preview script</a> shows the chosen letter and clears it when the choice changes. Without scripts both letters are readable. The membership details use a native disclosure.</p>
   <p>The host supplies any consent, eligibility, delivery and billing rules. The decorative strip reflows with the available space.</p>
   <a href="./reading-journey.html">Explore reading journey →</a>
-</div>
+</article>

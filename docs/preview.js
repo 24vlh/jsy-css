@@ -1,6 +1,8 @@
 // The same optional controls apply to a standalone example and the example in the guide.
 const preview = document.getElementById("sample");
-const previews = document.querySelectorAll("#sample, .guide-demo > .jsy");
+const previews = document.querySelectorAll(
+  "#sample, .guide-demo > .jsy, .jsy-manual__stage > .jsy",
+);
 // Keep copyable examples portable, including when reading the guide from disk.
 const localLinks = Array.from(
   document.querySelectorAll('a[href^="./"]:not([download])'),
