@@ -74,6 +74,16 @@ async function switchPlayers(page) {
   assert.ok(second > 0.1);
   await start(lesson, second);
   assert.ok(await native.evaluate((v) => v.paused));
+
+  // Both starts are queued before either play event fires. The last request wins.
+  await lesson.press("Space");
+  await page.evaluate(async () => {
+    const first = document.getElementById("film-south-quay");
+    const last = document.getElementById("film-north-basin");
+    await Promise.allSettled([first.play(), last.play()]);
+  });
+  assert.ok(await native.evaluate((v) => v.paused));
+  assert.ok(await lesson.evaluate((v) => !v.paused));
 }
 
 async function recovery(page, origin) {
