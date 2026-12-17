@@ -154,7 +154,7 @@ export async function verifyPortable(page, origin, files) {
       }
       if (combined) continue;
       const full = source
-        .replace("./foundation.css", "./all.css")
+        .replace(/\.\/(?:foundation|developer)\.css/, "./all.css")
         .replaceAll(/<link rel="stylesheet" href="\.\/(?:components|patterns)\/[\w-]+\.css">/g, "");
       assert.deepEqual(await render(source), await render(full), name);
     }

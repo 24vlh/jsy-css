@@ -23,7 +23,7 @@ export function exampleFiles(source) {
     <p>Copy the complete document into <strong>index.html</strong>. Save the files below relative to that page. Keep the folder names shown.</p>
     <h4>Stylesheets</h4>
     <ol>${links(css)}</ol>
-    <p>For a single stylesheet, download <a href="./all.css" download>all.css</a> and replace the links above with one link to it.</p>
+    ${css.includes("developer.css") ? '<p>Already using <a href="./all.css" download>all.css</a>? It includes these styles. Omit the developer.css link.</p>' : '<p>For a single stylesheet, download <a href="./all.css" download>all.css</a> and replace the links above with one link to it.</p>'}
     ${scripts.length ? `<h4>Scripts</h4><ul>${links(scripts)}</ul>` : ""}
     ${media.length ? `<h4>Images and media</h4><ul>${links(media)}</ul>` : ""}
     ${pages.length ? "<p>Replace guide destinations with the addresses in your own site.</p>" : ""}

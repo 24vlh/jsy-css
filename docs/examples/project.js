@@ -34,6 +34,7 @@
       }
     }
     const returning = previous === "tools" && view === departure?.view;
+    if (mode !== "tools" && !returning) departure = undefined;
     current = view;
     root.dispatchEvent(new CustomEvent("projectview", { detail: view.id }));
     for (const section of views) section.hidden = section !== view;
@@ -46,7 +47,7 @@
       if (!back.hidden) {
         const link = back.querySelector("a");
         link.setAttribute("href", `#${departure.view.id}`);
-        link.textContent = `Back to step ${step.dataset.step} · ${step.querySelector("h3").textContent}`;
+        link.textContent = `Back to step ${step.dataset.step} · ${step.querySelector("h2, h3").textContent}`;
       }
     }
     for (const item of root.querySelectorAll(".jsy-project__tree a")) {
@@ -56,6 +57,8 @@
     }
     for (const toggle of toggles) toggle.setAttribute("aria-expanded", "false");
     dialog.querySelector("[data-help-text]").textContent = {
+      handbook:
+        "Start with setup to prepare a plan. Files shows the current configuration. Changes compares it with the previous edition.",
       files: "Filter by folder or filename. Clearing the filter keeps the open file in view.",
       changes:
         "A minus marks a removal. A plus marks an addition. Open either file to read its current contents.",
@@ -75,7 +78,7 @@
         returning && departure.trigger?.getClientRects().length ? departure.trigger : view;
       // Keep the way back in sight even when the new article is taller than the viewport.
       if (target === view) {
-        const start = root.querySelector(".jsy-project__tabs") ?? pane;
+        const start = root.querySelector(".jsy-project__header") ?? pane;
         start.scrollIntoView({ block: "start" });
       } else target.scrollIntoView({ block: "nearest" });
     }
@@ -193,7 +196,7 @@
       const state = { ...history.state };
       if (current.dataset.step && view.closest('[data-pane="tools"]')) {
         state.projectReturn = { step: `#${current.id}`, action: link.hash };
-      } else if (view.dataset.step) delete state.projectReturn;
+      } else if (!view.closest('[data-pane="tools"]')) delete state.projectReturn;
       history.pushState(state, "", link.hash);
     }
     show(view, link, event.detail === 0);

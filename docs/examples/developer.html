@@ -1,0 +1,96 @@
+<div id="sample" class="jsy" data-jsy-appearance="light">
+  <div class="jsy-project jsy-developer">
+    <!-- developer header -->
+    <nav class="jsy-project__tabs" aria-label="Project views">
+      <a href="#overview" data-tab="handbook"><!-- glyph Contents --> Handbook</a>
+      <a href="#route" data-tab="setup"><!-- glyph Maintenance --> Setup</a>
+      <a href="#files" data-tab="files"><!-- glyph Folder --> Files</a>
+      <a href="#changes" data-tab="changes"><!-- glyph Revision --> Changes <span class="jsy-badge jsy-badge--subtle">2</span></a>
+      <a href="#tools" data-tab="tools"><!-- glyph Terminal --> Tools</a>
+    </nav>
+    <div class="jsy-project__layout" data-pane="handbook">
+      <div class="jsy-project__rail jsy-stack">
+        <button class="jsy-project__toggle jsy-button" type="button" aria-expanded="false" aria-controls="chapter-index" hidden><!-- glyph Sidebar --> Browse handbook</button>
+        <nav class="jsy-project__tree" id="chapter-index" aria-label="Handbook chapters">
+          <details open>
+            <summary>Getting started</summary>
+            <div>
+              <a href="#overview"><!-- glyph Report --> Overview</a>
+              <a href="#intervals"><!-- glyph Activity --> Sampling intervals</a>
+              <a href="#troubleshooting"><!-- glyph Help --> Troubleshooting</a>
+            </div>
+          </details>
+          <details open>
+            <summary>Reference</summary>
+            <div>
+              <a href="#inputs"><!-- glyph Terminal --> Input inspector</a>
+              <a href="#stations"><!-- glyph File --> Station list</a>
+              <a href="#field-log"><!-- glyph Revision --> Field notes</a>
+            </div>
+          </details>
+        </nav>
+      </div>
+      <div class="jsy-stack">
+        <article class="jsy-stack" id="overview" data-view>
+          <h3 class="jsy-developer__title">Gauge kit handbook</h3>
+          <p>Record water levels at Basin and Pier. Set up a new kit or check how an existing kit takes readings.</p>
+          <nav class="jsy-developer__tasks" aria-label="Gauge kit tasks">
+            <a href="#route">
+              <!-- glyph Maintenance -->
+              <span><strong>Set up a kit</strong><small>Import a plan or enter the details in four steps.</small></span>
+              <!-- glyph Arrow right -->
+            </a>
+            <a href="#files">
+              <!-- glyph Folder -->
+              <span><strong>Explore the project files</strong><small>Inspect station names, units and the recording interval.</small></span>
+              <!-- glyph Arrow right -->
+            </a>
+          </nav>
+          <h4 class="jsy-developer__subtitle">Check the sensor inputs</h4>
+          <p>In the example console, this command lists the connected gauges.</p>
+          <figure class="jsy-code">
+            <figcaption class="jsy-code__header">
+              <strong class="jsy-cluster"><!-- glyph Terminal --> Console</strong>
+              <div class="jsy-code__tools" hidden>
+                <button type="button" class="jsy-button" data-wrap aria-pressed="true">Wrap lines</button>
+                <button type="button" class="jsy-button" data-copy><!-- glyph Copy --> Copy</button>
+                <output></output>
+              </div>
+            </figcaption>
+            <pre class="jsy-code__source" dir="ltr"><code>gauge inspect --inputs</code></pre>
+          </figure>
+          <p>Expect two names, <code>Basin</code> and <code>Pier</code>. If one is missing, <a href="#troubleshooting">check the station list</a> before you review the plan.</p>
+        </article>
+        <article class="jsy-stack" id="intervals" data-view>
+          <h3 class="jsy-developer__title">Sampling intervals</h3>
+          <p>The interval in <a href="#sampling">sampling.ini</a> controls how often each gauge records a water level. A shorter interval gives you more detail and more rows to store.</p>
+          <div class="jsy-table-scroll">
+            <table class="jsy-table">
+              <caption>Readings per station in 24 hours</caption>
+              <thead><tr><th scope="col">Interval</th><th scope="col">Readings</th><th scope="col">Edition</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">15 min</th><td>96</td><td>Current</td></tr>
+                <tr><th scope="row">30 min</th><td>48</td><td>Previous</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <aside class="jsy-notice"><!-- glyph Information --><div><strong>Note</strong><br>Leave a missed interval blank. A zero is a measured level.</div></aside>
+          <a href="#changes">Compare the two editions</a>
+        </article>
+        <article class="jsy-stack" id="troubleshooting" data-view>
+          <h3 class="jsy-developer__title">Troubleshooting</h3>
+          <h4 class="jsy-developer__subtitle">Only one gauge appears</h4>
+          <p>Open the <a href="#stations">station list</a>. Each gauge needs its own row and the unit <code>m</code>. Compare the names with the <a href="#inputs">input inspector</a>. Review the plan when both names appear.</p>
+          <h4 class="jsy-developer__subtitle">The number of readings doubled</h4>
+          <p>Check the <a href="#intervals">sampling interval</a>. The current edition records a reading every 15 minutes. A full day now gives 96 rows per station.</p>
+          <h4 class="jsy-developer__subtitle">The plan has two disk fields</h4>
+          <p>Use the <a href="#plan-reader">plan reader</a> to identify the conflicting fields. Return to setup and try a fresh import. A failed import keeps your last valid plan available.</p>
+        </article>
+      </div>
+    </div>
+    <!-- project setup -->
+    <!-- project files -->
+    <!-- tool browser -->
+    <!-- project help -->
+  </div>
+</div>

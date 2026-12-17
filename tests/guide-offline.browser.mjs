@@ -117,6 +117,18 @@ export async function verifyOffline(browser, files) {
         page.on("request", (request) => {
           if (/^https?:/.test(request.url())) errors.push(request.url());
         });
+        await page.goto(`${root}downloads/gauge-kit.html`);
+        assert.equal(await page.locator("script[src], link[rel=stylesheet], img[src]").count(), 0);
+        await page.locator('#overview [href="#route"]').click();
+        await page.locator('[value="manual-plan"]').check();
+        await page.locator('#route [href="#requirements"]').click();
+        await page.locator("#ready").check();
+        await page.locator('#requirements [href="#manual-plan"]').click();
+        await page.locator("#kit-name").fill("Offline test");
+        await page.locator("#open-disks").click();
+        await page.locator("[data-return] a").click();
+        assert.equal(await page.locator("#kit-name").inputValue(), "Offline test");
+        assert.ok(await page.locator("#open-disks:focus").isVisible());
         if (hasTouch) await touchGallery(page, root);
         else {
           await findAndOpen(page, root);

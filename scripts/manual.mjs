@@ -93,9 +93,9 @@ function downloads(paths) {
   return `<ul class="manual-resources">${paths.map((path) => `<li><a href="./${path}" download><code>${path}</code></a></li>`).join("")}</ul>`;
 }
 
-export function quickStart(markup, script) {
+export function quickStart(markup, script, stylesheet = "all.css") {
   const paths = resources(markup);
-  return `<p>Load <a href="./all.css" download>all.css</a> once in the document head with <code>&lt;link rel="stylesheet" href="./all.css"&gt;</code>. Paste this markup in the body.${markup.includes(".html") ? " Replace the example links with your own destinations." : ""}</p>
+  return `<p>Load <a href="./${stylesheet}" download>${stylesheet}</a> once in the document head with <code>&lt;link rel="stylesheet" href="./${stylesheet}"&gt;</code>. Paste this markup in the body.${markup.includes(".html") ? " Replace the example links with your own destinations." : ""}</p>
   ${paths.length ? `<p>Save the media with the paths shown.</p>${downloads(paths)}` : ""}
   ${script ? `<p>Download <a href="./example-${script}.js" download>example-${script}.js</a> beside your HTML file. Add <code>&lt;script defer src="./example-${script}.js"&gt;&lt;/script&gt;</code> to the head.</p>` : ""}
   ${listing("HTML", markup, "manual-quick")}`;

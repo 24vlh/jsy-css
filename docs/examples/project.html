@@ -1,102 +1,11 @@
 <div id="sample" class="jsy" data-jsy-appearance="light">
-  <div class="jsy-project">
-    <header class="jsy-project__header">
-      <div class="jsy-cluster">
-        <!-- glyph Code -->
-        <span>Tide lab</span><span aria-hidden="true">/</span><strong>gauge-kit</strong>
-        <span class="jsy-badge jsy-badge--outlined">Example</span>
-      </div>
-      <button type="button" class="jsy-button jsy-button--quiet" aria-haspopup="dialog" data-help hidden><!-- glyph Information --> Help</button>
-    </header>
+  <div class="jsy-project jsy-developer">
+    <!-- developer header -->
     <nav class="jsy-project__tabs" aria-label="Project views">
       <a href="#files" data-tab="files"><!-- glyph Folder --> Files</a>
       <a href="#changes" data-tab="changes"><!-- glyph Revision --> Changes <span class="jsy-badge jsy-badge--subtle">2</span></a>
     </nav>
-    <div class="jsy-project__layout" data-pane="files">
-      <div class="jsy-project__rail jsy-stack">
-        <button class="jsy-project__toggle jsy-button" type="button" aria-expanded="false" aria-controls="file-index" hidden><!-- glyph Menu --> Browse files</button>
-        <div id="file-index" class="jsy-stack">
-          <div class="jsy-field" data-filter hidden>
-            <label class="jsy-field__label" for="find-file">Find a file</label>
-            <input id="find-file" type="search" class="jsy-text-input" autocomplete="off" placeholder="Filter by path">
-            <output class="jsy-field__hint" for="find-file"></output>
-            <button type="button" class="jsy-button" hidden>Clear filter</button>
-          </div>
-          <nav class="jsy-project__tree" aria-label="Project files">
-            <a href="#files"><!-- glyph Folder --> All files</a>
-            <details open>
-              <summary><!-- glyph Folder --> config</summary>
-              <div>
-                <a href="#sampling" data-match="config/sampling.ini"><!-- glyph File --> sampling.ini</a>
-                <a href="#stations" data-match="config/stations.csv"><!-- glyph File --> stations.csv</a>
-              </div>
-            </details>
-            <details open>
-              <summary><!-- glyph Folder --> docs</summary>
-              <div>
-                <a href="#field-log" data-match="docs/field.md"><!-- glyph File --> field.md</a>
-              </div>
-            </details>
-            <a href="#readme" data-match="README.md"><!-- glyph File --> README.md</a>
-          </nav>
-        </div>
-      </div>
-      <div class="jsy-stack">
-        <section id="files" class="jsy-stack" data-view>
-          <div class="jsy-cluster">
-            <span class="jsy-badge jsy-badge--subtle"><!-- glyph Revision compact --> main</span>
-            <strong>gauge-kit</strong>
-          </div>
-          <section class="jsy-table-scroll" aria-label="Files on main">
-            <table class="jsy-table jsy-project__files">
-              <thead><tr><th scope="col">File</th><th scope="col">Latest change</th><th scope="col">Status</th></tr></thead>
-              <tbody>
-                <tr data-row="sampling"><th scope="row"><a href="#sampling">config/sampling.ini</a></th><td>Shorten interval</td><td><span class="jsy-status jsy-status--warning">Modified</span></td></tr>
-                <tr data-row="stations"><th scope="row"><a href="#stations">config/stations.csv</a></th><td>List gauges</td><td><span class="jsy-status">Unchanged</span></td></tr>
-                <tr data-row="field-log"><th scope="row"><a href="#field-log">docs/field.md</a></th><td>Record a gap</td><td><span class="jsy-status jsy-status--positive">Added</span></td></tr>
-                <tr data-row="readme"><th scope="row"><a href="#readme">README.md</a></th><td>Describe the kit</td><td><span class="jsy-status">Unchanged</span></td></tr>
-              </tbody>
-            </table>
-          </section>
-          <p data-empty hidden>No files match that path. Clear the filter to see all four files.</p>
-          <p>Open a file to read its contents or <a href="#changes">compare the two changes</a>.</p>
-        </section>
-        <section id="sampling" class="jsy-stack" data-view>
-          <nav class="jsy-breadcrumbs" aria-label="Sampling file path"><ol><li><a href="#files">gauge-kit</a></li><li>config</li><li aria-current="page">sampling.ini</li></ol></nav>
-          <figure class="jsy-code"><figcaption class="jsy-code__filename">Sampling interval in minutes</figcaption><pre class="jsy-code__source"><code>interval = 15</code></pre></figure>
-          <a href="#changes">Compare with the previous interval</a>
-        </section>
-        <section id="stations" class="jsy-stack" data-view>
-          <nav class="jsy-breadcrumbs" aria-label="Station file path"><ol><li><a href="#files">gauge-kit</a></li><li>config</li><li aria-current="page">stations.csv</li></ol></nav>
-          <figure class="jsy-code"><figcaption class="jsy-code__filename">Station names and units</figcaption><pre class="jsy-code__source"><code>station,unit
-Basin,m
-Pier,m</code></pre></figure>
-        </section>
-        <article id="field-log" class="jsy-stack" data-view>
-          <nav class="jsy-breadcrumbs" aria-label="Field note path"><ol><li><a href="#files">gauge-kit</a></li><li>docs</li><li aria-current="page">field.md</li></ol></nav>
-          <h3>Missing observations</h3>
-          <p>Leave a missed interval blank. A zero is a measured water level.</p>
-          <a href="#changes">See the added line</a>
-        </article>
-        <article id="readme" class="jsy-stack" data-view>
-          <nav class="jsy-breadcrumbs" aria-label="Readme path"><ol><li><a href="#files">gauge-kit</a></li><li aria-current="page">README.md</li></ol></nav>
-          <h3>Gauge kit</h3>
-          <p>Collect water levels at the basin and the pier. The sampling interval applies to both stations.</p>
-          <a href="#stations">Read the station list</a>
-        </article>
-      </div>
-    </div>
-    <section id="changes" class="jsy-stack" data-view data-pane="changes" style="padding-block-start:var(--jsy-gap)">
-      <h3>Changes on main</h3>
-      <p>One setting changed and one note was added. The other two files are unchanged.</p>
-      <div class="jsy-cluster"><a href="#sampling">config/sampling.ini</a><span class="jsy-status jsy-status--warning">Modified</span></div>
-      <figure class="jsy-code">
-  <figcaption class="jsy-code__filename"><strong>sampling.ini</strong> · Interval in minutes</figcaption>
-  <pre class="jsy-code__source jsy-project__diff" dir="ltr"><code><del>− interval = 30</del><ins>+ interval = 15</ins></code></pre>
-</figure>
-      <div class="jsy-cluster"><a href="#field-log">docs/field.md</a><span class="jsy-status jsy-status--positive">Added</span></div>
-      <pre class="jsy-code__source jsy-project__diff"><code><ins>+ Leave a missed interval blank. A zero is a measured water level.</ins></code></pre>
-    </section>
+    <!-- project files -->
     <!-- project help -->
   </div>
 </div>

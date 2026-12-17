@@ -1,0 +1,78 @@
+<div class="guide-intro">
+  <p>Build a project handbook with linked chapters, a setup flow and a searchable reference. <a href="./downloads/gauge-kit.html" download="gauge-kit.html">Download the offline handbook</a></p>
+</div>
+<div class="jsy-manual__examples">
+  <template data-example="Project handbook" data-css="" data-note="Choose manual setup and name a kit. Open the disk list, then return to your draft. Files and Changes let you trace a setting to the line that changed." data-wide data-full>
+    <!-- example -->
+  </template>
+  <template data-example="Task directory" data-css="" data-note="Give each route a destination and tell readers what they can do there. The whole row is one link." data-quick>
+    <div class="jsy-developer">
+      <nav class="jsy-developer__tasks" aria-label="Project resources">
+        <a href="./installation.html">
+          <!-- glyph Maintenance -->
+          <span><strong>Prepare a kit</strong><small>Check the inputs and review a plan.</small></span>
+          <!-- glyph Arrow right -->
+        </a>
+        <a href="./tool-reference.html">
+          <!-- glyph Terminal -->
+          <span><strong>Find a tool</strong><small>Look up a command and its output.</small></span>
+          <!-- glyph Arrow right -->
+        </a>
+      </nav>
+    </div>
+  </template>
+  <template data-example="Configuration note" data-css="" data-note="Keep the consequence beside the setting. Use the disclosure for an optional comparison that works with scripts off.">
+    <article class="jsy-developer jsy-stack">
+      <aside class="jsy-notice jsy-notice--warning">
+        <!-- glyph Information -->
+        <div><strong>Storage requirement</strong><br>Halving the interval doubles the number of readings to store.</div>
+      </aside>
+      <details class="jsy-disclosure">
+        <summary>Compare sampling.ini</summary>
+        <div class="jsy-disclosure__body">
+          <pre class="jsy-code__source jsy-project__diff" dir="ltr"><code><del>− interval = 30</del><ins>+ interval = 15</ins></code></pre>
+        </div>
+      </details>
+    </article>
+  </template>
+</div>
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p>Start with a task directory when readers already know what they need. Each link has a short title, a consequence and two decorative icons. The directory needs no script.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p>For a single portable file, save the <a href="./downloads/gauge-kit.html" download="gauge-kit.html">offline handbook</a>. It includes the styles and behaviour. For an editable project with separate files, use the example below.</p>
+  <ol>
+    <li>Wrap the project in a <code>.jsy</code> surface. Apply <code>.jsy-project jsy-developer</code> to the container inside it. Give the header and view links a place above every chapter.</li>
+    <li>Match each <code>data-tab</code> to its <code>data-pane</code> and link to a unique article ID. For example, the Files link opens <code>#files</code> in the files pane. Give each destination <code>data-view</code>.</li>
+    <li>Keep the rail and its articles together in one layout. Link to article IDs from the rail. Use the same URLs for cross-references so bookmarks and browser history work.</li>
+    <li>The sample script connects this particular handbook. Keep the IDs and data attributes when copying it. For your own static manual, remove the script and the hidden interactive controls. Leave the links, chapters and native disclosures in place.</li>
+  </ol>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th scope="col">Class</th><th scope="col">Where to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-developer</code></td><td>Scope the system typeface, neutral surfaces, compact headings and code controls to a manual or a single fragment inside <code>.jsy</code>.</td></tr>
+      <tr><td><code>.jsy-project</code></td><td>Combine with the developer scope for a framed project. Its width determines when the rail folds.</td></tr>
+      <tr><td><code>.jsy-developer--page</code></td><td>Add to the framed project for a full-page manual. It removes the outer border and fills at least the viewport height. Use <code>class="jsy"</code> on the body to remove its default margin.</td></tr>
+      <tr><td><code>.jsy-developer__title</code> and <code>.jsy-developer__subtitle</code></td><td>Use the title for a chapter and the subtitle for a section within it. Choose heading levels to fit the surrounding document.</td></tr>
+      <tr><td><code>.jsy-project__header</code></td><td>Group the owner, project name, edition and optional help action.</td></tr>
+      <tr><td><code>.jsy-project__tabs</code></td><td>Use a labelled navigation element with ordinary links. Mark the current link with <code>aria-current="page"</code>.</td></tr>
+      <tr><td><code>.jsy-project__layout</code></td><td>Place the rail first and the article column second. Set <code>--jsy-project-rail</code> on this layout to change the default 16em rail.</td></tr>
+      <tr><td><code>.jsy-project__rail</code> and <code>.jsy-project__tree</code></td><td>Place a labelled navigation tree in the rail. Use native details for collapsible groups and <code>aria-current="step"</code> for a setup step.</td></tr>
+      <tr><td><code>.jsy-project__toggle</code></td><td>Put this button immediately before the navigation it controls. Match <code>aria-controls</code> to that element’s ID and update <code>aria-expanded</code> on every toggle.</td></tr>
+      <tr><td><code>.jsy-developer__tasks</code></td><td>Place links directly inside. Put the title and optional detail in one span between the icons. Keep additional buttons outside the link.</td></tr>
+      <tr><td><code>.jsy-developer__progress</code></td><td>Apply to a named progress element. Match its value and maximum to the visible step number and total.</td></tr>
+      <tr><td><code>.jsy-developer__panel</code></td><td>Give a full-width section the same inset as the article column. Use it for a diff or a return action outside the rail layout.</td></tr>
+      <tr><td><code>.jsy-code</code> and <code>.jsy-project__diff</code></td><td>Label the figure and put the diff on the preformatted source. Keep <code>del</code>, <code>ins</code> and visible minus and plus signs so colour is optional.</td></tr>
+      <tr><td><code>.jsy-notice</code></td><td>Keep a warning or note next to the affected step. Include the meaning in the text.</td></tr>
+    </tbody>
+  </table>
+  <h2>Navigation and focus</h2>
+  <p>Below 48em of project width, the rail moves above the article. The example reveals the Browse button only after it can handle clicks. Escape closes an open rail and returns focus to the button. With scripts disabled, skip the toggle and let readers follow the visible navigation links.</p>
+  <p>When a reader looks up a tool during setup, keep the draft in the page and return focus to the link that opened the reference. Only the destination goes in the URL. Reloading clears the draft. Copying an example command never runs it.</p>
+  <h2>Styles and behaviour</h2>
+  <p>Load <code>developer.css</code> on its own. It includes the foundation and the controls used here. If your site already loads <code>all.css</code>, the same classes are available there. Set appearance, theme, density and text scale on the surrounding <code>.jsy</code> surface.</p>
+  <p>For smaller examples, see the <a href="./installation.html">setup manual</a>, <a href="./project.html">project browser</a>, <a href="./tool-reference.html">tool reference</a> and <a href="./code.html">code viewer</a>.</p>
+</article>

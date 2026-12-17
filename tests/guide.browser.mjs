@@ -144,7 +144,10 @@ async function checkExamples(page, origin) {
       `Standalone example differs on ${id}`,
     );
     const markup = await page.locator(".source code").textContent();
-    assert.match(markup, /href="\.\/foundation\.css"/);
+    const entry = ["developer", "project", "installation", "tool-reference"].includes(id)
+      ? "developer"
+      : "foundation";
+    assert.ok(markup.includes(`href="./${entry}.css"`));
     assert.match(markup, /data-jsy-scale="125"/);
     assert.doesNotMatch(markup, /(?:file|https?):\/\//, "Examples must keep relative paths");
     // Exercise the exact copyable source without the guide or preview scripts.
@@ -154,9 +157,9 @@ async function checkExamples(page, origin) {
     await separate.setContent(document);
     await separate.evaluate(() => document.fonts.ready);
     assert.deepEqual(await presentation(separate, width), combined, `Copied HTML differs on ${id}`);
-    if (markup.includes("./components/")) {
+    if (entry === "developer" || markup.includes("./components/")) {
       const full = document
-        .replace("./foundation.css", "./all.css")
+        .replace(`./${entry}.css`, "./all.css")
         .replaceAll(/<link rel="stylesheet" href="\.\/(?:components|patterns)\/[\w-]+\.css">/g, "");
       assert.doesNotMatch(full, /\.\/(?:components|patterns)\//);
       await separate.setContent(full);

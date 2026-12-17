@@ -1,6 +1,6 @@
 <div class="jsy-project__layout" data-pane="tools">
   <div class="jsy-project__rail jsy-stack">
-    <button class="jsy-project__toggle jsy-button" type="button" aria-expanded="false" aria-controls="tool-index" hidden><!-- glyph Menu --> Browse tools</button>
+    <button class="jsy-project__toggle jsy-button" type="button" aria-expanded="false" aria-controls="tool-index" hidden><!-- glyph Sidebar --> Browse tools</button>
     <div id="tool-index" class="jsy-stack">
       <div class="jsy-field" data-filter hidden>
         <label class="jsy-field__label" for="find-tool">Find a tool</label>
@@ -29,7 +29,7 @@
   </div>
   <div class="jsy-stack">
     <section class="jsy-stack" id="tools" data-view>
-      <h3>Tool index</h3>
+      <h3 class="jsy-developer__title">Tool index</h3>
       <p>Choose a reference to read the inputs and expected result. The examples describe a fictional kit.</p>
       <div class="jsy-stack">
         <div data-row="inputs"><a href="#inputs">Input inspector</a><br>Check which gauges are available.</div>
@@ -60,7 +60,7 @@
     </section>
     <article id="inputs" class="jsy-stack" data-view>
       <nav class="jsy-breadcrumbs" aria-label="Input inspector path"><ol><li><a href="#tools">Tools</a></li><li aria-current="page">Input inspector</li></ol></nav>
-      <h3>Check available gauges</h3>
+      <h3 class="jsy-developer__title">Check available gauges</h3>
       <p>Look for both station names before reviewing a plan. A missing input leaves the check incomplete.</p>
       <figure class="jsy-code">
   <figcaption class="jsy-code__filename"><strong>Example console</strong> · Inspect available inputs</figcaption>
@@ -71,7 +71,7 @@
     </article>
     <article id="plan-reader" class="jsy-stack" data-view>
       <nav class="jsy-breadcrumbs" aria-label="Plan reader path"><ol><li><a href="#tools">Tools</a></li><li aria-current="page">Plan reader</li></ol></nav>
-      <h3>Read the plan fields</h3>
+      <h3 class="jsy-developer__title">Read the plan fields</h3>
       <p>Use a list even for a single disk. A plan with both <code>disk</code> and <code>disks</code> has two competing sources. Resolve the conflict before importing.</p>
       <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: Keyboard users can scroll wide parameter tables. -->
 <section class="jsy-table-scroll" tabindex="0" aria-label="Plan parameters">
@@ -87,7 +87,7 @@
     </article>
     <article id="disk-list" class="jsy-stack" data-view>
       <nav class="jsy-breadcrumbs" aria-label="Disk list path"><ol><li><a href="#tools">Tools</a></li><li aria-current="page">Disk list</li></ol></nav>
-      <h3>Choose the number of disks</h3>
+      <h3 class="jsy-developer__title">Choose the number of disks</h3>
       <p>Use <code>[]</code> to keep the default storage alone. Use <code>["Basin"]</code> for one extra disk. The following field adds two.</p>
       <figure class="jsy-code">
   <figcaption class="jsy-code__filename">Plan fragment · Extra disks only</figcaption>
@@ -98,7 +98,7 @@
     </article>
     <article id="migration" class="jsy-stack" data-view>
       <nav class="jsy-breadcrumbs" aria-label="Migration report path"><ol><li><a href="#tools">Tools</a></li><li aria-current="page">Migration report</li></ol></nav>
-      <h3>Check an uncertain result</h3>
+      <h3 class="jsy-developer__title">Check an uncertain result</h3>
       <div class="jsy-cluster"><span class="jsy-status jsy-status--warning">Outcome unknown</span> Pier · Response missing</div>
       <p>Inspect the destination before retrying. The missing reply leaves the transfer unresolved.</p>
       <details class="jsy-disclosure">

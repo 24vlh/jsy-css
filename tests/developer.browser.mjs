@@ -1,5 +1,64 @@
 import assert from "node:assert/strict";
 
+async function handbook(page, origin, scripts) {
+  await page.goto(`${origin}/developer.html?theme=blue&appearance=light`);
+  const root = page.locator("#sample");
+  const chapter = root.locator("#chapter-index");
+  const browse = root.locator('[aria-controls="chapter-index"]');
+  assert.ok(await chapter.isVisible());
+  const downloading = page.waitForEvent("download");
+  await page.getByText("Download the offline handbook", { exact: true }).click();
+  const file = await downloading;
+  assert.equal(file.suggestedFilename(), "gauge-kit.html");
+  assert.equal(await file.failure(), null);
+  if (scripts) {
+    await root.locator("#overview [data-copy]").click();
+    await root.locator("#overview output").filter({ hasText: "Copied" }).waitFor();
+    assert.equal(
+      await page.evaluate(() => navigator.clipboard.readText()),
+      "gauge inspect --inputs",
+    );
+    await root.locator("[data-help]").click();
+    assert.match(await root.locator("dialog[open]").innerText(), /Start with setup/);
+    await page.keyboard.press("Escape");
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
+  assert.equal(await chapter.isVisible(), !scripts);
+  if (scripts) {
+    await browse.press("Enter");
+    await chapter.locator('[href="#overview"]').press("Escape");
+    assert.ok(await browse.evaluate((el) => document.activeElement === el));
+    await browse.click();
+  }
+  await chapter.locator('[href="#intervals"]').press("Enter");
+  await page.waitForURL(/#intervals$/);
+  await root.locator("#intervals").waitFor();
+  assert.equal(await root.locator("#intervals tbody tr").count(), 2);
+  await root.locator('#intervals a[href="#changes"]').click();
+  await page.waitForURL(/#changes$/);
+  await root.locator("#changes").waitFor();
+  await root.locator('#changes a[href="#sampling"]').click();
+  await page.waitForURL(/#sampling$/);
+  await root.locator("#sampling").waitFor();
+  if (!scripts) return;
+  await page.goBack();
+  await root.locator("#changes").waitFor();
+  await root.locator('[data-tab="setup"]').click();
+  assert.equal(await root.locator("progress:visible").getAttribute("value"), "1");
+  await root.locator('[data-tab="tools"]').click();
+  assert.ok(await root.locator("[data-return]").isVisible());
+  await root.locator('[data-tab="handbook"]').click();
+  await root.locator('[data-tab="tools"]').click();
+  assert.ok(await root.locator("[data-return]").isHidden());
+  await page.goto(`${origin}/developer.html?appearance=contrast&scale=200#overview`);
+  await page.setViewportSize({ width: 320, height: 640 });
+  for (const pane of ["handbook", "setup", "files", "changes", "tools"]) {
+    await root.locator(`[data-tab="${pane}"]`).click();
+    assert.equal(await root.locator("[data-view]:visible").count(), 1);
+    assert.ok(await root.evaluate((el) => el.scrollWidth <= el.clientWidth + 1), pane);
+  }
+}
+
 async function files(page, origin, scripts) {
   await page.goto(`${origin}/project.html?theme=blue&appearance=light`);
   const root = page.locator("#sample");
@@ -231,6 +290,8 @@ async function denied(page, origin) {
 export async function verifyDeveloper(page, origin, scripts) {
   const initial = page.viewportSize();
   const wide = { width: 1380, height: 940 };
+  await page.setViewportSize(wide);
+  await handbook(page, origin, scripts);
   await page.setViewportSize(wide);
   await files(page, origin, scripts);
   await page.setViewportSize(wide);

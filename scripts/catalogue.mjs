@@ -114,6 +114,7 @@ const reference = [
     topic("workspace", "Split workspace", "M2 4h7v16H2zM15 4h7v16h-7zM12 9v6"),
   ]),
   group("Developer tools", [
+    topic("developer", "Developer interfaces", "M3 4h18v16H3zM3 9h18M9 9v11M6 6.5h1m2 0h1"),
     topic("project", "Project browser", "M3 5h7l2 3h9v12H3zM3 11h18M8 15h4"),
     topic("installation", "Installation manual", "M3 4h18v16H3zM7 8l4 4-4 4m6 0h4"),
     topic(

@@ -55,6 +55,7 @@
 @import "./patterns/shell.css";
 @import "./patterns/workspace.css";
 @import "./patterns/project.css";
+@import "./patterns/developer.css";
 @import "./patterns/manual.css";
 @import "./patterns/launcher.css";
 @import "./patterns/plan.css";

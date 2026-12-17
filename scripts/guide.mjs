@@ -69,7 +69,7 @@ const video = ["figure", "video", "disclosure", "notice", "button"];
 const reading = ["prose", "link"];
 const navigation = [...reading, "contents", "disclosure", "icon", "choice", "field", "button"];
 const code = ["code", "button", "field", "dialog"];
-const developer = [...code, "icon", "status", "link", "navigation", "table", "disclosure"];
+const developerPages = new Set(["developer", "installation", "project", "tool-reference"]);
 const identity = ["identity", "link-groups"];
 const masthead = [...identity, "button", "icon"];
 const website = [...masthead, "navigation", "link", "prose"];
@@ -145,13 +145,10 @@ const components = {
   "disk-capacity": ["comparison"],
   "disk-selection": ["choice", "status"],
   layout: [...readingStatus, "icon", "table"],
-  project: developer,
   "project-header": ["icon", "status", "link", "navigation"],
   "project-diff": ["code"],
-  installation: [...developer, "choice"],
   "manual-requirements": ["status", "disclosure"],
   "manual-command": ["code"],
-  "tool-reference": developer,
   "tool-parameters": ["table"],
   "tool-fragment": ["code"],
   "layout-reading": readingStatus,
@@ -332,14 +329,11 @@ const patterns = {
   "service-scope": ["plan"],
   administration: ["plan"],
   "review-scope": ["plan"],
-  project: ["project"],
   launcher: ["launcher"],
   "launcher-list": ["launcher"],
   "record-inspector": ["workspace"],
   "project-header": ["project"],
   "project-diff": ["project"],
-  installation: ["project"],
-  "tool-reference": ["project"],
   inspection: ["workspace"],
   shells: ["shell"],
   workspace: ["workspace"],
@@ -401,6 +395,7 @@ const interactive = new Set([
   "record-inspector",
   "setup-manager",
   "project-disks",
+  "developer",
   "project",
   "installation",
   "tool-reference",
@@ -466,8 +461,16 @@ function operation(template, { target, setting, current, choices, provider, effe
 
 function importsFor(ids) {
   // The guide needs every visible example. A copied document only needs its own imports.
+  const topics = [ids].flat();
+  if (developerPages.has(topics[0])) {
+    // All four manuals use the same portable entry. Only the guide needs the code dialog.
+    const manual = Array.isArray(ids)
+      ? '<link rel="stylesheet" href="./patterns/manual.css">\n'
+      : "";
+    return `<link rel="stylesheet" href="./developer.css">\n${manual}<link rel="stylesheet" href="./fonts.css">`;
+  }
   const entries = new Set();
-  for (const id of [ids].flat()) {
+  for (const id of topics) {
     if (typeof id !== "string") {
       for (const name of id.files) entries.add(`${name}.css`);
       continue;
@@ -589,6 +592,9 @@ export async function guideFiles(packageDir) {
   const pairedCode = (await read("examples/paired-code.html")).trim();
   const toolBrowser = (await read("examples/tool-browser.html")).trim();
   const gateway = (await read("examples/gateway.html")).trim();
+  const developerHeader = (await read("examples/developer-header.html")).trim();
+  const projectSetup = (await read("examples/project-setup.html")).trim();
+  const projectFiles = (await read("examples/project-files.html")).trim();
   const projectHelp = (await read("examples/project-help.html")).trim();
   const selection = (await read("examples/journal-selection.html")).trim();
   const invitation = (await read("examples/reading-room-invitation.html")).trim();
@@ -702,6 +708,9 @@ export async function guideFiles(packageDir) {
       )
       .replace("<!-- share article -->", () => shareArticle)
       .replace("<!-- paired code -->", () => pairedCode)
+      .replace("<!-- developer header -->", () => developerHeader)
+      .replace("<!-- project setup -->", () => projectSetup)
+      .replace("<!-- project files -->", () => projectFiles)
       .replace("<!-- tool browser -->", () => toolBrowser)
       .replace("<!-- project help -->", () => projectHelp)
       .replace("<!-- report history -->", () => reportHistory);
@@ -770,6 +779,7 @@ export async function guideFiles(packageDir) {
         "record-inspector": ["record-inspector", "workspace-width"],
         workspace: ["workspace", "workspace-width"],
         inspection: ["inspection", "workspace-width"],
+        developer: ["installation", "project", "code"],
         installation: ["installation", "project", "code"],
         "tool-reference": ["project"],
       }[behaviourId] ?? [behaviourId];
@@ -785,6 +795,43 @@ export async function guideFiles(packageDir) {
       .join("\n");
     const standalone = `example-${id}.html`;
     add(standalone, documentPage(id, title, style + behaviour, `<body>\n${sample}\n</body>`));
+    if (id === "developer") {
+      // A standalone page owns its heading hierarchy and fills the viewport.
+      const handbook = sample
+        .replace(
+          'data-jsy-appearance="light"',
+          'data-jsy-appearance="system" data-jsy-theme="blue"',
+        )
+        .replace(
+          'class="jsy-project jsy-developer"',
+          'class="jsy-project jsy-developer jsy-developer--page"',
+        )
+        .replaceAll(/<(\/?)h([34])\b/g, (_, slash, level) => `<${slash}h${Number(level) - 1}`);
+      add(
+        "downloads/gauge-kit.html",
+        `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gauge kit handbook · Tide lab</title>
+  <link rel="icon" href="data:,">
+  <style>
+    ${files.get("developer.css")}
+  </style>
+</head>
+<body class="jsy">
+<main>
+<h1 class="jsy-sr-only">Tide lab · Gauge kit</h1>
+${handbook}
+</main>
+<script>
+${files.get(script)}
+</script>
+</body>
+</html>`,
+      );
+    }
     const article = await read(`pages/${id}.html`);
     const sheets = [id, viewer];
     const extra = new Set();
@@ -838,6 +885,7 @@ export async function guideFiles(packageDir) {
         script = `<script defer src="./${file}"></script>`;
         if (!behaviour.includes(`src="./${file}"`)) extra.add(script);
       }
+      if (id === "developer") sheet = id;
       if (!isMain) sheets.push(sheet);
       const document = documentPage(
         sheet,
@@ -846,7 +894,8 @@ export async function guideFiles(packageDir) {
         `<body>\n${markup}\n${script ? `${script}\n` : ""}</body>`,
         false,
       );
-      if (flags.includes("data-quick")) quick = quickStart(markup, moduleName);
+      if (flags.includes("data-quick"))
+        quick = quickStart(markup, moduleName, sheet === "developer" ? "developer.css" : "all.css");
       if (flags.includes("data-full")) {
         if (complete) throw new Error(`Duplicate walkthrough on ${id}`);
         complete = implementation(document);

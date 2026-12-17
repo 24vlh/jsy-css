@@ -4,6 +4,7 @@ import { build } from "esbuild";
 const outdir = "dist/jsy-css";
 export const stylesheets = [
   "all.css",
+  "developer.css",
   "foundation.css",
   "fonts.css",
   "components/icon.css",
@@ -62,6 +63,7 @@ export const stylesheets = [
   "patterns/shell.css",
   "patterns/workspace.css",
   "patterns/project.css",
+  "patterns/developer.css",
   "patterns/manual.css",
   "patterns/launcher.css",
   "patterns/plan.css",

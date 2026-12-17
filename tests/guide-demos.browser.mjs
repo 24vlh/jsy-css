@@ -38,7 +38,7 @@ async function checkDemos(page, consumer, scripts, count) {
     assert.ok(await code.isVisible());
     const markup = await code.textContent();
     assert.match(markup, /^<!doctype html>/);
-    assert.match(markup, /href="\.\/foundation\.css"/);
+    assert.match(markup, /href="\.\/(?:developer|foundation)\.css"/);
     assert.doesNotMatch(markup, /guide[.-]|preview\.js|\?theme=|https?:\/\//);
     if (scripts) {
       await page.bringToFront();
@@ -63,7 +63,7 @@ async function checkDemos(page, consumer, scripts, count) {
     const width = await live.evaluate((el) => getComputedStyle(el).inlineSize);
     const expected = await presentation(page, null, live);
     const full = markup
-      .replace("./foundation.css", "./all.css")
+      .replace(/\.\/(?:foundation|developer)\.css/, "./all.css")
       .replaceAll(/<link rel="stylesheet" href="\.\/(?:components|patterns)\/[\w-]+\.css">/g, "");
     for (const html of [markup, full]) {
       await consumer.mouse.move(0, 0);
@@ -176,6 +176,7 @@ export async function verifyGuideDemos(page, origin, scripts) {
     "icons",
     "files",
     "inspection",
+    "developer",
     "project",
     "installation",
     "tool-reference",

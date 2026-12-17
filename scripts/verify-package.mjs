@@ -15,6 +15,7 @@ const run = promisify(execFile);
 const packageName = "@24vlh/jsy-css";
 const exports = [
   "all.css",
+  "developer.css",
   "foundation.css",
   "fonts.css",
   "components/icon.css",
@@ -73,6 +74,7 @@ const exports = [
   "patterns/shell.css",
   "patterns/workspace.css",
   "patterns/project.css",
+  "patterns/developer.css",
   "patterns/launcher.css",
   "patterns/plan.css",
   "patterns/directory.css",

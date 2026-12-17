@@ -30,6 +30,7 @@ export function previewServer(getFiles) {
       response.writeHead(name === "favicon.ico" ? 204 : 404).end();
       return;
     }
+    if (name.startsWith("downloads/")) response.setHeader("Content-Disposition", "attachment");
     // Let native players seek without fetching the entire recording again.
     let body = bytes;
     if (extname(name) === ".webm") {

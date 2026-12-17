@@ -24,7 +24,7 @@ export async function verifyDestinations(files) {
   }
   assert.deepEqual(
     [...documents.keys()].sort(),
-    routes.flatMap((file) => [file, `example-${file}`]).sort(),
+    [...routes.flatMap((file) => [file, `example-${file}`]), "downloads/gauge-kit.html"].sort(),
   );
   const links = (html) =>
     Array.from(html.matchAll(/href="\.\/([\w-]+\.html)"/g), (match) => match[1]);

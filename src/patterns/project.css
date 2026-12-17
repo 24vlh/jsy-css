@@ -145,7 +145,7 @@
     }
   }
   @container jsy-project (inline-size < 48em) {
-    :where(.jsy .jsy-project__toggle[aria-expanded="false"] + *) {
+    :where(.jsy .jsy-project__toggle[aria-expanded="false"]:not([hidden]) + *) {
       display: none;
     }
   }
