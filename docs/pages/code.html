@@ -10,6 +10,13 @@
   <template data-example="Inspect two source files" data-css="" data-note="Compare the formatter with a two-file calculation. Select mean.js under Check the mean, then open Full preview. Turn off Wrap lines to inspect long lines at their original length." data-wide data-full>
     <!-- example -->
   </template>
+  <template data-example="Numbered lines and syntax colours" data-css="code" data-note="Select the two lines. The browser generates the line numbers separately, so only the comment and assignment belong to the source." data-wide>
+    <figure class="jsy-code">
+      <figcaption class="jsy-code__filename">missing-value.js</figcaption>
+      <pre class="jsy-code__source jsy-code__source--numbered" dir="ltr"><code><span class="jsy-code__line"><span class="jsy-code__comment">// A gap in the record</span></span>
+    <span class="jsy-code__line"><span class="jsy-code__keyword">const</span> missing = <span class="jsy-code__literal">"No reading"</span>;</span></code></pre>
+    </figure>
+  </template>
 </div>
 <article class="jsy-manual__body">
   <h2>Quick implementation</h2>
@@ -28,7 +35,11 @@
       <tr><td><code>.jsy-code__source</code></td><td>Apply to the preformatted text. Long lines wrap by default.</td></tr>
       <tr><td><code>.jsy-code__tools</code></td><td>Keep actions such as Copy together beside the title.</td></tr>
       <tr><td><code>.jsy-code__source--scroll</code></td><td>Keep lines intact and scroll horizontally inside the listing.</td></tr>
-      <tr><td><code>.jsy-code__source--numbered</code></td><td>Generate a line number for each child marked with .jsy-code__line.</td></tr>
+      <tr><td><code>.jsy-code__source--numbered</code></td><td>Add to <code>pre.jsy-code__source</code> to number each <code>.jsy-code__line</code> in the listing.</td></tr>
+      <tr><td><code>.jsy-code__line</code></td><td>Wrap each logical line in a <code>span</code> inside <code>code</code>. With <code>.jsy-code__source--numbered</code> on the <code>pre</code>, a wrapped line keeps its number. Leave the line breaks in the source text.</td></tr>
+      <tr><td><code>.jsy-code__keyword</code></td><td>Wrap a language keyword such as <code>const</code> in a span for emphasis. You or a syntax highlighter must identify the token.</td></tr>
+      <tr><td><code>.jsy-code__literal</code></td><td>Wrap a value such as a quoted string. Keep its quotes, escapes and spaces inside the source.</td></tr>
+      <tr><td><code>.jsy-code__comment</code></td><td>Mark the comment including its delimiters. Comments use the muted text colour and remain part of the copied file.</td></tr>
     </tbody>
   </table>
   <h2>Copy the source</h2>

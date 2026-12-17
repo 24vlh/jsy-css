@@ -21,6 +21,10 @@
     <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
     <tbody>
       <tr><td><code>.jsy-toast-region</code></td><td>Position transient feedback in a dedicated region.</td></tr>
+      <tr><td><code>.jsy-toast-region--viewport</code></td><td>Add to <code>.jsy-toast-region</code> to fix the stack in the bottom right corner in left-to-right text and the bottom left in right-to-left text. Leave room for persistent page actions.</td></tr>
+      <tr><td><code>.jsy-toast-region--top</code></td><td>Combine with <code>.jsy-toast-region--viewport</code> to anchor the stack at the top. You can also choose a horizontal position.</td></tr>
+      <tr><td><code>.jsy-toast-region--start</code></td><td>On a viewport stack, align notifications to the left in left-to-right text and to the right in right-to-left text.</td></tr>
+      <tr><td><code>.jsy-toast-region--center</code></td><td>Centre a viewport stack horizontally. Use this or the start position. Add the top modifier to centre it above the content.</td></tr>
       <tr><td><code>.jsy-toast-region__stack</code></td><td>Stack simultaneous results while preserving the order of announcements.</td></tr>
       <tr><td><code>.jsy-notice</code></td><td>Frame feedback with an optional icon and actions.</td></tr>
       <tr><td><code>.jsy-notice--error</code></td><td>Report a failure and how to recover.</td></tr>
@@ -34,7 +38,7 @@
   </table>
   <h2>Give people time to respond</h2>
   <p>New readings and saves expire after eight seconds of visible time. Pointing at the stack, moving keyboard focus inside it or leaving the window pauses the timers. Messages with an action stay until dismissed. Try <strong>Failed export</strong> and dismiss its notification. The explanation stays on the page.</p>
-  <p>Use a named <code>.jsy-toast-region</code> with a <code>.jsy-toast-region__stack</code> of <a href="./notices.html">notices</a>. Adjust <code>--jsy-toast-limit</code> to bound the scroll area. For a floating stack, add <code>.jsy-toast-region--viewport</code>. The default corner is at the bottom, inline end. Add <code>--top</code>, <code>--start</code> or <code>--center</code> to the region class to change placement.</p>
+  <p>Use a named <code>.jsy-toast-region</code> with a <code>.jsy-toast-region__stack</code> of <a href="./notices.html">notices</a>. Adjust <code>--jsy-toast-limit</code> to bound the scroll area. For a floating stack above a bottom toolbar, use <code>class="jsy-toast-region jsy-toast-region--viewport jsy-toast-region--top"</code>. Check that the stack leaves the toolbar and the page header usable at 200% text size.</p>
   <p>Save <a href="./example-notifications.js" download>example-notifications.js</a> beside the HTML to try the queue. Without it, the examples stay visible. The host chooses how long each message lasts, how to handle repeats and which changes need an immediate announcement. Reserve alerts for urgent information.</p>
   <a href="./rounds.html">Preview a station round →</a>
 </article>

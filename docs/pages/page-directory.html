@@ -29,7 +29,12 @@
       <tr><td><code>.jsy-page-directory__group</code></td><td>Keep a section heading and its destinations together.</td></tr>
       <tr><td><code>.jsy-page-directory__heading</code></td><td>Label a section of the directory.</td></tr>
       <tr><td><code>.jsy-page-directory__link</code></td><td>Make one directory entry a single target.</td></tr>
+      <tr><td><code>.jsy-page-directory__context</code></td><td>Place a short section name above the title when similar links belong to different sections. Reference it with <code>aria-describedby</code> on the link.</td></tr>
+      <tr><td><code>.jsy-page-directory__title</code></td><td>Use a span for the destination name. Give it a unique ID and use that ID for the link’s <code>aria-labelledby</code> when the row also contains descriptive text.</td></tr>
+      <tr><td><code>.jsy-page-directory__summary</code></td><td>Below the title, describe what the reader will find at the destination. Add this span’s ID to the link’s <code>aria-describedby</code> list.</td></tr>
+      <tr><td><code>.jsy-page-directory__arrow</code></td><td>Place the decorative arrow at the end of the link with <code>aria-hidden="true"</code>. It mirrors in right-to-left text.</td></tr>
       <tr><td><code>.jsy-page-directory__list</code></td><td>Arrange the links within a group.</td></tr>
+      <tr><td><code>.jsy-page-directory__list--single</code></td><td>Add to <code>.jsy-page-directory__list</code> to keep one column even when the directory reaches 44em. Useful for long page descriptions.</td></tr>
     </tbody>
   </table>
   <h2>Group pages by the reader’s task</h2>

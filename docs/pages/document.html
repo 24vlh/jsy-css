@@ -27,17 +27,25 @@
     <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
     <tbody>
       <tr><td><code>.jsy-document</code></td><td>Set the container for a document with a local contents panel.</td></tr>
+      <tr><td><code>.jsy-document__header</code></td><td>Group the title, byline and introduction above the reading layout. The grid spaces each direct child and removes its default margins.</td></tr>
+      <tr><td><code>.jsy-document--focus</code></td><td>The reading controls toggle this class on <code>.jsy-document</code> and update <code>aria-pressed</code>. Focus mode centres a single column and returns the index to the normal page flow.</td></tr>
+      <tr><td><code>.jsy-document__extra</code></td><td>Wrap optional navigation or related material inside the document or beside it under the same <code>.jsy</code> parent. Focus mode hides these regions. Keep the exit control in the reading layout.</td></tr>
       <tr><td><code>.jsy-document__body</code></td><td>Wrap the article sections in reading order.</td></tr>
       <tr><td><code>.jsy-document__index</code></td><td>Keep the contents accessible as the reader moves through the page.</td></tr>
       <tr><td><code>.jsy-document__layout</code></td><td>Place contents beside the text at wider sizes.</td></tr>
       <tr><td><code>.jsy-document__markers</code></td><td>Group controls for saving a position.</td></tr>
+      <tr><td><code>.jsy-document__read</code></td><td>The script adds a “Read” badge to each contents link. It reveals the badge when the reader marks that section as read and hides it when the mark is cleared.</td></tr>
       <tr><td><code>.jsy-document__tools</code></td><td>Keep reading actions separate from the article text.</td></tr>
       <tr><td><code>.jsy-contents</code></td><td>Style a list of fragment links. Match each target to a heading ID.</td></tr>
+      <tr><td><code>.jsy-permalink</code></td><td>Put a link inside the heading with <code>href="#height"</code> matching <code>id="height"</code> on the heading. The targeted heading gains an underline. Hide a decorative # from screen readers.</td></tr>
+      <tr><td><code>.jsy-sequence</code></td><td>Use on a labelled <code>nav</code> after the article. Provide direct links with <code>rel="prev"</code> or <code>rel="next"</code> and the destination titles. Omit a link at the end of the sequence if there is no destination.</td></tr>
+      <tr><td><code>.jsy-sequence__direction</code></td><td>Inside a sequence link, group “Previous” or “Next” with its optional arrow above the title. The arrow mirrors in right-to-left text.</td></tr>
     </tbody>
   </table>
   <h2>Link into the document</h2>
   <p>The section number follows your position. Only checking Read counts a section as read. Save place remembers one section at a time. Press the same button again to remove the bookmark. Resume takes you to the saved heading.</p>
   <p>Focus mode centres the text in one column. Press Escape or use the same button to leave it. Under Reading settings, Reset reading restores the page typography, clears read marks and removes the saved place. Reloading also clears them. The example uses no account or browser storage.</p>
+  <p>For selective imports, load <code>components/contents.css</code> for the heading links, contents and previous or next links. Add <code>patterns/document.css</code> for the reading layout and focus mode.</p>
   <p>Use stable, unique IDs on headings. Give the target <code>tabindex="-1"</code> so the next Tab continues in that section. The heading link includes the title. Its decorative hash stays out of the accessible name.</p>
   <p>At 56em of available width the contents stay beside the text. Set <code>--jsy-document-offset</code> to clear a fixed header. Below that width the list sits above the text. Use ordinary links with <code>rel="prev"</code> and <code>rel="next"</code> for an ordered series.</p>
   <p>Save <a href="./example-document.js" download>example-document.js</a> beside the HTML to mark the current section with <code>aria-current="location"</code>. In the <a href="./technical.html">technical guide</a>, <code>data-responsive</code> also opens the list in the wide layout. All section links work without the script.</p>

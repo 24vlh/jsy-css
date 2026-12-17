@@ -1,4 +1,6 @@
 import assert from "node:assert/strict";
+import postcss from "postcss";
+import selectorParser from "postcss-selector-parser";
 import { topics } from "../scripts/catalogue.mjs";
 import fonts from "../scripts/fonts.json" with { type: "json" };
 import { presentation } from "./guide-presentation.mjs";
@@ -103,7 +105,53 @@ function documents(html) {
     }
     examples[demo].quick = downloads;
   }
-  return examples;
+  const reference = [];
+  if (!application) {
+    const table = guide.querySelectorAll(":scope > h2")[2].nextElementSibling;
+    for (const row of table.tBodies[0].rows) {
+      for (const code of row.cells[0].querySelectorAll("code")) {
+        const name = code.textContent.trim();
+        if (!name.startsWith(".")) continue;
+        if (!row.cells[1]?.textContent.trim()) throw new Error(`Missing explanation for ${name}`);
+        // A combined selector can describe two classes on the same element.
+        for (const token of name.slice(1).split(".")) reference.push(`.${token}`);
+      }
+    }
+  }
+  return { examples, reference };
+}
+
+// Compare the installed selectors to actual reference cells. Examples, snippets and
+// the guide's own markup can all use a class without ever explaining it.
+async function checkReference(page, origin, files, reference) {
+  const selectors = new Set();
+  const parser = selectorParser((root) =>
+    root.walkClasses((node) => {
+      selectors.add(`.${node.value}`);
+    }),
+  );
+  for (const bundle of ["all.css", "developer.css"]) {
+    postcss.parse(files.get(bundle).toString()).walkRules((rule) => {
+      parser.processSync(rule.selector);
+    });
+  }
+  assert.deepEqual([...reference.keys()].sort(), [...selectors].sort(), "CSS class reference");
+  await page.goto(`${origin}/index.html`);
+  await page.getByRole("button", { name: "Search guide" }).click();
+  const results = await page.locator("#guide-search").evaluate(
+    (dialog, names) => {
+      const input = dialog.querySelector('input[type="search"]');
+      return names.map((name) => {
+        input.value = name;
+        input.dispatchEvent(new Event("input", { bubbles: true }));
+        return [name, dialog.querySelector("nav a")?.pathname.slice(1)];
+      });
+    },
+    [...selectors],
+  );
+  for (const [name, path] of results) {
+    assert.ok(reference.get(name).includes(path), `First result for ${name}: ${path}`);
+  }
 }
 
 async function checkScopedCopy(page, consumer, origin) {
@@ -156,8 +204,16 @@ export async function verifyPortable(page, origin, files) {
     await consumer.evaluate(() => document.fonts.ready);
     return presentation(consumer, null, consumer.locator("body.jsy,body > .jsy").first());
   }
+  const reference = new Map();
   for (const { id } of topics) {
-    const blocks = await page.evaluate(documents, files.get(`${id}.html`).toString());
+    const { examples: blocks, reference: names } = await page.evaluate(
+      documents,
+      files.get(`${id}.html`).toString(),
+    );
+    for (const name of names) {
+      if (!reference.has(name)) reference.set(name, []);
+      reference.get(name).push(`${id}.html`);
+    }
     assert.ok(blocks.length, id);
     for (const { label, source, assets, listed, broken, combined, quick } of blocks) {
       const name = `${id} / ${label}`;
@@ -190,4 +246,5 @@ export async function verifyPortable(page, origin, files) {
     }
   }
   await consumer.close();
+  await checkReference(page, origin, files, reference);
 }

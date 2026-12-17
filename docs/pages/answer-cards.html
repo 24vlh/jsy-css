@@ -72,13 +72,21 @@
       <tr><td><code>.jsy-answer-card--compact</code></td><td>Place the reveal control beside a short prompt when the container has enough room.</td></tr>
       <tr><td><code>.jsy-answer-card--pick</code></td><td>Frame one choice group with room for feedback below the options.</td></tr>
       <tr><td><code>.jsy-answer-card--recall</code></td><td>Use for a question the reader answers mentally before revealing the reverse.</td></tr>
+      <tr><td><code>.jsy-answer-card__turn</code></td><td>The recall script creates this wrapper inside a button to stack both faces. It toggles <code>aria-expanded</code> on the button and hides the inactive face with <code>aria-hidden</code>. Start with the working disclosure in the example.</td></tr>
+      <tr><td><code>.jsy-answer-card--flipping</code></td><td>The A/B script adds this class to the form during the turn. It clears the class before showing the latest choice’s feedback or on reset. With reduced motion, feedback appears immediately.</td></tr>
       <tr><td><code>.jsy-answer-card__back</code></td><td>Place the explanation on the reverse face.</td></tr>
+      <tr><td><code>.jsy-answer-card__caption</code></td><td>Use a short cue such as “Answer in your head” above the prompt on the front of a recall card.</td></tr>
       <tr><td><code>.jsy-answer-card__body</code></td><td>Place the explanation after the summary so it appears when the card opens.</td></tr>
       <tr><td><code>.jsy-answer-card__diagram</code></td><td>Scale the illustration with the question. Describe the relevant difference in words.</td></tr>
       <tr><td><code>.jsy-answer-card__front</code></td><td>Show this face before revealing the answer.</td></tr>
       <tr><td><code>.jsy-answer-card__prompt</code></td><td>Put the question inside the summary.</td></tr>
       <tr><td><code>.jsy-answer-card__stub</code></td><td>Group the state label and disclosure mark within the summary.</td></tr>
+      <tr><td><code>.jsy-answer-card__reveal</code></td><td>Put the action label inside the <code>summary</code> of a closed card. For example, “Reveal answer” disappears when the reader opens the disclosure.</td></tr>
+      <tr><td><code>.jsy-answer-card__hide</code></td><td>Place the second label beside the reveal label in the same <code>summary</code>. Only the open card shows this action, such as “Hide answer”.</td></tr>
+      <tr><td><code>.jsy-answer-card__mark</code></td><td>Add a decorative plus sign with <code>aria-hidden="true"</code> beside the labels. It turns into a cross when the disclosure opens.</td></tr>
       <tr><td><code>.jsy-question__option</code></td><td>Present one answer and its feedback in the same row.</td></tr>
+      <tr><td><code>.jsy-question__option--correct</code></td><td>The A/B script marks the right answer after either choice and shows “Correct” beside it.</td></tr>
+      <tr><td><code>.jsy-question__option--incorrect</code></td><td>When a learner picks the wrong answer, the A/B script labels that choice “Incorrect”. Reset clears both marks. For questions with several right answers, see <a href="./multiple-choice.html">multiple choice</a>.</td></tr>
     </tbody>
   </table>
   <h2>Choose how to reveal the answer</h2>

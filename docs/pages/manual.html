@@ -1,0 +1,74 @@
+<div class="guide-intro">
+  <p>Put a working example beside the instructions people need to try it. Add a reference table for details they will look up again.</p>
+</div>
+<div class="jsy-manual__examples">
+  <template data-example="Compare report settings" data-css="field patterns/manual" data-note="Choose the formats for a report. Narrow the window to see the two examples stack in reading order." data-quick data-wide>
+    <div class="jsy-manual">
+      <div class="jsy-manual__examples">
+        <section class="jsy-manual__example">
+          <header class="jsy-manual__heading"><h3>Calendar date</h3></header>
+          <div class="jsy-manual__stage">
+            <label class="jsy-field">
+              <span class="jsy-field__label">Date format</span>
+              <select class="jsy-select">
+                <option>Written · 12 October 2026</option>
+                <option>Numeric · 2026-10-12</option>
+              </select>
+            </label>
+          </div>
+          <p class="jsy-manual__note">Year first keeps dated files in order by name.</p>
+        </section>
+        <section class="jsy-manual__example">
+          <header class="jsy-manual__heading"><h3>Time of day</h3></header>
+          <div class="jsy-manual__stage">
+            <label class="jsy-field">
+              <span class="jsy-field__label">Time format</span>
+              <select class="jsy-select">
+                <option>24 hours · 16:30</option>
+                <option>12 hours · 4:30 pm</option>
+              </select>
+            </label>
+          </div>
+          <p class="jsy-manual__note">Use the 24-hour clock to distinguish morning and afternoon without a suffix.</p>
+        </section>
+      </div>
+    </div>
+  </template>
+  <template data-example="A complete manual entry" data-css="" data-note="Choose HTML to inspect just the meter. Choose Code above the example to get the whole entry, including the dialog and reference table." data-wide data-full>
+    <!-- example -->
+  </template>
+</div>
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p>Start with one section per setting. Put its label and control together in the stage and explain the choice in a short note. Keep the sections in the same grid so the notes line up.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p>Build the offline storage entry with its own source dialog. The outer <code>.jsy</code> surface supplies theme and type settings. The manual sits one level inside it.</p>
+  <ol>
+    <li>Put the title and purpose first. Choose heading levels that fit the surrounding page.</li>
+    <li>Give the dialog a unique ID and match it in the HTML button’s <code>commandfor</code>. Use <code>aria-labelledby</code> to connect the dialog to its own heading.</li>
+    <li>Put the sample markup inside <code>pre</code> and <code>code</code>. Escape the angle brackets so the browser shows the meter’s source as text.</li>
+    <li>Open HTML with Enter. Press Escape or choose Close to return to the button. The example uses native dialog commands. If your browser lacks <code>commandfor</code>, call <code>showModal()</code> on the dialog from the button’s click handler.</li>
+  </ol>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th scope="col">Class</th><th scope="col">Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-manual</code></td><td>Wrap one manual page or entry inside a <code>.jsy</code> surface. Keep the examples and instructions in separate containers.</td></tr>
+      <tr><td><code>.jsy-manual__title</code></td><td>Apply to the page or entry heading. A paragraph immediately after it sits close to the title.</td></tr>
+      <tr><td><code>.jsy-manual__examples</code></td><td>Group the examples in a grid. Two columns fit when there is room for two 25rem panels and the gap. Narrower layouts stack them in reading order.</td></tr>
+      <tr><td><code>.jsy-manual__example</code></td><td>Use one section per example, directly inside the grid. Put the heading, stage and optional note in that order.</td></tr>
+      <tr><td><code>.jsy-manual__example--wide</code></td><td>Add to an example that needs every column, such as a chart or a form with several fields.</td></tr>
+      <tr><td><code>.jsy-manual__heading</code></td><td>Group a heading from <code>h2</code> through <code>h4</code> and an optional action button as direct children. Give each example a distinct title.</td></tr>
+      <tr><td><code>.jsy-manual__stage</code></td><td>Place the working control or widget here. The stage fills spare height so notes line up across a row.</td></tr>
+      <tr><td><code>.jsy-manual__note</code></td><td>Put the expected result or a short instruction below the stage. Keep the control’s accessible label in the stage.</td></tr>
+      <tr><td><code>.jsy-manual__source</code></td><td>Add to <code>dialog.jsy-dialog</code> for a large source view. Pair with <code>.jsy-dialog--scroll</code> to keep Close available while long listings scroll.</td></tr>
+      <tr><td><code>.jsy-manual__body</code></td><td>Place explanatory headings, paragraphs, lists and code blocks directly inside. Paragraphs and lists stop at 80ch while tables can use the available width.</td></tr>
+      <tr><td><code>.jsy-manual__table</code></td><td>Apply to a reference table. Use column headers with <code>scope="col"</code>. In a two-column table put names first and the longer explanations second.</td></tr>
+    </tbody>
+  </table>
+  <h2>Use the layout in a handbook</h2>
+  <p>Load <code>patterns/manual.css</code> after <code>foundation.css</code> or after <code>developer.css</code> in a <a href="./developer.html">project handbook</a>. The complete <code>all.css</code> bundle already includes the pattern. With selective imports, load each example’s own components too.</p>
+  <p>For more than one file, use the <a href="./code.html">code viewer</a>. For a sequence of chapters with previous and next links, use <a href="./document.html">document navigation</a>.</p>
+</article>

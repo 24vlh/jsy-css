@@ -64,9 +64,11 @@
     <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
     <tbody>
       <tr><td><code>.jsy-dialog</code></td><td>Style a native dialog and its backdrop. Use a modal opener for modal behaviour.</td></tr>
-      <tr><td><code>.jsy-dialog--compact</code></td><td>Reduce the spacing around the dialog content.</td></tr>
+      <tr><td><code>.jsy-dialog--compact</code></td><td>Use a 25rem panel for a short confirmation or a small form. The default dialog width is 32.5rem.</td></tr>
+      <tr><td><code>.jsy-dialog--wide</code></td><td>Add to <code>dialog.jsy-dialog</code> for a 50rem panel, for example to compare records. The dialog still leaves space at each edge of a narrow viewport.</td></tr>
       <tr><td><code>.jsy-dialog--scroll</code></td><td>Confine scrolling to the body while leaving the header and footer accessible.</td></tr>
       <tr><td><code>.jsy-dialog__body</code></td><td>Wrap the main content or form. This region scrolls in a scrollable dialog.</td></tr>
+      <tr><td><code>.jsy-steps--compact</code></td><td>Pair with <code>.jsy-steps</code> on an ordered list inside the dialog. It shortens the step markers. Mark the current item with <code>aria-current="step"</code>. Load <code>components/steps.css</code>.</td></tr>
       <tr><td><code>.jsy-dialog__footer</code></td><td>Keep confirmation and dismissal controls together below the content.</td></tr>
       <tr><td><code>.jsy-dialog__header</code></td><td>Place the title and optional close control above the body.</td></tr>
       <tr><td><code>.jsy-dialog__title</code></td><td>Style the visible heading referenced by aria-labelledby.</td></tr>

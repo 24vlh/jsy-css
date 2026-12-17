@@ -145,6 +145,7 @@ const components = {
   "disk-capacity": ["comparison"],
   "disk-selection": ["choice", "status"],
   layout: [...readingStatus, "icon", "table"],
+  manual: ["meter", "button", "dialog", "code"],
   "project-header": ["icon", "status", "link", "navigation"],
   "project-diff": ["code"],
   "manual-requirements": ["status", "disclosure"],
@@ -325,6 +326,7 @@ const components = {
   ],
 };
 const patterns = {
+  manual: ["manual"],
   "device-operations": ["plan"],
   "service-scope": ["plan"],
   administration: ["plan"],
@@ -503,7 +505,13 @@ ${body}
 // Index the authored guide content and class names. Keep the shared shell and
 // copied source out of the index so common navigation never counts as a hit.
 function searchEntry(title, html, sample, example = false) {
-  const classes = new Set();
+  // State classes can be absent until a script runs. Index their reference cells too.
+  const table = html.match(/<h2>Class reference<\/h2>\s*<table\b[^>]*>(.*?)<\/table>/s)?.[1] ?? "";
+  const reference = [];
+  for (const [, cell] of table.matchAll(/<tr>\s*<td>(.*?)<\/td>/gs)) {
+    for (const [, name] of cell.matchAll(/\.(jsy(?:-[\w-]+)?)/g)) reference.push(name);
+  }
+  const classes = new Set(reference);
   for (const [, value] of sample.matchAll(/\bclass="([^"]+)"/g)) {
     for (const name of value.split(/\s+/)) {
       if (name.startsWith("jsy-")) classes.add(name);
@@ -515,7 +523,7 @@ function searchEntry(title, html, sample, example = false) {
     .replaceAll(/<[^>]+>/g, " ")
     .toLowerCase();
   const terms = new Set(text.match(/[\p{Letter}\p{Number}\p{Mark}]+/gu));
-  return { title, example, terms: [...terms].join(" "), classes: [...classes] };
+  return { title, example, terms: [...terms].join(" "), classes: [...classes], reference };
 }
 
 // Build from either the local output or a clean consumer's installed package.
@@ -940,11 +948,7 @@ ${files.get(script)}
       .replace("<!-- implementation -->", () => complete);
     for (const { marker, html } of parts) content = content.replace(marker, () => html);
     if (content.includes("<template data-example")) throw new Error(`Unresolved example in ${id}`);
-    index[`${id}.html`] = searchEntry(
-      title,
-      article,
-      article + sample + parts.map((p) => p.markup).join(""),
-    );
+    index[`${id}.html`] = searchEntry(title, article, parts.map((p) => p.markup).join(""));
     const body = shell
       .replace("{{directory}}", () => (id === "index" ? directory : ""))
       .replace("{{title}}", () => title)

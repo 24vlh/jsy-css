@@ -29,7 +29,7 @@ async function checkDemos(page, consumer, scripts, count) {
   assert.equal(await demos.count(), count);
   for (const demo of await demos.all()) {
     const live = demo.locator(".jsy-manual__stage > .jsy");
-    await demo.locator(".jsy-manual__heading button").click();
+    await demo.locator(":scope > .jsy-manual__heading button").click();
     const toolbar = demo.locator(".manual-document");
     await toolbar.locator("summary").click();
     const code = toolbar.locator("code");
@@ -172,6 +172,14 @@ export async function verifyGuideDemos(page, origin, scripts) {
   // Give the clean documents the same relative asset base as the export.
   await consumer.goto(`${origin}/example-choices.html`);
   const query = scripts ? "?appearance=dark&theme=blue&density=compact&scale=125" : "";
+  await page.goto(`${origin}/manual.html${query}`);
+  await checkDemos(page, consumer, scripts, 2);
+  const html = page.locator('#sample [commandfor="meter-source"]');
+  await html.press("Enter");
+  await page.locator("#meter-source:modal").waitFor();
+  assert.ok(await page.locator("#example-source").isHidden());
+  await page.keyboard.press("Escape");
+  assert.ok(await html.evaluate((el) => el.matches(":focus")));
   for (const id of [
     "icons",
     "files",

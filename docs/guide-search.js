@@ -26,7 +26,7 @@
     for (const source of document.querySelectorAll(".sidebar nav a")) {
       const section = source.closest("details").querySelector("summary").textContent;
       const file = new URL(source.href).pathname.split("/").pop();
-      const { title, terms, classes, example } = guideIndex[file];
+      const { title, terms, classes, reference, example } = guideIndex[file];
       const row = template.content.firstElementChild.cloneNode(true);
       const link = document.createElement("a");
       link.className = "jsy-page-directory__link";
@@ -60,6 +60,7 @@
         alias,
         slug,
         classes,
+        reference,
         category,
         labels,
         text: `${labels} ${normalize(terms)} ${normalize(classes.join(" "))}`,
@@ -78,17 +79,19 @@
 
   function filter() {
     const value = field.value.trim().toLowerCase();
-    const selector = value.match(/^\.?(jsy-[\w-]+)$/)?.[1];
+    const selector = value === ".jsy" ? "jsy" : value.match(/^\.?(jsy-[\w-]+)$/)?.[1];
     const query = normalize(selector ? selector.slice(4) : value);
     const words = query.split(" ");
     const matches = [];
     for (const item of entries) {
       if (scope.value && item.category !== scope.value) continue;
+      if (selector === "jsy" && !item.reference.includes(selector)) continue;
       if (selector && !item.classes.some((name) => name.startsWith(selector))) continue;
       if (!words.every((word) => item.text.includes(word))) continue;
-      matches.push({ rank: rank(item, query, words), row: item.row });
+      const priority = selector && item.reference.includes(selector) ? 0 : 1;
+      matches.push({ priority, rank: rank(item, query, words), row: item.row });
     }
-    matches.sort((a, b) => a.rank - b.rank);
+    matches.sort((a, b) => a.priority - b.priority || a.rank - b.rank);
     list.replaceChildren(...matches.map((item) => item.row));
     count.textContent = `${matches.length} ${matches.length === 1 ? "page" : "pages"}`;
     empty.hidden = matches.length > 0;

@@ -78,7 +78,7 @@ for (const block of document.querySelectorAll(".manual-page, .manual-quick")) {
 for (const demo of document.querySelectorAll(".guide-demo")) {
   const live = demo.querySelector(".jsy-manual__stage > .jsy");
   const stage = live ?? document.getElementById("sample");
-  const dialog = demo.querySelector(".jsy-manual__source");
+  const dialog = demo.querySelector(":scope > .jsy-manual__source");
   const trigger = demo.querySelector(".jsy-manual__heading [commandfor]");
   if (!("commandForElement" in trigger))
     trigger.addEventListener("click", () => dialog.showModal());
