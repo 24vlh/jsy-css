@@ -1,3 +1,6 @@
+const backupDrive = "M19 8l-1-4H5L2 14v5q0 1 1 1h6M2 14h7M6 17h1";
+const backupClock = "M22 16a5.5 5.5 0 1 1-11 0 5.5 5.5 0 1 1 11 0M16.5 13v3l2 1";
+
 // New drawings live with the context that introduces them. Reuse an existing
 // drawing by name in another set so it keeps the same key, geometry and paint.
 export const contexts = {
@@ -6,10 +9,10 @@ export const contexts = {
     include:
       "Terminal,Disk,Device,Processor,Monitor,Laptop,Server,Keyboard,Remote desktop,Connection,Launcher,Add application,Maintenance,Folder,File,Archive,Key,Lock,Shield,Power,Activity,Inspect,Information,Help,Add,Edit,Copy,Save,Delete,Close,Check,Error,Warning,Retry,Pending,Download,Upload,Adjustments,Sidebar,Arrow left,Arrow right,Chevron down,Search",
     drawings: {
-      Backup: "M12 2v11m-4-4 4 4 4-4M5 8H4L2 16v4q0 1 1 1h18q1 0 1-1v-4l-2-8h-1M2 16h20m-4 2.5h.2",
-      Restore: "M12 13V2M8 6l4-4 4 4M5 8H4L2 16v4q0 1 1 1h18q1 0 1-1v-4l-2-8h-1M2 16h20m-4 2.5h.2",
+      Backup: `${backupDrive}${backupClock}`,
+      Restore: `${backupDrive}M15 10l-4 4 4 4M11 14h6q5 0 5 6v1`,
       Clone: "M3 9l2-6h14l2 6v3H3zM3 9h18m-4 1.5h.2M4 15l-1 3v3h18v-3l-1-3M3 18h18m-4 1.5h.2",
-      "File backup": "M5 2h9l5 5v15H5zM14 2v6h5M12 10v8m-3-3 3 3 3-3",
+      "File backup": `M9 22H4V2h10l5 5v1M13 2v6h6${backupClock}`,
       "Disk image": "M4 3h16v18H4zM16 10a4 4 0 1 1-8 0 4 4 0 1 1 8 0M12 10h.1M7 18h5m4 0h1",
       "Disk lock": "M9 5H5L2 15v5h20v-5H2M6 17.5h1M13 7h8v6h-8zM15 7V5a2 2 0 1 1 4 0v2",
       "Open folder": "M3 20V5h6l2 3h9v2M3 20l4-8h15l-4 8z",
