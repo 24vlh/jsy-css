@@ -2,7 +2,35 @@
 
 JSY CSS gives ordinary HTML a shared visual foundation for websites, control panels and desktop web views. It has no runtime dependencies.
 
-**Preview.** The build includes typography, colour, density, responsive layouts and accessibility rules. Select individual styles for navigation, form controls, feedback, overlays and data displays, or use the complete stylesheet. The [export list](ARCHITECTURE.md#one-package-with-two-ways-to-load-it) describes every entry. The preview archive is for testing and cannot be published.
+The build includes typography, colour, density, responsive layouts and accessibility rules. Select individual styles for navigation, form controls, feedback, overlays and data displays, or use the complete stylesheet. The [export list](ARCHITECTURE.md#one-package-with-two-ways-to-load-it) describes every entry.
+
+## Install the release candidate
+
+Download `jsy-css-1.0.0-rc.1.tgz` and its `.sha256` file from [GitHub Releases](https://github.com/24vlh/jsy-css/releases/tag/v1.0.0-rc.1). Save both in your project root. Compare the archive’s SHA-256 digest with the checksum before installing it.
+
+```sh
+pnpm add ./jsy-css-1.0.0-rc.1.tgz
+```
+
+With a bundler, import the stylesheet once in your global CSS.
+
+```css
+@import "@24vlh/jsy-css/all.css";
+```
+
+For plain HTML, extract the archive and serve the contents of its `package/` folder under `jsy/`. Keep its subdirectories together. Place the link in the document head and the button inside a JSY container in the body.
+
+```html
+<link rel="stylesheet" href="./jsy/all.css">
+```
+
+```html
+<main class="jsy">
+  <button type="button" class="jsy-button jsy-button--primary">Save changes</button>
+</main>
+```
+
+Keep the archive available to any build that uses the file dependency. This release uses GitHub downloads. Registry publishing remains disabled.
 
 ## Run the HTML guide
 

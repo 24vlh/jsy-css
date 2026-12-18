@@ -99,7 +99,7 @@ Use either the complete stylesheet or the selective route. Both come from the sa
 
 Each public entry gets the same cascade order from [layers.css](src/layers.css). The build bundles it into the output so independent imports also establish the order when loaded first. Consumers need no separate layer file.
 
-For a button with an inline SVG, a bundler can load these files from the installed preview.
+For a button with an inline SVG, a bundler can load these files from the installed package.
 
 ```css
 @import "@24vlh/jsy-css/foundation.css";

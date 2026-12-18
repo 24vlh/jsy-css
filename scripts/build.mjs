@@ -97,7 +97,7 @@ export async function buildPackage() {
   await copyFile("assets/fonts/OFL.txt", `${outdir}/assets/fonts/OFL.txt`);
   const manifest = {
     name: "@24vlh/jsy-css",
-    version: "0.0.0",
+    version: "1.0.0-rc.1",
     private: true,
     sideEffects: ["**/*.css"],
     exports: Object.fromEntries(stylesheets.map((name) => [`./${name}`, `./${name}`])),

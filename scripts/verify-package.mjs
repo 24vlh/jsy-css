@@ -97,8 +97,8 @@ const expected = ["package.json", ...exports, ...Object.keys(fonts)];
 
 function checkManifest(pkg) {
   assert.equal(pkg.name, packageName);
-  assert.equal(pkg.private, true, "Preview packages cannot be published");
-  assert.equal(pkg.version, "0.0.0");
+  assert.equal(pkg.private, true, "Keep registry publishing disabled for GitHub archives");
+  assert.equal(pkg.version, "1.0.0-rc.1");
   assert.ok(
     !pkg.scripts &&
       !pkg.devDependencies &&
