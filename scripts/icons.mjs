@@ -108,7 +108,9 @@ const members = {
 function key(name) {
   return name
     .split(" ")
-    .map((word, i) => (i === 0 ? word.toLowerCase() : word[0] + word.slice(1).toLowerCase()))
+    .map((word, i) =>
+      i === 0 ? word.toLowerCase() : word[0].toUpperCase() + word.slice(1).toLowerCase(),
+    )
     .join("");
 }
 
