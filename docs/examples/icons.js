@@ -74,6 +74,10 @@
     start: ["Start", "Name the session or task that will start. Use Play for media."],
     stop: ["Stop", "Use Stop for one session. Reserve Shut down for a wider interruption."],
     shutDown: ["Shut down", "Identify the affected system and warn about other running sessions."],
+    archive: [
+      "Archive",
+      "The label slot marks a storage box. Use Archive to take an item out of the active list while keeping it available for retrieval. Use Delete to remove it.",
+    ],
     delete: [
       "Delete",
       "Name the item that will be removed. Offer recovery or confirmation when data could be lost.",
@@ -165,6 +169,7 @@
   const search = filters.querySelector("input");
   const normalise = (value) => value.toLowerCase().replace(/[\s-]/g, "");
   function filter() {
+    const scrolled = root.getBoundingClientRect().top < filters.getBoundingClientRect().top - 1;
     const query = normalise(search.value);
     let count = 0;
     for (const section of root.querySelectorAll("section")) {
@@ -178,7 +183,8 @@
     }
     filters.querySelector("output").textContent = count
       ? `${count} ${count === 1 ? "icon" : "icons"}`
-      : "No results. Try another group or clear the search.";
+      : "No results";
+    if (scrolled) root.scrollIntoView({ block: "start" });
   }
   for (const cell of root.querySelectorAll("[data-glyph]")) {
     const button = document.createElement("button");

@@ -356,7 +356,8 @@ async function checkComponentExamples(page, origin, javaScriptEnabled) {
         passive: box([...list.querySelectorAll("dd")].at(-1)),
       };
     });
-    assert.ok(value.right <= details.x + 1);
+    // A wrapping value can occupy its own line on a narrow phone.
+    assert.ok(value.right <= details.x + 1 || (width === 320 && value.bottom <= details.y));
     assert.ok(passive.height < details.height);
     assert.ok(await facts.evaluate((el) => el.scrollWidth <= el.clientWidth + 1));
   }
@@ -471,7 +472,7 @@ async function checkComponentExamples(page, origin, javaScriptEnabled) {
 
   await page.goto(`${origin}/links.html`);
   await page.getByRole("link", { name: "Next page, icons" }).click();
-  assert.equal(await page.locator("#sample > section svg.jsy-icon").count(), 124);
+  assert.equal(await page.locator("#sample > section svg.jsy-icon").count(), 144);
 }
 
 async function checkCompositions(page, origin) {

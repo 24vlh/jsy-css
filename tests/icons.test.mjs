@@ -18,8 +18,8 @@ test("Icon sets preserve keys and drawings across catalogue, JSON and SVG", () =
       assert.equal(symbol.includes('<path fill="currentColor" stroke="none" d='), icon.solid);
     }
   }
-  assert.equal(all.size, 124);
-  assert.equal(Object.keys(iconSets.core).length, 68);
+  assert.equal(all.size, 144);
+  assert.equal(Object.keys(iconSets.core).length, 88);
   assert.ok(iconSets.desktop.backup && iconSets.desktop.restore && iconSets.desktop.clone);
   assert.ok(iconSets.desktop.fileBackup && iconSets.desktop.openTerminal);
   const { backup, fileBackup, download, restore, clone, copy, driveCheck, diskLock } =

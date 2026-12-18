@@ -15,30 +15,43 @@ async function icons(page, origin, scripts) {
       ];
     }),
   );
-  assert.equal(icons.length, 124);
-  assert.equal(new Set(icons.map(([name]) => name)).size, 124);
-  assert.equal(new Set(icons.map(([, drawing]) => drawing)).size, 124);
+  assert.equal(icons.length, 144);
+  assert.equal(new Set(icons.map(([name]) => name)).size, 144);
+  assert.equal(new Set(icons.map(([, drawing]) => drawing)).size, 144);
   assert.ok(icons.every(([, , width, hidden]) => width === "21px" && hidden === "true"));
-  assert.equal(await sample.locator("section button").count(), scripts ? 124 : 0);
+  assert.equal(await sample.locator("section button").count(), scripts ? 144 : 0);
   assert.equal(await page.getByRole("link", { name: "Open files", exact: true }).count(), 1);
   if (!scripts) return;
   const filters = sample.locator("[data-filters]");
+  const initial = page.viewportSize();
+  for (const width of [390, 1366]) {
+    await page.setViewportSize({ width, height: 768 });
+    await sample
+      .locator('[data-glyph="arrowRight"]')
+      .evaluate((el) => el.scrollIntoView({ block: "center" }));
+    const header = await page.locator(".masthead").boundingBox();
+    const bar = await filters.boundingBox();
+    assert.ok(Math.abs(bar.y - (header.y + header.height)) <= 1);
+    assert.ok(bar.y + bar.height < 384);
+    assert.ok(await filters.evaluate((el) => el.scrollWidth <= el.clientWidth));
+  }
+  await page.setViewportSize(initial);
   const choose = filters.locator("[data-group]");
   const search = filters.getByRole("searchbox");
   for (const [id, count] of [
-    ["core", 68],
-    ["website", 36],
-    ["saas", 38],
+    ["core", 88],
+    ["website", 39],
+    ["saas", 47],
     ["social", 27],
-    ["desktop", 63],
+    ["desktop", 73],
   ]) {
     await choose.selectOption(id);
     assert.equal(await sample.locator("section button:visible").count(), count);
   }
   for (const style of ["workstation", "saas", "website", "social", "desktop"]) {
     await filters.getByLabel("Visual class").selectOption(style);
-    assert.equal(await sample.locator(`[data-glyph] svg.jsy-icon--${style}`).count(), 124);
-    assert.equal(await sample.locator("section button:visible").count(), 63);
+    assert.equal(await sample.locator(`[data-glyph] svg.jsy-icon--${style}`).count(), 144);
+    assert.equal(await sample.locator("section button:visible").count(), 73);
   }
   await search.fill("Back up");
   assert.equal(await sample.locator("section button:visible").count(), 2);
@@ -61,7 +74,7 @@ async function icons(page, origin, scripts) {
   await choose.selectOption("website");
   assert.match(await filters.locator("output").textContent(), /No results/);
   await filters.getByRole("button").click();
-  assert.equal(await sample.locator("section button:visible").count(), 124);
+  assert.equal(await sample.locator("section button:visible").count(), 144);
   await sample.evaluate((root) => {
     const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
     svg.setAttribute("viewBox", "0 0 24 24");

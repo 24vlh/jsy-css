@@ -7,7 +7,7 @@ export const contexts = {
   desktop: {
     title: "Desktop",
     include:
-      "Terminal,Disk,Device,Processor,Monitor,Laptop,Server,Keyboard,Remote desktop,Connection,Launcher,Add application,Maintenance,Folder,File,Archive,Key,Lock,Shield,Power,Activity,Inspect,Information,Help,Add,Edit,Copy,Save,Delete,Close,Check,Error,Warning,Retry,Pending,Download,Upload,Adjustments,Sidebar,Arrow left,Arrow right,Chevron down,Search",
+      "Pin,Arrow up,Arrow down,Drag handle,Zoom in,Zoom out,Contrast,Reset,Reorder,Folder upload,Terminal,Disk,Device,Processor,Monitor,Laptop,Server,Keyboard,Remote desktop,Connection,Launcher,Add application,Maintenance,Folder,File,Archive,Key,Lock,Shield,Power,Activity,Inspect,Information,Help,Add,Edit,Copy,Save,Delete,Close,Check,Error,Warning,Retry,Pending,Download,Upload,Adjustments,Sidebar,Arrow left,Arrow right,Chevron down,Search",
     drawings: {
       Backup: `${backupDrive}${backupClock}`,
       Restore: `${backupDrive}M15 10l-4 4 4 4M11 14h6q5 0 5 6v1`,
@@ -34,7 +34,7 @@ export const contexts = {
   website: {
     title: "Website",
     include:
-      "Menu,Sidebar,Contents,Search,Bookmark,Favourite,Share,Arrow right,Arrow left,Chevron down,Play,Pause,Audio,Image,Film,Expand,Playlist,Open,Download,Globe,Help,Close,Information,Adjustments",
+      "Carousel,Zoom in,Zoom out,Menu,Sidebar,Contents,Search,Bookmark,Favourite,Share,Arrow right,Arrow left,Chevron down,Play,Pause,Audio,Image,Film,Expand,Playlist,Open,Download,Globe,Help,Close,Information,Adjustments",
     drawings: {
       Home: "M2 11 12 3l10 8M5 9v12h5v-7h4v7h5V9",
       Article: "M4 3h16v18H4zM7 7h10M7 11h4v5H7zm7 0h3m-3 4h3",
@@ -55,7 +55,7 @@ export const contexts = {
   saas: {
     title: "SaaS",
     include:
-      "Activity,Server,Key,Lock,Shield,Inspect,Adjustments,Sidebar,Search,Add,Edit,Save,Delete,Copy,Report,Download,Upload,Check,Error,Warning,Pending,Retry,Help,Close,Refresh,Calendar",
+      "Pin,Arrow up,Arrow down,Drag handle,Reorder,Panel,Trend,Checklist,Archive,Activity,Server,Key,Lock,Shield,Inspect,Adjustments,Sidebar,Search,Add,Edit,Save,Delete,Copy,Report,Download,Upload,Check,Error,Warning,Pending,Retry,Help,Close,Refresh,Calendar",
     drawings: {
       Dashboard: "M3 3h8v10H3zM15 3h6v5h-6zM3 17h8v4H3zM15 12h6v9h-6z",
       Team: "M12 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M2 20v-1a6 5 0 0 1 12 0v1M16 5a3 3 0 0 1 0 6m1 3a5 5 0 0 1 5 5v1",

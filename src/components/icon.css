@@ -62,4 +62,46 @@
     fill: currentColor;
     stroke: none;
   }
+
+  :where(.jsy.jsy-icon-catalogue) {
+    container: icon-catalogue / inline-size;
+  }
+  :where(.jsy .jsy-icon-filters:not([hidden])) {
+    position: sticky;
+    inset-block-start: var(--jsy-icon-offset, 0px);
+    z-index: var(--jsy-layer-sticky);
+    display: grid;
+    grid-template-columns: auto auto minmax(9em, 1fr) auto auto;
+    align-items: end;
+    gap: var(--jsy-gap-inline);
+    padding-block: 0.625em;
+    border-block-end: 1px solid var(--jsy-color-border);
+    background-color: var(--jsy-color-canvas);
+  }
+  :where(.jsy .jsy-icon-filters output) {
+    align-self: end;
+    padding-block: 0.625em;
+    font-size: 0.9375em;
+    color: var(--jsy-color-text-muted);
+  }
+  :where(.jsy .jsy-icon-filters ~ section button) {
+    scroll-margin-block-start: 7em;
+  }
+  @container icon-catalogue (width < 47em) {
+    :where(.jsy .jsy-icon-filters:not([hidden])) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      font-size: min(0.9375em, clamp(0.9375rem, 5.5cqi, 1.125rem));
+      gap: 0.375em;
+    }
+    :where(.jsy .jsy-icon-filters :is(.jsy-button, .jsy-select, .jsy-text-input)) {
+      padding-inline: 0.35em;
+    }
+    :where(.jsy .jsy-icon-filters output) {
+      grid-column: 1 / -1;
+      padding: 0;
+    }
+    :where(.jsy .jsy-icon-filters ~ section button) {
+      scroll-margin-block-start: 13em;
+    }
+  }
 }

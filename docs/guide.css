@@ -549,6 +549,9 @@ body > .jsy-sr-only:focus {
     margin-bottom: 1em;
   }
 }
+.guide-pane .jsy-icon-catalogue {
+  --jsy-icon-offset: var(--guide-height);
+}
 /* The reading index has its own sticky position inside the full examples. */
 .guide-pane #sample .jsy-document__index {
   --jsy-document-offset: calc(var(--guide-height) + 1rem);
