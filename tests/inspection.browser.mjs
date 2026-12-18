@@ -23,7 +23,7 @@ async function icons(page, origin, scripts) {
   assert.equal(await page.getByRole("link", { name: "Open files", exact: true }).count(), 1);
   if (!scripts) return;
   const filters = sample.locator("[data-filters]");
-  const choose = filters.locator("select");
+  const choose = filters.locator("[data-group]");
   const search = filters.getByRole("searchbox");
   for (const [id, count] of [
     ["core", 68],
@@ -35,10 +35,28 @@ async function icons(page, origin, scripts) {
     await choose.selectOption(id);
     assert.equal(await sample.locator("section button:visible").count(), count);
   }
+  for (const style of ["workstation", "saas", "website", "social", "desktop"]) {
+    await filters.getByLabel("Visual class").selectOption(style);
+    assert.equal(await sample.locator(`[data-glyph] svg.jsy-icon--${style}`).count(), 124);
+    assert.equal(await sample.locator("section button:visible").count(), 63);
+  }
   await search.fill("Back up");
   assert.equal(await sample.locator("section button:visible").count(), 2);
   await sample.getByRole("button", { name: "Backup", exact: true }).click();
   assert.match(await sample.locator("[data-source]").textContent(), /desktop\.svg#backup/);
+  const modal = sample.locator("dialog");
+  assert.equal(await modal.getByLabel("Visual class").inputValue(), "desktop");
+  await modal.getByLabel("Action label").fill('Save "A" & <B>');
+  await modal.getByLabel("Button style").selectOption("negative");
+  await modal.locator("[data-tool] button").click();
+  assert.match(await modal.locator("pre code").textContent(), /jsy-button--negative/);
+  assert.equal(
+    await modal.locator("pre code").evaluate((el) => {
+      const doc = new DOMParser().parseFromString(el.textContent, "text/html");
+      return doc.querySelector("button").getAttribute("aria-label");
+    }),
+    'Save "A" & <B>',
+  );
   await page.keyboard.press("Escape");
   await choose.selectOption("website");
   assert.match(await filters.locator("output").textContent(), /No results/);
@@ -57,7 +75,7 @@ async function icons(page, origin, scripts) {
   await sidebar.press("Enter");
   const sidePreview = sample.getByRole("dialog", { name: "Sidebar" });
   assert.equal(
-    await sidePreview.locator("[data-preview] path").getAttribute("d"),
+    await sidePreview.locator("[data-preview] path").first().getAttribute("d"),
     "M5 4H19Q22 4 22 7V17Q22 20 19 20H5Q2 20 2 17V7Q2 4 5 4ZM9 4V20",
   );
   await page.keyboard.press("Escape");
@@ -70,11 +88,17 @@ async function icons(page, origin, scripts) {
     ["", "21px"],
     ["large", "42px"],
   ]) {
-    await dialog.locator("select").selectOption(size);
+    await dialog.getByLabel("Icon size").selectOption(size);
     const preview = dialog.locator("[data-preview] svg");
     assert.equal(await preview.evaluate((svg) => getComputedStyle(svg).width), width);
     assert.equal(
-      await dialog.locator("code").textContent(),
+      await dialog.locator("pre code").evaluate((block) => {
+        const svg = new DOMParser()
+          .parseFromString(block.textContent, "text/html")
+          .querySelector("svg");
+        for (const child of [...svg.childNodes]) if (child.nodeType === 3) child.remove();
+        return svg.outerHTML;
+      }),
       await preview.evaluate((svg) => svg.outerHTML),
     );
   }
@@ -82,7 +106,7 @@ async function icons(page, origin, scripts) {
   await dialog.locator("output").filter({ hasText: "SVG copied" }).waitFor();
   assert.equal(
     await page.evaluate(() => navigator.clipboard.readText()),
-    await dialog.locator("code").textContent(),
+    await dialog.locator("pre code").textContent(),
   );
   await page.keyboard.press("Escape");
   assert.ok(await pdf.evaluate((el) => el === document.activeElement));

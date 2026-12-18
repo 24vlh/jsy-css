@@ -101,7 +101,7 @@ export async function buildPackage() {
     await writeFile(`${outdir}/${file}`, content);
   const manifest = {
     name: "@24vlh/jsy-css",
-    version: "1.0.0-rc.2",
+    version: "1.0.0-rc.3",
     private: true,
     sideEffects: ["**/*.css"],
     exports: Object.fromEntries(

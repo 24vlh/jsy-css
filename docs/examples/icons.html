@@ -1,9 +1,19 @@
 <div id="sample" class="jsy jsy-stack" data-jsy-appearance="light">
   <div class="jsy-cluster" data-filters hidden>
     <label class="jsy-field">
-      <span class="jsy-field__label">Icon set</span>
-      <select class="jsy-select">
-        <option value="">All sets</option>
+      <span class="jsy-field__label">Visual class</span>
+      <select class="jsy-select" data-context>
+        <option value="saas">SaaS</option>
+        <option value="desktop">Desktop</option>
+        <option value="workstation">Workstation</option>
+        <option value="website">Website</option>
+        <option value="social">Social</option>
+      </select>
+    </label>
+    <label class="jsy-field">
+      <span class="jsy-field__label">Icon group</span>
+      <select class="jsy-select" data-group>
+        <option value="">All groups</option>
         <option value="core">Core</option>
         <option value="desktop">Desktop</option>
         <option value="website">Website</option>
@@ -19,29 +29,98 @@
     <output></output>
   </div>
   <!-- icon catalogue -->
-  <dialog class="jsy-dialog" aria-labelledby="glyph-name">
-    <div class="jsy-dialog__header">
+  <dialog class="jsy-dialog jsy-dialog--wide jsy-dialog--scroll jsy-manual__source" aria-labelledby="glyph-name">
+    <header class="jsy-dialog__header">
       <h3 class="jsy-dialog__title" id="glyph-name">Icon</h3>
       <button type="button" class="jsy-button jsy-button--icon jsy-button--quiet" aria-label="Close icon"><!-- glyph Close --></button>
-    </div>
+    </header>
     <div class="jsy-dialog__body jsy-stack">
-      <div class="jsy-cluster">
-        <span data-preview style="color:var(--jsy-color-action)"></span>
+      <div class="jsy-grid" style="--jsy-column-min:11em">
         <label class="jsy-field">
-          <span class="jsy-field__label">Icon size</span>
-          <select class="jsy-select">
-            <option value="compact">Compact</option>
-            <option value="" selected>Standard</option>
-            <option value="large">Large</option>
+          <span class="jsy-field__label">Visual class</span>
+          <select class="jsy-select" data-context>
+            <option value="saas">SaaS</option>
+            <option value="desktop">Desktop</option>
+            <option value="workstation">Workstation</option>
+            <option value="website">Website</option>
+            <option value="social">Social</option>
           </select>
         </label>
+        <label class="jsy-field">
+          <span class="jsy-field__label">Icon size</span>
+          <select class="jsy-select" data-size>
+            <option value="compact">Compact · 0.75em</option>
+            <option value="" selected>Standard · 1.3125em</option>
+            <option value="large">Large · 2.625em</option>
+          </select>
+        </label>
+        <label class="jsy-field">
+          <span class="jsy-field__label">Button style</span>
+          <select class="jsy-select" data-style>
+            <option value="primary">Primary</option>
+            <option value="">Default</option>
+            <option value="quiet">Quiet</option>
+            <option value="ink">Ink</option>
+            <option value="negative">Negative</option>
+          </select>
+        </label>
+        <label class="jsy-field">
+          <span class="jsy-field__label">Action label</span>
+          <input class="jsy-text-input" data-label maxlength="54" autocomplete="off">
+        </label>
       </div>
-      <p data-source></p>
-      <pre style="white-space:pre-wrap"><code></code></pre>
-      <small>This SVG sits beside a text label. Name the control if you use the icon alone.</small>
-      <div class="jsy-cluster">
-        <button type="button" class="jsy-button jsy-button--primary">Copy SVG</button>
-        <output></output>
+      <div class="jsy-stack" style="gap:var(--jsy-gap-inline)">
+        <h4>Examples</h4>
+        <div class="jsy-grid" style="--jsy-column-min:10em">
+          <div class="jsy-field">
+            <small>Actual size</small>
+            <div class="jsy-cluster" style="color:var(--jsy-color-action)">
+              <span data-preview></span><small data-pixels></small>
+            </div>
+          </div>
+          <div class="jsy-field">
+            <small>With text</small>
+            <div class="jsy-cluster"><span data-inline></span></div>
+          </div>
+          <div class="jsy-field">
+            <small>Labelled button</small>
+            <div class="jsy-cluster" data-button></div>
+          </div>
+          <div class="jsy-field">
+            <small>Icon button</small>
+            <div class="jsy-cluster" data-tool></div>
+          </div>
+        </div>
+      </div>
+      <figure class="jsy-code">
+        <figcaption class="jsy-code__header">
+          <div class="jsy-segmented" role="radiogroup" aria-label="Source code">
+            <label><input type="radio" name="markup" value="svg" checked>SVG</label>
+            <label><input type="radio" name="markup" value="inline">With text</label>
+            <label><input type="radio" name="markup" value="button">Labelled button</label>
+            <label><input type="radio" name="markup" value="tool">Icon button</label>
+          </div>
+          <div class="jsy-code__tools">
+            <output></output>
+            <button type="button" class="jsy-button" data-copy-icon><!-- glyph Copy --><span>Copy SVG</span></button>
+          </div>
+        </figcaption>
+        <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: Keyboard users can select the code. -->
+        <pre class="jsy-code__source jsy-code__source--numbered" dir="ltr" tabindex="0"><code></code></pre>
+      </figure>
+      <div class="jsy-stack" style="gap:var(--jsy-gap-inline)">
+        <h4>Use this icon</h4>
+        <p data-guidance></p>
+        <p data-class-note></p>
+        <p>Copy the markup into a <code>.jsy</code> container. Load <code>foundation.css</code> and <code>components/icon.css</code>. For either button, add <code>components/button.css</code> and connect your action to its click event. The complete <code>all.css</code> includes all three.</p>
+        <p data-paint></p>
+        <p>Keep the SVG hidden from assistive technology beside text. An icon button needs a clear <code>aria-label</code>. Show its action on hover and keyboard focus. For a meaningful image on its own, replace <code>aria-hidden</code> with <code>role="img"</code> and an accessible name.</p>
+      </div>
+      <div class="jsy-stack" style="gap:var(--jsy-gap-inline)">
+        <h4>Use the shared drawing</h4>
+        <p data-source></p>
+        <p data-package></p>
+        <p>To change the look, switch the visual class while keeping the same paths. To load another collection, change the group file.</p>
       </div>
     </div>
   </dialog>

@@ -160,7 +160,7 @@ const components = {
   start: ["button"],
   buttons: ["button", "icon", "popover", "status"],
   links: ["link", "button", "icon", "figure"],
-  icons: ["icon", "button", "dialog", "field"],
+  icons: ["icon", "button", "dialog", "field", "code", "segmented"],
   "icon-sizes": ["icon", "status"],
   "icon-tools": ["icon", "button"],
   fields: ["field", "button"],
@@ -326,6 +326,7 @@ const components = {
   ],
 };
 const patterns = {
+  icons: ["manual"],
   manual: ["manual"],
   "device-operations": ["plan"],
   "service-scope": ["plan"],

@@ -1,5 +1,7 @@
 import { contexts } from "./icon-contexts.mjs";
 
+import { surfaces } from "./icon-surfaces.mjs";
+
 // Inline the same artwork in every example. Consumers only need the SVGs they use.
 const groups = {
   "Documents and evidence": {
@@ -120,18 +122,20 @@ export const iconSets = Object.fromEntries(
     const icons = {};
     for (const name of names) {
       const d = paths[name];
-      if (!d || !/^[Mm][MmLlHhVvCcSsQqTtAaZz0-9., +-]+$/.test(d) || Object.hasOwn(icons, key(name)))
+      const surface = surfaces[key(name)];
+      const valid = /^[Mm][MmLlHhVvCcSsQqTtAaZz0-9., +-]+$/;
+      if (!valid.test(d) || !valid.test(surface) || Object.hasOwn(icons, key(name)))
         throw new Error(`Invalid icon ${id}/${name}`);
-      icons[key(name)] = { d, solid: solid(name) };
+      icons[key(name)] = { d, solid: solid(name), surface };
     }
     return [id, icons];
   }),
 );
 
 function sprite(icons) {
-  const symbols = Object.entries(icons).map(([id, { d, solid }]) => {
+  const symbols = Object.entries(icons).map(([id, { d, solid, surface }]) => {
     const paint = solid ? ' fill="currentColor" stroke="none"' : "";
-    return `<symbol id="${id}" viewBox="0 0 24 24"><path${paint} d="${d}"/></symbol>`;
+    return `<symbol id="${id}" viewBox="0 0 24 24"><path${paint} d="${d}"/><path fill="currentColor" stroke="none" opacity="var(--jsy-icon-tone, 0)" d="${surface}"/></symbol>`;
   });
   return `<svg xmlns="http://www.w3.org/2000/svg">\n${symbols.join("\n")}\n</svg>\n`;
 }
@@ -143,12 +147,14 @@ export const iconFiles = Object.fromEntries(
   ]),
 );
 
-function glyph(name, size) {
+function glyph(name, size, context = "") {
   const shape = paths[name];
   if (!Object.hasOwn(paths, name)) throw new Error(`Unknown icon: ${name}`);
   const paint = solid(name) ? " jsy-icon--solid" : "";
   const scale = size ? ` jsy-icon--${size}` : "";
-  return `<svg class="jsy-icon${scale}${paint}" viewBox="0 0 24 24" aria-hidden="true"><path d="${shape}"/></svg>`;
+  const plane = context ? `<path class="jsy-icon__surface" d="${surfaces[key(name)]}"/>` : "";
+  const style = context ? ` jsy-icon--${context}` : "";
+  return `<svg class="jsy-icon${scale}${paint}${style}" viewBox="0 0 24 24" aria-hidden="true"><path d="${shape}"/>${plane}</svg>`;
 }
 
 function catalogue() {
@@ -156,7 +162,7 @@ function catalogue() {
     .map(([title, items]) => {
       const cells = Object.keys(items).map((name) => {
         const ids = Object.keys(members).filter((id) => members[id].includes(name));
-        return `<span class="jsy-cluster" data-glyph="${key(name)}" data-sets="${ids.join(" ")}">${glyph(name)} ${name}</span>`;
+        return `<span class="jsy-cluster" data-glyph="${key(name)}" data-sets="${ids.join(" ")}">${glyph(name, "", "saas")} ${name}</span>`;
       });
       return `<section class="jsy-stack">
     <h3>${title}</h3>
@@ -171,6 +177,10 @@ function catalogue() {
 export function iconExamples(html) {
   return html
     .replace("<!-- icon catalogue -->", catalogue)
+    .replace(
+      /<!-- example icon ([\w ]+?) (saas|desktop|workstation|website|social) -->/g,
+      (_, name, context) => glyph(name, "large", context),
+    )
     .replaceAll(/<!-- glyph ([\w ]+?)(?: (compact|large))? -->/g, (_, name, size) =>
       glyph(name, size),
     );

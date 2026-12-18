@@ -14,7 +14,8 @@ test("Icon sets preserve keys and drawings across catalogue, JSON and SVG", () =
       all.set(id, icon);
       const symbol = sprite.split(`<symbol id="${id}"`)[1].split("</symbol>")[0];
       assert.ok(symbol.includes(`d="${icon.d}"`));
-      assert.equal(symbol.includes('fill="currentColor"'), icon.solid);
+      assert.ok(symbol.includes(`d="${icon.surface}"`));
+      assert.equal(symbol.includes('<path fill="currentColor" stroke="none" d='), icon.solid);
     }
   }
   assert.equal(all.size, 124);

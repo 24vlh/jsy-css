@@ -28,6 +28,36 @@
     stroke-width: 1.45;
   }
 
+  /* A single icon can be shown at any size in each visual context. The same
+     tone also reaches the second path inside an external SVG symbol. */
+  :where(.jsy svg.jsy-icon.jsy-icon--workstation) {
+    --jsy-icon-tone: 0;
+    stroke-linecap: square;
+    stroke-linejoin: bevel;
+    stroke-width: 1.8;
+  }
+  :where(.jsy svg.jsy-icon.jsy-icon--saas) {
+    --jsy-icon-tone: 0.1;
+    stroke-width: 1.6;
+  }
+  :where(.jsy svg.jsy-icon.jsy-icon--desktop) {
+    --jsy-icon-tone: 0.36;
+    stroke-width: 1.5;
+    stroke-linecap: square;
+  }
+  :where(.jsy svg.jsy-icon.jsy-icon--website) {
+    --jsy-icon-tone: 0.19;
+    stroke-width: 1.95;
+  }
+  :where(.jsy svg.jsy-icon.jsy-icon--social) {
+    --jsy-icon-tone: 0.55;
+    stroke-width: 2.15;
+  }
+  :where(.jsy .jsy-icon__surface) {
+    fill: currentColor;
+    stroke: none;
+    opacity: var(--jsy-icon-tone, 0);
+  }
   :where(.jsy svg.jsy-icon.jsy-icon--solid) {
     fill: currentColor;
     stroke: none;

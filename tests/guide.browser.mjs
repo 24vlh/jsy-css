@@ -346,10 +346,18 @@ async function checkComponentExamples(page, origin, javaScriptEnabled) {
   const original = page.viewportSize();
   for (const width of [320, 1366]) {
     await page.setViewportSize({ width, height: original.height });
-    const value = await facts.locator(".jsy-facts__value").boundingBox();
-    const details = await facts.getByRole("button").boundingBox();
-    assert.ok(value.x + value.width <= details.x + 1);
-    assert.ok((await facts.locator("dd").last().boundingBox()).height < details.height);
+    // Measure both cells in one layout pass so a responsive transition cannot split the sample.
+    const { value, details, passive } = await facts.evaluate(async (list) => {
+      await document.fonts.ready;
+      const box = (el) => el.getBoundingClientRect().toJSON();
+      return {
+        value: box(list.querySelector(".jsy-facts__value")),
+        details: box(list.querySelector("button")),
+        passive: box([...list.querySelectorAll("dd")].at(-1)),
+      };
+    });
+    assert.ok(value.right <= details.x + 1);
+    assert.ok(passive.height < details.height);
     assert.ok(await facts.evaluate((el) => el.scrollWidth <= el.clientWidth + 1));
   }
   await page.goto(`${origin}/cards.html`);
