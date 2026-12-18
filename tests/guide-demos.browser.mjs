@@ -180,8 +180,9 @@ export async function verifyGuideDemos(page, origin, scripts) {
   assert.ok(await page.locator("#example-source").isHidden());
   await page.keyboard.press("Escape");
   assert.ok(await html.evaluate((el) => el.matches(":focus")));
+  await page.goto(`${origin}/icons.html${query}`);
+  await checkDemos(page, consumer, scripts, 4);
   for (const id of [
-    "icons",
     "files",
     "inspection",
     "developer",
