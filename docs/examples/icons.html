@@ -1,4 +1,23 @@
 <div id="sample" class="jsy jsy-stack" data-jsy-appearance="light">
+  <div class="jsy-cluster" data-filters hidden>
+    <label class="jsy-field">
+      <span class="jsy-field__label">Icon set</span>
+      <select class="jsy-select">
+        <option value="">All sets</option>
+        <option value="core">Core</option>
+        <option value="desktop">Desktop</option>
+        <option value="website">Website</option>
+        <option value="saas">SaaS</option>
+        <option value="social">Social</option>
+      </select>
+    </label>
+    <label class="jsy-field">
+      <span class="jsy-field__label">Find an icon</span>
+      <input class="jsy-text-input" type="search" autocomplete="off" placeholder="Try “back up”">
+    </label>
+    <button class="jsy-button jsy-button--quiet" type="button">Clear filters</button>
+    <output></output>
+  </div>
   <!-- icon catalogue -->
   <dialog class="jsy-dialog" aria-labelledby="glyph-name">
     <div class="jsy-dialog__header">
@@ -17,6 +36,7 @@
           </select>
         </label>
       </div>
+      <p data-source></p>
       <pre style="white-space:pre-wrap"><code></code></pre>
       <small>This SVG sits beside a text label. Name the control if you use the icon alone.</small>
       <div class="jsy-cluster">

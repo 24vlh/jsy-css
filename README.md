@@ -6,10 +6,10 @@ The build includes typography, colour, density, responsive layouts and accessibi
 
 ## Install the release candidate
 
-Download `jsy-css-1.0.0-rc.1.tgz` and its `.sha256` file from [GitHub Releases](https://github.com/24vlh/jsy-css/releases/tag/v1.0.0-rc.1). Save both in your project root. Compare the archive’s SHA-256 digest with the checksum before installing it.
+Download `jsy-css-1.0.0-rc.2.tgz` and its `.sha256` file from [GitHub Releases](https://github.com/24vlh/jsy-css/releases/tag/v1.0.0-rc.2). Save both in your project root. Compare the archive’s SHA-256 digest with the checksum before installing it.
 
 ```sh
-pnpm add ./jsy-css-1.0.0-rc.1.tgz
+pnpm add ./jsy-css-1.0.0-rc.2.tgz
 ```
 
 With a bundler, import the stylesheet once in your global CSS.
@@ -31,6 +31,21 @@ For plain HTML, extract the archive and serve the contents of its `package/` fol
 ```
 
 Keep the archive available to any build that uses the file dependency. This release uses GitHub downloads. Registry publishing remains disabled.
+
+## Choose icons for your application
+
+Open the [icon catalogue](http://127.0.0.1:4201/icons.html) in the local guide. Filter by Core, Desktop, Website, SaaS or Social and copy an inline SVG. The package also exports each set separately as an SVG sprite and JSON data. Stylesheets load no artwork.
+
+For example, serve the Desktop sprite alongside your page and use its symbol inside a JSY container with `all.css` or `foundation.css` and `components/icon.css`.
+
+```html
+<svg class="jsy-icon" viewBox="0 0 24 24" aria-hidden="true">
+  <use href="./jsy/icons/desktop.svg#backup"></use>
+</svg>
+Back up
+```
+
+For an offline bundle, import `@24vlh/jsy-css/icons/desktop.json`. Use `backup.d` for the SVG path. Apply `jsy-icon--solid` for entries whose `solid` flag is true. The same keys work in both formats.
 
 ## Run the HTML guide
 

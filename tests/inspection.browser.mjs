@@ -15,13 +15,44 @@ async function icons(page, origin, scripts) {
       ];
     }),
   );
-  assert.equal(icons.length, 68);
-  assert.equal(new Set(icons.map(([name]) => name)).size, 68);
-  assert.equal(new Set(icons.map(([, drawing]) => drawing)).size, 68);
+  assert.equal(icons.length, 124);
+  assert.equal(new Set(icons.map(([name]) => name)).size, 124);
+  assert.equal(new Set(icons.map(([, drawing]) => drawing)).size, 124);
   assert.ok(icons.every(([, , width, hidden]) => width === "21px" && hidden === "true"));
-  assert.equal(await sample.locator("section button").count(), scripts ? 68 : 0);
+  assert.equal(await sample.locator("section button").count(), scripts ? 124 : 0);
   assert.equal(await page.getByRole("link", { name: "Open files", exact: true }).count(), 1);
   if (!scripts) return;
+  const filters = sample.locator("[data-filters]");
+  const choose = filters.locator("select");
+  const search = filters.getByRole("searchbox");
+  for (const [id, count] of [
+    ["core", 68],
+    ["website", 36],
+    ["saas", 38],
+    ["social", 27],
+    ["desktop", 63],
+  ]) {
+    await choose.selectOption(id);
+    assert.equal(await sample.locator("section button:visible").count(), count);
+  }
+  await search.fill("Back up");
+  assert.equal(await sample.locator("section button:visible").count(), 2);
+  await sample.getByRole("button", { name: "Backup", exact: true }).click();
+  assert.match(await sample.locator("[data-source]").textContent(), /desktop\.svg#backup/);
+  await page.keyboard.press("Escape");
+  await choose.selectOption("website");
+  assert.match(await filters.locator("output").textContent(), /No results/);
+  await filters.getByRole("button").click();
+  assert.equal(await sample.locator("section button:visible").count(), 124);
+  await sample.evaluate((root) => {
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    const use = document.createElementNS(svg.namespaceURI, "use");
+    use.setAttribute("href", "./icons/desktop.svg#backup");
+    svg.append(use);
+    root.append(svg);
+  });
+  await page.waitForFunction(() => document.querySelector("#sample use").getBBox().width === 20);
   const sidebar = sample.getByRole("button", { name: "Sidebar", exact: true });
   await sidebar.press("Enter");
   const sidePreview = sample.getByRole("dialog", { name: "Sidebar" });

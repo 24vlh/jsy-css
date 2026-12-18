@@ -303,7 +303,7 @@ In the [example](docs/examples/explorer.js), each item is checked against the re
 
 ### Icons and file inspection
 
-The [guide drawings](scripts/icons.mjs) become inline SVGs at build time. Copy the desired paths with their view box. The icon stylesheet sets size, stroke and fill using the surrounding font and text colour. Leave the file type visible during a check and use separate text and status markers for its outcome.
+The [guide drawings](scripts/icons.mjs) become inline SVGs at build time. Core preserves the original collection. [Desktop, Website, SaaS and Social](scripts/icon-contexts.mjs) add drawings and reuse common ones by name. Each set exports a static SVG sprite and a JSON map under `icons/` with identical lower camel case keys. Consumers can use individual sets without loading the catalogue or a runtime. Copy the desired paths with their view box. The icon stylesheet sets size, stroke and fill using the surrounding font and text colour. Leave the file type visible during a check and use separate text and status markers for its outcome.
 
 Place a native file input inside a `label.jsy-file-drop`. The transparent input spans the target and the label shows keyboard focus. Expose the selection and any correction beside the target. A host handling drag events can set `data-dragging` on the label while a file is over it.
 

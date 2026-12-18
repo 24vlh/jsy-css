@@ -1,3 +1,5 @@
+import { contexts } from "./icon-contexts.mjs";
+
 // Inline the same artwork in every example. Consumers only need the SVGs they use.
 const groups = {
   "Documents and evidence": {
@@ -79,7 +81,7 @@ const groups = {
     Menu: "M4 7h16M4 12h16M4 17h16",
     Sidebar: "M5 4H19Q22 4 22 7V17Q22 20 19 20H5Q2 20 2 17V7Q2 4 5 4ZM9 4V20",
     Contents: "M8 6h12M8 12h12M8 18h12M3 6h1M3 12h1M3 18h1",
-    Search: '<circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/>',
+    Search: "M16 10a6 6 0 1 1-12 0 6 6 0 1 1 12 0M15 15l5 5",
     Bookmark: "M6 4h12v17l-6-4-6 4z",
     Adjustments: "M5 6h14M5 12h14M5 18h14M9 4v4M15 10v4M10 16v4",
     Share:
@@ -90,26 +92,73 @@ const groups = {
   },
 };
 
+const core = Object.values(groups).flatMap(Object.keys);
+for (const { title, drawings } of Object.values(contexts)) groups[title] = drawings;
 const paths = Object.assign({}, ...Object.values(groups));
+const members = {
+  core,
+  ...Object.fromEntries(
+    Object.entries(contexts).map(([id, { include, drawings }]) => [
+      id,
+      [...Object.keys(drawings), ...include.split(",")],
+    ]),
+  ),
+};
+
+function key(name) {
+  return name
+    .split(" ")
+    .map((word, i) => (i === 0 ? word.toLowerCase() : word[0] + word.slice(1).toLowerCase()))
+    .join("");
+}
+
+const solid = (name) => name === "Play" || name === "Pause";
+export const iconSets = Object.fromEntries(
+  Object.entries(members).map(([id, names]) => {
+    const icons = {};
+    for (const name of names) {
+      const d = paths[name];
+      if (!d || !/^[Mm][MmLlHhVvCcSsQqTtAaZz0-9., +-]+$/.test(d) || Object.hasOwn(icons, key(name)))
+        throw new Error(`Invalid icon ${id}/${name}`);
+      icons[key(name)] = { d, solid: solid(name) };
+    }
+    return [id, icons];
+  }),
+);
+
+function sprite(icons) {
+  const symbols = Object.entries(icons).map(([id, { d, solid }]) => {
+    const paint = solid ? ' fill="currentColor" stroke="none"' : "";
+    return `<symbol id="${id}" viewBox="0 0 24 24"><path${paint} d="${d}"/></symbol>`;
+  });
+  return `<svg xmlns="http://www.w3.org/2000/svg">\n${symbols.join("\n")}\n</svg>\n`;
+}
+
+export const iconFiles = Object.fromEntries(
+  Object.entries(iconSets).flatMap(([name, icons]) => [
+    [`icons/${name}.svg`, sprite(icons)],
+    [`icons/${name}.json`, `${JSON.stringify(icons, null, 2)}\n`],
+  ]),
+);
 
 function glyph(name, size) {
   const shape = paths[name];
   if (!Object.hasOwn(paths, name)) throw new Error(`Unknown icon: ${name}`);
-  const paint = name === "Play" || name === "Pause" ? " jsy-icon--solid" : "";
+  const paint = solid(name) ? " jsy-icon--solid" : "";
   const scale = size ? ` jsy-icon--${size}` : "";
-  const drawing = shape.startsWith("<") ? shape : `<path d="${shape}"/>`;
-  return `<svg class="jsy-icon${scale}${paint}" viewBox="0 0 24 24" aria-hidden="true">${drawing}</svg>`;
+  return `<svg class="jsy-icon${scale}${paint}" viewBox="0 0 24 24" aria-hidden="true"><path d="${shape}"/></svg>`;
 }
 
 function catalogue() {
   return Object.entries(groups)
     .map(([title, items]) => {
-      const cells = Object.keys(items).map(
-        (name) => `<span class="jsy-cluster" data-glyph>${glyph(name)} ${name}</span>`,
-      );
+      const cells = Object.keys(items).map((name) => {
+        const ids = Object.keys(members).filter((id) => members[id].includes(name));
+        return `<span class="jsy-cluster" data-glyph="${key(name)}" data-sets="${ids.join(" ")}">${glyph(name)} ${name}</span>`;
+      });
       return `<section class="jsy-stack">
     <h3>${title}</h3>
-    <div class="jsy-grid" style="--jsy-column-min:10em;gap:var(--jsy-gap-inline)">
+    <div class="jsy-grid" style="--jsy-column-min:11em;gap:var(--jsy-gap-inline)">
       ${cells.join("\n      ")}
     </div>
   </section>`;

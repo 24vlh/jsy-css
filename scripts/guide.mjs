@@ -8,7 +8,7 @@ import { equipmentExamples } from "./equipment.mjs";
 import { figureExamples, printFiles } from "./figures.mjs";
 import films from "./films.json" with { type: "json" };
 import fonts from "./fonts.json" with { type: "json" };
-import { iconExamples } from "./icons.mjs";
+import { iconExamples, iconFiles } from "./icons.mjs";
 import { journeyExamples } from "./journeys.mjs";
 import { filmInvitation, stationLesson, videoExamples } from "./lessons.mjs";
 import { implementation, manualExample, quickStart } from "./manual.mjs";
@@ -534,7 +534,7 @@ export async function guideFiles(packageDir) {
     assertPublicFile(name, bytes);
     files.set(name, bytes);
   }
-  for (const name of [...stylesheets, ...Object.keys(fonts)]) {
+  for (const name of [...stylesheets, ...Object.keys(fonts), ...Object.keys(iconFiles)]) {
     add(name, await readFile(join(packageDir, name)));
   }
   for (const name of ["guide.css", "guide-header.js", "guide-navigation.js", "preview.js"])

@@ -4,6 +4,7 @@ import { lstatSync, readFileSync } from "node:fs";
 import { promisify } from "node:util";
 import films from "./films.json" with { type: "json" };
 import fonts from "./fonts.json" with { type: "json" };
+import { iconFiles } from "./icons.mjs";
 import prints from "./prints.json" with { type: "json" };
 
 // Inspect files Git can deliver, including new files before a developer stages them.
@@ -44,7 +45,10 @@ export function assertPublicFile(name, bytes) {
     return;
   }
   // Only reviewed, generated illustrations may enter the HTML guide.
-  if (Object.hasOwn(prints, name)) {
+  if (Object.hasOwn(iconFiles, name)) {
+    if (!Buffer.from(bytes).equals(Buffer.from(iconFiles[name])))
+      throw new Error("Unreviewed icon set");
+  } else if (Object.hasOwn(prints, name)) {
     if (createHash("sha256").update(bytes).digest("hex") !== prints[name])
       throw new Error("Unreviewed illustration");
   } else if (

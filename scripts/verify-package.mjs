@@ -9,6 +9,7 @@ import { entries } from "tar";
 import { verifyFoundations } from "../tests/foundations.browser.mjs";
 import { checkCss } from "./boundaries.mjs";
 import fonts from "./fonts.json" with { type: "json" };
+import { iconFiles } from "./icons.mjs";
 import { assertPublicFile } from "./privacy.mjs";
 
 const run = promisify(execFile);
@@ -93,12 +94,16 @@ const exports = [
   "patterns/setup.css",
   "patterns/question.css",
 ];
-const expected = ["package.json", ...exports, ...Object.keys(fonts)];
+const assets = ["core", "desktop", "website", "saas", "social"].flatMap((id) => [
+  `icons/${id}.json`,
+  `icons/${id}.svg`,
+]);
+const expected = ["package.json", ...exports, ...assets, ...Object.keys(fonts)];
 
 function checkManifest(pkg) {
   assert.equal(pkg.name, packageName);
   assert.equal(pkg.private, true, "Keep registry publishing disabled for GitHub archives");
-  assert.equal(pkg.version, "1.0.0-rc.1");
+  assert.equal(pkg.version, "1.0.0-rc.2");
   assert.ok(
     !pkg.scripts &&
       !pkg.devDependencies &&
@@ -110,7 +115,7 @@ function checkManifest(pkg) {
   assert.ok(!pkg.peerDependencies);
   assert.deepEqual(
     pkg.exports,
-    Object.fromEntries(exports.map((name) => [`./${name}`, `./${name}`])),
+    Object.fromEntries([...exports, ...assets].map((name) => [`./${name}`, `./${name}`])),
   );
 }
 
@@ -124,6 +129,10 @@ export async function inspectArchive(archive) {
     const name = item.path.slice("package/".length);
     assertPublicFile(name, content);
     if (Object.hasOwn(fonts, name)) continue;
+    if (assets.includes(name)) {
+      assert.equal(new TextDecoder().decode(content), iconFiles[name], "Unexpected icon pack");
+      continue;
+    }
     if (item.path === "package/package.json")
       checkManifest(JSON.parse(new TextDecoder().decode(content)));
     else {

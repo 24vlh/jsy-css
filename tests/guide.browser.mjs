@@ -463,7 +463,7 @@ async function checkComponentExamples(page, origin, javaScriptEnabled) {
 
   await page.goto(`${origin}/links.html`);
   await page.getByRole("link", { name: "Next page, icons" }).click();
-  assert.equal(await page.locator("#sample > section svg.jsy-icon").count(), 68);
+  assert.equal(await page.locator("#sample > section svg.jsy-icon").count(), 124);
 }
 
 async function checkCompositions(page, origin) {

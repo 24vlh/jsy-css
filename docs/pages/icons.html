@@ -30,6 +30,26 @@
       <tr><td><code>.jsy-button--icon</code></td><td>Reserve a square target for an icon. Supply the action name on the button.</td></tr>
     </tbody>
   </table>
+  <h2>Choose an icon set</h2>
+  <p>For one drawing, copy its SVG from the catalogue. For a toolbar or a whole application, choose a set below. Each download also ships in the package’s <code>icons/</code> folder. Shared icons use the same name and drawing in every set.</p>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Set</th><th>Use it for</th><th>Download</th></tr></thead>
+    <tbody>
+      <tr><td>Core</td><td>Documents, navigation, common tools and status</td><td><a href="./icons/core.svg" download aria-label="Core SVG sprite">SVG</a> · <a href="./icons/core.json" download aria-label="Core JSON data">JSON</a></td></tr>
+      <tr><td>Desktop</td><td>Back up, restore, clone and manage drives</td><td><a href="./icons/desktop.svg" download aria-label="Desktop SVG sprite">SVG</a> · <a href="./icons/desktop.json" download aria-label="Desktop JSON data">JSON</a></td></tr>
+      <tr><td>Website</td><td>Read articles, browse galleries and play media</td><td><a href="./icons/website.svg" download aria-label="Website SVG sprite">SVG</a> · <a href="./icons/website.json" download aria-label="Website JSON data">JSON</a></td></tr>
+      <tr><td>SaaS</td><td>Manage users, billing and reports</td><td><a href="./icons/saas.svg" download aria-label="SaaS SVG sprite">SVG</a> · <a href="./icons/saas.json" download aria-label="SaaS JSON data">JSON</a></td></tr>
+      <tr><td>Social</td><td>Follow, reply and share</td><td><a href="./icons/social.svg" download aria-label="Social SVG sprite">SVG</a> · <a href="./icons/social.json" download aria-label="Social JSON data">JSON</a></td></tr>
+    </tbody>
+  </table>
+  <h3>Reuse a symbol in HTML</h3>
+  <p>Serve <code>icons/desktop.svg</code> from the same origin as your page. The part after <code>#</code> selects a drawing. Use the downward arrow for writing a backup to disk and <code>#restore</code> for reading it back. Keep the action in words beside the icon.</p>
+  <pre><code>&lt;svg class="jsy-icon" viewBox="0 0 24 24" aria-hidden="true"&gt;
+  &lt;use href="./icons/desktop.svg#backup"&gt;&lt;/use&gt;
+&lt;/svg&gt;
+Back up</code></pre>
+  <h3>Bundle drawings for offline use</h3>
+  <p>Import <code>@24vlh/jsy-css/icons/desktop.json</code> with a JSON-capable bundler. Each key matches a sprite ID. Set the SVG path’s <code>d</code> attribute to <code>desktop.backup.d</code>. Apply <code>jsy-icon--solid</code> when the entry’s <code>solid</code> is true. This works without a request for the sprite.</p>
   <h2>Use an icon in your page</h2>
   <p>Load <code>foundation.css</code> and <code>components/icon.css</code> or use <code>all.css</code>. Paste the SVG inside a <code>.jsy</code> surface. Keep <code>viewBox="0 0 24 24"</code> and the paths. No icon font or remote sprite is required.</p>
   <p>Use <code>.jsy-icon</code> at 1.3125em, <code>.jsy-icon--compact</code> at 0.75em or <code>.jsy-icon--large</code> at 2.625em. Prefer simple shapes in tight spaces. Add <code>.jsy-icon--solid</code> for filled drawings such as Play.</p>

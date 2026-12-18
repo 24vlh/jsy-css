@@ -1,5 +1,6 @@
 import { copyFile, mkdir, writeFile } from "node:fs/promises";
 import { build } from "esbuild";
+import { iconFiles } from "./icons.mjs";
 
 const outdir = "dist/jsy-css";
 export const stylesheets = [
@@ -95,12 +96,17 @@ export async function buildPackage() {
     logOverride: { "css-syntax-error": "error" },
   });
   await copyFile("assets/fonts/OFL.txt", `${outdir}/assets/fonts/OFL.txt`);
+  await mkdir(`${outdir}/icons`, { recursive: true });
+  for (const [file, content] of Object.entries(iconFiles))
+    await writeFile(`${outdir}/${file}`, content);
   const manifest = {
     name: "@24vlh/jsy-css",
-    version: "1.0.0-rc.1",
+    version: "1.0.0-rc.2",
     private: true,
     sideEffects: ["**/*.css"],
-    exports: Object.fromEntries(stylesheets.map((name) => [`./${name}`, `./${name}`])),
+    exports: Object.fromEntries(
+      [...stylesheets, ...Object.keys(iconFiles)].map((name) => [`./${name}`, `./${name}`]),
+    ),
   };
   await writeFile(`${outdir}/package.json`, `${JSON.stringify(manifest, null, 2)}\n`);
 }
