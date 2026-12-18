@@ -51,28 +51,41 @@ async function switchPlayers(page) {
   const native = page.locator("#film-south-quay");
   const lesson = page.locator("#film-north-basin");
   const position = (player) => player.evaluate((v) => v.currentTime);
-  const start = async (player, from) => {
-    await player.press("Space");
-    await page.waitForFunction(
-      ([id, time]) => {
-        const video = document.getElementById(id);
-        return !video.paused && video.currentTime > time + 0.1;
-      },
-      [await player.getAttribute("id"), from],
-    );
-    assert.ok(await player.evaluate((v) => v.matches(":focus")));
+  const start = async (player) => {
+    // Recovery leaves the lesson partway through. Space can return before play is dispatched.
+    const attempt = await player.evaluateHandle((video) => {
+      const state = { video, from: video.currentTime, started: false };
+      video.addEventListener(
+        "play",
+        () => {
+          state.started = true;
+        },
+        { once: true },
+      );
+      return state;
+    });
+    try {
+      await player.press("Space");
+      await page.waitForFunction(
+        ({ video, from, started }) => started && !video.paused && video.currentTime > from + 0.1,
+        attempt,
+      );
+      assert.ok(await player.evaluate((v) => v.matches(":focus")));
+    } finally {
+      await attempt.dispose();
+    }
   };
 
-  await start(native, 0);
-  await start(lesson, 0);
+  await start(native);
+  await start(lesson);
   assert.ok(await native.evaluate((v) => v.paused));
   const held = await position(native);
   assert.ok(held > 0.1);
-  await start(native, held);
+  await start(native);
   assert.ok(await lesson.evaluate((v) => v.paused));
   const second = await position(lesson);
   assert.ok(second > 0.1);
-  await start(lesson, second);
+  await start(lesson);
   assert.ok(await native.evaluate((v) => v.paused));
 
   // Both starts are queued before either play event fires. The last request wins.
