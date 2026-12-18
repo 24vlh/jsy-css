@@ -52,6 +52,26 @@
   <template data-example="Labelled tools" data-css="" data-note="Open Files or Inspect. Large targets carry a visible name. The small folder link has an accessible name.">
     <!-- demo icon-tools -->
   </template>
+  <template data-example="Session and media controls" data-css="icon" data-note="The triangle starts a session and the square ends it. The round Play symbol and paired Pause bars belong to the media player." data-wide>
+    <div class="jsy jsy-grid" data-jsy-appearance="light" style="--jsy-column-min:16em">
+      <div class="jsy-stack" style="gap:var(--jsy-gap-inline)">
+        <strong>Session</strong>
+        <div class="jsy-cluster">
+          <span><!-- glyph Start --> Start</span>
+          <span><!-- glyph Stop --> Stop</span>
+          <span><!-- glyph Restart --> Restart</span>
+        </div>
+      </div>
+      <div class="jsy-stack" style="gap:var(--jsy-gap-inline)">
+        <strong>Media player</strong>
+        <div class="jsy-cluster">
+          <span><!-- glyph Play --> Play</span>
+          <span><!-- glyph Pause --> Pause</span>
+          <span><!-- glyph Full screen --> Full screen</span>
+        </div>
+      </div>
+    </div>
+  </template>
   <template data-example="Browse and copy SVG icons" data-css="" data-note="Choose an icon to see its size, try different labels and button styles, and copy the SVG or a complete control." data-wide data-full>
     <!-- example -->
   </template>
@@ -105,7 +125,7 @@ Back up</code></pre>
   <p>Import <code>@24vlh/jsy-css/icons/desktop.json</code> with a JSON-capable bundler. Each key matches a sprite ID. Set the SVG path’s <code>d</code> attribute to <code>desktop.backup.d</code>. Add a second path with <code>class="jsy-icon__surface"</code> and set its <code>d</code> to <code>desktop.backup.surface</code>. On the SVG apply <code>jsy-icon--solid</code> when the entry’s <code>solid</code> is true. This works without a request for the sprite.</p>
   <h2>Use an icon in your page</h2>
   <p>Load <code>foundation.css</code> and <code>components/icon.css</code> or use <code>all.css</code>. Paste the SVG inside a <code>.jsy</code> surface. Keep <code>viewBox="0 0 24 24"</code> and the paths. No icon font or remote sprite is required.</p>
-  <p>Use <code>.jsy-icon</code> at 1.3125em, <code>.jsy-icon--compact</code> at 0.75em or <code>.jsy-icon--large</code> at 2.625em. Prefer simple shapes in tight spaces. Add <code>.jsy-icon--solid</code> for filled drawings such as Play.</p>
+  <p>Use <code>.jsy-icon</code> at 1.3125em, <code>.jsy-icon--compact</code> at 0.75em or <code>.jsy-icon--large</code> at 2.625em. Prefer simple shapes in tight spaces. Keep <code>.jsy-icon--solid</code> on Start, Stop, Play, Pause and Contrast. It fills the main shape while leaving the openings transparent.</p>
   <p>Keep <code>aria-hidden="true"</code> beside a label. Name an icon-only action on its button or link. For a meaningful standalone image, remove <code>aria-hidden</code> and give the SVG <code>role="img"</code> and a name.</p>
   <p>Use <strong>Sidebar</strong> in Navigation for a button that shows or hides a side pane. Keep its divider visible in both states. Pair it with a label such as Show list and set <code>aria-expanded</code> and <code>aria-controls</code> on the button.</p>
   <p>The interactive catalogue uses the <a href="./example-icons.js" download>optional catalogue script</a>, button, field, dialog, segmented control, code and manual styles. Without it, open Code to get the labelled drawings. Replace the tool links with your own destinations.</p>

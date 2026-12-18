@@ -73,6 +73,18 @@
     ],
     start: ["Start", "Name the session or task that will start. Use Play for media."],
     stop: ["Stop", "Use Stop for one session. Reserve Shut down for a wider interruption."],
+    restart: [
+      "Restart",
+      "Name the session that will stop and start again. Use Refresh to reload its status.",
+    ],
+    refresh: ["Refresh", "Reload the displayed data while the session keeps running."],
+    retry: ["Retry", "Repeat the last failed operation. Name the operation when several can fail."],
+    reset: ["Reset", "Return settings to their defaults. Explain which changes will be lost."],
+    play: [
+      "Play",
+      "Start or resume playback. Include the track or film title in the control name.",
+    ],
+    pause: ["Pause", "Suspend playback and keep the current position. Use Play to resume."],
     shutDown: ["Shut down", "Identify the affected system and warn about other running sessions."],
     archive: [
       "Archive",

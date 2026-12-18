@@ -19,6 +19,15 @@ async function icons(page, origin, scripts) {
   assert.equal(new Set(icons.map(([name]) => name)).size, 144);
   assert.equal(new Set(icons.map(([, drawing]) => drawing)).size, 144);
   assert.ok(icons.every(([, , width, hidden]) => width === "21px" && hidden === "true"));
+  for (const id of ["start", "stop"]) {
+    const control = sample.locator(`[data-glyph="${id}"] svg.jsy-icon--solid path:first-child`);
+    const [width, height, paint] = await control.evaluate((path) => {
+      const { width, height } = path.getBBox();
+      return [width, height, getComputedStyle(path).fill];
+    });
+    assert.ok(width >= 15 && height >= 15, id);
+    assert.notEqual(paint, "none");
+  }
   assert.equal(await sample.locator("section button").count(), scripts ? 144 : 0);
   assert.equal(await page.getByRole("link", { name: "Open files", exact: true }).count(), 1);
   if (!scripts) return;
@@ -51,6 +60,33 @@ async function icons(page, origin, scripts) {
   for (const style of ["workstation", "saas", "website", "social", "desktop"]) {
     await filters.getByLabel("Visual class").selectOption(style);
     assert.equal(await sample.locator(`[data-glyph] svg.jsy-icon--${style}`).count(), 144);
+    // Paint with a margin so the SVG viewport cannot hide a clipped stroke or end cap.
+    const clipped = await glyphs.evaluateAll((nodes) => {
+      const canvas = document.createElement("canvas");
+      canvas.width = canvas.height = 104;
+      const ctx = canvas.getContext("2d", { willReadFrequently: true });
+      ctx.setTransform(4, 0, 0, 4, 4, 4);
+      const failures = [];
+      for (const svg of nodes) {
+        ctx.clearRect(-1, -1, 26, 26);
+        for (const path of svg.querySelectorAll("path")) {
+          const css = getComputedStyle(path);
+          const shape = new Path2D(path.getAttribute("d"));
+          if (css.fill !== "none") ctx.fill(shape);
+          if (css.stroke !== "none") {
+            ctx.lineWidth = parseFloat(css.strokeWidth);
+            ctx.lineCap = css.strokeLinecap;
+            ctx.lineJoin = css.strokeLinejoin;
+            ctx.stroke(shape);
+          }
+        }
+        ctx.clearRect(0, 0, 24, 24);
+        if (ctx.getImageData(0, 0, 104, 104).data.some(Boolean))
+          failures.push(svg.parentElement.dataset.glyph);
+      }
+      return failures;
+    });
+    assert.deepEqual(clipped, [], style);
     assert.equal(await sample.locator("section button:visible").count(), 73);
   }
   await search.fill("Back up");

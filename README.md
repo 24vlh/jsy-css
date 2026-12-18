@@ -6,10 +6,10 @@ The build includes typography, colour, density, responsive layouts and accessibi
 
 ## Install the release candidate
 
-Download `jsy-css-1.0.0-rc.3.tgz` and its `.sha256` file from [GitHub Releases](https://github.com/24vlh/jsy-css/releases/tag/v1.0.0-rc.3). Save both in your project root. Compare the archive’s SHA-256 digest with the checksum before installing it.
+Download `jsy-css-1.0.0-rc.4.tgz` and its `.sha256` file from [GitHub Releases](https://github.com/24vlh/jsy-css/releases/tag/v1.0.0-rc.4). Save both in your project root. Compare the archive’s SHA-256 digest with the checksum before installing it.
 
 ```sh
-pnpm add ./jsy-css-1.0.0-rc.3.tgz
+pnpm add ./jsy-css-1.0.0-rc.4.tgz
 ```
 
 With a bundler, import the stylesheet once in your global CSS.

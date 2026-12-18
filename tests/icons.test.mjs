@@ -20,6 +20,15 @@ test("Icon sets preserve keys and drawings across catalogue, JSON and SVG", () =
   }
   assert.equal(all.size, 144);
   assert.equal(Object.keys(iconSets.core).length, 88);
+  const controls = [
+    iconSets.desktop.start,
+    iconSets.desktop.stop,
+    iconSets.core.play,
+    iconSets.core.pause,
+  ];
+  assert.ok(controls.every((entry) => entry.solid));
+  assert.equal(new Set(controls.map((entry) => entry.d)).size, controls.length);
+  assert.ok(iconSets.core.contrast.solid);
   assert.ok(iconSets.desktop.backup && iconSets.desktop.restore && iconSets.desktop.clone);
   assert.ok(iconSets.desktop.fileBackup && iconSets.desktop.openTerminal);
   const { backup, fileBackup, download, restore, clone, copy, driveCheck, diskLock } =
