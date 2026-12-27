@@ -1,0 +1,171 @@
+@import "../layers.css";
+
+@layer jsy.components {
+  /* Something that comes and goes. It works with hidden, popover, dialog and new elements. */
+  :where(.jsy .jsy-motion) {
+    --_jsy-way: 0 var(--jsy-motion-distance);
+    transition:
+      opacity var(--jsy-motion-duration-panel) var(--jsy-motion-enter),
+      translate var(--jsy-motion-duration-panel) var(--jsy-motion-enter),
+      display var(--jsy-motion-duration-panel),
+      overlay var(--jsy-motion-duration-panel);
+    transition-behavior: allow-discrete;
+  }
+  :where(.jsy .jsy-motion--fade) {
+    --_jsy-way: 0 0;
+  }
+  /* From the end of the line, for a part that belongs to the edge of its area. */
+  :where(.jsy .jsy-motion--side) {
+    --_jsy-way: var(--jsy-motion-distance) 0;
+  }
+  :where(.jsy .jsy-motion--side:dir(rtl)) {
+    --_jsy-way: calc(-1 * var(--jsy-motion-distance)) 0;
+  }
+  @starting-style {
+    :where(.jsy .jsy-motion) {
+      opacity: 0;
+      translate: var(--_jsy-way);
+    }
+  }
+  /* Leaving is shorter. Nobody waits for something that is no longer needed. */
+  :where(
+    .jsy .jsy-motion[hidden],
+    .jsy .jsy-motion[popover]:not(:popover-open),
+    .jsy dialog.jsy-motion:not([open])
+  ) {
+    opacity: 0;
+    translate: var(--_jsy-way);
+    transition-duration: var(--jsy-motion-duration);
+    transition-timing-function: var(--jsy-motion-leave);
+  }
+
+  /* A list that builds up. After eight entries the rest arrives together. */
+  :where(.jsy .jsy-motion-list > *) {
+    animation: jsy-motion-arrive var(--jsy-motion-duration-panel) var(--jsy-motion-enter)
+      calc(var(--_jsy-turn, 0) * var(--jsy-motion-duration) / 3) backwards;
+  }
+  :where(.jsy .jsy-motion-list > :nth-child(2)) {
+    --_jsy-turn: 1;
+  }
+  :where(.jsy .jsy-motion-list > :nth-child(3)) {
+    --_jsy-turn: 2;
+  }
+  :where(.jsy .jsy-motion-list > :nth-child(4)) {
+    --_jsy-turn: 3;
+  }
+  :where(.jsy .jsy-motion-list > :nth-child(5)) {
+    --_jsy-turn: 4;
+  }
+  :where(.jsy .jsy-motion-list > :nth-child(6)) {
+    --_jsy-turn: 5;
+  }
+  :where(.jsy .jsy-motion-list > :nth-child(7)) {
+    --_jsy-turn: 6;
+  }
+  :where(.jsy .jsy-motion-list > :nth-child(n + 8)) {
+    --_jsy-turn: 7;
+  }
+  @keyframes jsy-motion-arrive {
+    from {
+      opacity: 0;
+      translate: 0 var(--jsy-motion-distance);
+    }
+  }
+
+  /*
+   * One view takes the place of another: the page of a router or a step in a series. In a view
+   * transition the browser moves a picture of the whole page, and a picture takes no press. With
+   * this class the page stays real, and the new view arrives by itself. At the first load nothing
+   * was there before, so nothing moves.
+   */
+  :where(.jsy .jsy-motion-view) {
+    transition:
+      opacity var(--jsy-motion-duration-page) var(--jsy-motion-enter),
+      translate var(--jsy-motion-duration-page) var(--jsy-motion-enter);
+  }
+  @starting-style {
+    :where(html:active-view-transition .jsy .jsy-motion-view) {
+      opacity: 0;
+      translate: var(--_jsy-step, 0) 0;
+    }
+  }
+  :where(html:has(.jsy .jsy-motion-view)) {
+    view-transition-name: none;
+  }
+  :where(html:has(.jsy .jsy-motion-view))::view-transition {
+    pointer-events: none;
+  }
+
+  /* The same picture before and after a view transition. Both carry the same name. */
+  :where(.jsy .jsy-motion-grow) {
+    view-transition-name: var(--jsy-motion-name, none);
+    view-transition-class: jsy-motion-grow;
+  }
+
+  /*
+   * A view transition is drawn above the page, outside every .jsy surface. The names of the
+   * motion tokens reach it only when the root itself is a surface, so each one has its value here.
+   */
+  @media (prefers-reduced-motion: no-preference) {
+    :where(html:has(.jsy))::view-transition-group(*) {
+      animation-duration: var(--jsy-motion-duration-page, 280ms);
+      animation-timing-function: var(--jsy-motion-enter, cubic-bezier(0, 0, 0.2, 1));
+    }
+    :where(html:has(.jsy))::view-transition-old(root) {
+      animation-duration: var(--jsy-motion-duration, 120ms);
+      animation-timing-function: var(--jsy-motion-leave, cubic-bezier(0.4, 0, 1, 1));
+    }
+    :where(html:has(.jsy))::view-transition-new(root) {
+      animation-duration: var(--jsy-motion-duration-page, 280ms);
+      animation-timing-function: var(--jsy-motion-enter, cubic-bezier(0, 0, 0.2, 1));
+    }
+    /* A picture that changes its shape is cropped on the way, never squeezed. */
+    :where(html:has(.jsy))::view-transition-old(*.jsy-motion-grow),
+    :where(html:has(.jsy))::view-transition-new(*.jsy-motion-grow) {
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
+    }
+    /* One step further in a series, or one step back. */
+    :where(html:has(.jsy):active-view-transition-type(forward)) {
+      --_jsy-step: var(--jsy-motion-distance, 0.5rem);
+    }
+    :where(html:has(.jsy):active-view-transition-type(back)) {
+      --_jsy-step: calc(-1 * var(--jsy-motion-distance, 0.5rem));
+    }
+    :where(html:has(.jsy):active-view-transition-type(forward, back))::view-transition-old(root) {
+      animation-name: jsy-motion-step-out;
+    }
+    :where(html:has(.jsy):active-view-transition-type(forward, back))::view-transition-new(root) {
+      animation-name: jsy-motion-step-in;
+    }
+  }
+  @keyframes jsy-motion-step-out {
+    to {
+      opacity: 0;
+      translate: calc(-1 * var(--_jsy-step)) 0;
+    }
+  }
+  @keyframes jsy-motion-step-in {
+    from {
+      opacity: 0;
+      translate: var(--_jsy-step) 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :where(html:has(.jsy))::view-transition-group(*),
+    :where(html:has(.jsy))::view-transition-old(*),
+    :where(html:has(.jsy))::view-transition-new(*) {
+      animation: none;
+    }
+  }
+}
+
+@layer jsy.joins {
+  /* The page itself asks for quiet. */
+  :where(html:where(:has(.jsy[data-jsy-motion="reduce"])))::view-transition-group(*),
+  :where(html:where(:has(.jsy[data-jsy-motion="reduce"])))::view-transition-old(*),
+  :where(html:where(:has(.jsy[data-jsy-motion="reduce"])))::view-transition-new(*) {
+    animation: none;
+  }
+}

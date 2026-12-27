@@ -1,0 +1,60 @@
+<div class="guide-intro">
+  <p>A few silent seconds help people choose a film. A second picture does the same for an article. Both load only when somebody rests on the card.</p>
+</div>
+<div class="jsy-manual__examples">
+  <template data-example="The card alone" data-note="Without a preview it is an ordinary card. One link opens it from anywhere on its surface." data-quick>
+    <article class="jsy-card jsy-preview">
+      <div class="jsy-card__media jsy-preview__frame">
+        <img src="./films/south-quay.png" alt="" width="960" height="540" loading="lazy">
+      </div>
+      <div class="jsy-card__body">
+        <h3 class="jsy-card__title"><a class="jsy-preview__open" href="./south-quay.html">A day at South quay</a></h3>
+        <p class="jsy-card__meta">Film · 16 seconds · South quay</p>
+      </div>
+    </article>
+  </template>
+  <template data-example="A second picture" data-note="Rest on the card or reach it with Tab. The second picture appears above the first. On a touch screen a button does it." data-script="previews">
+    <article class="jsy-card jsy-preview" data-preview>
+      <div class="jsy-card__media jsy-preview__frame">
+        <img src="./images/western-inlet.svg" alt="" width="1800" height="830">
+        <img class="jsy-preview__clip" data-src="./images/east-channel.svg" alt="" width="1800" height="830" hidden>
+        <button type="button" class="jsy-button jsy-button--icon jsy-preview__button" aria-pressed="false" aria-label="Second picture of From inlet to channel" hidden><span data-jsy-for="still"><!-- glyph Image --></span><span data-jsy-for="shown"><!-- glyph Close --></span></button>
+      </div>
+      <div class="jsy-card__body">
+        <h3 class="jsy-card__title"><a class="jsy-preview__open" href="./route.html">From inlet to channel</a></h3>
+        <p class="jsy-card__meta">Article · 4 minutes</p>
+      </div>
+    </article>
+  </template>
+  <template data-example="Films, a series and an article" data-note="Rest on a card, or reach it with Tab. Move on and the preview stops. Escape stops it too. With reduced motion nothing starts by itself and a button appears instead." data-wide data-full>
+    <!-- example -->
+  </template>
+</div>
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>The card alone.</strong> Put <code>.jsy-preview</code> on a <a href="./cards.html">card</a>. The link in the title covers the whole card, so there is only one link to read out.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Films, a series and an article.</strong> The preview lies above the first picture. If it is slow or missing, the card stays as it is.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-preview</code></td><td>On the card. The script sets <code>data-jsy-state="shown"</code> while the preview runs.</td></tr>
+      <tr><td><code>.jsy-preview__frame</code></td><td>The area of both pictures, 16 by 9. Change it with <code>--jsy-media-ratio</code> and <code>--jsy-media-position</code>.</td></tr>
+      <tr><td><code>.jsy-preview__clip</code></td><td>The film or the second picture. Keep its address in <code>data-src</code>. A film is <code>muted loop playsinline</code> with <code>preload="none"</code>.</td></tr>
+      <tr><td><code>.jsy-preview__open</code></td><td>The link in the title. It reaches over the whole card.</td></tr>
+      <tr><td><code>.jsy-preview__button</code></td><td>Starts and stops the preview. It shows on touch screens and with reduced motion.</td></tr>
+    </tbody>
+  </table>
+  <h2>What your page does</h2>
+  <p>Save <a href="./example-previews.js" download>example-previews.js</a> beside the HTML to try it.</p>
+  <ul>
+    <li>Wait 250ms before you load anything, so a pointer on its way starts nothing.</li>
+    <li>Run one preview at a time. Stop it when the card leaves the view or the tab is hidden.</li>
+    <li>Cut a short clip of its own, 5 to 10 seconds, without sound and below one megabyte. Never load the whole film.</li>
+    <li>Say everything important in the title and the line below it. The preview is an extra.</li>
+  </ul>
+  <a href="./embeds.html">Show a film from another site →</a>
+</article>

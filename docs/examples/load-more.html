@@ -1,0 +1,42 @@
+<!-- biome-ignore-all lint/a11y/useAriaPropsForRole: Native checkbox switches expose their live checked state. A static aria-checked would become stale. -->
+<div id="sample" class="jsy jsy-stack jsy-measure" data-jsy-appearance="light">
+  <h3>Harbour log</h3>
+  <div class="jsy-stack" data-days>
+    <section class="jsy-stack jsy-stack--tight jsy-defer" style="--jsy-defer-height:15rem" aria-label="Saturday, 16 May">
+      <h4>Saturday, 16 May</h4>
+      <ol class="jsy-timeline">
+        <li><time datetime="2026-05-16T08:15">08:15</time><strong>Late reading from Harbour entrance</strong><div>The gauge has not reported since 21:50 last night. Tomas Lind drives there at noon.</div></li>
+        <li><time datetime="2026-05-16T07:40">07:40</time><strong>Morning report sent</strong><div>Six stations, one value missing.</div></li>
+        <li><time datetime="2026-05-16T06:00">06:00</time><strong>First light</strong><div>Calm water, 12 degrees, three boats at the lock.</div></li>
+      </ol>
+    </section>
+    <section class="jsy-stack jsy-stack--tight jsy-defer" style="--jsy-defer-height:15rem" aria-label="Friday, 15 May">
+      <h4>Friday, 15 May</h4>
+      <ol class="jsy-timeline">
+        <li><time datetime="2026-05-15T21:10">21:10</time><strong>Spring tide</strong><div>2.9 m at Outer pier, the highest value of the month.</div></li>
+        <li><time datetime="2026-05-15T14:30">14:30</time><strong>Lock closed for one hour</strong><div>A rope was caught in the gate. Nobody was hurt.</div></li>
+        <li><time datetime="2026-05-15T09:05">09:05</time><strong>New curve for South quay</strong><div>Ines Roy compared the gauge with the stone steps.</div></li>
+      </ol>
+    </section>
+  </div>
+  <div class="jsy-more">
+    <p class="jsy-more__count" data-count>2 of 6 days</p>
+    <progress class="jsy-progress" value="2" max="6" aria-hidden="true"></progress>
+    <a class="jsy-button" href="?days=4" rel="next" data-plain>Show two earlier days</a>
+    <button type="button" class="jsy-button" data-more hidden>Show two earlier days</button>
+    <p class="jsy-text-muted" data-failure hidden>The earlier days did not arrive. The days above are complete.</p>
+    <output class="jsy-sr-only"></output>
+  </div>
+  <div class="jsy-stack" data-extra hidden>
+    <label class="jsy-switch"><input type="checkbox" role="switch" data-automatic> Load the next days near the end</label>
+    <label class="jsy-field"><span class="jsy-field__label">Next answer</span>
+      <select class="jsy-select" data-answer>
+        <option value="quick">Arrives at once</option>
+        <option value="slow">Takes two seconds</option>
+        <option value="fail">Does not arrive</option>
+      </select>
+    </label>
+  </div>
+  <hr class="jsy-separator">
+  <footer class="jsy-cluster jsy-cluster--between"><span>Harbour office</span><a class="jsy-link jsy-link--action" href="./people.html">Who is here today</a></footer>
+</div>

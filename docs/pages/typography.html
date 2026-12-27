@@ -1,0 +1,58 @@
+<div class="guide-intro">
+  <p>Set a hierarchy that lets people scan headings and read a paragraph without losing their line.</p>
+</div>
+<div class="jsy-manual__examples">
+  <template data-example="Reading measure" data-note="For a paragraph in an article, give the lines room to breathe." data-quick>
+    <div class="jsy-reading">
+      <p>As the water recedes, a second set of steps appears below the landing. The last step remains submerged until noon.</p>
+    </div>
+  </template>
+  <template data-example="Labels and values" data-note="Keep the value prominent and put secondary context in the smaller type size.">
+    <p><strong class="jsy-text-heading">2.4 m</strong><br>
+      <small>Morning reading · 06:00</small>
+    </p>
+  </template>
+  <template data-example="Read a chart explanation" data-note="Use the text size control to test 100%, 125%, 150% and 200%. A second surface inherits that size unless it sets its own." data-wide>
+    <div class="jsy-reading">
+      <h3>Reading a tide chart</h3>
+      <p>The curve shows how the water level changes through the day. Follow it from left to right to find the <strong>highest point</strong> in each cycle.</p>
+      <h4>Check the labels</h4>
+      <p>Look for the local time, the unit of height and the reference level. A label such as <code>UTC+02:00</code> can change how you read the same curve.</p>
+    </div>
+  </template>
+  <template data-example="The letters and their five sizes" data-note="Choose a weight. Headings use 600 and text uses 400. Bold 700 is for a word inside a text." data-wide data-full>
+    <!-- example -->
+  </template>
+</div>
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Reading measure.</strong> For a paragraph in an article, give the lines room to breathe.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>The letters and their five sizes.</strong> Choose headings by their place in the document. Each size is a token, for example <code>--jsy-type-lead</code>.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy</code></td><td>Set on the body or a parent region to scope JSY typography, colours and spacing.</td></tr>
+      <tr><td><code>.jsy-reading</code></td><td>Limit a passage to 66ch and give its lines extra breathing room.</td></tr>
+      <tr><td><code>.jsy-text-heading</code> and <code>.jsy-text-title</code></td><td>Give a number or a name the size of a heading when it is not one. Use a real heading for a part of the page.</td></tr>
+      <tr><td><code>.jsy-text-muted</code></td><td>Quieter text for a detail that people may skip.</td></tr>
+      <tr><td><code>.jsy-text-action</code></td><td>Give words or a drawing the action colour.</td></tr>
+      <tr><td><code>.jsy-text-lines</code></td><td>Keep the line breaks and spaces that someone typed.</td></tr>
+      <tr><td><code>.jsy-stack</code></td><td>Arrange direct children vertically with the shared block gap.</td></tr>
+      <tr><td><code>data-jsy-scale</code></td><td>Set 100, 125, 150 or 200 on the surface. Keep controls usable at the largest size.</td></tr>
+    </tbody>
+  </table>
+  <h2>Set the reading rhythm</h2>
+  <p>Body text uses a line height of 1.5. A paragraph is at most 70ch wide. The <code>.jsy-reading</code> class narrows the measure to 66ch and increases the line height to 1.75.</p>
+  <p>Five sizes cover every page. At the usual text size they are 14, 16, 18, 22 and 28 pixels. Headings use weight 600 and each size has its own line height. Only the first heading of a reading page or a cover grows with the window. Keep the heading level that fits the document outline.</p>
+  <dl>
+    <dt>Body</dt><dd><code>--jsy-font-body</code> starts with JSY Plex, then falls back to system UI and sans serif. JSY Plex has Latin letters with their accents, also those of Vietnamese, and Greek and Cyrillic. A file name from a Mac may hold each accent as a character of its own. With <code>fonts.css</code> a letter with two such accents comes from the system, and in Firefox some accents do. Where such names matter, link <code>fonts-complete.css</code> in its place. It has one file of about 65 KB for each weight, and every accent comes from it.</dd>
+    <dt>Code</dt><dd><code>--jsy-font-mono</code> uses system monospace fonts.</dd>
+    <dt>Type scale</dt><dd><code>--jsy-type-small</code>, <code>--jsy-type-lead</code>, <code>--jsy-type-heading</code> and <code>--jsy-type-title</code> are the fixed sizes around the body text. <code>--jsy-type-display</code> is the size that grows. Each has a matching <code>--jsy-line-height-</code> property.</dd>
+  </dl>
+  <p>IBM Plex Sans includes Regular 400, Semibold 600 and Bold 700. Try the weight controls on the <a href="./index.html">overview</a> or read the <a href="./article.html">full article</a>.</p>
+  <a href="./spacing.html">Compare spacing →</a>
+</article>

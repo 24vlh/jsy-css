@@ -1,0 +1,146 @@
+@import "../layers.css";
+
+@layer jsy.components {
+  /* A picture above initials. If the picture is missing or fails, the initials are already there. */
+  :where(.jsy .jsy-avatar) {
+    --_jsy-avatar: calc(2.5rem * var(--jsy-scale));
+    --_jsy-avatar-ink: var(--jsy-color-action);
+    --jsy-icon-size: calc(var(--_jsy-avatar) * 0.55);
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    inline-size: var(--_jsy-avatar);
+    block-size: var(--_jsy-avatar);
+    border-radius: 50%;
+    background-color: color-mix(in srgb, var(--_jsy-avatar-ink) 14%, var(--jsy-color-canvas));
+    color: color-mix(in srgb, var(--_jsy-avatar-ink) 60%, var(--jsy-color-text));
+    font-size: calc(var(--_jsy-avatar) * 0.375);
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    user-select: none;
+    box-shadow: inset 0 0 0 min(1px, var(--jsy-line-state)) currentColor;
+  }
+  :where(.jsy .jsy-avatar--small) {
+    --_jsy-avatar: calc(1.75rem * var(--jsy-scale));
+  }
+  :where(.jsy .jsy-avatar--large) {
+    --_jsy-avatar: calc(4rem * var(--jsy-scale));
+  }
+  /* A team, a place or a machine has corners, a person is round. */
+  :where(.jsy .jsy-avatar--square) {
+    border-radius: calc(var(--_jsy-avatar) * 0.2);
+  }
+  /* The same person keeps the same tone on every page. */
+  :where(.jsy .jsy-avatar[data-jsy-tone="1"]) {
+    --_jsy-avatar-ink: var(--jsy-color-data-1);
+  }
+  :where(.jsy .jsy-avatar[data-jsy-tone="2"]) {
+    --_jsy-avatar-ink: var(--jsy-color-data-2);
+  }
+  :where(.jsy .jsy-avatar[data-jsy-tone="3"]) {
+    --_jsy-avatar-ink: var(--jsy-color-data-3);
+  }
+  :where(.jsy .jsy-avatar[data-jsy-tone="4"]) {
+    --_jsy-avatar-ink: var(--jsy-color-data-4);
+  }
+  :where(.jsy .jsy-avatar[data-jsy-tone="5"]) {
+    --_jsy-avatar-ink: var(--jsy-color-data-5);
+  }
+  :where(.jsy .jsy-avatar[data-jsy-tone="6"]) {
+    --_jsy-avatar-ink: var(--jsy-color-data-6);
+  }
+  :where(.jsy .jsy-avatar > .jsy-dot) {
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline-end: 0;
+    inline-size: max(0.625rem, calc(var(--_jsy-avatar) * 0.25));
+    block-size: max(0.625rem, calc(var(--_jsy-avatar) * 0.25));
+    outline: 2px solid var(--jsy-color-canvas);
+  }
+
+  /* Several people in little space. The last one can say how many more there are. */
+  :where(.jsy .jsy-avatar-stack) {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  :where(.jsy .jsy-avatar-stack > li) {
+    display: flex;
+    margin: 0;
+  }
+  /* Little enough to leave the initials readable. */
+  :where(.jsy .jsy-avatar-stack > li + li > .jsy-avatar) {
+    margin-inline-start: calc(var(--_jsy-avatar) * -0.16);
+  }
+  :where(.jsy .jsy-avatar-stack .jsy-avatar) {
+    outline: 2px solid var(--jsy-color-canvas);
+  }
+  :where(.jsy .jsy-avatar--more) {
+    background-color: var(--jsy-color-surface);
+    color: var(--jsy-color-text);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Who it is: the picture, the name and one quiet line. */
+  :where(.jsy .jsy-person) {
+    --_jsy-person-words: 0px;
+    display: flex;
+    align-items: center;
+    gap: var(--jsy-gap-inline);
+    min-inline-size: 0;
+    text-align: start;
+  }
+  :where(.jsy .jsy-person__text) {
+    display: grid;
+    flex: 1 1 var(--_jsy-person-words);
+    min-inline-size: 0;
+  }
+  :where(.jsy .jsy-person__name) {
+    font-weight: 600;
+  }
+  :where(.jsy .jsy-person__detail) {
+    color: var(--jsy-color-text-muted);
+    font-size: var(--jsy-type-small);
+    line-height: var(--jsy-line-height-small);
+  }
+  /* A button or a state after the words. */
+  :where(.jsy .jsy-person__end) {
+    flex: none;
+    margin-inline-start: auto;
+  }
+
+  /* With large text on a phone it goes below, before the words get no room at all. */
+  :where(.jsy .jsy-person:has(> .jsy-person__end)) {
+    --_jsy-person-words: min(6em, 40%);
+    flex-wrap: wrap;
+  }
+
+  @media (forced-colors: active) {
+    :where(.jsy .jsy-avatar) {
+      border: 1px solid CanvasText;
+      background-color: Canvas;
+      color: CanvasText;
+    }
+  }
+}
+
+@layer jsy.joins {
+  :where(
+    :where(
+        .jsy .jsy-avatar,
+        .jsy .jsy-avatar > :is(picture, .jsy-media),
+        .jsy .jsy-avatar > .jsy-media > picture
+      )
+      > :is(img, .jsy-media)
+  ) {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    border-radius: inherit;
+    object-fit: cover;
+  }
+}

@@ -1,0 +1,205 @@
+@import "../layers.css";
+
+@layer jsy.components {
+  :where(.jsy .jsy-card) {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    min-inline-size: 0;
+    border: 1px solid var(--jsy-color-frame);
+    border-radius: var(--jsy-radius-panel);
+    background-color: var(--jsy-color-group);
+    --jsy-color-ground: var(--jsy-color-group);
+    color: var(--jsy-color-text);
+  }
+  :where(.jsy .jsy-card > *) {
+    --jsy-color-group: var(--jsy-color-canvas);
+  }
+  @container style(--jsy-color-group: var(--jsy-color-canvas)) {
+    :where(.jsy .jsy-card > *) {
+      --jsy-color-group: var(--jsy-color-surface-soft);
+    }
+  }
+  /* The other surface, where an application or a composition sets two kinds of cards apart. It has the
+     ground that it stands on and a line, and what lies in it alternates as it does outside. */
+  :where(.jsy .jsy-card--framed) {
+    border-color: var(--jsy-color-border);
+    --jsy-color-ground: inherit;
+    background-color: var(--jsy-color-ground);
+  }
+  :where(.jsy .jsy-card--framed > *) {
+    --jsy-color-group: inherit;
+  }
+  :where(.jsy .jsy-card:target) {
+    border-color: var(--jsy-color-action);
+    box-shadow: inset 0 0 0 1px var(--jsy-color-action);
+  }
+  :where(.jsy .jsy-card__media) {
+    min-inline-size: 0;
+    margin: 0;
+    border-start-start-radius: inherit;
+    border-start-end-radius: inherit;
+  }
+  :where(.jsy .jsy-card__media--inset) {
+    padding: var(--jsy-gap);
+  }
+  :where(.jsy .jsy-card__body) {
+    display: flex;
+    flex: auto;
+    flex-direction: column;
+    align-items: start;
+    gap: var(--jsy-gap-inline);
+    min-inline-size: 0;
+    padding: var(--jsy-gap);
+  }
+  :where(.jsy .jsy-card__body > *) {
+    margin-block: 0;
+    max-inline-size: 100%;
+  }
+  :where(.jsy .jsy-card__body > p) {
+    max-inline-size: min(100%, var(--jsy-content-measure));
+  }
+  :where(.jsy .jsy-card__meta) {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.25em var(--jsy-gap-inline);
+    font-size: var(--jsy-type-small);
+    line-height: var(--jsy-line-height-small);
+    color: var(--jsy-color-text-muted);
+  }
+  :where(.jsy .jsy-card__title) {
+    font-size: var(--jsy-type-lead);
+    line-height: var(--jsy-line-height-lead);
+    font-weight: 600;
+  }
+  /* The link of the title covers the card. Everything else that can be pressed lies above it. */
+  :where(.jsy .jsy-card:has(.jsy-card__open)) {
+    position: relative;
+    isolation: isolate;
+  }
+  :where(.jsy .jsy-card__open) {
+    color: inherit;
+    text-decoration-color: var(--jsy-color-action);
+  }
+  :where(.jsy .jsy-card__open)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: var(--jsy-radius-panel);
+  }
+  :where(.jsy .jsy-card__open:focus-visible)::after {
+    outline: var(--jsy-focus-width) solid var(--jsy-color-focus);
+    outline-offset: var(--jsy-focus-offset);
+  }
+  :where(.jsy .jsy-card:has(.jsy-card__open)) {
+    --_jsy-card-place: relative;
+    --_jsy-card-level: 1;
+  }
+  @media (hover: hover) {
+    :where(.jsy .jsy-card__open:hover)::after {
+      background-color: var(--jsy-color-hover);
+      box-shadow: inset 0 0 0 var(--jsy-line-state) var(--jsy-color-action);
+    }
+  }
+  :where(.jsy .jsy-card__open:active)::after {
+    background-color: var(--jsy-color-pressed);
+  }
+  :where(.jsy .jsy-card__actions) {
+    margin-block-start: auto;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--jsy-gap-inline);
+  }
+  /* Operational panels share the card surface and let the content use its full width. */
+  :where(.jsy .jsy-card__header) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--jsy-gap-inline);
+    padding: var(--jsy-gap-inline) var(--jsy-gap);
+    border-block-end: 1px solid var(--jsy-color-border);
+  }
+  :where(.jsy .jsy-card__header > .jsy-card__title) {
+    margin: 0;
+    min-inline-size: 0;
+  }
+  :where(.jsy .jsy-card__header > .jsy-card__actions) {
+    margin-block-start: 0;
+  }
+  /* Beside the title the actions stand at the end, below it at the start. */
+  :where(.jsy .jsy-card__header:has(> .jsy-actions--fold)) {
+    container: jsy-card-header / inline-size;
+  }
+  @container jsy-card-header (inline-size >= 34em) {
+    :where(.jsy .jsy-card__header > * + .jsy-actions--fold) {
+      justify-content: flex-end;
+    }
+  }
+  :where(.jsy .jsy-card--panel) {
+    align-self: start;
+  }
+  :where(.jsy .jsy-card--panel > .jsy-card__body) {
+    align-items: stretch;
+    padding-block: var(--jsy-gap-inline);
+  }
+  /* A row wraps when the media and the copy cannot both keep their preferred width. */
+  :where(.jsy .jsy-card--horizontal) {
+    flex-flow: row wrap;
+    align-items: center;
+    padding: var(--jsy-gap-inline);
+    gap: var(--jsy-gap-inline);
+  }
+  :where(.jsy .jsy-card--horizontal > .jsy-card__media) {
+    flex: 1 1 12em;
+    border-radius: var(--jsy-radius-default);
+  }
+  :where(.jsy .jsy-card--horizontal > .jsy-card__body) {
+    flex: 3 1 22em;
+    padding: var(--jsy-gap-inline);
+    gap: calc(var(--jsy-gap-inline) / 2);
+  }
+  @media (forced-colors: active) {
+    :where(.jsy .jsy-card) {
+      border-color: CanvasText;
+    }
+    :where(.jsy .jsy-card:target) {
+      outline: 2px solid Highlight;
+    }
+  }
+  @media print {
+    :where(.jsy .jsy-card) {
+      break-inside: avoid;
+    }
+  }
+}
+
+/* The whole card is one link. Whatever else a person can press in it lies above that link. */
+@layer jsy.layout {
+  :where(.jsy .jsy-card :is(a, button, label, summary):not(.jsy-card__open)) {
+    position: var(--_jsy-card-place, revert-layer);
+    z-index: var(--_jsy-card-level, revert-layer);
+  }
+}
+
+@layer jsy.joins {
+  /* A picture of its own fills the frame. One in .jsy-media stays whole until that part cuts it. */
+  :where(
+    .jsy .jsy-card__media > :is(img, svg, video, .jsy-media),
+    .jsy .jsy-card__media > picture > :is(img, .jsy-media)
+  ) {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    border-radius: inherit;
+    /* One ratio for a whole row keeps its titles at the same height. */
+    aspect-ratio: var(--jsy-media-ratio, revert-layer);
+    object-fit: cover;
+    object-position: var(--jsy-media-position, center);
+  }
+  :where(.jsy .jsy-card__open:focus-visible) {
+    outline: none;
+  }
+}

@@ -1,0 +1,92 @@
+<div class="guide-intro">
+  <p>Say who did what to which thing, when, and what is different now. The same entry serves an audit log, the versions of an article and the life of a machine.</p>
+</div>
+<div class="jsy-manual__examples">
+  <template data-example="One change" data-note="One sentence, the time and the value before and after." data-quick>
+    <div class="jsy-activity">
+      <ol class="jsy-activity__list">
+        <li class="jsy-activity__entry">
+          <span class="jsy-avatar jsy-avatar--small" data-jsy-tone="1" aria-hidden="true">NB</span>
+          <p class="jsy-activity__what"><strong>Nadia Berg</strong> changed the role of Sami Aho</p>
+          <time class="jsy-activity__time" datetime="2026-05-15T16:05">16:05</time>
+          <dl class="jsy-change">
+            <div><dt>Role</dt><dd><del>Reader</del> <ins>Editor</ins></dd></div>
+          </dl>
+        </li>
+      </ol>
+    </div>
+  </template>
+  <template data-example="In a control panel" data-note="Compact, with machines as actors. A failure keeps its reason.">
+    <div class="jsy" data-jsy-density="compact">
+      <div class="jsy-activity">
+        <ol class="jsy-activity__list">
+          <li class="jsy-activity__entry">
+            <span class="jsy-avatar jsy-avatar--small jsy-avatar--square" aria-hidden="true"><!-- glyph Archive --></span>
+            <p class="jsy-activity__what"><strong>Weekly copy</strong> finished</p>
+            <time class="jsy-activity__time" datetime="2026-05-15T23:10">23:10</time>
+          </li>
+          <li class="jsy-activity__entry">
+            <span class="jsy-avatar jsy-avatar--small jsy-avatar--square" aria-hidden="true"><!-- glyph Router --></span>
+            <p class="jsy-activity__what"><strong>Gateway</strong> lost the connection to Western inlet</p>
+            <time class="jsy-activity__time" datetime="2026-05-15T22:41">22:41</time>
+            <p class="jsy-status jsy-status--negative">No answer for 12 minutes</p>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </template>
+  <template data-example="Versions of an article" data-note="Words that left are struck out, words that came are underlined. Colour only helps to find them." data-wide>
+    <div class="jsy-activity">
+      <h3 class="jsy-activity__day" id="versions-day">Friday, 15 May</h3>
+      <ol class="jsy-activity__list" aria-labelledby="versions-day">
+        <li class="jsy-activity__entry">
+          <span class="jsy-avatar jsy-avatar--small" data-jsy-tone="4" aria-hidden="true">IR</span>
+          <p class="jsy-activity__what"><strong>Ines Roy</strong> corrected a number <span class="jsy-badge jsy-badge--subtle">Published now</span></p>
+          <time class="jsy-activity__time" datetime="2026-05-15T19:02">19:02</time>
+          <p class="jsy-change jsy-change--text">The float hangs in a tube that is <del>30</del> <ins>40</ins> cm wide<ins>, so waves from passing boats hardly reach it</ins>.</p>
+        </li>
+        <li class="jsy-activity__entry">
+          <span class="jsy-avatar jsy-avatar--small" data-jsy-tone="2" aria-hidden="true">TL</span>
+          <p class="jsy-activity__what"><strong>Tomas Lind</strong> checked the text</p>
+          <time class="jsy-activity__time" datetime="2026-05-15T17:12">17:12</time>
+          <div><a class="jsy-button" href="./versions.html">Look at this version</a></div>
+        </li>
+      </ol>
+    </div>
+  </template>
+  <template data-example="An audit log" data-note="Filter by person and by kind, open the details and go back one day at a time." data-wide data-full>
+    <!-- example -->
+  </template>
+</div>
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>One change.</strong> Use <code>del</code> for the old value and <code>ins</code> for the new one. The library draws the arrow.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>An audit log.</strong> Each day has a heading and a list. Without a script all days are open.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-activity</code></td><td>Hold the days. In a column below 26em the time stands below the words.</td></tr>
+      <tr><td><code>.jsy-activity__day</code></td><td>The heading of a day. Use it as the name of its list.</td></tr>
+      <tr><td><code>.jsy-activity__list</code></td><td>An <code>ol</code>, newest first.</td></tr>
+      <tr><td><code>.jsy-activity__entry</code></td><td>One entry. Start with a small <code>.jsy-avatar</code>, a square one for a machine. After the sentence and the time it takes a change, a <code>.jsy-status</code>, a <code>.jsy-disclosure</code> or a button.</td></tr>
+      <tr><td><code>.jsy-activity__what</code></td><td>One sentence with the actor in <code>strong</code> and the thing as a link.</td></tr>
+      <tr><td><code>.jsy-activity__time</code></td><td>The time of day in a <code>time</code> with the full date in <code>datetime</code>.</td></tr>
+      <tr><td><code>.jsy-change</code></td><td>A <code>dl</code> with one <code>div</code> for each value. Leave out <code>del</code> for something new and <code>ins</code> for something that is gone. A plain value without either is a detail.</td></tr>
+      <tr><td><code>.jsy-change--text</code></td><td>Mark words inside their sentence.</td></tr>
+    </tbody>
+  </table>
+  <h2>What your page does</h2>
+  <p>Save <a href="./example-activity-log.js" download>example-activity-log.js</a> beside the HTML to try the filter.</p>
+  <ul>
+    <li>Write entries when they happen and never change them afterwards.</li>
+    <li>Record a failed attempt as well, with its reason.</li>
+    <li>Never show a password, a key or a code as an old or a new value. Say that it was changed.</li>
+    <li>Put three or more changes of one press into one entry and open them on demand.</li>
+    <li>Move the focus to the heading of the day that was added.</li>
+  </ul>
+  <a href="./history.html">Show the raw log of a machine →</a>
+</article>

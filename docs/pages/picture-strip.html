@@ -1,0 +1,56 @@
+<div class="guide-intro">
+  <p>Keep all pictures of a set within reach while one of them is large. The strip follows the chosen picture and marks what is already done.</p>
+</div>
+<div class="jsy-manual__examples">
+  <template data-example="A row of links" data-note="Each picture leads to its page and the current one is marked. No script is needed." data-quick data-wide>
+    <ol class="jsy-strip" aria-label="Stations">
+      <li><a class="jsy-strip__item" href="./north-basin.html"><img src="./images/north-basin.svg" width="1800" height="830" loading="lazy" alt="North basin"><span class="jsy-strip__line">1</span></a></li>
+      <li><a class="jsy-strip__item" href="./harbour-entrance.html" aria-current="page"><img src="./images/harbour-entrance.svg" width="1800" height="830" loading="lazy" alt="Harbour entrance"><span class="jsy-strip__line">2</span></a></li>
+      <li><a class="jsy-strip__item" href="./south-quay.html"><img src="./images/south-quay.svg" width="1800" height="830" loading="lazy" alt="South quay"><span class="jsy-strip__line">3</span></a></li>
+      <li><a class="jsy-strip__item" href="./outer-pier.html"><img src="./images/outer-pier.svg" width="1800" height="830" loading="lazy" alt="Outer pier"><span class="jsy-strip__line">4</span></a></li>
+      <li><a class="jsy-strip__item" href="./western-inlet.html"><img src="./images/western-inlet.svg" width="1800" height="830" loading="lazy" alt="Western inlet"><span class="jsy-strip__line">5</span></a></li>
+      <li><a class="jsy-strip__item" href="./east-channel.html"><img src="./images/east-channel.svg" width="1800" height="830" loading="lazy" alt="East channel"><span class="jsy-strip__line">6</span></a></li>
+    </ol>
+  </template>
+  <template data-example="A column" data-note="Beside a large picture on a wide screen. The column scrolls by itself.">
+    <ol class="jsy-strip jsy-strip--column" style="--jsy-strip-height:18rem" aria-label="Stations in a column">
+      <li><a class="jsy-strip__item" href="./north-basin.html" aria-current="page"><img src="./images/north-basin.svg" width="1800" height="830" loading="lazy" alt="North basin"><span class="jsy-strip__line">1</span></a></li>
+      <li><a class="jsy-strip__item" href="./harbour-entrance.html"><img src="./images/harbour-entrance.svg" width="1800" height="830" loading="lazy" alt="Harbour entrance"><span class="jsy-strip__line">2</span></a></li>
+      <li><a class="jsy-strip__item" href="./south-quay.html"><img src="./images/south-quay.svg" width="1800" height="830" loading="lazy" alt="South quay"><span class="jsy-strip__line">3</span></a></li>
+      <li><a class="jsy-strip__item" href="./outer-pier.html"><img src="./images/outer-pier.svg" width="1800" height="830" loading="lazy" alt="Outer pier"><span class="jsy-strip__line">4</span></a></li>
+      <li><a class="jsy-strip__item" href="./western-inlet.html"><img src="./images/western-inlet.svg" width="1800" height="830" loading="lazy" alt="Western inlet"><span class="jsy-strip__line">5</span></a></li>
+      <li><a class="jsy-strip__item" href="./east-channel.html"><img src="./images/east-channel.svg" width="1800" height="830" loading="lazy" alt="East channel"><span class="jsy-strip__line">6</span></a></li>
+    </ol>
+  </template>
+  <template data-example="One large, all in reach" data-note="Press the arrow keys in the strip, or Back and Next. Home and End go to the first and the last picture." data-wide data-full>
+    <!-- example -->
+  </template>
+</div>
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>A row of links.</strong> Give each picture its name as alternative text. The number alone does not say where the link leads.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>One large, all in reach.</strong> Without the script each small picture opens the large file.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-strip</code></td><td>Set on an <code>ol</code> with one <code>li</code> for each picture. Only pictures near the visible part are drawn.</td></tr>
+      <tr><td><code>.jsy-strip--column</code></td><td>Put the pictures below each other. <code>--jsy-strip-height</code> limits the height.</td></tr>
+      <tr><td><code>.jsy-strip__item</code></td><td>A link or button around the small picture. Mark the chosen one with <code>aria-current</code>.</td></tr>
+      <tr><td><code>.jsy-strip__line</code></td><td>Hold the number and the sign of a state below the picture.</td></tr>
+      <tr><td><code>--jsy-strip-size</code></td><td>Set the width of a picture, 6.5rem by default.</td></tr>
+      <tr><td><code>--jsy-media-ratio</code></td><td>Set the shape of all pictures on the strip, 4 / 3 by default. Pictures that are not drawn yet then keep the right height.</td></tr>
+    </tbody>
+  </table>
+  <h2>What the page has to do</h2>
+  <ul>
+    <li>Send small files. A strip of 300 full pictures wastes the time and the data of the reader. Add <code>loading="lazy"</code>, width and height.</li>
+    <li>After a change, move <code>aria-current</code> and bring the picture into view. Scroll only the strip, never the page.</li>
+    <li>Keep one stop for the Tab key and let the arrow keys move inside the strip.</li>
+  </ul>
+  <p>Save <a href="./example-picture-strip.js" download>example-picture-strip.js</a> beside the HTML for the keys and the large picture.</p>
+  <a href="./images.html">Open pictures in a gallery →</a>
+</article>

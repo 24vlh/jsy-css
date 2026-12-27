@@ -1,0 +1,28 @@
+@import "./layers.css";
+/* IBM Plex Sans with one file for each weight, in place of fonts.css. A letter and its accents then always come
+   from the same file, also where a name holds them apart. Every page loads about 65 KB for each weight it uses. */
+@layer jsy.tokens {
+  @font-face {
+    font-family: "JSY Plex";
+    src: url("../assets/fonts/ibm-plex-sans-400.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: "JSY Plex";
+    src: url("../assets/fonts/ibm-plex-sans-600.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: "JSY Plex";
+    src: url("../assets/fonts/ibm-plex-sans-700.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+  }
+}

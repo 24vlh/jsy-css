@@ -1,0 +1,74 @@
+<div class="guide-intro">
+  <p>Let people find one known item in a long list without losing their current choice. For a short list, a native select is often enough.</p>
+</div>
+<div class="jsy-manual__examples">
+  <template data-example="Native selection" data-note="If the list fits on a small screen, use the browser’s built-in picker. No search behaviour is needed." data-quick data-wide>
+    <label class="jsy-field">
+      <span class="jsy-field__label">Harbour</span>
+      <select class="jsy-select">
+        <option>North basin</option>
+        <option>Outer pier</option>
+      </select>
+    </label>
+  </template>
+  <template data-example="Wait for an answer" data-note="Open the list. A line says that the devices are on their way, and a name that nobody has gets an answer in the same place. The wait is simulated and no server is asked." data-wide data-script="selection">
+    <div class="jsy-field jsy-measure" data-station-picker data-one="device" data-many="devices" data-wait="900">
+      <label class="jsy-field__label" for="device-choice">Device to limit</label>
+      <select id="device-choice" name="device" class="jsy-select" autocomplete="off">
+        <option value="desk" data-detail="Wired · 192.168.1.20" selected>Office computer</option>
+        <option value="tablet" data-detail="Wireless · 192.168.1.31">Tablet on the quay</option>
+        <option value="camera" data-detail="Wireless · 192.168.1.44">Camera at the entrance</option>
+        <option value="printer" data-detail="Wired · 192.168.1.52">Chart printer</option>
+      </select>
+      <div class="jsy-combobox" hidden>
+        <input class="jsy-text-input" id="device-query" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="device-options" aria-describedby="device-hint device-error" autocomplete="off" spellcheck="false" placeholder="Type a device name">
+        <button class="jsy-button jsy-button--icon" type="button" aria-label="Browse devices" aria-controls="device-options" aria-expanded="false" tabindex="-1"><!-- glyph Chevron down --></button>
+        <div class="jsy-combobox__list" hidden>
+          <div id="device-options" role="listbox" aria-label="Devices"></div>
+          <p class="jsy-combobox__status" hidden></p>
+        </div>
+      </div>
+      <small class="jsy-field__hint" id="device-hint" hidden>The limit applies as soon as you save.</small>
+      <span class="jsy-field__error" id="device-error" role="alert"></span>
+      <output class="jsy-sr-only"></output>
+      <section class="jsy-cluster" aria-label="Chosen devices" data-chips hidden></section>
+    </div>
+  </template>
+  <template data-example="Find an option by name" data-note="Type pier and press Enter to choose Outer pier. Open the list again: a tick marks the station you chose, and the arrow keys move a separate highlight. Press Escape to keep your choice. An unknown name gets an answer in the list." data-wide data-full>
+    <!-- example -->
+  </template>
+</div>
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Native selection.</strong> If the list fits on a small screen, use the browser’s built-in picker. No search behaviour is needed.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Find an option by name.</strong> Begin with a labelled select. Add a search field and a linked list of results when users need help finding one value.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-combobox</code></td><td>Group a search input with its toggle and result list.</td></tr>
+      <tr><td><code>.jsy-combobox__list</code></td><td>The surface below the input. It holds an element with <code>role="listbox"</code>, or is one itself when it never shows a status.</td></tr>
+      <tr><td><code>.jsy-combobox__heading</code></td><td>Name a group of options. Put it first in an element with <code>role="group"</code> and point <code>aria-labelledby</code> at it.</td></tr>
+      <tr><td><code>.jsy-combobox__picture</code></td><td>Put a small picture before the name. An icon or a <code>.jsy-avatar</code> needs no class.</td></tr>
+      <tr><td><code>.jsy-combobox__text</code></td><td>Hold the name of an option. A <code>small</code> inside it is the detail below the name.</td></tr>
+      <tr><td><code>.jsy-combobox__status</code></td><td>Say in the open list that it loads or that nothing fits. Place it beside the listbox, never inside it.</td></tr>
+      <tr><td><code>data-jsy-active</code></td><td>Set on the option that Enter takes. <code>aria-selected="true"</code> stays with the option that is chosen now and draws the tick.</td></tr>
+      <tr><td><code>.jsy-field</code></td><td>Group one control with its label, hint and feedback.</td></tr>
+      <tr><td><code>.jsy-field__error</code></td><td>Describe a rejected value and how to correct it.</td></tr>
+      <tr><td><code>.jsy-field__hint</code></td><td>Show persistent guidance. Reference its ID from the control.</td></tr>
+      <tr><td><code>.jsy-field__label</code></td><td>Keep the visible label separate from the editable value.</td></tr>
+    </tbody>
+  </table>
+  <h2>Keep the current choice while searching</h2>
+  <p>The <code>.jsy-combobox</code> groups a text input, a browse button and a list of options. Up and Down move the highlight. Enter accepts the highlighted option or a single match. Tab and Escape dismiss unconfirmed text.</p>
+  <p>The input keeps focus. Point <code>aria-controls</code> at the listbox, and set <code>aria-activedescendant</code> to the highlighted option only while the list is open. Keep any error connected through <code>aria-describedby</code>.</p>
+  <h2>Long lists</h2>
+  <p>Put related options in an <code>optgroup</code>. The script keeps the groups and hides one without a match. Add <code>data-detail</code> for a line below the name and <code>data-src</code> for a picture. Match the detail as well when people know it better than the name, such as an address.</p>
+  <p>While an answer is on its way, old results stay and an answer to an older question is ignored. Show the waiting line only when there is nothing to show yet. Announce the number of matches in an <code>output</code> outside the list.</p>
+  <p>Save <a href="./example-selection.js" download>example-selection.js</a> beside the HTML. The example uses a native select for the accepted value and as a fallback without scripts. The host chooses how to match names and when to accept a choice.</p>
+  <p>Try adding several stations in the <a href="./panel.html#station-filters">control panel</a>.</p>
+  <a href="./segmented.html">Compare a short set of options →</a>
+</article>

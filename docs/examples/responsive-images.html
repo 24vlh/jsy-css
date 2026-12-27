@@ -1,0 +1,30 @@
+<div id="sample" class="jsy jsy-stack" data-jsy-appearance="light">
+  <form class="jsy-cluster" aria-label="Pictures" hidden>
+    <button type="button" class="jsy-button" data-reload>Load again slowly</button>
+    <output class="jsy-sr-only"></output>
+  </form>
+  <div class="jsy-grid">
+    <figure class="jsy-figure">
+      <div class="jsy-media jsy-media--crop" style="--jsy-media-ratio:4/3;--jsy-media-position:18% center;--jsy-media-preview:linear-gradient(#9fd0d8 55%, #3f7f8f 55%)">
+        <img src="./images/north-basin.svg" srcset="./images/north-basin.svg 1800w" sizes="(width < 40rem) 100vw, 33vw" width="1800" height="830" fetchpriority="high" alt="A red and white lighthouse on a rocky point.">
+      </div>
+      <figcaption class="jsy-figure__caption"><strong>First on the page</strong>Loads before the others.</figcaption>
+    </figure>
+    <figure class="jsy-figure">
+      <div class="jsy-media" style="--jsy-media-ratio:4/3">
+        <picture>
+          <source media="(width < 40rem)" srcset="./images/quay-gauge.svg" width="600" height="800">
+          <img src="./images/day-curve.svg" width="1200" height="600" loading="lazy" decoding="async" alt="The water rises to two metres at six and to three metres at eighteen.">
+        </picture>
+      </div>
+      <figcaption class="jsy-figure__caption"><strong>Another picture on a phone</strong>The narrow one shows the gauge.</figcaption>
+    </figure>
+    <figure class="jsy-figure">
+      <div class="jsy-media" data-missing style="--jsy-media-ratio:4/3">
+        <img src="./images/outer-pier.svg" width="1800" height="830" loading="lazy" decoding="async" alt="A lamp lights the hut at the end of a wooden pier.">
+        <p class="jsy-media__fallback"><!-- glyph Image --><span>A lamp lights the hut at the end of a wooden pier.</span></p>
+      </div>
+      <figcaption class="jsy-figure__caption"><strong>Picture that fails</strong>The frame keeps its place.</figcaption>
+    </figure>
+  </div>
+</div>

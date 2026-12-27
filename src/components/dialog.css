@@ -1,0 +1,221 @@
+@import "../layers.css";
+
+@layer jsy.components {
+  /* Only an open dialog participates in layout. The host chooses show() or showModal(). */
+  :where(.jsy dialog.jsy-dialog) {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    padding: 0;
+    inline-size: 32.5rem;
+    max-inline-size: calc(100% - 2rem);
+    max-block-size: calc(100dvh - 2rem);
+    border: 1px solid var(--jsy-color-border-strong);
+    border-radius: var(--jsy-radius-panel);
+    background: var(--jsy-color-canvas);
+    --jsy-color-ground: var(--jsy-color-canvas);
+    color: var(--jsy-color-text);
+    font: inherit;
+    text-align: start;
+    overflow: auto;
+    overscroll-behavior: contain;
+    --_jsy-free-start: 0px;
+    --_jsy-free-end: 0px;
+  }
+  /* It is a sheet of its own, also when it stands in a card. */
+  :where(.jsy dialog.jsy-dialog > *) {
+    --jsy-color-group: var(--jsy-color-surface-soft);
+  }
+  :where(.jsy dialog.jsy-dialog)::backdrop {
+    background: var(--jsy-color-backdrop);
+    /* The wheel stops here, so the page behind stays where it is. Firefox and older browsers hold the wheel
+       only in a dialog that has something to scroll. */
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
+  /* A dialog fades in and out. An older browser shows it at once. */
+  :where(.jsy dialog.jsy-dialog),
+  :where(.jsy dialog.jsy-dialog)::backdrop {
+    transition:
+      opacity var(--jsy-motion-duration-panel) var(--jsy-motion-enter),
+      translate var(--jsy-motion-duration-panel) var(--jsy-motion-enter),
+      display var(--jsy-motion-duration-panel) allow-discrete,
+      overlay var(--jsy-motion-duration-panel) allow-discrete;
+  }
+  :where(.jsy dialog.jsy-dialog:not([open])),
+  :where(.jsy dialog.jsy-dialog:not([open]))::backdrop {
+    opacity: 0;
+    transition-duration: var(--jsy-motion-duration);
+    transition-timing-function: var(--jsy-motion-leave);
+  }
+  /* What fades away no longer takes a click. */
+  :where(.jsy dialog.jsy-dialog:not([open])) {
+    pointer-events: none;
+  }
+  @starting-style {
+    :where(.jsy dialog.jsy-dialog[open]),
+    :where(.jsy dialog.jsy-dialog[open])::backdrop {
+      opacity: 0;
+    }
+  }
+  :where(.jsy .jsy-dialog--compact) {
+    inline-size: 25rem;
+  }
+  /* For a dialog that stays open while people work in the page. */
+  :where(.jsy dialog.jsy-dialog--corner) {
+    inset: auto;
+    inset-block-end: 0;
+    inset-inline-end: 0;
+    margin: 1rem;
+    margin-block-end: max(1rem, env(safe-area-inset-bottom, 0px));
+    z-index: var(--jsy-layer-bar);
+  }
+  :where(.jsy .jsy-dialog--wide) {
+    inline-size: 50rem;
+  }
+  :where(.jsy dialog.jsy-dialog--full) {
+    inline-size: 100%;
+    max-inline-size: 100%;
+    block-size: 100dvh;
+    max-block-size: 100dvh;
+    border: 0;
+    border-radius: 0;
+    /* Clear of the camera, the rounded corners and the home bar of a phone. */
+    padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px)
+      env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+  }
+  :where(.jsy .jsy-dialog__header, .jsy .jsy-dialog__footer) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--jsy-gap-inline);
+    align-items: center;
+    padding: var(--jsy-gap) var(--jsy-inset);
+  }
+  /* The close button stays in the first row, at the end, beside a title of several lines. */
+  :where(.jsy .jsy-dialog__header) {
+    justify-content: space-between;
+    align-items: start;
+    border-block-end: 1px solid var(--jsy-color-border);
+  }
+  :where(.jsy .jsy-dialog__title) {
+    flex: 1 1 6em;
+    margin: 0;
+    min-inline-size: 0;
+    font-size: var(--jsy-type-heading);
+    line-height: var(--jsy-line-height-heading);
+  }
+  /* The first line stands level with the button, which is one line of the page and its padding high. */
+  :where(.jsy .jsy-dialog__header > .jsy-dialog__title:not(:only-child)) {
+    padding-block: max(
+      0px,
+      (max(var(--jsy-control-target), var(--jsy-type-body) * 2.125 + 2px) - 1lh) /
+      2
+    );
+  }
+  :where(.jsy .jsy-dialog__header > :last-child:not(:first-child)) {
+    margin-inline-start: auto;
+  }
+  :where(.jsy .jsy-dialog__body) {
+    padding: var(--jsy-inset);
+  }
+  :where(.jsy .jsy-dialog__footer) {
+    justify-content: flex-end;
+    border-block-start: 1px solid var(--jsy-color-border);
+  }
+  /* Keep the actions outside the scrolling body. The outer dialog can still
+     scroll when enlarged controls and the header exceed a short viewport. */
+  :where(.jsy dialog.jsy-dialog--scroll[open]) {
+    display: flex;
+    flex-direction: column;
+  }
+  :where(.jsy .jsy-dialog--scroll > :is(.jsy-dialog__header, .jsy-dialog__footer)) {
+    flex: none;
+    padding-block: var(--jsy-gap-inline);
+  }
+  :where(.jsy .jsy-dialog--scroll > .jsy-dialog__body) {
+    min-block-size: min(5em, 25dvh);
+    overflow: auto;
+    scroll-padding-block: var(--jsy-gap-inline);
+    /* A bar that stays in view goes to the very edge, past the free space around the content. */
+    --_jsy-free-start: var(--jsy-inset);
+    --_jsy-free-end: var(--jsy-inset);
+  }
+  /* Scroll the body instead of squeezing a nested table into a second scroll area. */
+  :where(.jsy .jsy-dialog--scroll > .jsy-dialog__body.jsy-stack) {
+    grid-auto-rows: max-content;
+  }
+  /* Inline start and end follow the language of the panel. */
+  :where(.jsy dialog.jsy-dialog--drawer) {
+    inset-inline-start: auto;
+    inset-inline-end: 0;
+    block-size: 100dvh;
+    max-block-size: 100dvh;
+    max-inline-size: 100%;
+    margin: 0;
+    border-radius: 0;
+    padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px)
+      env(safe-area-inset-bottom, 0px) 0;
+    --_jsy-arrival: var(--jsy-motion-distance);
+  }
+  :where(.jsy dialog.jsy-dialog--drawer.jsy-dialog--start) {
+    inset-inline-start: 0;
+    inset-inline-end: auto;
+  }
+  /* It comes from its own edge of the window and leaves the same way. */
+  :where(.jsy .jsy-dialog--drawer:dir(rtl), .jsy .jsy-dialog--drawer.jsy-dialog--start) {
+    padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px)
+      env(safe-area-inset-left, 0px);
+    --_jsy-arrival: calc(-1 * var(--jsy-motion-distance));
+  }
+  :where(.jsy .jsy-dialog--drawer.jsy-dialog--start:dir(rtl)) {
+    padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px)
+      env(safe-area-inset-bottom, 0px) 0;
+    --_jsy-arrival: var(--jsy-motion-distance);
+  }
+  :where(.jsy .jsy-dialog--drawer:not([open])) {
+    translate: var(--_jsy-arrival) 0;
+  }
+  @starting-style {
+    :where(.jsy .jsy-dialog--drawer[open]) {
+      translate: var(--_jsy-arrival) 0;
+    }
+  }
+  :where(.jsy .jsy-dialog--drawer[open]) {
+    display: flex;
+    flex-direction: column;
+  }
+  :where(.jsy .jsy-dialog--drawer > .jsy-dialog__body) {
+    flex-grow: 1;
+  }
+  :where(.jsy .jsy-dialog--drawer:not(.jsy-dialog--scroll) > .jsy-dialog__body) {
+    flex-shrink: 0;
+  }
+  /* On a phone the dialog lies at the bottom, within reach of the thumb. A wide window keeps it
+     in the middle. */
+  @media (width < 40rem) {
+    :where(.jsy dialog.jsy-dialog--sheet) {
+      margin-block: auto 0;
+      inline-size: 100%;
+      max-inline-size: 100%;
+      max-block-size: 90dvh;
+      padding-block-end: env(safe-area-inset-bottom, 0px);
+      border-inline: 0;
+      border-block-end: 0;
+      border-end-start-radius: 0;
+      border-end-end-radius: 0;
+    }
+    :where(.jsy dialog.jsy-dialog--sheet:not([open])) {
+      translate: 0 var(--jsy-motion-distance);
+    }
+    @starting-style {
+      :where(.jsy dialog.jsy-dialog--sheet[open]) {
+        translate: 0 var(--jsy-motion-distance);
+      }
+    }
+  }
+  @media (forced-colors: active) {
+    :where(.jsy dialog.jsy-dialog) {
+      border: 2px solid CanvasText;
+    }
+  }
+}

@@ -1,0 +1,80 @@
+<div class="guide-intro">
+  <p>Tick rows and act on all of them at once. The bar says how many are chosen and never hides the row you work on.</p>
+</div>
+<div class="jsy-manual__examples">
+  <template data-example="A chosen row" data-note="The whole cell is the target of its tick box. The bar has the number, Clear and the actions." data-quick>
+    <form class="jsy-selection" aria-label="Gauges">
+      <table class="jsy-table" aria-label="Gauges in the workshop">
+        <tbody>
+          <tr><td class="jsy-selection__cell"><label><input class="jsy-checkbox" type="checkbox" name="gauge" value="g-14" aria-label="Select gauge 14" checked></label></td><th scope="row">Gauge 14</th><td>Ready</td></tr>
+          <tr><td class="jsy-selection__cell"><label><input class="jsy-checkbox" type="checkbox" name="gauge" value="g-15" aria-label="Select gauge 15"></label></td><th scope="row">Gauge 15</th><td>In repair</td></tr>
+        </tbody>
+      </table>
+      <section class="jsy-selection__bar" aria-label="Selected gauges">
+        <p class="jsy-selection__count"><strong>1 selected</strong> <button type="reset" class="jsy-button jsy-button--quiet">Clear</button></p>
+        <div class="jsy-selection__actions">
+          <button type="submit" class="jsy-button">Send out</button>
+        </div>
+      </section>
+    </form>
+  </template>
+  <template data-example="A tray to compare" data-note="The same bar collects two or three items. An empty place says what is missing." data-script="compare-tray">
+    <section class="jsy-selection" aria-label="Compare stations" data-compare>
+      <ul class="jsy-directory__list" style="--jsy-directory-column:9em">
+        <li><article class="jsy-card">
+          <div class="jsy-card__media"><img src="./images/outer-pier.svg" width="1800" height="830" alt=""></div>
+          <div class="jsy-card__body"><h3 class="jsy-card__title">Outer pier</h3><div class="jsy-card__actions"><button type="button" class="jsy-button" aria-label="Compare Outer pier" aria-pressed="false" data-name="Outer pier" hidden>Compare</button></div></div>
+        </article></li>
+        <li><article class="jsy-card">
+          <div class="jsy-card__media"><img src="./images/south-quay.svg" width="1800" height="830" alt=""></div>
+          <div class="jsy-card__body"><h3 class="jsy-card__title">South quay</h3><div class="jsy-card__actions"><button type="button" class="jsy-button" aria-label="Compare South quay" aria-pressed="false" data-name="South quay" hidden>Compare</button></div></div>
+        </article></li>
+        <li><article class="jsy-card">
+          <div class="jsy-card__media"><img src="./images/western-inlet.svg" width="1800" height="830" alt=""></div>
+          <div class="jsy-card__body"><h3 class="jsy-card__title">Western inlet</h3><div class="jsy-card__actions"><button type="button" class="jsy-button" aria-label="Compare Western inlet" aria-pressed="false" data-name="Western inlet" hidden>Compare</button></div></div>
+        </article></li>
+      </ul>
+      <section class="jsy-selection__bar" aria-label="Stations to compare" hidden>
+        <ul class="jsy-selection__items"><li class="jsy-selection__slot">Choose one more</li></ul>
+        <div class="jsy-selection__actions"><button type="button" class="jsy-button jsy-button--primary" data-open disabled>Compare</button></div>
+      </section>
+      <output></output>
+    </section>
+  </template>
+  <template data-example="Work on several reports" data-note="Tick one report, hold Shift and tick another. Change the page or the order and the choice stays. Delete has an Undo. The reports are part of the page and nothing is sent." data-wide data-full>
+    <!-- example -->
+  </template>
+</div>
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>A chosen row.</strong> The tick boxes are part of a form, so the actions reach your server without a script.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Work on several reports.</strong> The choice belongs to the reports and not to the rows in view. It survives sorting, paging and the filter.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-selection</code></td><td>The area with the list and its bar. The bar can only move inside it, so it never covers what follows.</td></tr>
+      <tr><td><code>.jsy-selection__cell</code></td><td>The cell with the tick box, in the head and in each row. Put a <code>label</code> around the input to fill the cell.</td></tr>
+      <tr><td><code>.jsy-selection__bar</code></td><td>The bar. It stays at the lower edge of the window while the list scrolls and rests below the last row. Nothing of the list shows below it.</td></tr>
+      <tr><td><code>.jsy-selection__count</code></td><td>How many are chosen, how many of them are out of view, a button for all matches and Clear.</td></tr>
+      <tr><td><code>.jsy-selection__actions</code></td><td>The actions at the end of the bar. Two or three are enough, a <a href="./menus.html">menu</a> holds the rest.</td></tr>
+      <tr><td><code>.jsy-selection__items</code></td><td>The collected items of a tray, as a list of <code>.jsy-chip</code>.</td></tr>
+      <tr><td><code>.jsy-selection__slot</code></td><td>An empty place in the tray.</td></tr>
+    </tbody>
+  </table>
+  <h2>What your page does</h2>
+  <p>Save <a href="./example-table-selection.js" download>example-table-selection.js</a> beside the HTML. Without it every row is in view and the form sends the ticked ones.</p>
+  <ul>
+    <li>Give each tick box a name that says what it selects, such as <strong>Select North basin, morning</strong>.</li>
+    <li>The box in the head stands for this page. Set <code>indeterminate</code> when only some rows are ticked. After a full page the bar offers all matches.</li>
+    <li>A ticked row has the soft colour. Mark the row whose details are open with <code>aria-current="true"</code>. It also has a bar at its start, and in high contrast a frame, so both can be told apart.</li>
+    <li>Keep the chosen IDs outside the rows, because a row leaves when the page changes.</li>
+    <li>Shift takes everything between two ticks, with the mouse and with the space bar.</li>
+    <li>Scroll the focused row out from under the bar.</li>
+    <li>When the bar leaves, move the focus back to the list. Offer Undo after an action that removes something.</li>
+  </ul>
+  <a href="./load-more.html">Add to a long list →</a>
+</article>

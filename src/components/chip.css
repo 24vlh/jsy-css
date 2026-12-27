@@ -1,0 +1,136 @@
+@import "../layers.css";
+
+@layer jsy.components {
+  :where(.jsy .jsy-chip) {
+    display: inline-flex;
+    align-items: center;
+    max-inline-size: 100%;
+    gap: 0.5em;
+    padding: 0.25em 0.875em;
+    border: 1px solid var(--jsy-color-frame);
+    border-radius: 1.5em;
+    /* A label is no button, so it keeps a soft field without a line in light too. */
+    background-color: color-mix(
+      in srgb,
+      var(--jsy-color-text) var(--jsy-state-button),
+      transparent
+    );
+    color: var(--jsy-color-text);
+    line-height: 1.4;
+    text-align: start;
+  }
+  :where(.jsy :is(button, a, label).jsy-chip) {
+    min-block-size: var(--jsy-control-target);
+    cursor: pointer;
+  }
+
+  /* A button removes its value and shows a cross. */
+  :where(.jsy button.jsy-chip) {
+    border-color: var(--jsy-color-action);
+    background-color: var(--jsy-color-action-soft);
+  }
+  :where(.jsy button.jsy-chip:not([aria-pressed]))::after {
+    content: "";
+    flex: none;
+    inline-size: 0.875em;
+    block-size: 0.875em;
+    background:
+      linear-gradient(currentColor 0 0) center / 100% 2px no-repeat,
+      linear-gradient(currentColor 0 0) center / 2px 100% no-repeat;
+    transform: rotate(45deg);
+    forced-color-adjust: none;
+  }
+
+  /* A link to a subject. */
+  :where(.jsy a.jsy-chip) {
+    background-color: var(--jsy-color-raised);
+    color: var(--jsy-color-action);
+    text-decoration: none;
+  }
+
+  /* Choose one or several: a label with a checkbox or a radio, or a button with aria-pressed.
+     The tick takes the place of the space at both ends, so the chips beside it never move. */
+  :where(.jsy label.jsy-chip, .jsy button.jsy-chip[aria-pressed]) {
+    position: relative;
+    gap: 0.375em;
+    padding-inline: 1.25em;
+    border-color: var(--jsy-color-border-strong);
+    background-color: var(--jsy-color-raised);
+  }
+  :where(.jsy label.jsy-chip:has(:checked), .jsy button.jsy-chip[aria-pressed="true"]) {
+    padding-inline: 0.625em;
+  }
+  :where(
+    .jsy label.jsy-chip:has(:checked),
+    .jsy button.jsy-chip[aria-pressed="true"],
+    .jsy a.jsy-chip[aria-current]:not([aria-current="false"])
+  ) {
+    border-color: var(--jsy-color-action);
+    background-color: var(--jsy-color-action-soft);
+    color: var(--jsy-color-text);
+  }
+  :where(.jsy label.jsy-chip:has(:checked), .jsy button.jsy-chip[aria-pressed="true"])::before {
+    content: "";
+    flex: none;
+    inline-size: 0.875em;
+    block-size: 0.875em;
+    background-color: currentColor;
+    clip-path: polygon(12% 50%, 24% 38%, 41% 55%, 76% 18%, 88% 30%, 41% 79%);
+    print-color-adjust: exact;
+  }
+  /* The native control covers the chip and keeps its keys. */
+  :where(.jsy label.jsy-chip > input) {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: inherit;
+  }
+  :where(.jsy label.jsy-chip:has(:focus-visible)) {
+    outline: var(--jsy-focus-width) solid var(--jsy-color-focus);
+    outline-offset: var(--jsy-focus-offset);
+  }
+
+  @media (hover: hover) {
+    :where(
+      .jsy :is(button.jsy-chip:enabled, a.jsy-chip:any-link, label.jsy-chip:has(:enabled)):hover
+    ) {
+      background-image: linear-gradient(var(--jsy-color-hover) 0 0);
+      box-shadow: inset 0 0 0 var(--jsy-line-state) var(--jsy-color-action);
+    }
+  }
+  :where(
+    .jsy :is(button.jsy-chip:enabled, a.jsy-chip:any-link, label.jsy-chip:has(:enabled)):active
+  ) {
+    background-image: linear-gradient(var(--jsy-color-pressed) 0 0);
+    box-shadow: inset 0 0 0 var(--jsy-line-state) var(--jsy-color-action);
+  }
+  :where(.jsy button.jsy-chip:disabled, .jsy label.jsy-chip:has(:disabled)) {
+    cursor: not-allowed;
+    color: var(--jsy-color-disabled);
+    background-color: var(--jsy-color-canvas);
+    border: 1px var(--jsy-line-disabled) var(--jsy-color-disabled-border);
+  }
+  @media (forced-colors: active) {
+    :where(.jsy button.jsy-chip:not([aria-pressed]))::after {
+      color: ButtonText;
+    }
+    :where(.jsy label.jsy-chip:has(:checked), .jsy button.jsy-chip[aria-pressed="true"])::before {
+      forced-color-adjust: none;
+      background-color: CanvasText;
+    }
+    :where(.jsy a.jsy-chip[aria-current]:not([aria-current="false"])) {
+      text-decoration: underline double;
+    }
+    :where(
+      .jsy button.jsy-chip:disabled,
+      .jsy label.jsy-chip:has(:disabled),
+      .jsy a.jsy-chip:not(:any-link)
+    ),
+    :where(.jsy button.jsy-chip:disabled)::after {
+      color: GrayText;
+    }
+  }
+}

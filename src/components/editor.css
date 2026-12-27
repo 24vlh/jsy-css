@@ -1,0 +1,162 @@
+@import "../layers.css";
+
+@layer jsy.components {
+  /* A text field with tools above it and its state below it. */
+  :where(.jsy .jsy-editor) {
+    container: jsy-editor / inline-size;
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+    border: 1px solid var(--jsy-color-border-strong);
+    border-radius: var(--jsy-radius-panel);
+    background-color: var(--jsy-color-raised);
+    color: var(--jsy-color-text);
+  }
+  :where(.jsy .jsy-editor__bar) {
+    --jsy-icon-size: 1.25em;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.125rem;
+    padding: 0.25rem;
+    border-block-end: 1px solid var(--jsy-color-border);
+  }
+  :where(.jsy .jsy-editor__bar > .jsy-separator) {
+    align-self: center;
+    margin-inline: 0.25rem;
+  }
+  :where(.jsy .jsy-editor__end) {
+    display: flex;
+    gap: 0.125rem;
+    margin-inline-start: auto;
+  }
+  :where(.jsy .jsy-editor__panes) {
+    display: grid;
+    flex: 1 1 auto;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    min-block-size: 0;
+  }
+  /* The field grows with the text and then scrolls. */
+  :where(.jsy textarea.jsy-editor__text) {
+    display: block;
+    inline-size: 100%;
+    min-block-size: 14rem;
+    max-block-size: var(--jsy-editor-height, 28rem);
+    padding: var(--jsy-gap);
+    border: 0;
+    border-radius: inherit;
+    background-color: transparent;
+    color: inherit;
+    line-height: var(--jsy-line-height-reading);
+    resize: none;
+    field-sizing: content;
+    overscroll-behavior: contain;
+  }
+  :where(.jsy .jsy-editor__text)::placeholder {
+    color: var(--jsy-color-text-muted);
+    opacity: 1;
+  }
+  /* The frame shows the focus, so the line never runs through the text. */
+  :where(.jsy .jsy-editor__text:focus-visible) {
+    outline: none;
+  }
+  :where(.jsy .jsy-editor:has(> .jsy-editor__panes > .jsy-editor__text:focus-visible)) {
+    outline: var(--jsy-focus-width) solid var(--jsy-color-focus);
+    outline-offset: var(--jsy-focus-offset);
+  }
+  :where(.jsy .jsy-editor__preview) {
+    display: none;
+    min-block-size: 14rem;
+    max-block-size: var(--jsy-editor-height, 28rem);
+    padding: var(--jsy-gap);
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  :where(.jsy .jsy-editor__preview:focus-visible) {
+    outline-offset: calc(-1 * var(--jsy-focus-width));
+  }
+  :where(.jsy .jsy-editor__preview img) {
+    display: block;
+    border-radius: var(--jsy-radius-default);
+  }
+  /* The preview takes the place of the text, or stands beside it where both have room. */
+  :where(.jsy .jsy-editor[data-jsy-view="preview"] .jsy-editor__preview) {
+    display: block;
+  }
+  @container jsy-editor (inline-size >= 44em) {
+    :where(.jsy .jsy-editor[data-jsy-view="preview"] .jsy-editor__panes) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    :where(.jsy .jsy-editor[data-jsy-view="preview"] .jsy-editor__preview) {
+      border-inline-start: 1px solid var(--jsy-color-border);
+    }
+  }
+  :where(.jsy .jsy-editor__footer) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: end;
+    gap: 0.25rem var(--jsy-gap);
+    padding: 0.375rem 0.375rem 0.375rem var(--jsy-gap);
+    border-block-start: 1px solid var(--jsy-color-border);
+    font-size: var(--jsy-type-small);
+    line-height: var(--jsy-line-height-small);
+    font-variant-numeric: tabular-nums;
+  }
+  :where(.jsy .jsy-editor__count) {
+    flex: 1 1 auto;
+    color: var(--jsy-color-text-muted);
+  }
+  :where(.jsy .jsy-editor__footer > .jsy-button) {
+    font-size: var(--jsy-type-body);
+  }
+
+  /* The whole window for writing. The text keeps a width that is good to read. */
+  :where(.jsy .jsy-editor[popover]) {
+    position: fixed;
+    inset: 0;
+    inline-size: 100%;
+    max-inline-size: none;
+    block-size: 100dvh;
+    max-block-size: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    outline: none;
+    overflow: hidden;
+  }
+  :where(
+    .jsy .jsy-editor[popover] .jsy-editor__text,
+    .jsy .jsy-editor[popover] .jsy-editor__preview
+  ) {
+    min-block-size: 0;
+    block-size: 100%;
+    max-block-size: none;
+    padding-block: var(--jsy-inset);
+    padding-inline: max(var(--jsy-gap), (100% - var(--jsy-reading-measure)) / 2);
+    field-sizing: fixed;
+  }
+  :where(.jsy .jsy-editor[popover]:popover-open) {
+    animation: jsy-editor-arrive var(--jsy-motion-duration-panel) var(--jsy-motion-enter);
+  }
+  @keyframes jsy-editor-arrive {
+    from {
+      opacity: 0;
+    }
+  }
+  @media (forced-colors: active) {
+    :where(.jsy textarea.jsy-editor__text) {
+      border: 0;
+    }
+  }
+}
+
+@layer jsy.joins {
+  @container jsy-editor (inline-size < 44em) {
+    :where(.jsy .jsy-editor[data-jsy-view="preview"] .jsy-editor__text.jsy-editor__text) {
+      display: none;
+    }
+  }
+}

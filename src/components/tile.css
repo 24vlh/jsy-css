@@ -1,0 +1,263 @@
+@import "../layers.css";
+
+@layer jsy.components {
+  /* Pictures to choose from, as many beside each other as fit. The frame of each one is .jsy-media. */
+  :where(.jsy .jsy-tiles) {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--jsy-tile-size, 9rem)), 1fr));
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  /* Set the size on one list or on everything that holds the lists. */
+  :where(.jsy [data-jsy-tile-size="small"]) {
+    /* Large text needs a little more room for a number and a time. */
+    --jsy-tile-size: calc(6rem * min(var(--jsy-scale), 1.5));
+    --_jsy-tile-height: 10rem;
+  }
+  :where(.jsy [data-jsy-tile-size="large"]) {
+    --jsy-tile-size: 18rem;
+    --_jsy-tile-height: 20rem;
+  }
+  /* The browser draws only the tiles near the window. The others keep about their height. */
+  :where(.jsy .jsy-tile) {
+    --_jsy-tile-edge: 0.375rem;
+    /* How high the line below the picture is: the box to tick, or the name with some air. */
+    --_jsy-tile-line: calc(1lh + 2 * var(--_jsy-tile-edge));
+    /* A tile asks what it holds and tells its own parts. A part that follows such a question is styled again
+       in every tile of the page whenever anything changes. */
+    --_jsy-tile-box: none;
+    position: relative;
+    display: grid;
+    min-inline-size: 0;
+    margin: 0;
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto var(--_jsy-tile-height, 12rem);
+    overflow-clip-margin: 0.5rem;
+    container: jsy-tile / inline-size;
+  }
+  :where(.jsy .jsy-tile:has(> .jsy-tile__select:not([hidden]))) {
+    --_jsy-tile-line: max(var(--jsy-control-target), 1.25em + 2 * var(--_jsy-tile-edge));
+    --_jsy-tile-box: "";
+    --_jsy-tile-order: 3;
+    --_jsy-tile-basis: 100%;
+    --_jsy-tile-air: 0px;
+    --_jsy-tile-signs-order: var(--_jsy-tiles-order);
+    --_jsy-tile-signs-basis: var(--_jsy-tiles-basis);
+    --_jsy-tile-signs-air: var(--_jsy-tiles-air);
+  }
+  /* The whole tile opens its picture. Nothing lies on the picture, so it can be compared in every
+     size. The box to tick, the name, the signs and the length stand below it, in one line as far as
+     there is room. */
+  :where(.jsy a.jsy-tile__open) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: start;
+    align-content: start;
+    column-gap: var(--_jsy-tile-edge);
+    min-inline-size: 0;
+    padding: var(--_jsy-tile-edge);
+    border-radius: var(--jsy-radius-panel);
+    color: var(--jsy-color-text);
+    text-decoration: none;
+    transition: background-color var(--jsy-motion-duration) var(--jsy-motion-easing);
+  }
+  /* Nothing of a tile may stick out of it, so the focus stays inside as well. */
+  :where(.jsy .jsy-tile__open:focus-visible) {
+    outline-offset: calc(-1 * var(--jsy-focus-width));
+  }
+  /* The frame keeps the picture and what is said about it together. The tile gives each a place. */
+  :where(.jsy .jsy-tile__frame) {
+    display: contents;
+  }
+  :where(.jsy .jsy-tile__frame > .jsy-media) {
+    flex: none;
+    inline-size: 100%;
+    min-block-size: 0;
+    aspect-ratio: var(--jsy-media-ratio, 4 / 3);
+    overflow: clip;
+  }
+  :where(.jsy .jsy-tile__frame .jsy-media__fallback) {
+    padding: 0.375rem;
+  }
+  /* The box stands outside the link. This keeps its place free in the line. */
+  :where(.jsy .jsy-tile__open)::before {
+    content: var(--_jsy-tile-box);
+    order: 1;
+    inline-size: calc(var(--_jsy-tile-line) - 2 * var(--_jsy-tile-edge));
+    block-size: var(--_jsy-tile-line);
+  }
+  /* The first line of each stands level with the box. */
+  :where(.jsy :is(.jsy-tile__name, .jsy-tile__marks, .jsy-tile__length)) {
+    padding-block-start: max(0px, (var(--_jsy-tile-line) - 1lh) / 2);
+  }
+  :where(.jsy .jsy-tile__name) {
+    order: 2;
+    flex: 1 1 5em;
+    min-inline-size: 0;
+    font-weight: 600;
+    line-height: var(--jsy-line-height-small);
+    overflow-wrap: anywhere;
+  }
+  :where(.jsy :is(.jsy-tile__marks, .jsy-tile__length)) {
+    --jsy-icon-size: 1em;
+    order: 3;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin-inline-start: auto;
+    font-size: var(--jsy-type-small);
+    line-height: var(--jsy-line-height-small);
+  }
+  :where(.jsy .jsy-tile__marks > .jsy-status) {
+    gap: 0;
+  }
+  /* Beside its sign the number needs no field of its own. */
+  :where(.jsy .jsy-tile__marks > .jsy-count) {
+    min-inline-size: 0;
+    min-block-size: 0;
+    padding-inline: 0;
+    border: 0;
+    background-color: transparent;
+    box-shadow: none;
+  }
+  :where(.jsy .jsy-tile__length) {
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  :where(.jsy .jsy-tile__detail) {
+    order: 4;
+    flex: 1 0 100%;
+    min-inline-size: 0;
+    color: var(--jsy-color-text-muted);
+    font-size: var(--jsy-type-small);
+    line-height: var(--jsy-line-height-small);
+  }
+  /* Without a name it keeps the same distance to the picture. */
+  :where(.jsy .jsy-tile__frame + .jsy-tile__detail) {
+    padding-block-start: var(--_jsy-tile-edge);
+  }
+  :where(.jsy [data-jsy-tile-size="small"] .jsy-tile__name) {
+    font-size: var(--jsy-type-small);
+    font-weight: 400;
+  }
+  :where(.jsy .jsy-tiles:has(.jsy-tile__marks, .jsy-tile__length)) {
+    --_jsy-tiles-order: 3;
+    --_jsy-tiles-basis: 100%;
+    --_jsy-tiles-air: 0px;
+  }
+  :where(.jsy [data-jsy-tile-size="small"] .jsy-tile__detail) {
+    display: none;
+  }
+  /* The box to tick is a target of its own. It starts where the picture ends: a percentage counts
+     from the width, and the shape turns that into the height. */
+  :where(.jsy label.jsy-tile__select) {
+    position: absolute;
+    inset-block-start: var(--_jsy-tile-edge);
+    inset-inline-start: 0;
+    margin-block-start: calc((100% - 2 * var(--_jsy-tile-edge)) / (var(--jsy-media-ratio, 4 / 3)));
+    display: grid;
+    align-items: center;
+    justify-items: start;
+    inline-size: var(--_jsy-tile-line);
+    block-size: var(--_jsy-tile-line);
+    padding-inline-start: var(--_jsy-tile-edge);
+    cursor: pointer;
+  }
+  @media (hover: hover) {
+    :where(.jsy .jsy-tile__open:hover) {
+      background-color: var(--jsy-color-hover);
+      box-shadow: inset 0 0 0 var(--jsy-line-state) var(--jsy-color-action);
+      color: var(--jsy-color-text);
+    }
+  }
+  :where(.jsy .jsy-tile__open:active) {
+    background-color: var(--jsy-color-pressed);
+  }
+  /* Its details are open beside the list. */
+  :where(.jsy .jsy-tile__open[aria-current]:not([aria-current="false"])) {
+    background-color: var(--jsy-color-action-soft);
+    box-shadow: inset 0 0 0 var(--jsy-line-state) var(--jsy-color-action);
+  }
+  /* A chosen picture keeps its size and its place, so it can still be compared. */
+  :where(.jsy .jsy-tile:has(> .jsy-tile__select :checked)) {
+    --_jsy-tile-fill: var(--jsy-color-action-soft);
+    --_jsy-tile-ring: 0 0 0 0.1875rem var(--jsy-color-action);
+    --_jsy-tile-frame: 3px solid Highlight;
+  }
+
+  /* Pictures that belong together, below their name and their number. */
+  :where(.jsy .jsy-tile-group) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.25rem;
+  }
+  :where(.jsy .jsy-tile-group + .jsy-tile-group) {
+    margin-block-start: var(--jsy-inset);
+  }
+  :where(.jsy .jsy-tile-group__title) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    padding-inline: 0.375rem;
+    font-size: var(--jsy-type-body);
+    line-height: var(--jsy-line-height-body);
+  }
+  @media (forced-colors: active) {
+    :where(.jsy .jsy-tile__frame > .jsy-media) {
+      border: 1px solid CanvasText;
+    }
+    :where(.jsy .jsy-tile__frame > .jsy-media) {
+      outline: var(--_jsy-tile-frame, none);
+    }
+    :where(
+      .jsy
+        .jsy-tile__open:is(:hover, [aria-current]:not([aria-current="false"])):not(:focus-visible)
+    ) {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+    }
+  }
+  @media print {
+    :where(.jsy .jsy-tile) {
+      content-visibility: visible;
+    }
+  }
+}
+
+@layer jsy.joins {
+  :where(.jsy .jsy-tile__open) {
+    background-color: var(--_jsy-tile-fill, revert-layer);
+  }
+  :where(.jsy .jsy-tile__frame > .jsy-media) {
+    box-shadow: var(--_jsy-tile-ring, revert-layer);
+  }
+  /* A narrow tile has no room for a word beside the box, or none for a word and a sign. The signs
+     stand beside the box then and the name gets a line of its own. One tile with a sign decides for
+     its list, so all names of a row line up. */
+  @container jsy-tile (inline-size < 14em) {
+    :where(.jsy .jsy-tile__name) {
+      order: var(--_jsy-tile-signs-order, revert-layer);
+      flex-basis: var(--_jsy-tile-signs-basis, revert-layer);
+      padding-block-start: var(--_jsy-tile-signs-air, revert-layer);
+    }
+  }
+  @container jsy-tile (inline-size < 8.5em) {
+    :where(.jsy .jsy-tile__name) {
+      order: var(--_jsy-tile-order, revert-layer);
+      flex-basis: var(--_jsy-tile-basis, revert-layer);
+      padding-block-start: var(--_jsy-tile-air, revert-layer);
+    }
+  }
+  :where(
+    :where(.jsy .jsy-tile__frame > .jsy-media, .jsy .jsy-tile__frame > .jsy-media > picture) > img
+  ) {
+    position: absolute;
+    inset: 0;
+    block-size: 100%;
+    aspect-ratio: auto;
+  }
+}

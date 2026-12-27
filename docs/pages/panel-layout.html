@@ -1,0 +1,146 @@
+<div class="guide-intro">
+  <p>Show everything the application looks after in one list. Each row says what it is, how it is doing and what to do now. Details and forms open beside the list.</p>
+</div>
+<div class="jsy-manual__examples">
+  <template data-example="One row for each thing" data-note="Choose anywhere in a row to open its page. The columns become lines when the space is narrow." data-quick data-wide>
+    <div class="jsy-record-list">
+      <div class="jsy-record-list__layout">
+        <ul class="jsy-record-list__rows">
+          <li class="jsy-record">
+            <div class="jsy-record__title">
+              <a class="jsy-record__open" href="./north-basin.html">North basin</a>
+              <small>Station NB-06</small>
+            </div>
+            <span class="jsy-record__detail">Every 10 minutes</span>
+            <div class="jsy-record__state">
+              <span class="jsy-status jsy-status--positive">Reported at 10:30</span>
+              <small>Battery 84 %</small>
+            </div>
+          </li>
+          <li class="jsy-record">
+            <div class="jsy-record__title">
+              <a class="jsy-record__open" href="./harbour-entrance.html">Harbour entrance</a>
+              <small>Station HE-02</small>
+            </div>
+            <span class="jsy-record__detail">Every 15 minutes</span>
+            <div class="jsy-record__state">
+              <span class="jsy-status jsy-status--warning">Last report at 09:50</span>
+              <small>Battery 12 %</small>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </template>
+  <template data-example="Several lists with the same columns" data-note="All rows line up because the lists share one layout. Give each list its own heading." data-wide>
+    <div class="jsy-record-list">
+      <div class="jsy-record-list__layout">
+        <h3 class="jsy-record-list__group" id="water-list">Water</h3>
+        <ul class="jsy-record-list__rows" aria-labelledby="water-list">
+          <li class="jsy-record">
+            <span class="jsy-record__mark"><!-- glyph Activity --></span>
+            <div class="jsy-record__title"><a class="jsy-record__open" href="./metrics.html">Height</a><small>Harbour entrance</small></div>
+            <div class="jsy-record__state"><span class="jsy-status jsy-status--positive">2.41 m at 10:30</span></div>
+          </li>
+        </ul>
+        <h3 class="jsy-record-list__group" id="air-list">Air</h3>
+        <ul class="jsy-record-list__rows" aria-labelledby="air-list">
+          <li class="jsy-record">
+            <span class="jsy-record__mark"><!-- glyph Compass --></span>
+            <div class="jsy-record__title"><a class="jsy-record__open" href="./trends.html">Wind</a><small>Lighthouse</small></div>
+            <div class="jsy-record__state"><span class="jsy-status jsy-status--warning">Last report at 09:50</span></div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </template>
+  <template data-example="An open panel in an application" data-note="This page has its own address, so it works without a script. Make the example narrow. The panel takes the whole page and Back leads to the list." data-wide>
+    <div class="jsy-shell jsy-shell--framed">
+      <header class="jsy-shell__header"><strong class="jsy-shell__title">Harbour station</strong></header>
+      <nav class="jsy-navigation jsy-navigation--top" aria-label="Station pages">
+        <a class="jsy-navigation__item" href="./panel-layout.html" aria-current="page">Instruments</a>
+        <a class="jsy-navigation__item" href="./plan.html">Schedule</a>
+      </nav>
+      <div class="jsy-shell__content">
+        <div class="jsy-panel-layout">
+          <div class="jsy-panel-layout__panes">
+            <section class="jsy-panel-layout__list" aria-label="Instruments">
+              <div class="jsy-record-list">
+                <div class="jsy-record-list__layout">
+                  <ul class="jsy-record-list__rows">
+                    <li class="jsy-record">
+                      <div class="jsy-record__title"><a class="jsy-record__open" href="#tide-gauge" aria-current="true">Tide gauge</a><small>Harbour entrance</small></div>
+                      <div class="jsy-record__state"><span class="jsy-status jsy-status--positive">Reported at 10:30</span></div>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </section>
+            <aside class="jsy-side-panel" aria-labelledby="tide-gauge">
+              <header class="jsy-side-panel__header">
+                <a class="jsy-button jsy-button--quiet jsy-button--icon jsy-side-panel__back" href="./panel-layout.html"><!-- glyph Arrow left --><span class="jsy-sr-only">Back to the instruments</span></a>
+                <h3 class="jsy-side-panel__title" id="tide-gauge" tabindex="-1">Tide gauge</h3>
+                <a class="jsy-button jsy-button--quiet jsy-button--icon jsy-side-panel__close" href="./panel-layout.html"><!-- glyph Close --><span class="jsy-sr-only">Close the details</span></a>
+              </header>
+              <div class="jsy-side-panel__body"><p>The gauge reports every ten minutes. Its battery lasts until March.</p></div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </div>
+  </template>
+  <template data-example="Open details beside a list" data-note="Choose Station photos and start the copy in the panel. Close it with Escape to return to the row. Open Add folder, type a name and close the panel. The name is still there when you open it again." data-wide data-full>
+    <!-- example -->
+  </template>
+</div>
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>One row for each thing.</strong> Put the name in a link with <code>.jsy-record__open</code>. Its target covers the whole row. This list needs no script.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Open details beside a list.</strong> Keep the list in place while someone works on one item. In a narrow space the panel takes the place of the list and shows Back instead of Close. On a phone it also covers the header and the pages of a <a href="./shells.html">shell</a>.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-record-list</code></td><td>Scope a list. Its own width decides how the rows are laid out.</td></tr>
+      <tr><td><code>.jsy-record-list__layout</code></td><td>Hold the shared columns of the header and the rows.</td></tr>
+      <tr><td><code>.jsy-record-list__header</code></td><td>Name the columns. Give each of the five columns an element, an empty one where it has no name. It is hidden when the parts of a row are stacked.</td></tr>
+      <tr><td><code>.jsy-record-list__rows</code></td><td>Use on the ordered or unordered list that contains the rows.</td></tr>
+      <tr><td><code>.jsy-record</code></td><td>One row. It is 52px high in compact density and 64px in regular density, and grows with its text.</td></tr>
+      <tr><td><code>.jsy-record__mark</code></td><td>Place an icon or a label with a tick box at the start. A ticked record has the soft colour, the open one also a frame and a bar.</td></tr>
+      <tr><td><code>.jsy-record__title</code></td><td>Put the name first and one line of secondary text in <code>small</code>.</td></tr>
+      <tr><td><code>.jsy-record__open</code></td><td>Use on the link or button that opens the item. Set <code>aria-current="true"</code> on the open one.</td></tr>
+      <tr><td><code>.jsy-record__detail</code></td><td>Show one more fact, such as a destination. In a row without one, the name gets its place.</td></tr>
+      <tr><td><code>.jsy-record__state</code></td><td>Show a <a href="./status.html">status</a> in words. One line of secondary text in <code>small</code> or a progress bar can follow. Both start below the words. A row whose status is a warning, a fault or a question gets the visible button, on every other row it stays quiet.</td></tr>
+      <tr><td><code>.jsy-record__actions</code></td><td>Keep one button and the “More” button at the end of the row. The button is quiet, because it repeats in every row. In a row with <code>.jsy-status--warning</code> or <code>.jsy-status--negative</code> it gets its soft fill by itself.</td></tr>
+      <tr><td><code>.jsy-record__optional</code></td><td>Leave out a part when the space is narrow. Use it only for text that the details also show.</td></tr>
+      <tr><td><code>--jsy-record-state</code></td><td>Set the width of the state column on the list. The default is 14.375em.</td></tr>
+      <tr><td><code>.jsy-panel-layout</code></td><td>Scope a list and its side panel.</td></tr>
+      <tr><td><code>.jsy-panel-layout--fill</code></td><td>Fill the height of an application window. The list and the panel then scroll separately.</td></tr>
+      <tr><td><code>.jsy-panel-layout--framed</code></td><td>Draw a frame around the list and the panel inside a page.</td></tr>
+      <tr><td><code>.jsy-panel-layout__panes</code></td><td>Place the list and the panel beside each other from 56.25em. Large text brings the change earlier.</td></tr>
+      <tr><td><code>.jsy-panel-layout__list</code></td><td>Contain the list with its heading, search and main action.</td></tr>
+      <tr><td><code>.jsy-list-tools</code></td><td>Place the heading of the list at the start and its main action at the end.</td></tr>
+      <tr><td><code>.jsy-side-panel</code></td><td>Contain details or a form. Add <code>hidden</code> to close it. Several panels can share the place when only one is open.</td></tr>
+      <tr><td><code>.jsy-side-panel__header</code></td><td>Keep the title and the button to close in view while the panel scrolls.</td></tr>
+      <tr><td><code>.jsy-side-panel__title</code></td><td>Name the open item. Give it <code>tabindex="-1"</code> so it can receive focus.</td></tr>
+      <tr><td><code>.jsy-side-panel__back</code></td><td>Return to the list. Shown only when the panel covers it.</td></tr>
+      <tr><td><code>.jsy-side-panel__close</code></td><td>Close the panel. Shown only beside the list.</td></tr>
+      <tr><td><code>.jsy-side-panel__body</code></td><td>Contain the details or the fields.</td></tr>
+      <tr><td><code>.jsy-side-panel__actions</code></td><td>Keep the actions in view at the bottom. Put the main action last.</td></tr>
+      <tr><td><code>--jsy-panel-width</code></td><td>Set the width of the panel. The default is 25rem at a text size of 100% and grows with the text.</td></tr>
+      <tr><td><code>.jsy-record-list__group</code></td><td>Name the next list inside the same <code>.jsy-record-list__layout</code>. The lists then share their columns. Add <code>.jsy-cluster</code> and <code>.jsy-cluster--between</code> to put a button at its end.</td></tr>
+    </tbody>
+  </table>
+  <h2>Open and close the panel</h2>
+  <p>Move focus to the title when the panel opens. Escape, Close and Back return to the control that opened it. Closing a form keeps what was typed. Only Cancel clears it. Ask first if the application would lose the entries.</p>
+  <p>Without scripts, give each item its own address. Render the panel open on that page and make Back and Close links to the list.</p>
+  <p>Beside a long list the panel stays in view. Its title and its actions keep their places and the content between them scrolls. Set <code>--jsy-sticky-offset</code> to the height of a header that stays at the top.</p>
+  <h2>Show what is running</h2>
+  <p>One button stops a running task and names it, such as “Stop copying”. Show it in the open panel, otherwise in the row. Use the dashed ring of <code>.jsy-status--none</code> for something that has never happened. Keep <strong>Cancel</strong> for leaving a form or a question.</p>
+  <p>The “More” button opens a <a href="./menus.html">command menu</a>. Put an action that removes something last, after a line, with <code>.jsy-menu__item--negative</code>. Name what will be lost before the final red button.</p>
+  <p>Use a <a href="./tables.html">table</a> to compare measurements and a <a href="./list-details.html">list with details</a> when an item is always chosen.</p>
+  <a href="./list-details.html">Inspect a selection beside its list →</a>
+</article>

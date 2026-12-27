@@ -1,0 +1,56 @@
+<div class="guide-intro">
+  <p>Load the styles once, put <code>class="jsy"</code> on your page and write ordinary HTML. The same setup serves a website, an application or one part of an existing page.</p>
+</div>
+<div class="jsy-manual__examples">
+  <template data-example="Style one region" data-note="Wrap a small part of an existing page in .jsy. Follow the link to see an action in context." data-quick>
+    <div><a class="jsy-button jsy-button--primary" href="./actions.html">Choose a next step</a></div>
+  </template>
+  <template data-example="Keep one group compact" data-note="Change the density in the top bar. The nested group keeps its own spacing while the text follows the page.">
+    <nav class="jsy jsy-cluster" data-jsy-density="compact" aria-label="First examples">
+      <a class="jsy-button" href="./colour.html">Colour</a>
+      <a class="jsy-button" href="./spacing.html">Spacing</a>
+    </nav>
+  </template>
+  <template data-example="Your first JSY page" data-note="Pick a theme colour, then switch between Light and Dark to see both shades on the first button. For a spacing comparison, select Regular and expand the example." data-wide data-full>
+    <!-- example -->
+  </template>
+</div>
+<article class="jsy-manual__body">
+  <h2>Set up your project</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>You build</th><th>Load</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td>An application that stays open</td><td><code>@import "@24vlh/jsy-css";</code></td><td>One file for everything. It loads once and every part is ready.</td></tr>
+      <tr><td>A website with many visitors</td><td><code>pnpm exec jsy-css src &gt; src/jsy.css</code></td><td>The command finds the parts in your pages and leaves out the rest, so the first page opens faster.</td></tr>
+      <tr><td>A page without a build tool</td><td><code>&lt;link rel="stylesheet" href="./jsy/all.css"&gt;</code></td><td>Copy the unpacked package beside your page.</td></tr>
+      <tr><td>An Angular application</td><td><a href="https://github.com/24vlh/jsy-angular">JSY Angular</a></td><td>The same look with ready controls.</td></tr>
+    </tbody>
+  </table>
+  <p>Add <code>fonts.css</code> for IBM Plex Sans. The browser loads only the letters that a page needs, about 66 KB for an English page. Without it the page uses the font of the system. <a href="./typography.html">Typography</a> says when <code>fonts-complete.css</code> is better.</p>
+  <h2>Keep your own styles apart</h2>
+  <p>Everything in JSY CSS weighs as little as a rule can, so one class of yours changes a part. Before you write that class, look for a setting. Most parts have one, such as <code>--jsy-column-min</code> on a grid.</p>
+  <h2>Quick implementation</h2>
+  <p><strong>Style one region.</strong> Wrap a small part of an existing page in .jsy. Follow the link to see an action in context.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Your first JSY page.</strong> Place the stylesheet links in the document head and wrap the content in a JSY surface. Replace the sample destinations with your own pages.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy</code></td><td>Set on the body or a parent region to scope JSY typography, colours and spacing.</td></tr>
+      <tr><td><code>.jsy-cluster</code></td><td>Let short controls or labels wrap together with an inline gap.</td></tr>
+      <tr><td><code>.jsy-button</code></td><td>Give a button or action link a consistent target and focus treatment.</td></tr>
+      <tr><td><code>.jsy-button--primary</code></td><td>Emphasise the main available action.</td></tr>
+      <tr><td><code>data-jsy-appearance</code></td><td>Choose light, dark, contrast or system on a surface.</td></tr>
+      <tr><td><code>data-jsy-theme</code></td><td>Set the accent to rust, blue, green, teal, indigo, violet or slate. Keep status colours independent.</td></tr>
+      <tr><td><code>data-jsy-density</code></td><td>Use regular or compact on a surface to change spacing and control sizes together.</td></tr>
+    </tbody>
+  </table>
+  <h2>Choose a surface</h2>
+  <p>The outermost region defaults to the system appearance, rust, regular spacing and 100% text. This guide starts in light mode for comparison. Add a <code>data-jsy-*</code> attribute to a nested <code>.jsy</code> to change one setting. The other choices carry through.</p>
+  <p>The page owns its controls and preferences. HTML handles the disclosure above. The CSS has no script dependency.</p>
+  <p>Some things only your application can do, such as asking the server or keeping a choice. <a href="./your-part.html">See what stays with you</a>.</p>
+  <a href="./choose.html">Find the right part →</a>
+</article>

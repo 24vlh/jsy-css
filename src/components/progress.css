@@ -1,0 +1,188 @@
+@import "../layers.css";
+
+@layer jsy.components {
+  :where(.jsy progress.jsy-progress) {
+    display: block;
+    inline-size: 100%;
+    min-inline-size: 0;
+    --_jsy-track-line: min(1px, var(--jsy-line-state));
+    block-size: calc(0.5rem + 2 * var(--_jsy-track-line));
+    border: var(--_jsy-track-line) solid var(--jsy-color-border);
+    appearance: none;
+    background: var(--jsy-color-track);
+    color: var(--jsy-color-action);
+    border-radius: 1em;
+    overflow: hidden;
+  }
+  :where(.jsy .jsy-progress)::-webkit-progress-bar {
+    background: transparent;
+  }
+  :where(.jsy .jsy-progress)::-webkit-progress-value {
+    background: var(--jsy-color-action);
+    border-radius: inherit;
+  }
+  :where(.jsy .jsy-progress)::-moz-progress-bar {
+    background: var(--jsy-color-action);
+    border-radius: inherit;
+  }
+  /* Without a total a short piece passes along the bar. At rest it stands in the middle, so nobody
+     takes it for a part that is done. */
+  :where(.jsy progress.jsy-progress:indeterminate) {
+    background:
+      linear-gradient(currentColor, currentColor) 50% / 30% 100% no-repeat var(--jsy-color-track);
+    animation: jsy-pass 1.6s linear infinite;
+  }
+  :where(.jsy progress.jsy-progress--paused:indeterminate) {
+    animation: none;
+  }
+  /* From just before the start to just behind the end: a piece of 30% moves within 70%. */
+  @keyframes jsy-pass {
+    from {
+      background-position-x: calc(-100% * 3 / 7);
+    }
+    to {
+      background-position-x: calc(100% * 10 / 7);
+    }
+  }
+  :where(.jsy .jsy-progress:indeterminate)::-webkit-progress-inner-element {
+    display: none;
+  }
+  :where(.jsy .jsy-progress:indeterminate)::-moz-progress-bar {
+    background: transparent;
+  }
+  :where(.jsy .jsy-spinner) {
+    display: inline-block;
+    flex: none;
+    --_jsy-spinner-size: var(--jsy-icon-size, calc(1.125rem * var(--jsy-scale)));
+    inline-size: var(--_jsy-spinner-size);
+    block-size: var(--_jsy-spinner-size);
+    vertical-align: -0.1875em;
+    color: var(--jsy-color-action);
+    border: calc(var(--_jsy-spinner-size) * 0.14) solid var(--jsy-color-ring);
+    border-block-start-color: currentColor;
+    border-radius: 50%;
+    animation: jsy-spin 0.9s linear infinite;
+  }
+  :where(.jsy .jsy-spinner--large) {
+    --_jsy-spinner-size: calc(1.5rem * var(--jsy-scale));
+  }
+  :where(.jsy .jsy-spinner--inherit) {
+    border-color: color-mix(in srgb, currentColor 30%, transparent);
+    border-block-start-color: currentColor;
+    color: inherit;
+  }
+  :where(.jsy .jsy-spinner--paused) {
+    animation-play-state: paused;
+  }
+  @keyframes jsy-spin {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+  :where(.jsy .jsy-skeleton) {
+    display: block;
+    border-radius: var(--jsy-radius-default);
+    max-inline-size: 100%;
+    block-size: 0.875em;
+    background: var(--jsy-color-ring);
+  }
+  :where(.jsy .jsy-skeleton--short) {
+    inline-size: 60%;
+  }
+  :where(.jsy .jsy-skeleton--circle) {
+    inline-size: 2.75em;
+    block-size: 2.75em;
+    border-radius: 50%;
+    flex: none;
+  }
+  :where(.jsy .jsy-skeleton--block) {
+    block-size: 6em;
+    border-radius: var(--jsy-radius-panel);
+  }
+  /* The shape of what will come, drawn by one empty element. */
+  :where(
+    .jsy :is(.jsy-skeleton--rows, .jsy-skeleton--table, .jsy-skeleton--card, .jsy-skeleton--article)
+  ) {
+    inline-size: 100%;
+    block-size: calc(var(--_jsy-skeleton-tile) * var(--jsy-skeleton-count, 1));
+    border-radius: 0;
+    mask: var(--_jsy-skeleton-shape) 0 0 / 100% var(--_jsy-skeleton-tile) repeat-y;
+  }
+  :where(.jsy .jsy-skeleton--rows) {
+    --jsy-skeleton-count: 4;
+    --_jsy-skeleton-tile: calc(var(--jsy-row-height) * var(--jsy-scale));
+    --_jsy-skeleton-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='20' cy='50%25' r='16'/%3E%3Crect x='52' y='26%25' width='42%25' height='18%25' rx='5'/%3E%3Crect x='52' y='58%25' width='26%25' height='14%25' rx='5'/%3E%3C/svg%3E");
+  }
+  :where(.jsy .jsy-skeleton--table) {
+    --jsy-skeleton-count: 5;
+    --_jsy-skeleton-tile: calc(var(--jsy-control-height) * var(--jsy-scale));
+    --_jsy-skeleton-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='0' y='36%25' width='24%25' height='28%25' rx='5'/%3E%3Crect x='30%25' y='36%25' width='20%25' height='28%25' rx='5'/%3E%3Crect x='56%25' y='36%25' width='14%25' height='28%25' rx='5'/%3E%3Crect x='84%25' y='36%25' width='16%25' height='28%25' rx='5'/%3E%3C/svg%3E");
+  }
+  :where(.jsy .jsy-skeleton--card) {
+    --_jsy-skeleton-tile: calc(16rem * var(--jsy-scale));
+    --_jsy-skeleton-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='0' y='0' width='100%25' height='62%25' rx='10'/%3E%3Crect x='0' y='69%25' width='72%25' height='8%25' rx='5'/%3E%3Crect x='0' y='82%25' width='94%25' height='6%25' rx='5'/%3E%3Crect x='0' y='92%25' width='58%25' height='6%25' rx='5'/%3E%3C/svg%3E");
+  }
+  :where(.jsy .jsy-skeleton--article) {
+    --_jsy-skeleton-tile: calc(17rem * var(--jsy-scale));
+    --_jsy-skeleton-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='0' y='0' width='64%25' height='9%25' rx='5'/%3E%3Crect x='0' y='24%25' width='98%25' height='5%25' rx='5'/%3E%3Crect x='0' y='35%25' width='92%25' height='5%25' rx='5'/%3E%3Crect x='0' y='46%25' width='100%25' height='5%25' rx='5'/%3E%3Crect x='0' y='57%25' width='95%25' height='5%25' rx='5'/%3E%3Crect x='0' y='68%25' width='88%25' height='5%25' rx='5'/%3E%3Crect x='0' y='79%25' width='97%25' height='5%25' rx='5'/%3E%3Crect x='0' y='90%25' width='42%25' height='5%25' rx='5'/%3E%3C/svg%3E");
+    max-inline-size: var(--jsy-content-measure);
+  }
+  :where(
+    .jsy
+      :is(
+        .jsy-skeleton--rows,
+        .jsy-skeleton--table,
+        .jsy-skeleton--card,
+        .jsy-skeleton--article
+      ):dir(rtl)
+  ) {
+    scale: -1 1;
+  }
+  @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    /* A layer inside moves. Chromium keeps a width counted in letters as the first font had it, as long
+       as the element itself moves. */
+    :where(.jsy .jsy-skeleton--pulse) {
+      background: none;
+    }
+    :where(.jsy .jsy-skeleton--pulse)::before {
+      content: "";
+      display: block;
+      block-size: 100%;
+      border-radius: inherit;
+      background: var(--jsy-color-ring);
+      animation: jsy-pulse 1.6s ease-in-out infinite alternate;
+    }
+  }
+  @keyframes jsy-pulse {
+    to {
+      opacity: 0.5;
+    }
+  }
+  @media (forced-colors: active) {
+    :where(.jsy progress.jsy-progress) {
+      forced-color-adjust: none;
+      color: CanvasText;
+      border: 1px solid CanvasText;
+      background-color: Canvas;
+    }
+    :where(.jsy progress.jsy-progress:indeterminate) {
+      animation: none;
+    }
+    :where(.jsy .jsy-progress[value])::-webkit-progress-value {
+      background: CanvasText;
+    }
+    :where(.jsy .jsy-progress[value])::-moz-progress-bar {
+      background: CanvasText;
+    }
+    :where(.jsy .jsy-spinner) {
+      forced-color-adjust: none;
+      color: CanvasText;
+      animation: none;
+    }
+    /* Quiet shapes, so a page that loads does not look full of black bars. */
+    :where(.jsy .jsy-skeleton) {
+      forced-color-adjust: none;
+      background: color-mix(in srgb, CanvasText 22%, Canvas);
+    }
+  }
+}

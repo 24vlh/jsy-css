@@ -1,0 +1,135 @@
+<div class="guide-intro">
+  <p>Ask for one or two things and answer in the same place. The page around it stays still.</p>
+</div>
+<div class="jsy-manual__examples">
+  <template data-example="An invitation code" data-note="One field, one button and one calm line. Try any code." data-quick data-script="short-forms">
+    <div class="jsy-short-form" data-short-form="done">
+      <form class="jsy-short-form__form" action="#content">
+        <div class="jsy-short-form__row">
+          <label class="jsy-field"><span class="jsy-field__label">Invitation code</span>
+            <input class="jsy-text-input" name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" required data-error="Type the code from your invitation, such as TIDE-24." aria-describedby="code-note code-error">
+          </label>
+          <button type="submit" class="jsy-button jsy-button--primary">Join</button>
+        </div>
+        <p class="jsy-short-form__note" id="code-note">The code is in the letter from the harbour office.</p>
+        <p class="jsy-field__error" id="code-error" hidden></p>
+      </form>
+      <!-- biome-ignore lint/a11y/useSemanticElements: The answer is a message, not a group of fields. -->
+      <div class="jsy-short-form__answer" data-answer="done" role="group" aria-labelledby="code-done" tabindex="-1" inert>
+        <span class="jsy-state__sign jsy-state__sign--action"><!-- glyph Check --></span>
+        <h4 id="code-done">Welcome aboard</h4>
+        <p>You now read along with the harbour team.</p>
+      </div>
+      <output class="jsy-sr-only"></output>
+    </div>
+  </template>
+  <template data-example="A waiting list" data-note="Two fields stand beside each other where there is room and below each other on a phone." data-script="short-forms">
+    <div class="jsy-short-form" data-short-form="done" style="--jsy-short-form-field:9em">
+      <form class="jsy-short-form__form" action="#content">
+        <div class="jsy-short-form__row">
+          <label class="jsy-field"><span class="jsy-field__label">Name</span>
+            <input class="jsy-text-input" name="name" autocomplete="name" required aria-describedby="wait-note wait-error">
+          </label>
+          <label class="jsy-field"><span class="jsy-field__label">Email address</span>
+            <input type="email" class="jsy-text-input" name="address" autocomplete="email" required aria-describedby="wait-note wait-error">
+          </label>
+          <button type="submit" class="jsy-button jsy-button--primary">Join the list</button>
+        </div>
+        <p class="jsy-short-form__note" id="wait-note">We write once, when a place is free. Then we delete the address.</p>
+        <p class="jsy-field__error" id="wait-error" hidden></p>
+      </form>
+      <!-- biome-ignore lint/a11y/useSemanticElements: The answer is a message, not a group of fields. -->
+      <div class="jsy-short-form__answer" data-answer="done" role="group" aria-labelledby="wait-done" tabindex="-1" inert>
+        <span class="jsy-state__sign jsy-state__sign--action"><!-- glyph Check --></span>
+        <h4 id="wait-done">You are number 14</h4>
+        <p>Six places come free on average each month.</p>
+      </div>
+      <output class="jsy-sr-only"></output>
+    </div>
+  </template>
+  <template data-example="Access for a guest" data-note="For a panel: a name goes in, a word to pass on comes out." data-script="short-forms">
+    <div class="jsy-short-form" data-short-form="done">
+      <form class="jsy-short-form__form" action="#content">
+        <div class="jsy-short-form__row">
+          <label class="jsy-field"><span class="jsy-field__label">Name of the guest</span>
+            <input class="jsy-text-input" name="guest" autocomplete="off" required data-error="Type a name, so that you recognise the device later." aria-describedby="guest-note guest-error">
+          </label>
+          <button type="submit" class="jsy-button jsy-button--primary">Let in</button>
+        </div>
+        <p class="jsy-short-form__note" id="guest-note">The guest sees only the internet and only until midnight.</p>
+        <p class="jsy-field__error" id="guest-error" hidden></p>
+      </form>
+      <!-- biome-ignore lint/a11y/useSemanticElements: The answer is a message, not a group of fields. -->
+      <div class="jsy-short-form__answer" data-answer="done" role="group" aria-labelledby="guest-done" tabindex="-1" inert>
+        <span class="jsy-state__sign jsy-state__sign--action"><!-- glyph Key --></span>
+        <h4 id="guest-done">quiet boat 41</h4>
+        <p>Pass this word on. It works until midnight.</p>
+        <div class="jsy-cluster"><button type="button" class="jsy-button" data-again>Let in another guest</button></div>
+      </div>
+      <output class="jsy-sr-only"></output>
+    </div>
+  </template>
+  <template data-example="A question to the office" data-note="One line is enough to start a conversation." data-script="short-forms">
+    <div class="jsy-short-form" data-short-form="done">
+      <form class="jsy-short-form__form" action="#content">
+        <div class="jsy-short-form__row">
+          <label class="jsy-field"><span class="jsy-field__label">Your question</span>
+            <input class="jsy-text-input" name="question" autocomplete="off" required data-error="Write your question first." aria-describedby="ask-note ask-error">
+          </label>
+          <button type="submit" class="jsy-button jsy-button--primary">Ask</button>
+        </div>
+        <p class="jsy-short-form__note" id="ask-note">The harbour office answers on the same day until 17:00.</p>
+        <p class="jsy-field__error" id="ask-error" hidden></p>
+      </form>
+      <!-- biome-ignore lint/a11y/useSemanticElements: The answer is a message, not a group of fields. -->
+      <div class="jsy-short-form__answer" data-answer="done" role="group" aria-labelledby="ask-done" tabindex="-1" inert>
+        <span class="jsy-state__sign jsy-state__sign--action"><!-- glyph Send --></span>
+        <h4 id="ask-done">Your question is on its way</h4>
+        <p>Tomas Lind has the desk today and answers here.</p>
+      </div>
+      <output class="jsy-sr-only"></output>
+    </div>
+  </template>
+  <template data-example="A letter to subscribe to" data-note="Choose an answer, type an address and press Subscribe. The answers are simulated. Nothing that you type leaves this page." data-wide data-full>
+    <!-- example -->
+  </template>
+</div>
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>An invitation code.</strong> The form and its answer share one place. The part that is not in use is <code>inert</code>.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>A letter to subscribe to.</strong> Every answer says what happened, what comes next and how to correct a mistake.</p>
+  <!-- implementation -->
+  <h2>The moments</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Moment</th><th>In the HTML</th><th>What people see</th></tr></thead>
+    <tbody>
+      <tr><td>Ready</td><td>The form has no <code>inert</code></td><td>The field, the button and the promise</td></tr>
+      <tr><td>Something is missing</td><td><code>aria-invalid="true"</code> on the field, the error without <code>hidden</code></td><td>What to type, in the place of the promise</td></tr>
+      <tr><td>Sending</td><td><code>aria-busy="true"</code> on the button, <code>readonly</code> on the fields</td><td>A turning ring in the button</td></tr>
+      <tr><td>Not sent</td><td>The error without <code>hidden</code></td><td>Why, and that nothing was lost</td></tr>
+      <tr><td>Answered</td><td>One answer has no <code>inert</code>, the form has it</td><td>Check your mail, already there, or done</td></tr>
+    </tbody>
+  </table>
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-short-form</code></td><td>Hold the form and its answers. All direct children but one are <code>inert</code>. From 24em on, the hidden ones keep their height, so nothing below moves.</td></tr>
+      <tr><td><code>.jsy-short-form__form</code></td><td>The form itself.</td></tr>
+      <tr><td><code>.jsy-short-form__row</code></td><td>One or two <code>.jsy-field</code> and the button. <code>--jsy-short-form-field</code> sets how narrow a field may get before the row breaks, 13em by default.</td></tr>
+      <tr><td><code>.jsy-short-form__note</code></td><td>One line about what happens with the address. An error takes its place.</td></tr>
+      <tr><td><code>.jsy-short-form__answer</code></td><td>Hold a <code>.jsy-state__sign</code>, a heading, one sentence and at most one action in a <code>.jsy-cluster</code>.</td></tr>
+    </tbody>
+  </table>
+  <h2>What your page does</h2>
+  <p>Save <a href="./example-short-forms.js" download>example-short-forms.js</a> beside the HTML to try the answers. Without a script the browser checks the field and sends the form to its <code>action</code>.</p>
+  <ul>
+    <li>Send the form with <code>method="post"</code>, so an address never stands in a link or a log.</li>
+    <li>Move the focus to the answer, because the pressed button is gone.</li>
+    <li>Say the same for a new and a known address where the list itself is private. <strong>Check your mail</strong> fits both.</li>
+    <li>Keep what was typed when the sending fails.</li>
+  </ul>
+  <a href="./comments.html">Let people write more than one line →</a>
+</article>

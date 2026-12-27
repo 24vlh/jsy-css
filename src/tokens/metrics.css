@@ -1,0 +1,128 @@
+@layer jsy.tokens {
+  :where(.jsy:not(.jsy *)) {
+    --jsy-font-body: "JSY Plex", system-ui, sans-serif;
+    --jsy-font-mono: ui-monospace, "Cascadia Code", monospace;
+
+    --jsy-line-height-small: calc(20 / 14);
+    --jsy-line-height-body: 1.5;
+    --jsy-line-height-lead: calc(26 / 18);
+    --jsy-line-height-heading: calc(30 / 22);
+    --jsy-line-height-title: calc(36 / 28);
+    --jsy-line-height-display: 1.2;
+    --jsy-line-height-reading: 1.75;
+    /* Large letters look further apart than small ones. */
+    --jsy-tracking-heading: -0.01em;
+    --jsy-tracking-title: -0.018em;
+    --jsy-tracking-display: -0.022em;
+    --jsy-reading-measure: 66ch;
+    --jsy-content-measure: 70ch;
+
+    --jsy-radius-small: 0.25rem;
+    --jsy-radius-default: 0.5rem;
+    --jsy-radius-panel: 0.75rem;
+    --jsy-focus-width: 2px;
+    --jsy-focus-offset: 2px;
+    /* The bar at the start of a chosen row and the line below a chosen tab. */
+    --jsy-line-selected: 3px;
+
+    --jsy-gutter: clamp(1rem, 4vw, 3rem);
+    --jsy-section-space: clamp(2rem, 6vw, 5.5rem);
+    --jsy-container-max: 82.5rem;
+    --jsy-panel-width: 25rem;
+    /* A control answers quickly, a panel takes a little longer, a whole page the longest. */
+    --jsy-motion-duration: 120ms;
+    --jsy-motion-duration-panel: 180ms;
+    --jsy-motion-duration-page: 280ms;
+    --jsy-motion-distance: 0.5rem;
+    --jsy-motion-easing: ease;
+    --jsy-motion-enter: cubic-bezier(0, 0, 0.2, 1);
+    --jsy-motion-leave: cubic-bezier(0.4, 0, 1, 1);
+    /* Dialogs, menus and hints need no number. The browser puts them above everything. */
+    --jsy-layer-sticky: 10;
+    --jsy-layer-bar: 50;
+    --jsy-layer-toast: 100;
+  }
+
+  :where(.jsy:not(.jsy *), .jsy[data-jsy-density="regular"]) {
+    --jsy-gap-inline: 0.75rem;
+    --jsy-gap: 1rem;
+    /* Between the parts of a page, twice as much and more as between the lines of one part. */
+    --jsy-gap-section: 2.5rem;
+    --jsy-sheet: 2rem;
+    --jsy-inset: 1.5rem;
+    --jsy-row-padding: 0.75rem;
+    --jsy-row-height: 4rem;
+    --jsy-control-height: 2.75rem;
+  }
+  :where(.jsy[data-jsy-density="compact"]) {
+    --jsy-gap-inline: 0.5rem;
+    --jsy-gap: 0.75rem;
+    --jsy-gap-section: 2rem;
+    --jsy-sheet: 1.5rem;
+    --jsy-inset: 1rem;
+    --jsy-row-padding: 0.5rem;
+    --jsy-row-height: 3.25rem;
+    --jsy-control-height: 2.25rem;
+  }
+  :where(.jsy) {
+    --jsy-control-target: max(2.25rem, var(--jsy-control-height));
+  }
+  @media (any-pointer: coarse) {
+    :where(.jsy) {
+      --jsy-control-target: max(44px, var(--jsy-control-height));
+    }
+  }
+
+  :where(.jsy:not(.jsy *), .jsy[data-jsy-scale="100"]) {
+    --jsy-scale: 1;
+  }
+  /* Five steps for every page: 14, 16, 18, 22 and 28 pixels at the usual text size. They follow
+     the text size of their region, never the text around them, so small text stays readable. */
+  :where(.jsy:not(.jsy *), .jsy[data-jsy-scale]) {
+    --jsy-type-small: calc(0.875rem * var(--jsy-scale));
+    --jsy-type-body: calc(1rem * var(--jsy-scale));
+    --jsy-type-lead: calc(1.125rem * var(--jsy-scale));
+    --jsy-type-heading: calc(1.375rem * var(--jsy-scale));
+    --jsy-type-title: calc(1.75rem * var(--jsy-scale));
+    /* The first heading of a reading page or a cover grows with the window. */
+    --jsy-type-display: calc(clamp(1.75rem, 1.375rem + 1.75vw, 2.75rem) * var(--jsy-scale));
+  }
+  :where(.jsy[data-jsy-scale="125"]) {
+    --jsy-scale: 1.25;
+  }
+  :where(.jsy[data-jsy-scale="150"]) {
+    --jsy-scale: 1.5;
+  }
+  :where(.jsy[data-jsy-scale="200"]) {
+    --jsy-scale: 2;
+  }
+
+  :where(.jsy:not(.jsy *), .jsy[data-jsy-appearance]) {
+    /* Only menus and hints float. What lies on a picture is raised, and a theme may show it with a shadow. */
+    --jsy-shadow-raised: none;
+    --jsy-shadow-overlay: 0 6px 20px light-dark(rgb(20 24 22 / 16%), rgb(0 0 0 / 45%));
+  }
+  :where(.jsy[data-jsy-appearance="contrast"]) {
+    --jsy-shadow-overlay: none;
+  }
+  @media (forced-colors: active) {
+    :where(.jsy) {
+      --jsy-shadow-overlay: none;
+    }
+  }
+
+  :where(.jsy[data-jsy-motion="reduce"]) {
+    --jsy-motion-duration: 0ms;
+    --jsy-motion-duration-panel: 0ms;
+    --jsy-motion-duration-page: 0ms;
+    --jsy-motion-distance: 0rem;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :where(.jsy) {
+      --jsy-motion-duration: 0ms;
+      --jsy-motion-duration-panel: 0ms;
+      --jsy-motion-duration-page: 0ms;
+      --jsy-motion-distance: 0rem;
+    }
+  }
+}

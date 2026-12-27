@@ -1,0 +1,36 @@
+<div id="sample" class="jsy jsy-stack" data-jsy-appearance="light">
+  <header class="jsy-cluster">
+    <h3>North basin</h3>
+    <span class="jsy-status jsy-status--warning">Out of date</span>
+  </header>
+  <div class="jsy-grid jsy-grid--top">
+    <div class="jsy jsy-accordion" data-jsy-density="regular">
+      <details class="jsy-disclosure">
+        <summary>
+          <!-- glyph Trend large -->
+          Check reading
+        </summary>
+        <div class="jsy-disclosure__body">The harbour gauge recorded 2.4 m at 10:30. No new sample arrived at 11:00.</div>
+      </details>
+      <details class="jsy-disclosure">
+        <summary>
+          <!-- glyph Restart large -->
+          Review restart
+        </summary>
+        <div class="jsy-disclosure__body">Outcome unknown. The connection closed at 11:05 before the gauge acknowledged the request.</div>
+      </details>
+    </div>
+    <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: Allow keyboard scrolling at large text sizes. -->
+    <section class="jsy jsy-table-scroll" data-jsy-density="compact" aria-label="Gauge history" tabindex="0">
+      <table class="jsy-table">
+        <caption>Harbour gauge</caption>
+        <thead><tr><th scope="col">Time</th><th scope="col">Height</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">10:00</th><td>2.1 m</td></tr>
+          <tr><th scope="row">10:30</th><td>2.4 m</td></tr>
+          <tr><th scope="row">11:00</th><td>No sample</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+</div>

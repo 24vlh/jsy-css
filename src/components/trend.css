@@ -1,0 +1,106 @@
+@import "../layers.css";
+
+@layer jsy.components {
+  /* How a line is drawn. The frame around it, with scale and labels, belongs to the chart part. */
+  :where(.jsy .jsy-trend) {
+    container: jsy-chart / inline-size;
+    min-inline-size: 0;
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+  }
+  :where(.jsy svg.jsy-trend__chart) {
+    grid-area: 1 / 2;
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    min-block-size: 0;
+    overflow: visible;
+  }
+  :where(.jsy :is(.jsy-trend__chart, .jsy-trend__key, .jsy-sparkline)) {
+    color: var(--jsy-color-action);
+  }
+  :where(.jsy :is(.jsy-trend__line, .jsy-trend__end, .jsy-trend__cursor)) {
+    vector-effect: non-scaling-stroke;
+    fill: none;
+    stroke: var(--_jsy-series, currentColor);
+    stroke-width: 2;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    transition: opacity var(--jsy-motion-duration) var(--jsy-motion-easing);
+  }
+  :where(.jsy .jsy-trend__area) {
+    fill: var(--_jsy-series, currentColor);
+    opacity: 0.1;
+  }
+  /* A line almost without length and with round ends is a dot, also in a stretched picture. */
+  :where(.jsy .jsy-trend__end) {
+    stroke-width: 7;
+  }
+  /* An earlier period or a target. The dashes tell it apart without colour. */
+  :where(.jsy .jsy-trend__line--comparison) {
+    stroke: var(--jsy-color-text-muted);
+    stroke-dasharray: 6 5;
+  }
+  :where(.jsy .jsy-trend__key) {
+    inline-size: 1.75em;
+    block-size: 1em;
+    vertical-align: middle;
+  }
+  :where(.jsy .jsy-trend__cursor) {
+    stroke: var(--jsy-color-text-muted);
+    stroke-width: 1;
+  }
+  :where(.jsy .jsy-trend__point) {
+    r: 0.3125rem;
+    fill: var(--_jsy-series, currentColor);
+    stroke: var(--jsy-color-canvas);
+    stroke-width: 2;
+  }
+
+  /* A line the size of a word, beside the number that it explains. The inner distance keeps the
+     line and its last dot whole, also where the box around it cuts what sticks out. */
+  :where(.jsy svg.jsy-sparkline) {
+    display: inline-block;
+    inline-size: min(100%, 6em);
+    block-size: 2.5em;
+    padding: 0.25rem;
+    vertical-align: middle;
+    overflow: visible;
+  }
+  /* As wide as its box, in a card, in a metric or in the free part of a row. */
+  :where(.jsy svg.jsy-sparkline--wide) {
+    display: block;
+    flex: 1 1 8em;
+    inline-size: 100%;
+    min-inline-size: 0;
+    /* The limits keep the height where the box around it stacks its parts and shares out room. */
+    --_jsy-height: var(--jsy-sparkline-height, 3rem);
+    block-size: var(--_jsy-height);
+    min-block-size: var(--_jsy-height);
+    max-block-size: var(--_jsy-height);
+  }
+
+  @media (forced-colors: active) {
+    :where(.jsy :is(.jsy-trend__line, .jsy-trend__end, .jsy-trend__cursor)) {
+      stroke: CanvasText;
+    }
+    :where(.jsy .jsy-trend__point) {
+      fill: CanvasText;
+    }
+    :where(.jsy .jsy-trend__area) {
+      fill: none;
+    }
+    :where(.jsy .jsy-trend__line[data-jsy-series]) {
+      stroke-linecap: butt;
+    }
+    :where(.jsy .jsy-trend__line[data-jsy-series="2"]) {
+      stroke-dasharray: 7 4;
+    }
+    :where(.jsy .jsy-trend__line[data-jsy-series="3"]) {
+      stroke-dasharray: 2 3;
+    }
+    :where(.jsy .jsy-trend__line[data-jsy-series="4"]) {
+      stroke-dasharray: 9 3 2 3;
+    }
+  }
+}

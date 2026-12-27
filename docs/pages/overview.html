@@ -1,0 +1,53 @@
+<div class="guide-intro">
+  <p>Links that show something about their destination: a picture of the place or the fact that matters today.</p>
+</div>
+<div class="jsy-manual__examples">
+  <template data-example="Choose a destination" data-note="Use links for every entry on a landing page. Read the label without relying on the picture." data-quick>
+    <ol class="jsy-overview">
+      <li><a href="./north-basin.html"><img class="jsy-overview__image" src="./images/north-basin.svg" alt="" width="1800" height="830"><span class="jsy-overview__label">North basin<small>Lighthouse</small></span></a></li>
+      <li><a href="./outer-pier.html"><img class="jsy-overview__image" src="./images/outer-pier.svg" alt="" width="1800" height="830"><span class="jsy-overview__label">Outer pier<small>Wave marker</small></span></a></li>
+    </ol>
+  </template>
+  <template data-example="Locate the current entry" data-note="On a detail page, mark the current entry with text and leave it out of the tab order.">
+    <ol class="jsy-overview">
+      <li><span aria-current="page"><img class="jsy-overview__image" src="./images/north-basin.svg" alt="" width="1800" height="830"><span class="jsy-overview__label">North basin<small>Current station</small></span></span></li>
+      <li><a href="./outer-pier.html"><img class="jsy-overview__image" src="./images/outer-pier.svg" alt="" width="1800" height="830"><span class="jsy-overview__label">Outer pier<small>Wave marker</small></span></a></li>
+    </ol>
+  </template>
+  <template data-example="Four facts at a glance" data-note="Each fact leads to the page that explains it. Four stand in a row, two on a phone. Give a fact a tone only when it says how things are, and say the same in words." data-wide>
+    <ul class="jsy-overview jsy-overview--short" aria-label="Harbour at a glance">
+      <li class="jsy-overview__item--positive"><a href="./metrics.html"><span class="jsy-overview__label"><small>Stations</small>6 online<small>All have reported</small></span></a></li>
+      <li class="jsy-overview__item--warning"><a href="./status.html"><span class="jsy-overview__label"><small>Wind gauge</small>40 min late<small>Last report at 09:50</small></span></a></li>
+      <li><a href="./trends.html"><span class="jsy-overview__label"><small>Water</small>1.6 m<small>Rising since 08:00</small></span></a></li>
+      <li class="jsy-overview__item--negative"><a href="./device-operations.html"><span class="jsy-overview__label"><small>Archive</small>Copy failed<small>Yesterday at 23:00</small></span></a></li>
+    </ul>
+  </template>
+  <template data-example="Locate a point on a map" data-note="Find a station by its name, landmark or illustration. Each row of the overview responds to the space available." data-wide data-full>
+    <!-- example -->
+  </template>
+</div>
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Choose a destination.</strong> Use links for every entry on a landing page. Read the label without relying on the picture.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Locate a point on a map.</strong> Give each point an accessible name and a destination. Provide a text route to the same information for readers who skip the illustration.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-overview</code></td><td>Present a set of visual destinations in one list.</td></tr>
+      <tr><td><code>.jsy-overview__image</code></td><td>Give each thumbnail a consistent image area.</td></tr>
+      <tr><td><code>.jsy-overview__label</code></td><td>Hold the words of an entry: its name and a detail in <code>small</code>.</td></tr>
+      <tr><td><code>.jsy-overview--short</code></td><td>Show up to four facts beside each other, two in a row on a phone. In the label, write the name in <code>small</code>, then the value, then a note in <code>small</code>.</td></tr>
+      <tr><td><code>.jsy-overview__item--positive</code></td><td>Set on the <code>li</code> of a short overview. Say that all is well. The stylesheet draws the sign and colours the line.</td></tr>
+      <tr><td><code>.jsy-overview__item--warning</code></td><td>Say that something needs attention.</td></tr>
+      <tr><td><code>.jsy-overview__item--negative</code></td><td>Say that something failed.</td></tr>
+    </tbody>
+  </table>
+  <h2>Keep each destination easy to identify</h2>
+  <p>Use one link per item with a short label and an optional detail. Leave decorative thumbnails out of the link name with <code>alt=""</code>. For a text-only list, omit the images. Set <code>--jsy-overview-column</code> to adjust the preferred minimum width.</p>
+  <p>On a <a href="./south-quay.html#stations">station page</a> the current entry becomes a labelled <code>span</code> with <code>aria-current="page"</code>. The other five entries remain links. Keep a separate sequence for readers moving in order.</p>
+  <a href="./coast.html">Explore six stations along the coast →</a>
+</article>

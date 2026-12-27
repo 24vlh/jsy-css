@@ -1,0 +1,44 @@
+<div id="sample" class="jsy" data-jsy-appearance="light">
+  <article class="jsy-manual">
+    <h2 class="jsy-manual__title">Offline storage</h2>
+    <p>Check how much space is left before downloading a map.</p>
+    <div class="jsy-manual__examples">
+      <section class="jsy-manual__example jsy-manual__example--wide">
+        <header class="jsy-manual__heading">
+          <h3>Map cache</h3>
+          <button type="button" class="jsy-button jsy-button--quiet"
+            commandfor="meter-source" command="show-modal" aria-haspopup="dialog">HTML</button>
+        </header>
+        <div class="jsy-manual__stage">
+          <label>12 of 16 GB used
+            <meter class="jsy-meter" min="0" max="16" value="12">75%</meter>
+          </label>
+        </div>
+        <p class="jsy-manual__note">4 GB available. A 3 GB map will fit.</p>
+        <dialog id="meter-source" class="jsy-dialog jsy-dialog--scroll jsy-manual__source"
+          aria-labelledby="meter-title">
+          <header class="jsy-dialog__header">
+            <h4 class="jsy-dialog__title" id="meter-title">Map cache HTML</h4>
+            <form method="dialog"><button class="jsy-button" type="submit">Close</button></form>
+          </header>
+          <div class="jsy-dialog__body">
+            <pre class="jsy-code__source" dir="ltr"><code>&lt;label&gt;12 of 16 GB used
+  &lt;meter class="jsy-meter" min="0" max="16" value="12"&gt;75%&lt;/meter&gt;
+&lt;/label&gt;</code></pre>
+          </div>
+        </dialog>
+      </section>
+    </div>
+    <div class="jsy-manual__body">
+      <h3>Calculate free space</h3>
+      <p>Subtract the space in use from the cache limit. Use the same unit for both readings.</p>
+      <table class="jsy-manual__table">
+        <thead><tr><th scope="col">Attribute</th><th scope="col">Meaning</th></tr></thead>
+        <tbody>
+          <tr><td><code>max</code></td><td>Storage limit in GB</td></tr>
+          <tr><td><code>value</code></td><td>Space used in GB</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </article>
+</div>

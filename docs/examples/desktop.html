@@ -1,0 +1,98 @@
+<body id="sample" class="jsy" data-jsy-appearance="light">
+  <a class="jsy-sr-only" href="#desktop-content">Skip to workspace</a>
+  <div class="jsy-shell jsy-shell--page" style="--jsy-content-max:90rem">
+    <header class="jsy-shell__header">
+      <div class="jsy-cluster">
+        <strong class="jsy-cluster jsy-shell__title"><!-- glyph Monitor -->Workspace manager</strong>
+      </div>
+      <div class="jsy-cluster">
+        <button hidden type="button" class="jsy-button jsy-button--quiet jsy-shell__rail" aria-pressed="false" data-rail><!-- glyph Sidebar -->Compact rail</button>
+        <button type="button" class="jsy-button jsy-button--quiet" popovertarget="demo-info"><!-- glyph Information --><span class="jsy-shell__label">About</span></button>
+        <button class="jsy-button jsy-button--quiet jsy-button--icon jsy-shell__menu" type="button" popovertarget="workspace-menu" aria-label="Menu"><!-- glyph Menu --></button>
+      </div>
+      <section id="demo-info" class="jsy-popover" popover aria-label="About this example">
+        <div class="jsy-stack">
+          <h2>Desktop example</h2>
+          <p>These are fictional environments. Changes last until you reload this page. No commands run on your computer.</p>
+          <div><button class="jsy-button" type="button" popovertarget="demo-info" popovertargetaction="hide">Close</button></div>
+        </div>
+      </section>
+    </header>
+    <div class="jsy-shell__body">
+      <div class="jsy-shell__sidebar" id="workspace-menu" popover>
+        <button class="jsy-button jsy-button--quiet jsy-button--icon jsy-shell__close" type="button" popovertarget="workspace-menu" popovertargetaction="hide" aria-label="Close menu"><!-- glyph Close --></button>
+        <nav class="jsy-navigation" aria-label="Workspace views">
+          <a class="jsy-navigation__item" href="#environments"><!-- glyph Grid -->Environments</a>
+          <a class="jsy-navigation__item" href="#storage"><!-- glyph Disk -->Storage</a>
+          <a class="jsy-navigation__item" href="#memory"><!-- glyph Processor -->Memory</a>
+          <a class="jsy-navigation__item" href="#snapshots"><!-- glyph Folder -->Snapshots</a>
+          <a class="jsy-navigation__item" href="#activity"><!-- glyph Activity -->Activity</a>
+          <a class="jsy-navigation__item" href="#live-log"><!-- glyph Terminal -->Live log</a>
+          <a class="jsy-navigation__item" href="#tools"><!-- glyph Contents -->Tool directory</a>
+        </nav>
+      </div>
+      <main class="jsy-shell__content jsy-stack" id="desktop-content" tabindex="-1">
+        <nav class="jsy-breadcrumbs" aria-label="Location">
+          <ol>
+            <li><a class="jsy-link jsy-link--action" href="./index.html">JSY CSS</a></li>
+            <li><a class="jsy-link jsy-link--action" href="./list-details.html">List and details</a></li>
+            <li><span aria-current="page">Desktop manager</span></li>
+          </ol>
+        </nav>
+        <section class="jsy-stack" id="environments" tabindex="-1">
+          <div class="jsy-cluster jsy-cluster--between">
+            <h1>Environments</h1>
+            <span class="jsy-badge jsy-badge--outlined" id="running" hidden></span>
+          </div>
+          <div class="jsy-toolbar" hidden>
+            <output id="event">Changes affect this sample only.</output>
+            <a class="jsy-link jsy-link--action jsy-toolbar__end" href="#activity">View activity</a>
+          </div>
+          <!-- desktop list with details -->
+        </section>
+        <section class="jsy-stack" id="storage" tabindex="-1">
+          <h2>Storage</h2>
+          <p>Space occupied by each virtual disk, including stopped environments. Sample taken at 10:30 local time.</p>
+          <div class="jsy-grid" style="--jsy-column-min:25em">
+            <section class="jsy-stack" aria-label="Disk allocation">
+              <!-- disk usage -->
+              <table class="jsy-table" aria-label="Space in use">
+                <thead><tr><th scope="col">Environment</th><th scope="col" class="jsy-table__number">In use (GB)</th></tr></thead>
+                <tbody><!-- storage rows --></tbody>
+              </table>
+            </section>
+            <!-- disk trend -->
+          </div>
+          <div><a class="jsy-link jsy-link--action" href="#environments">Back to environments</a></div>
+        </section>
+        <section class="jsy-stack" id="memory" tabindex="-1">
+          <h2>Memory plan</h2>
+          <!-- memory plan -->
+          <div class="jsy-cluster">
+            <a class="jsy-link jsy-link--action" href="#environments">Back to environments</a>
+            <a class="jsy-link jsy-link--action" href="#activity">View activity</a>
+          </div>
+        </section>
+        <section class="jsy-stack" id="snapshots" tabindex="-1">
+          <h2>Environment snapshots</h2>
+          <!-- snapshot explorer -->
+          <a class="jsy-link jsy-link--action" href="#activity">View activity</a>
+        </section>
+        <!-- live feed -->
+        <section class="jsy-stack" id="activity" tabindex="-1">
+          <h2>Activity</h2>
+          <!-- session activity -->
+          <div><a class="jsy-link jsy-link--action" href="#environments">Back to environments</a></div>
+        </section>
+        <section class="jsy-stack" id="tools" tabindex="-1">
+          <h2>Tool directory</h2>
+          <!-- tool directory -->
+        </section>
+      </main>
+    </div>
+    <footer class="jsy-shell__footer">
+      <small>Fictional data · No connection to your device</small>
+      <a class="jsy-link jsy-link--action" href="./panel.html">Control panel</a>
+    </footer>
+  </div>
+</body>

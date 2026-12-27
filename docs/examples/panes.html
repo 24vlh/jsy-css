@@ -1,0 +1,64 @@
+<div id="sample" class="jsy" data-jsy-appearance="light" data-jsy-density="compact">
+  <div class="jsy-shell jsy-shell--window jsy-shell--framed" style="--jsy-shell-height:40rem">
+    <header class="jsy-shell__header">
+      <strong class="jsy-shell__title">Station pictures</strong>
+      <div class="jsy-cluster">
+        <a class="jsy-button jsy-button--quiet" href="./gallery.html"><!-- glyph Grid --><span class="jsy-shell__label">All pictures</span></a>
+        <button class="jsy-button jsy-button--quiet jsy-button--icon jsy-shell__menu" type="button" popovertarget="pane-stations" aria-label="Stations"><!-- glyph Menu --></button>
+      </div>
+    </header>
+    <div class="jsy-shell__body">
+      <div class="jsy-shell__sidebar" id="pane-stations" popover>
+        <button class="jsy-button jsy-button--quiet jsy-button--icon jsy-shell__close" type="button" popovertarget="pane-stations" popovertargetaction="hide" aria-label="Close the stations"><!-- glyph Close --></button>
+        <nav class="jsy-contents" aria-label="Stations">
+          <ul>
+            <li><a href="#view-north">North basin</a></li>
+            <li><a href="#view-entrance">Harbour entrance</a></li>
+            <li><a href="#view-quay">South quay</a></li>
+            <li><a href="#view-pier">Outer pier</a></li>
+            <li><a href="#view-inlet">Western inlet</a></li>
+            <li><a href="#view-channel">East channel</a></li>
+          </ul>
+        </nav>
+      </div>
+      <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: The arrow keys scroll this pane. -->
+      <section class="jsy-shell__content jsy-stack" aria-label="Pictures" tabindex="0">
+        <figure class="jsy-figure" id="view-north" tabindex="-1">
+          <div class="jsy-media"><img src="./images/north-basin.svg" width="1800" height="830" alt="A red and white lighthouse on a rocky point."></div>
+          <figcaption class="jsy-figure__caption"><strong>North basin</strong><span>The gauge hangs on the inner wall, two metres below the light.</span></figcaption>
+        </figure>
+        <figure class="jsy-figure" id="view-entrance" tabindex="-1">
+          <div class="jsy-media"><img src="./images/harbour-entrance.svg" width="1800" height="830" loading="lazy" alt="A sailboat passes a crane on the east wharf."></div>
+          <figcaption class="jsy-figure__caption"><strong>Harbour entrance</strong><span>Every ship passes this sensor, so its line is never quite still.</span></figcaption>
+        </figure>
+        <figure class="jsy-figure" id="view-quay" tabindex="-1">
+          <div class="jsy-media"><img src="./images/south-quay.svg" width="1800" height="830" loading="lazy" alt="A fishing boat sits off a row of red roofs."></div>
+          <figcaption class="jsy-figure__caption"><strong>South quay</strong><span>The lowest steps disappear twice a day.</span></figcaption>
+        </figure>
+        <figure class="jsy-figure" id="view-pier" tabindex="-1">
+          <div class="jsy-media"><img src="./images/outer-pier.svg" width="1800" height="830" loading="lazy" alt="A lamp lights the hut at the end of a wooden pier."></div>
+          <figcaption class="jsy-figure__caption"><strong>Outer pier</strong><span>The hut keeps the recorder dry. The key hangs in the office.</span></figcaption>
+        </figure>
+        <figure class="jsy-figure" id="view-inlet" tabindex="-1">
+          <div class="jsy-media"><img src="./images/western-inlet.svg" width="1800" height="830" loading="lazy" alt="A lone paddler crosses a gap between wooded banks."></div>
+          <figcaption class="jsy-figure__caption"><strong>Western inlet</strong><span>High water arrives here twenty minutes later than at the pier.</span></figcaption>
+        </figure>
+        <figure class="jsy-figure" id="view-channel" tabindex="-1">
+          <div class="jsy-media"><img src="./images/east-channel.svg" width="1800" height="830" loading="lazy" alt="A tug approaches the centre span of a suspension bridge."></div>
+          <figcaption class="jsy-figure__caption"><strong>East channel</strong><span>The current under the bridge is the strongest of all six.</span></figcaption>
+        </figure>
+      </section>
+      <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: The arrow keys scroll this pane. -->
+      <aside class="jsy-shell__aside jsy-stack" aria-labelledby="pane-notes" tabindex="0">
+        <h3 id="pane-notes">Notes</h3>
+        <ol class="jsy-timeline">
+          <li><time datetime="2026-12-24T10:40">Today, 10:40</time>North basin: the picture shows the old ladder. Take a new one in spring.</li>
+          <li><time datetime="2026-12-23T16:05">Yesterday, 16:05</time>South quay: crop the left edge, the bin is in the way.</li>
+          <li><time datetime="2026-12-21T09:20">21 December, 09:20</time>Outer pier: approved for the yearly report.</li>
+          <li><time datetime="2026-12-20T14:12">20 December, 14:12</time>East channel: ask the bridge office whether the tug may be named.</li>
+          <li><time datetime="2026-12-18T11:30">18 December, 11:30</time>All six pictures arrived in full size.</li>
+        </ol>
+      </aside>
+    </div>
+  </div>
+</div>

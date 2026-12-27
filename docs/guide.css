@@ -1,0 +1,898 @@
+@import "./components/dialog.css";
+@import "./components/page-directory.css";
+
+/* These rules belong only to the reference interface. Examples keep their own styles. */
+body:not([data-jsy-appearance="contrast"]) .contrast-note {
+  display: none;
+}
+:where(.masthead, .sidebar, .guide-location, .page-title, #options, .source, .snippet) {
+  & a,
+  & button,
+  & summary,
+  & label,
+  & .choice {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+  & svg {
+    width: 1.25em;
+    height: 1.25em;
+    flex: none;
+  }
+  & svg:not(.jsy-icon) {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+  & a,
+  & button {
+    color: inherit;
+    text-decoration: none;
+    background: none;
+    border: 0;
+    padding: 0;
+    font: inherit;
+  }
+  & :where(a, button, label, summary):hover {
+    color: var(--jsy-color-action);
+  }
+  & button,
+  & label {
+    cursor: pointer;
+  }
+}
+:root {
+  --guide-height: 3.75rem;
+  scroll-padding-block-start: calc(var(--guide-height) + 0.5rem);
+}
+body > .jsy-sr-only:focus {
+  position: fixed;
+  inset: 0.5rem auto auto 0.5rem;
+  z-index: calc(var(--jsy-layer-sticky) + 2);
+  background: var(--jsy-color-canvas);
+  color: var(--jsy-color-action);
+}
+.masthead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: calc(var(--jsy-layer-sticky) + 1);
+  background-color: var(--jsy-color-canvas);
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 1rem;
+  align-items: center;
+  gap: 0 1.5rem;
+  padding: 0.45rem clamp(1rem, 2.2vw, 2.5rem);
+  min-height: 3.75rem;
+  & > a,
+  & > button {
+    min-height: 2.625rem;
+  }
+  & .guide-display {
+    display: none;
+  }
+  border-bottom: 1px solid var(--jsy-color-border);
+  & .brand {
+    margin-inline-end: auto;
+    font-size: clamp(1.1rem, 2vw, 1.5rem);
+    font-weight: 600;
+    gap: 0.75rem;
+    line-height: 1.15;
+  }
+  & :where(.brand) svg {
+    color: var(--jsy-color-action);
+    width: 1.55em;
+    height: 1.55em;
+  }
+  & :where(.repo) svg {
+    width: 0.95em;
+  }
+  & .guide-reset::before {
+    content: "";
+    height: 1.5rem;
+    border-left: 1px solid var(--jsy-color-border);
+    margin-inline-end: 1.2rem;
+  }
+}
+/* Documentation navigation stays outside the CSS package and the live sample. */
+.workspace {
+  display: grid;
+  min-height: calc(100dvh - var(--guide-height));
+  grid-template-columns: clamp(14.5rem, 18vw, 17.5rem) minmax(0, 1fr);
+}
+.guide-pane {
+  min-width: 0;
+}
+.sidebar {
+  position: sticky;
+  inset-block-start: var(--guide-height);
+  align-self: start;
+  block-size: calc(100dvh - var(--guide-height));
+  overflow: auto;
+  /* The guide restores this scroll position. A font swap must not move it again. */
+  overflow-anchor: none;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  background: var(--jsy-color-canvas);
+  border-inline-end: 1px solid var(--jsy-color-border);
+  padding: 0.75rem;
+  & summary,
+  & a {
+    inline-size: 100%;
+    border-radius: 0.375rem;
+    cursor: pointer;
+    padding: 0.45rem 0.65rem;
+    min-height: 2.6rem;
+    line-height: 1.35;
+    font-size: 0.9375rem;
+  }
+  & summary {
+    font-weight: 600;
+    list-style: none;
+    justify-content: space-between;
+    & :where(svg) {
+      width: 1rem;
+      color: var(--jsy-color-text-muted);
+      transform: rotate(-90deg);
+    }
+  }
+  & :where(details[open] summary) svg {
+    transform: rotate(0);
+  }
+  & details[open] {
+    padding-block-end: 0.5rem;
+  }
+  & :where(nav) a {
+    padding-inline-start: 1rem;
+    color: var(--jsy-color-text-muted);
+    gap: 0.65rem;
+  }
+  & :is(summary, a):hover {
+    color: var(--jsy-color-action);
+    background-color: var(--jsy-color-surface-soft);
+  }
+  & nav a[aria-current] {
+    color: var(--jsy-color-action);
+    background-color: var(--jsy-color-action-soft);
+    font-weight: 600;
+  }
+  & .guide-all {
+    font-weight: 600;
+    color: var(--jsy-color-action);
+    margin-block-end: 0.5rem;
+  }
+}
+:where(.sidebar, .guide-variants) summary::-webkit-details-marker {
+  display: none;
+}
+.guide-location {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.375rem 0.75rem;
+  padding: 0.5rem clamp(1rem, 2.6vw, 3rem);
+  border-block-end: 1px solid var(--jsy-color-border);
+  background-color: var(--jsy-color-surface-soft);
+  color: var(--jsy-color-text-muted);
+  font-size: 0.9375rem;
+  & a,
+  & summary {
+    min-block-size: 2.25rem;
+    gap: 0.45rem;
+    cursor: pointer;
+  }
+  & h2 {
+    margin: 0;
+    font-size: inherit;
+    line-height: 1.4;
+    letter-spacing: normal;
+    color: var(--jsy-color-text);
+    border-inline-start: 1px solid var(--jsy-color-border-strong);
+    padding-inline-start: 0.75rem;
+  }
+  & summary {
+    list-style: none;
+    padding-inline: 0.5rem;
+  }
+  & svg {
+    height: 1.15rem;
+    width: 1.15rem;
+  }
+}
+.guide-steps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-inline-start: auto;
+  gap: 0.25rem;
+  & > a,
+  & summary {
+    justify-content: center;
+    min-inline-size: 2.25rem;
+    border-radius: 0.375rem;
+    &:where(:hover) {
+      background: var(--jsy-color-canvas);
+      color: var(--jsy-color-action);
+    }
+  }
+  & .guide-standalone {
+    padding-inline: 0.625rem;
+    font-weight: 600;
+    color: var(--jsy-color-action);
+  }
+}
+.guide-variants {
+  position: relative;
+  & div {
+    position: absolute;
+    inset-block-start: 100%;
+    inset-inline-end: 0;
+    inline-size: max-content;
+    max-inline-size: min(18rem, 85vw);
+    padding: 0.5rem;
+    background: var(--jsy-color-canvas);
+    border-radius: var(--jsy-radius-panel);
+    border: 1px solid var(--jsy-color-border);
+    box-shadow: var(--jsy-shadow-overlay);
+    z-index: var(--jsy-layer-sticky);
+  }
+  & a {
+    width: 100%;
+    padding: 0.4rem 0.625rem;
+    border-radius: var(--jsy-radius-default);
+    &:where(:hover) {
+      background: var(--jsy-color-surface-soft);
+    }
+  }
+}
+.guide-directory {
+  padding-block-start: 1.5rem;
+  border-block-start: 1px solid var(--jsy-color-border);
+}
+.masthead .guide-browse {
+  display: none;
+}
+@media (max-width: 56rem) {
+  .workspace {
+    display: block;
+  }
+  .masthead .guide-browse {
+    display: inline-flex;
+  }
+  .sidebar {
+    position: static;
+    block-size: auto;
+    max-block-size: 45dvh;
+    border-block-end: 1px solid var(--jsy-color-border);
+  }
+  body:has(.guide-browse[aria-expanded="true"]) .sidebar {
+    position: fixed;
+    z-index: calc(var(--jsy-layer-sticky) + 1);
+    inset-inline-start: 0;
+    inset-block-start: var(--guide-height);
+    inline-size: min(100%, 21rem);
+    max-block-size: none;
+    block-size: calc(100dvh - var(--guide-height));
+    box-shadow: var(--jsy-shadow-overlay);
+  }
+  .sidebar a,
+  .sidebar summary {
+    min-block-size: 2.75rem;
+  }
+}
+@media (max-width: 48rem) {
+  .masthead .repo {
+    display: none;
+  }
+}
+@media (max-width: 38rem) {
+  .masthead .brand span {
+    display: none;
+  }
+  .masthead .brand svg {
+    width: 1.8rem;
+    height: 1.8rem;
+  }
+}
+@media (max-width: 33rem) {
+  .guide-location {
+    padding: 0.45rem 0.875rem;
+    gap: 0 0.5rem;
+    font-size: 0.875rem;
+  }
+  .guide-steps {
+    gap: 0;
+  }
+  .guide-variants div {
+    inset-inline: 0 auto;
+    max-inline-size: min(65vw, 14rem);
+  }
+}
+#content {
+  width: 100%;
+  max-width: 85rem;
+  margin-inline: auto;
+  padding: clamp(1.5rem, 2.4vw, 2.5rem) clamp(1rem, 2.6vw, 3rem) 4rem;
+  min-width: 0;
+}
+.page-title {
+  margin-block-end: 1.5rem;
+}
+.page-title h1 {
+  margin: 0;
+  font-size: var(--jsy-type-title);
+  line-height: var(--jsy-line-height-title);
+}
+.choice {
+  padding: 0;
+  border: 0;
+  margin: 0;
+  min-inline-size: 0;
+  position: relative;
+  & label,
+  & select {
+    min-height: 2.625rem;
+    cursor: pointer;
+    position: relative;
+  }
+  & input {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    inset: 0;
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+  }
+  & label:has(:focus-visible) {
+    outline: var(--jsy-focus-width) solid var(--jsy-color-focus);
+    outline-offset: 2px;
+    z-index: 1;
+  }
+  & label:has(:checked) {
+    color: var(--jsy-color-action);
+    font-weight: 600;
+  }
+}
+.masthead .modes {
+  border: 1px solid var(--jsy-color-border-strong);
+  border-radius: 0.55rem;
+  gap: 0;
+  background: var(--jsy-color-surface-soft);
+  & label {
+    padding: 0 clamp(0.6rem, 0.85vw, 1rem);
+    min-height: 2.5rem;
+    justify-content: center;
+    border-radius: 0.5rem;
+    gap: 0.65rem;
+  }
+  & label:has(:checked) {
+    background: var(--jsy-color-action-soft);
+  }
+}
+#options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  flex-basis: 100%;
+  gap: 0.75rem;
+  font-size: clamp(0.9375rem, 1.15vw, 1.0625rem);
+  margin-block-start: 0.45rem;
+  padding-block-start: 0.45rem;
+  border-block-start: 1px solid var(--jsy-color-border);
+  & span,
+  & .size {
+    font-weight: 600;
+  }
+  & span {
+    margin-inline-end: 0.25rem;
+  }
+  & .accents {
+    gap: clamp(0.25rem, 0.4vw, 0.5rem);
+  }
+  & .accents label {
+    min-height: 2rem;
+    width: 2rem;
+    border-radius: 50%;
+    background: transparent;
+    justify-content: center;
+  }
+  & .accents label::before {
+    content: "";
+    width: 1.4rem;
+    height: 1.4rem;
+    background: var(--jsy-theme-action);
+    border-radius: 50%;
+    forced-color-adjust: none;
+  }
+  & .accents label:has(:checked) {
+    color: inherit;
+    box-shadow: 0 0 0 2px currentColor;
+  }
+  & .accents label:where(:hover)::before {
+    width: 1.6rem;
+    height: 1.6rem;
+  }
+  & .density {
+    gap: 0.9rem;
+  }
+  & .density,
+  & .size {
+    border-inline-start: 1px solid var(--jsy-color-border);
+    padding-inline-start: clamp(0.75rem, 1.6vw, 2rem);
+  }
+  & .density label + label::before {
+    content: "";
+    border-left: 1px solid var(--jsy-color-border);
+    height: 1rem;
+    margin-right: 0.4rem;
+  }
+}
+.guide-files {
+  font-size: 0.9375rem;
+  border-block-start: 1px solid var(--jsy-color-border);
+  & summary {
+    width: fit-content;
+    padding-block: 0.75rem;
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--jsy-color-action);
+  }
+  & p {
+    max-inline-size: 70ch;
+    margin-block: 0 1rem;
+  }
+  & :is(ul, ol) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.5rem;
+    margin-block: 0.4rem 1.25rem;
+    padding: 0;
+    list-style-position: inside;
+    font: 0.875rem / 1.6 monospace;
+  }
+  & li {
+    margin: 0;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+  & ul {
+    list-style: none;
+  }
+}
+.guide-intro {
+  max-inline-size: 65ch;
+  font-size: 1.125rem;
+  & > a {
+    display: inline-block;
+    font-weight: 600;
+    font-size: 1rem;
+    padding-block: 0.4rem;
+  }
+}
+.guide-build {
+  padding: 1rem clamp(1rem, 3vw, 4rem) 3rem;
+  max-width: 82rem;
+  margin-inline: auto;
+}
+.guide-composition {
+  border-radius: 0;
+  border: none;
+}
+.guide-composition .jsy-manual__heading {
+  padding-inline: clamp(1rem, 3vw, 4rem);
+}
+.guide-demo > nav,
+.jsy-manual__body > nav {
+  padding: 1rem;
+}
+.guide-demo:has(> .jsy-manual__heading + p) > p {
+  padding-block-start: 1em;
+}
+.manual-script summary {
+  color: var(--jsy-color-action);
+  font-weight: 600;
+  cursor: pointer;
+}
+.jsy-manual__body .jsy-code__source {
+  max-block-size: 26rem;
+}
+.jsy-manual__body .jsy-code {
+  margin-block: 1rem;
+}
+.jsy-manual__body > dl {
+  max-inline-size: 82ch;
+  display: grid;
+  grid-template-columns: minmax(8rem, 1fr) 2fr;
+  gap: 1em;
+}
+.jsy-manual__body dt {
+  font-weight: 600;
+}
+.jsy-manual__body dd {
+  margin: 0;
+}
+@media (max-width: 56rem) {
+  .masthead {
+    gap: 0 1rem;
+  }
+  .masthead .guide-reset::before {
+    display: none;
+  }
+}
+@media (max-width: 42rem) {
+  .masthead .repo {
+    display: none;
+  }
+  .jsy-manual__body > dl {
+    display: block;
+  }
+  .jsy-manual__body dd {
+    margin-top: 0.25em;
+    margin-bottom: 1em;
+  }
+}
+/* The search of the icon library stays in view while its results scroll. */
+.guide-pane #sample > .jsy-toolbar--sticky {
+  --jsy-toolbar-offset: var(--guide-height);
+}
+:where(.guide-pane #sample > .jsy-toolbar--sticky ~ section button) {
+  scroll-margin-block-start: calc(var(--guide-height) + 9rem);
+}
+/* What stays in view inside an example stops below the header of the guide. */
+.guide-pane .jsy-manual__stage,
+.guide-pane #sample {
+  --jsy-sticky-offset: var(--guide-height);
+}
+/* The question stands at the end of the example. A page of its own shows it at the lower edge. */
+.guide-pane #sample > .jsy-consent {
+  position: static;
+  max-block-size: none;
+}
+/* A page inside a page needs the height of a phone, or its header would scroll away. */
+.guide-pane .jsy-media > iframe {
+  min-block-size: 34rem;
+}
+/* The reading index has its own sticky position inside the full examples. */
+.guide-pane #sample .jsy-document__index {
+  --jsy-document-offset: calc(var(--guide-height) + 1rem);
+}
+@media (max-width: 77rem), (max-height: 35rem) {
+  .masthead .guide-display {
+    display: inline-flex;
+    justify-content: space-between;
+    font-weight: 600;
+    gap: 0.5rem;
+    color: var(--jsy-color-action);
+    & span {
+      text-transform: capitalize;
+      color: var(--jsy-color-text);
+      font-weight: 400;
+    }
+    &[aria-expanded="true"] svg {
+      transform: rotate(180deg);
+    }
+  }
+  :where(.guide-display[aria-expanded="false"]) + #options {
+    display: none;
+  }
+  #options {
+    position: absolute;
+    inset-block-start: 100%;
+    inset-inline-end: 0;
+    width: min(100%, 30rem);
+    max-height: calc(100dvh - var(--guide-height));
+    overflow: auto;
+    overscroll-behavior: contain;
+    margin: 0;
+    padding: 1rem;
+    gap: 0.875rem;
+    background: var(--jsy-color-canvas);
+    border: 1px solid var(--jsy-color-border);
+    border-radius: 0 0 var(--jsy-radius-panel) var(--jsy-radius-panel);
+    box-shadow: var(--jsy-shadow-overlay);
+    & .modes,
+    & .accents {
+      width: 100%;
+      justify-content: space-between;
+    }
+    & .modes label {
+      padding-inline: 0.25rem;
+      flex: 1;
+      gap: 0.25rem;
+    }
+    & .density,
+    & .size {
+      border: 0;
+      padding: 0;
+    }
+    & .size {
+      margin-inline-start: auto;
+    }
+  }
+}
+@media (max-width: 69rem) {
+  .masthead .guide-display {
+    flex-basis: 100%;
+    font-size: 0.9375rem;
+    border-block-start: 1px solid var(--jsy-color-border);
+    margin-block-start: 0.35rem;
+  }
+}
+@media (max-width: 29rem) {
+  #options {
+    font-size: 0.875rem;
+    padding: 0.75rem;
+    & .modes svg {
+      display: none;
+    }
+    & .accents {
+      flex-wrap: wrap;
+    }
+    & .accents span {
+      flex-basis: 100%;
+    }
+    & .density,
+    & .size {
+      width: 100%;
+      justify-content: space-between;
+    }
+  }
+  .masthead .guide-display {
+    font-size: 0.8125rem;
+    gap: 0.25rem;
+  }
+}
+@media print {
+  .masthead,
+  .guide-location,
+  .sidebar {
+    display: none;
+  }
+  .workspace {
+    display: block;
+  }
+}
+@media (forced-colors: active) {
+  .choice label:has(:checked),
+  .sidebar [aria-current] {
+    outline: 1px solid ButtonText;
+    text-decoration: underline;
+  }
+}
+
+/* Search belongs to the guide. It shares the library's dialog and directory. */
+.masthead .guide-find {
+  gap: 0.65rem;
+  padding-inline: 0.85rem;
+  border-radius: var(--jsy-radius-default);
+  border: 1px solid var(--jsy-color-border-strong);
+  background: var(--jsy-color-surface-soft);
+  color: var(--jsy-color-text-muted);
+  font-size: 1rem;
+  & kbd {
+    margin-inline-start: clamp(0rem, 3vw, 3rem);
+    padding: 0.05rem 0.35rem;
+    font: 0.8rem var(--jsy-font-mono);
+    border-radius: 0.25rem;
+    border: 1px solid var(--jsy-color-border);
+    background-color: var(--jsy-color-canvas);
+  }
+  &:hover {
+    color: var(--jsy-color-action);
+    border-color: currentColor;
+  }
+}
+/* The page stays where it is while the search is open, and keeps its width. */
+.guide-search::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+.guide-search[open] {
+  font-size: 1rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto minmax(6rem, 1fr);
+  inline-size: 42rem;
+  block-size: min(41rem, 85dvh);
+  & svg {
+    display: block;
+    inline-size: 1.35rem;
+    block-size: 1.35rem;
+    flex: none;
+  }
+  & button {
+    display: grid;
+    place-items: center;
+    border-radius: var(--jsy-radius-default);
+    background: none;
+    border: none;
+    padding: 0.25rem;
+    color: var(--jsy-color-action);
+    font-weight: 600;
+  }
+  & button:disabled {
+    color: var(--jsy-color-text-muted);
+    font-weight: 400;
+  }
+  & button:enabled:hover {
+    background: var(--jsy-color-action-soft);
+  }
+}
+.search-bar,
+.search-options {
+  display: flex;
+  align-items: center;
+  gap: var(--jsy-gap-inline);
+  padding: 0.65rem 1rem;
+}
+.search-bar {
+  border-block-end: 1px solid var(--jsy-color-border);
+  color: var(--jsy-color-action);
+  & input {
+    min-width: 0;
+    padding: 0.3rem;
+    border: none;
+    background: transparent;
+    color: var(--jsy-color-text);
+    flex: 1;
+    font-size: 1.125rem;
+  }
+  & input::placeholder {
+    color: var(--jsy-color-text-muted);
+  }
+}
+#guide-search .search-options {
+  padding-block: 0.4rem;
+  font-size: 0.95rem;
+  flex-wrap: wrap;
+  background: var(--jsy-color-surface-soft);
+  & output {
+    color: var(--jsy-color-text-muted);
+    margin-inline-end: auto;
+  }
+}
+#guide-search .search-results {
+  overflow: auto;
+  overscroll-behavior: contain;
+  scroll-padding: 0.5rem;
+  padding-inline: 1rem;
+  & ul {
+    margin: 0;
+  }
+  & a {
+    padding-block: 0.75rem;
+    gap: 1rem;
+    &:focus-visible {
+      outline-offset: -3px;
+    }
+    &:hover,
+    &:focus-visible {
+      background-color: var(--jsy-color-action-soft);
+    }
+    & svg {
+      color: var(--jsy-color-action);
+    }
+    & .jsy-page-directory__title {
+      font-size: 1.0625rem;
+    }
+    & .jsy-page-directory__context {
+      margin-block-end: 0.1rem;
+    }
+    & .jsy-page-directory__arrow {
+      margin-inline-start: auto;
+    }
+  }
+  & div {
+    margin-block: 3rem;
+    text-align: center;
+    & p {
+      color: var(--jsy-color-text-muted);
+    }
+  }
+}
+@media (max-width: 56rem) {
+  .masthead .guide-find kbd {
+    display: none;
+  }
+}
+@media (max-width: 36rem) {
+  .masthead .guide-find {
+    padding: 0;
+    justify-content: center;
+    min-inline-size: var(--jsy-control-target);
+    & span {
+      display: none;
+    }
+  }
+  .guide-search[open] {
+    max-inline-size: calc(100% - 1rem);
+    block-size: calc(100dvh - 1rem);
+    max-block-size: calc(100dvh - 1rem);
+  }
+  #guide-search .search-options,
+  .search-bar {
+    gap: 0.45rem;
+    padding-inline: 0.625rem;
+  }
+  #guide-search .search-results {
+    padding-inline: 0.625rem;
+  }
+}
+@media (max-width: 23rem) {
+  .masthead {
+    gap: 0 0.375rem;
+    padding-inline: 0.625rem;
+  }
+  .masthead .brand {
+    gap: 0.4rem;
+    font-size: 1rem;
+  }
+  .masthead .guide-reset {
+    flex-shrink: 0;
+  }
+}
+
+.manual-document {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75em;
+  font-size: 0.9375rem;
+  color: var(--jsy-color-action);
+}
+.manual-document details {
+  flex: 1 0 100%;
+  min-width: 0;
+  color: var(--jsy-color-text);
+}
+.jsy-manual__source .manual-document > details > summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--jsy-color-action);
+  padding-block: 0.65em;
+}
+.guide-download h4 {
+  font-size: 1em;
+  margin-block: 1em 0.25em;
+}
+.guide-download :is(ol, ul) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+}
+.guide-download :any-link {
+  text-underline-offset: 0.16em;
+}
+.guide-demo .jsy-manual__source pre {
+  max-block-size: none;
+}
+.guide-manual .page-title {
+  margin-block-end: 0.5rem;
+}
+.guide-manual .guide-intro {
+  max-inline-size: 80ch;
+  font-size: 1rem;
+}
+.guide-manual .guide-intro > :only-child {
+  margin: 0;
+}
+
+.jsy-manual .manual-resources {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17em), 1fr));
+  padding: 0;
+  gap: 0.6em 1em;
+  list-style: none;
+  max-inline-size: 100%;
+}
+.jsy-manual .manual-resources li {
+  margin: 0;
+}
+.jsy-manual .manual-page {
+  margin-block: 1.25em;
+}

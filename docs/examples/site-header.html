@@ -1,0 +1,140 @@
+<header class="jsy-masthead">
+  <div class="jsy-wrap jsy-masthead__bar">
+    <!-- site identity -->
+    <div class="jsy-masthead__menu" id="site-header-menu" popover>
+      <div class="jsy-masthead__head">
+        <span class="jsy-masthead__title" id="site-header-title">Menu</span>
+        <button class="jsy-button jsy-button--quiet jsy-button--icon" type="button" popovertarget="site-header-menu" popovertargetaction="hide" aria-label="Close menu" autofocus><!-- glyph Close --></button>
+      </div>
+      <nav class="jsy-masthead__links" aria-label="Primary">
+        <details name="site-header-sections">
+          <summary>Guides</summary>
+          <div class="jsy-masthead__panel">
+            <div class="jsy-link-groups">
+              <div>
+                <p class="jsy-link-groups__title">Read a chart</p>
+                <ul>
+                  <li><a href="./article.html"><strong>How to read a tide chart</strong><small>Find the peaks and the time between them.</small></a></li>
+                  <li><a href="./article.html#compare"><strong>Compare two stations</strong><small>Two curves over the same day.</small></a></li>
+                </ul>
+              </div>
+              <div>
+                <p class="jsy-link-groups__title">Work with data</p>
+                <ul>
+                  <li><a href="./technical.html"><strong>Show a gap in a chart</strong><small>What to do about a missing reading.</small></a></li>
+                  <li><a href="./technical.html#average"><strong>Calculate the mean</strong><small>Keep real zeros in the sample.</small></a></li>
+                </ul>
+              </div>
+              <div>
+                <p class="jsy-link-groups__title">Try it yourself</p>
+                <ul>
+                  <li><a href="./practice.html"><strong>Tide chart practice</strong><small>Short questions and review cards.</small></a></li>
+                  <li><a href="./equipment.html"><strong>Field recording kit</strong><small>What to take along.</small></a></li>
+                </ul>
+              </div>
+            </div>
+            <div class="jsy-masthead__feature" style="--jsy-media-position:25% center">
+              <a href="./essay.html">
+                <img src="./images/north-basin.svg" alt="" width="1800" height="830" loading="lazy">
+                <strong>How big is the bay?</strong>
+                <small>A paddler, a sail and a tug show the scale.</small>
+              </a>
+            </div>
+          </div>
+        </details>
+        <details name="site-header-sections">
+          <summary>Stations</summary>
+          <div class="jsy-masthead__panel">
+            <div class="jsy-link-groups">
+              <div>
+                <p class="jsy-link-groups__title">Six stations</p>
+                <ul>
+                  <li><a href="./north-basin.html">North basin</a></li>
+                  <li><a href="./harbour-entrance.html">Harbour entrance</a></li>
+                  <li><a href="./south-quay.html">South quay</a></li>
+                </ul>
+              </div>
+              <div>
+                <p class="jsy-link-groups__title">Further out</p>
+                <ul>
+                  <li><a href="./outer-pier.html">Outer pier</a></li>
+                  <li><a href="./western-inlet.html">Western inlet</a></li>
+                  <li><a href="./east-channel.html">East channel</a></li>
+                </ul>
+              </div>
+              <div>
+                <p class="jsy-link-groups__title">Go there</p>
+                <ul>
+                  <li><a href="./coast.html"><strong>All places</strong><small>Find a station by name or landmark.</small></a></li>
+                  <li><a href="./route.html"><strong>Coastal route</strong><small>One walk from the lighthouse to the bridge.</small></a></li>
+                  <li><a href="./logbook.html"><strong>Coastal logbook</strong><small>Notes from each visit.</small></a></li>
+                </ul>
+              </div>
+            </div>
+            <div class="jsy-masthead__feature">
+              <a href="./outer-pier.html">
+                <img src="./images/outer-pier.svg" alt="" width="1800" height="830" loading="lazy">
+                <strong>This week at Outer pier</strong>
+                <small>One long tide and a quiet morning.</small>
+              </a>
+            </div>
+          </div>
+        </details>
+        <a href="./gallery.html">Gallery</a>
+        <a href="./journal.html">Journal</a>
+      </nav>
+      <div class="jsy-masthead__settings">
+        <div class="jsy-masthead__setting">
+          <button class="jsy-button jsy-button--quiet" type="button" popovertarget="site-header-language" aria-label="Language: English"><!-- glyph Globe -->EN</button>
+          <div class="jsy-popover jsy-menu" id="site-header-language" popover>
+            <p class="jsy-masthead__label">Language</p>
+            <a class="jsy-menu__item" href="./site.html" hreflang="en" lang="en" aria-current="true">English <!-- glyph Check --></a>
+            <a class="jsy-menu__item" href="./site.html" hreflang="de" lang="de">Deutsch</a>
+            <a class="jsy-menu__item" href="./site.html" hreflang="fr" lang="fr">Français</a>
+          </div>
+        </div>
+        <div class="jsy-masthead__setting" data-appearance hidden>
+          <button class="jsy-button jsy-button--quiet jsy-button--icon" type="button" popovertarget="site-header-appearance" aria-label="Appearance"><!-- glyph Contrast --></button>
+          <div class="jsy-popover" id="site-header-appearance" popover>
+            <p class="jsy-masthead__label" id="site-header-appearance-label">Appearance</p>
+            <div class="jsy-segmented" role="radiogroup" aria-labelledby="site-header-appearance-label">
+              <label><input type="radio" name="site-header-appearance" value="light">Light</label>
+              <label><input type="radio" name="site-header-appearance" value="dark">Dark</label>
+              <label><input type="radio" name="site-header-appearance" value="system">System</label>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="jsy-masthead__foot">
+        <div class="jsy-person">
+          <span class="jsy-avatar" data-jsy-tone="1" aria-hidden="true">NB</span>
+          <span class="jsy-person__text"><strong class="jsy-person__name">Nadia Berg</strong><span class="jsy-person__detail">Signed in</span></span>
+          <a class="jsy-button jsy-button--quiet jsy-person__end" href="./logbook.html">Your notes</a>
+        </div>
+        <a class="jsy-button jsy-button--primary" href="./reading-room.html">Join the reading room</a>
+      </div>
+    </div>
+    <div class="jsy-masthead__tools">
+      <button class="jsy-button jsy-button--quiet jsy-button--icon" type="button" popovertarget="site-header-search" aria-label="Search"><!-- glyph Search --></button>
+      <div class="jsy-masthead__account">
+        <button class="jsy-button jsy-button--quiet jsy-button--icon" type="button" popovertarget="site-header-account" aria-label="Your account, Nadia Berg"><!-- glyph Profile --></button>
+        <div class="jsy-popover jsy-menu" id="site-header-account" popover>
+          <p class="jsy-masthead__label">Nadia Berg</p>
+          <a class="jsy-menu__item" href="./logbook.html"><!-- glyph Bookmark -->Your notes</a>
+          <a class="jsy-menu__item" href="./equipment.html"><!-- glyph Checklist -->Your kit</a>
+          <hr>
+          <a class="jsy-menu__item" href="./site.html">Sign out</a>
+        </div>
+      </div>
+      <a class="jsy-button jsy-masthead__action" href="./reading-room.html">Join</a>
+      <button class="jsy-button jsy-button--quiet jsy-button--icon jsy-masthead__toggle" type="button" popovertarget="site-header-menu" aria-label="Menu"><!-- glyph Menu --></button>
+    </div>
+    <search class="jsy-masthead__search" id="site-header-search" popover>
+      <form action="./contents.html">
+        <button class="jsy-button jsy-button--quiet jsy-button--icon" type="submit" aria-label="Search"><!-- glyph Search --></button>
+        <input class="jsy-text-input" type="search" name="q" aria-label="Search Coastal field notes" placeholder="Search field notes" autocomplete="off" enterkeyhint="search" autofocus>
+        <button class="jsy-button jsy-button--quiet" type="button" popovertarget="site-header-search" popovertargetaction="hide">Cancel</button>
+      </form>
+    </search>
+  </div>
+</header>

@@ -1,0 +1,14 @@
+.stations {
+  & .jsy-disclosure__body {
+    gap: var(--jsy-gap);
+  }
+  & a {
+    margin-inline-start: auto;
+  }
+}
+#sample:has(#delayed:checked) [data-status="online"],
+#sample:has(#online:checked) [data-status="delayed"],
+#sample:has(#compare:checked) .stations,
+#sample:has(#compare:not(:checked)) .comparison {
+  display: none;
+}

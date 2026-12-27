@@ -1,0 +1,85 @@
+@import "../layers.css";
+
+@layer jsy.components {
+  :where(.jsy .jsy-popover[popover]) {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    inline-size: 23rem;
+    max-inline-size: calc(100dvi - 2rem);
+    max-block-size: calc(100dvh - 2rem);
+    padding: var(--jsy-inset);
+    border: 1px solid var(--jsy-color-border);
+    border-radius: var(--jsy-radius-panel);
+    background: var(--jsy-color-raised);
+    --jsy-color-ground: var(--jsy-color-raised);
+    color: var(--jsy-color-text);
+    font: inherit;
+    text-align: start;
+    overflow: auto;
+    overscroll-behavior: contain;
+    box-shadow: var(--jsy-shadow-overlay);
+    --_jsy-free-start: var(--jsy-inset);
+    --_jsy-free-end: var(--jsy-inset);
+  }
+  /* It is a sheet of its own, also when it stands in a card. */
+  :where(.jsy .jsy-popover[popover] > *) {
+    --jsy-color-group: var(--jsy-color-surface-soft);
+  }
+  /* The button that opens it is its anchor, on every screen. Without room above and below the
+     button it opens in the middle. A browser tries only the first few places, so each list is short. */
+  @supports (position-area: block-end) and (position-try-fallbacks: flip-block) {
+    @position-try --jsy-popover-below {
+      position-area: block-end;
+    }
+    @position-try --jsy-popover-above {
+      position-area: block-start;
+    }
+    /* The middle of the window is an area too. Without an area, Firefox moves the box by the height that
+       the page has scrolled as soon as its content changes. */
+    @position-try --jsy-popover-centred {
+      position-area: span-all;
+      place-self: center;
+      margin: 0;
+    }
+    /* In a narrow window it moves sideways until it fits. */
+    :where(.jsy .jsy-popover[popover]) {
+      inset: auto;
+      margin: 0.5rem;
+      position-area: block-end span-inline-end;
+      position-try-fallbacks: --jsy-popover-below, --jsy-popover-above, --jsy-popover-centred;
+    }
+    /* With more room it stays in line with one end of its button. */
+    @media (width > 48rem) {
+      :where(.jsy .jsy-popover[popover]) {
+        position-try-fallbacks:
+          flip-inline,
+          flip-block,
+          flip-block flip-inline,
+          --jsy-popover-centred;
+      }
+    }
+  }
+  /* It fades in and out. An older browser shows it at once. A part that shows the content of a
+     closed popover in place sets its opacity and its pointer events back. */
+  :where(.jsy .jsy-popover[popover]) {
+    transition:
+      opacity var(--jsy-motion-duration) var(--jsy-motion-easing),
+      display var(--jsy-motion-duration) allow-discrete,
+      overlay var(--jsy-motion-duration) allow-discrete;
+  }
+  :where(.jsy .jsy-popover[popover]:not(:popover-open)) {
+    opacity: 0;
+    pointer-events: none;
+  }
+  @starting-style {
+    :where(.jsy .jsy-popover[popover]:popover-open) {
+      opacity: 0;
+    }
+  }
+  @media (forced-colors: active) {
+    :where(.jsy .jsy-popover[popover]) {
+      border: 2px solid CanvasText;
+    }
+  }
+}

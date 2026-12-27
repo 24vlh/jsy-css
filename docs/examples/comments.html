@@ -1,0 +1,350 @@
+<div id="sample" class="jsy jsy-stack" data-jsy-appearance="light">
+  <label class="jsy-field jsy-measure" data-demo hidden><span class="jsy-field__label">Preview what happens to the next comment</span>
+    <select class="jsy-select">
+      <option value="published">It is published at once</option>
+      <option value="waiting">It waits for approval</option>
+      <option value="failed">It does not arrive</option>
+    </select>
+  </label>
+  <section class="jsy-comments" aria-labelledby="comments-heading" data-comments="north-basin">
+    <div class="jsy-cluster jsy-cluster--between">
+      <h3 id="comments-heading">Comments <span class="jsy-count" data-total>13</span></h3>
+      <label class="jsy-cluster" data-order hidden><span class="jsy-text-muted">Order</span>
+        <select class="jsy-select jsy-select--fit">
+          <option value="newest">Newest first</option>
+          <option value="oldest">Oldest first</option>
+          <option value="helpful">Most helpful</option>
+        </select>
+      </label>
+    </div>
+    <form class="jsy-composer" action="#sample" id="comment-form">
+      <div class="jsy-composer__frame">
+        <textarea class="jsy-composer__text" name="comment" required data-limit="600" aria-label="Write a comment" placeholder="Ask a question or say what you saw"></textarea>
+        <div class="jsy-composer__foot">
+          <span class="jsy-composer__count" data-count></span>
+          <button type="submit" class="jsy-button jsy-button--primary">Comment</button>
+        </div>
+      </div>
+      <div class="jsy-notice jsy-notice--error jsy-notice--row" data-failed hidden>
+        <div class="jsy-notice__content">
+          <strong class="jsy-notice__title">Your comment was not sent</strong>
+          <p class="jsy-notice__message">The server did not answer. Your words are kept on this device.</p>
+          <div class="jsy-notice__actions"><button type="submit" class="jsy-button">Try again</button></div>
+        </div>
+      </div>
+    </form>
+    <output class="jsy-sr-only"></output>
+    <ol class="jsy-comments__list" id="comment-list">
+      <li>
+        <article class="jsy-comment" id="comment-1" aria-labelledby="comment-1-by">
+          <span class="jsy-avatar" data-jsy-tone="6" aria-hidden="true">OK</span>
+          <header class="jsy-comment__head">
+            <span class="jsy-comment__name" id="comment-1-by">Oona Kask</span>
+            <a class="jsy-comment__time" href="#comment-1"><time datetime="2026-05-16T11:05">16 May, 11:05</time></a>
+            <span data-edited hidden>Edited</span>
+          </header>
+          <button type="button" class="jsy-button jsy-button--quiet jsy-button--icon jsy-comment__more" popovertarget="comment-menu" aria-haspopup="menu" aria-label="More for the comment by Oona Kask" hidden><!-- glyph More --></button>
+          <p class="jsy-comment__text jsy-text-lines">I never knew why the chart stops for ten minutes every morning. Now I know that somebody cleans the pipe. Could the chart say so itself?</p>
+          <div class="jsy-comment__actions">
+            <button type="button" class="jsy-button jsy-button--quiet" aria-pressed="false" data-helpful hidden><!-- glyph Arrow up --> Helpful <span>18</span></button>
+            <button type="button" class="jsy-button jsy-button--quiet" data-reply hidden>Reply</button>
+          </div>
+        </article>
+        <details class="jsy-comment__thread jsy-disclosure jsy-disclosure--quiet" open>
+          <summary>2 replies</summary>
+          <ol class="jsy-comment__replies">
+            <li>
+              <article class="jsy-comment" id="comment-2" aria-labelledby="comment-2-by">
+                <span class="jsy-avatar jsy-avatar--small" data-jsy-tone="1" aria-hidden="true">NB</span>
+                <header class="jsy-comment__head">
+                  <span class="jsy-comment__name" id="comment-2-by">Nadia Berg</span>
+                  <span class="jsy-badge jsy-badge--subtle">Harbour team</span>
+                  <a class="jsy-comment__time" href="#comment-2"><time datetime="2026-05-16T11:20">16 May, 11:20</time></a>
+                  <span data-edited hidden>Edited</span>
+                </header>
+                <button type="button" class="jsy-button jsy-button--quiet jsy-button--icon jsy-comment__more" popovertarget="comment-menu" aria-haspopup="menu" aria-label="More for the comment by Nadia Berg" hidden><!-- glyph More --></button>
+                <p class="jsy-comment__text jsy-text-lines">It will. From June on the gap carries a short note: “Cleaning, back at 08:10”.</p>
+                <div class="jsy-comment__actions">
+                  <button type="button" class="jsy-button jsy-button--quiet" aria-pressed="false" data-helpful hidden><!-- glyph Arrow up --> Helpful <span>9</span></button>
+                  <button type="button" class="jsy-button jsy-button--quiet" data-reply hidden>Reply</button>
+                </div>
+              </article>
+            </li>
+            <li>
+              <article class="jsy-comment" id="comment-3" aria-labelledby="comment-3-by">
+                <span class="jsy-avatar jsy-avatar--small" data-jsy-tone="6" aria-hidden="true">OK</span>
+                <header class="jsy-comment__head">
+                  <span class="jsy-comment__name" id="comment-3-by">Oona Kask</span>
+                  <a class="jsy-comment__time" href="#comment-3"><time datetime="2026-05-16T11:32">16 May, 11:32</time></a>
+                  <span data-edited hidden>Edited</span>
+                </header>
+                <button type="button" class="jsy-button jsy-button--quiet jsy-button--icon jsy-comment__more" popovertarget="comment-menu" aria-haspopup="menu" aria-label="More for the comment by Oona Kask" hidden><!-- glyph More --></button>
+                <p class="jsy-comment__text jsy-text-lines">Thank you. That saves me a call every week.</p>
+                <div class="jsy-comment__actions">
+                  <button type="button" class="jsy-button jsy-button--quiet" aria-pressed="false" data-helpful hidden><!-- glyph Arrow up --> Helpful <span>1</span></button>
+                  <button type="button" class="jsy-button jsy-button--quiet" data-reply hidden>Reply</button>
+                </div>
+              </article>
+            </li>
+          </ol>
+        </details>
+      </li>
+      <li>
+        <article class="jsy-comment" id="comment-4" aria-labelledby="comment-4-by" data-own>
+          <span class="jsy-avatar" data-jsy-tone="3" aria-hidden="true">SA</span>
+          <header class="jsy-comment__head">
+            <span class="jsy-comment__name" id="comment-4-by">Sami Aho</span>
+            <a class="jsy-comment__time" href="#comment-4"><time datetime="2026-05-16T10:48">16 May, 10:48</time></a>
+            <span data-edited>Edited</span>
+          </header>
+          <button type="button" class="jsy-button jsy-button--quiet jsy-button--icon jsy-comment__more" popovertarget="comment-menu" aria-haspopup="menu" aria-label="More for the comment by Sami Aho" hidden><!-- glyph More --></button>
+          <p class="jsy-comment__text jsy-text-lines">At the South quay I measured 1.6&nbsp;m with a stick at half past nine. The gauge said 1.5&nbsp;m. Is ten centimetres normal?</p>
+          <div class="jsy-comment__actions">
+            <button type="button" class="jsy-button jsy-button--quiet" aria-pressed="false" data-helpful hidden><!-- glyph Arrow up --> Helpful <span>7</span></button>
+            <button type="button" class="jsy-button jsy-button--quiet" data-reply hidden>Reply</button>
+          </div>
+        </article>
+        <details class="jsy-comment__thread jsy-disclosure jsy-disclosure--quiet" open>
+          <summary>1 reply</summary>
+          <ol class="jsy-comment__replies">
+            <li>
+              <article class="jsy-comment" id="comment-5" aria-labelledby="comment-5-by">
+                <span class="jsy-avatar jsy-avatar--small" data-jsy-tone="2" aria-hidden="true">TL</span>
+                <header class="jsy-comment__head">
+                  <span class="jsy-comment__name" id="comment-5-by">Tomas Lind</span>
+                  <span class="jsy-badge jsy-badge--subtle">Harbour team</span>
+                  <a class="jsy-comment__time" href="#comment-5"><time datetime="2026-05-16T10:55">16 May, 10:55</time></a>
+                  <span data-edited hidden>Edited</span>
+                </header>
+                <button type="button" class="jsy-button jsy-button--quiet jsy-button--icon jsy-comment__more" popovertarget="comment-menu" aria-haspopup="menu" aria-label="More for the comment by Tomas Lind" hidden><!-- glyph More --></button>
+                <p class="jsy-comment__text jsy-text-lines">Quite normal. A passing boat lifts the water against the wall. Wait for a quiet minute and take the middle one of three readings.</p>
+                <div class="jsy-comment__actions">
+                  <button type="button" class="jsy-button jsy-button--quiet" aria-pressed="false" data-helpful hidden><!-- glyph Arrow up --> Helpful <span>12</span></button>
+                  <button type="button" class="jsy-button jsy-button--quiet" data-reply hidden>Reply</button>
+                </div>
+              </article>
+            </li>
+          </ol>
+        </details>
+      </li>
+      <li>
+        <article class="jsy-comment" id="comment-6" aria-labelledby="comment-6-by" data-own>
+          <span class="jsy-avatar" data-jsy-tone="3" aria-hidden="true">SA</span>
+          <header class="jsy-comment__head">
+            <span class="jsy-comment__name" id="comment-6-by">Sami Aho</span>
+            <a class="jsy-comment__time" href="#comment-6"><time datetime="2026-05-16T10:20">16 May, 10:20</time></a>
+            <span data-edited hidden>Edited</span>
+          </header>
+          <button type="button" class="jsy-button jsy-button--quiet jsy-button--icon jsy-comment__more" popovertarget="comment-menu" aria-haspopup="menu" aria-label="More for the comment by Sami Aho" hidden><!-- glyph More --></button>
+          <p class="jsy-comment__text jsy-text-lines">Is there a picture of the old gauge in the archive? I would love to see it beside the new one.</p>
+          <p class="jsy-status jsy-status--waiting">Waiting for approval. Only you can see it.</p>
+        </article>
+      </li>
+      <li>
+        <article class="jsy-comment" id="comment-7">
+          <span class="jsy-avatar jsy-avatar--more" aria-hidden="true"><!-- glyph Delete --></span>
+          <p class="jsy-comment__head">Removed by the harbour team, because it named a private address.</p>
+        </article>
+        <details class="jsy-comment__thread jsy-disclosure jsy-disclosure--quiet" open>
+          <summary>1 reply</summary>
+          <ol class="jsy-comment__replies">
+            <li>
+              <article class="jsy-comment" id="comment-8" aria-labelledby="comment-8-by">
+                <span class="jsy-avatar jsy-avatar--small" data-jsy-tone="4" aria-hidden="true">IR</span>
+                <header class="jsy-comment__head">
+                  <span class="jsy-comment__name" id="comment-8-by">Ines Roy</span>
+                  <span class="jsy-badge jsy-badge--subtle">Author</span>
+                  <a class="jsy-comment__time" href="#comment-8"><time datetime="2026-05-16T09:40">16 May, 09:40</time></a>
+                  <span data-edited hidden>Edited</span>
+                </header>
+                <button type="button" class="jsy-button jsy-button--quiet jsy-button--icon jsy-comment__more" popovertarget="comment-menu" aria-haspopup="menu" aria-label="More for the comment by Ines Roy" hidden><!-- glyph More --></button>
+                <p class="jsy-comment__text jsy-text-lines">The question about the winter storm is answered in the last paragraph.</p>
+                <div class="jsy-comment__actions">
+                  <button type="button" class="jsy-button jsy-button--quiet" aria-pressed="false" data-helpful hidden><!-- glyph Arrow up --> Helpful <span>3</span></button>
+                  <button type="button" class="jsy-button jsy-button--quiet" data-reply hidden>Reply</button>
+                </div>
+              </article>
+            </li>
+          </ol>
+        </details>
+      </li>
+      <li>
+        <article class="jsy-comment" id="comment-9" aria-labelledby="comment-9-by">
+          <span class="jsy-avatar" data-jsy-tone="5" aria-hidden="true">JR</span>
+          <header class="jsy-comment__head">
+            <span class="jsy-comment__name" id="comment-9-by">Jonas Reed</span>
+            <a class="jsy-comment__time" href="#comment-9"><time datetime="2026-05-15T21:12">15 May, 21:12</time></a>
+            <span data-edited hidden>Edited</span>
+          </header>
+          <button type="button" class="jsy-button jsy-button--quiet jsy-button--icon jsy-comment__more" popovertarget="comment-menu" aria-haspopup="menu" aria-label="More for the comment by Jonas Reed" hidden><!-- glyph More --></button>
+          <p class="jsy-comment__text jsy-text-lines">My grandfather read this gauge by hand from 1961 on. Three times a day, also on holidays, with a pencil on a string so that the wind could not take it.
+
+He told us that the numbers were the easy part. The hard part was to look at the same water every day and still notice when something was different. One morning in March he wrote 1.9 m and underlined it twice. The others thought he had slipped. By noon the lower quay was under water.
+
+I like the new station. It never sleeps and never slips. But I would be glad if somebody still walked down there once a day and looked.</p>
+          <div class="jsy-comment__actions">
+            <button type="button" class="jsy-button jsy-button--quiet" aria-pressed="false" data-helpful hidden><!-- glyph Arrow up --> Helpful <span>41</span></button>
+            <button type="button" class="jsy-button jsy-button--quiet" data-reply hidden>Reply</button>
+          </div>
+        </article>
+      </li>
+      <li>
+        <article class="jsy-comment" id="comment-10" aria-labelledby="comment-10-by">
+          <span class="jsy-avatar" data-jsy-tone="2" aria-hidden="true">PV</span>
+          <header class="jsy-comment__head">
+            <span class="jsy-comment__name" id="comment-10-by">Pavel Vik</span>
+            <a class="jsy-comment__time" href="#comment-10"><time datetime="2026-05-15T18:30">15 May, 18:30</time></a>
+            <span data-edited hidden>Edited</span>
+          </header>
+          <button type="button" class="jsy-button jsy-button--quiet jsy-button--icon jsy-comment__more" popovertarget="comment-menu" aria-haspopup="menu" aria-label="More for the comment by Pavel Vik" hidden><!-- glyph More --></button>
+          <p class="jsy-comment__text jsy-text-lines">A small correction: the tube is 40&nbsp;cm wide, not 30. I helped to weld it.</p>
+          <div class="jsy-comment__actions">
+            <button type="button" class="jsy-button jsy-button--quiet" aria-pressed="false" data-helpful hidden><!-- glyph Arrow up --> Helpful <span>22</span></button>
+            <button type="button" class="jsy-button jsy-button--quiet" data-reply hidden>Reply</button>
+          </div>
+        </article>
+        <details class="jsy-comment__thread jsy-disclosure jsy-disclosure--quiet" open>
+          <summary>1 reply</summary>
+          <ol class="jsy-comment__replies">
+            <li>
+              <article class="jsy-comment" id="comment-11" aria-labelledby="comment-11-by">
+                <span class="jsy-avatar jsy-avatar--small" data-jsy-tone="4" aria-hidden="true">IR</span>
+                <header class="jsy-comment__head">
+                  <span class="jsy-comment__name" id="comment-11-by">Ines Roy</span>
+                  <span class="jsy-badge jsy-badge--subtle">Author</span>
+                  <a class="jsy-comment__time" href="#comment-11"><time datetime="2026-05-15T19:02">15 May, 19:02</time></a>
+                  <span data-edited hidden>Edited</span>
+                </header>
+                <button type="button" class="jsy-button jsy-button--quiet jsy-button--icon jsy-comment__more" popovertarget="comment-menu" aria-haspopup="menu" aria-label="More for the comment by Ines Roy" hidden><!-- glyph More --></button>
+                <p class="jsy-comment__text jsy-text-lines">You are right. The text now says 40&nbsp;cm. Thank you for the weld, too.</p>
+                <div class="jsy-comment__actions">
+                  <button type="button" class="jsy-button jsy-button--quiet" aria-pressed="false" data-helpful hidden><!-- glyph Arrow up --> Helpful <span>15</span></button>
+                  <button type="button" class="jsy-button jsy-button--quiet" data-reply hidden>Reply</button>
+                </div>
+              </article>
+            </li>
+          </ol>
+        </details>
+      </li>
+      <li>
+        <article class="jsy-comment" id="comment-12" aria-labelledby="comment-12-by">
+          <span class="jsy-avatar" data-jsy-tone="1" aria-hidden="true">MH</span>
+          <header class="jsy-comment__head">
+            <span class="jsy-comment__name" id="comment-12-by">Mira Holt</span>
+            <a class="jsy-comment__time" href="#comment-12"><time datetime="2026-05-15T16:44">15 May, 16:44</time></a>
+            <span data-edited hidden>Edited</span>
+          </header>
+          <button type="button" class="jsy-button jsy-button--quiet jsy-button--icon jsy-comment__more" popovertarget="comment-menu" aria-haspopup="menu" aria-label="More for the comment by Mira Holt" hidden><!-- glyph More --></button>
+          <p class="jsy-comment__text jsy-text-lines">We read this at school today. The children now want to build a gauge from a bottle.</p>
+          <div class="jsy-comment__actions">
+            <button type="button" class="jsy-button jsy-button--quiet" aria-pressed="false" data-helpful hidden><!-- glyph Arrow up --> Helpful <span>26</span></button>
+            <button type="button" class="jsy-button jsy-button--quiet" data-reply hidden>Reply</button>
+          </div>
+        </article>
+      </li>
+      <li>
+        <article class="jsy-comment" id="comment-13" aria-labelledby="comment-13-by">
+          <span class="jsy-avatar" data-jsy-tone="6" aria-hidden="true">LB</span>
+          <header class="jsy-comment__head">
+            <span class="jsy-comment__name" id="comment-13-by">Lena Brandt</span>
+            <a class="jsy-comment__time" href="#comment-13"><time datetime="2026-05-15T15:10">15 May, 15:10</time></a>
+            <span data-edited hidden>Edited</span>
+          </header>
+          <button type="button" class="jsy-button jsy-button--quiet jsy-button--icon jsy-comment__more" popovertarget="comment-menu" aria-haspopup="menu" aria-label="More for the comment by Lena Brandt" hidden><!-- glyph More --></button>
+          <p class="jsy-comment__text jsy-text-lines">Which station should I look at before I row out from the Western inlet?</p>
+          <div class="jsy-comment__actions">
+            <button type="button" class="jsy-button jsy-button--quiet" aria-pressed="false" data-helpful hidden><!-- glyph Arrow up --> Helpful <span>2</span></button>
+            <button type="button" class="jsy-button jsy-button--quiet" data-reply hidden>Reply</button>
+          </div>
+        </article>
+        <details class="jsy-comment__thread jsy-disclosure jsy-disclosure--quiet" open>
+          <summary>1 reply</summary>
+          <ol class="jsy-comment__replies">
+            <li>
+              <article class="jsy-comment" id="comment-14" aria-labelledby="comment-14-by">
+                <span class="jsy-avatar jsy-avatar--small" data-jsy-tone="1" aria-hidden="true">NB</span>
+                <header class="jsy-comment__head">
+                  <span class="jsy-comment__name" id="comment-14-by">Nadia Berg</span>
+                  <span class="jsy-badge jsy-badge--subtle">Harbour team</span>
+                  <a class="jsy-comment__time" href="#comment-14"><time datetime="2026-05-15T15:25">15 May, 15:25</time></a>
+                  <span data-edited hidden>Edited</span>
+                </header>
+                <button type="button" class="jsy-button jsy-button--quiet jsy-button--icon jsy-comment__more" popovertarget="comment-menu" aria-haspopup="menu" aria-label="More for the comment by Nadia Berg" hidden><!-- glyph More --></button>
+                <p class="jsy-comment__text jsy-text-lines">Western inlet for the height and Outer pier for the wind. If Outer pier reports more than 8&nbsp;m/s, stay in.</p>
+                <div class="jsy-comment__actions">
+                  <button type="button" class="jsy-button jsy-button--quiet" aria-pressed="false" data-helpful hidden><!-- glyph Arrow up --> Helpful <span>11</span></button>
+                  <button type="button" class="jsy-button jsy-button--quiet" data-reply hidden>Reply</button>
+                </div>
+              </article>
+            </li>
+          </ol>
+        </details>
+      </li>
+    </ol>
+    <div class="jsy-cluster" data-rest hidden>
+      <button type="button" class="jsy-button" aria-controls="comment-list">Show older comments</button>
+      <span class="jsy-text-muted" data-shown></span>
+    </div>
+    <div class="jsy-popover jsy-menu" id="comment-menu" popover role="menu" aria-label="Comment">
+      <button type="button" role="menuitem" data-do="link"><!-- glyph Link --> Copy the link</button>
+      <button type="button" role="menuitem" data-do="edit"><!-- glyph Edit --> Edit</button>
+      <button type="button" role="menuitem" data-do="delete" class="jsy-menu__item--negative"><!-- glyph Delete --> Delete</button>
+      <button type="button" role="menuitem" data-do="hide"><!-- glyph Eye off --> Hide for me</button>
+      <button type="button" role="menuitem" data-do="report"><!-- glyph Warning --> Report</button>
+    </div>
+    <dialog class="jsy-dialog jsy-dialog--compact" id="report-comment" aria-labelledby="report-comment-title">
+      <form method="dialog">
+        <header class="jsy-dialog__header"><h2 class="jsy-dialog__title" id="report-comment-title">Report this comment</h2></header>
+        <div class="jsy-dialog__body jsy-stack">
+          <fieldset class="jsy-choices">
+            <legend>What is wrong with it?</legend>
+            <label class="jsy-choice"><input type="radio" class="jsy-radio" name="reason" value="unkind" checked> It hurts somebody</label>
+            <label class="jsy-choice"><input type="radio" class="jsy-radio" name="reason" value="private"> It shows something private</label>
+            <label class="jsy-choice"><input type="radio" class="jsy-radio" name="reason" value="spam"> It is advertising</label>
+          </fieldset>
+          <p class="jsy-text-muted">The harbour team reads every report. The writer does not learn who sent it.</p>
+        </div>
+        <footer class="jsy-dialog__footer">
+          <button type="submit" class="jsy-button" value="cancel">Cancel</button>
+          <button type="submit" class="jsy-button jsy-button--primary" value="report">Send the report</button>
+        </footer>
+      </form>
+    </dialog>
+    <template data-composer>
+    <form class="jsy-composer" action="#sample">
+      <div class="jsy-composer__frame">
+        <textarea class="jsy-composer__text" name="comment" required data-limit="600" aria-label="Write a reply" placeholder="Write a reply"></textarea>
+        <div class="jsy-composer__foot">
+          <span class="jsy-composer__count" data-count></span>
+          <button type="button" class="jsy-button jsy-button--quiet" data-cancel>Cancel</button>
+          <button type="submit" class="jsy-button jsy-button--primary">Reply</button>
+        </div>
+      </div>
+      <div class="jsy-notice jsy-notice--error jsy-notice--row" data-failed hidden>
+        <div class="jsy-notice__content">
+          <strong class="jsy-notice__title">Your comment was not sent</strong>
+          <p class="jsy-notice__message">The server did not answer. Your words are kept on this device.</p>
+          <div class="jsy-notice__actions"><button type="submit" class="jsy-button">Try again</button></div>
+        </div>
+      </div>
+    </form>
+    </template>
+    <template data-new>
+      <article class="jsy-comment" data-own>
+        <span class="jsy-avatar" data-jsy-tone="3" aria-hidden="true">SA</span>
+        <header class="jsy-comment__head">
+          <span class="jsy-comment__name">Sami Aho</span>
+          <a class="jsy-comment__time" href="#sample"><time>Just now</time></a>
+          <span data-edited hidden>Edited</span>
+        </header>
+        <button type="button" class="jsy-button jsy-button--quiet jsy-button--icon jsy-comment__more" popovertarget="comment-menu" aria-haspopup="menu" aria-label="More for your comment"><!-- glyph More --></button>
+        <p class="jsy-comment__text jsy-text-lines"></p>
+        <p class="jsy-status jsy-status--waiting" data-waiting hidden>Waiting for approval. Only you can see it.</p>
+        <div class="jsy-comment__actions">
+          <button type="button" class="jsy-button jsy-button--quiet" aria-pressed="false" data-helpful><!-- glyph Arrow up --> Helpful <span>0</span></button>
+          <button type="button" class="jsy-button jsy-button--quiet" data-reply>Reply</button>
+        </div>
+      </article>
+    </template>
+  </section>
+</div>

@@ -1,0 +1,57 @@
+<div id="sample" class="jsy" data-jsy-appearance="light">
+  <form class="jsy-offers" action="./reading-room.html" aria-labelledby="offers-heading">
+    <div class="jsy-cluster jsy-cluster--between">
+      <h3 id="offers-heading">Read along with the harbour</h3>
+      <fieldset class="jsy-choices">
+        <legend class="jsy-sr-only">How often you pay</legend>
+        <div class="jsy-segmented">
+          <label><input type="radio" name="period" value="month" checked>Monthly</label>
+          <label><input type="radio" name="period" value="year">Yearly, two months free</label>
+        </div>
+      </fieldset>
+    </div>
+    <div class="jsy-offers__plans">
+      <section class="jsy-offer" aria-labelledby="offer-visitor">
+        <h4 class="jsy-offer__name" id="offer-visitor">Visitor <span class="jsy-badge jsy-badge--subtle">Your plan</span></h4>
+        <p class="jsy-offer__price"><strong>€0</strong><small>For as long as you like</small></p>
+        <p>For everybody who looks in now and then.</p>
+        <p class="jsy-status jsy-status--positive">You have this plan</p>
+        <ul class="jsy-points">
+          <li>All readings of the last day</li>
+          <li>Three articles a month</li>
+          <li>The monthly letter</li>
+        </ul>
+      </section>
+      <section class="jsy-offer jsy-offer--recommended" aria-labelledby="offer-reader">
+        <h4 class="jsy-offer__name" id="offer-reader">Reader <span class="jsy-badge">Our suggestion</span></h4>
+        <p class="jsy-offer__price">
+          <span data-jsy-period="month"><strong>€6</strong> a month<small>Stop at the end of any month</small></span>
+          <span data-jsy-period="year"><strong>€60</strong> a year<small>€5 a month, paid once</small></span>
+        </p>
+        <p>For people who want to read everything and look back.</p>
+        <button type="submit" class="jsy-button jsy-button--primary" name="plan" value="reader">Become a reader</button>
+        <ul class="jsy-points">
+          <li>Everything a visitor has</li>
+          <li>All articles and films</li>
+          <li>Readings back to 1961</li>
+          <li>Comments and notes of your own</li>
+        </ul>
+      </section>
+      <section class="jsy-offer" aria-labelledby="offer-crew">
+        <h4 class="jsy-offer__name" id="offer-crew">Crew</h4>
+        <p class="jsy-offer__price">
+          <span data-jsy-period="month"><strong>€18</strong> a month<small>For up to five people</small></span>
+          <span data-jsy-period="year"><strong>€180</strong> a year<small>€15 a month, for up to five people</small></span>
+        </p>
+        <p>For a school class, a club or a boat.</p>
+        <button type="submit" class="jsy-button" name="plan" value="crew">Choose Crew</button>
+        <ul class="jsy-points">
+          <li>Everything a reader has</li>
+          <li>Five people with one bill</li>
+          <li>A visit to one station each year</li>
+        </ul>
+      </section>
+    </div>
+    <p class="jsy-text-muted">Prices include tax. You see the total before you pay.</p>
+  </form>
+</div>

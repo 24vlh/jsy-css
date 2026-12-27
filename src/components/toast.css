@@ -1,0 +1,113 @@
+@import "../layers.css";
+
+@layer jsy.components {
+  :where(.jsy .jsy-toast-region) {
+    display: grid;
+    gap: var(--jsy-gap-inline);
+    grid-template-columns: minmax(0, 1fr);
+    min-inline-size: 0;
+  }
+  :where(.jsy .jsy-toast-region__stack) {
+    container: jsy-toast-stack / inline-size;
+    display: grid;
+    gap: var(--jsy-gap-inline);
+    grid-template-columns: minmax(0, 1fr);
+    max-block-size: var(--jsy-toast-limit, 45dvb);
+    overflow: auto;
+    overscroll-behavior: contain;
+    scroll-padding-block: var(--jsy-gap-inline);
+  }
+  @container jsy-toast-stack (min-width: 36em) {
+    :where(.jsy .jsy-toast-region__stack .jsy-notice__content) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      column-gap: var(--jsy-gap-inline);
+    }
+    :where(.jsy .jsy-toast-region__stack .jsy-notice__content > *) {
+      grid-column: 1;
+    }
+    :where(.jsy .jsy-toast-region__stack .jsy-notice__actions) {
+      grid-area: 1 / 2 / 3;
+      align-self: center;
+      max-inline-size: 15em;
+    }
+  }
+  :where(.jsy .jsy-toast-region__stack:not(:has(> :not([hidden])))) {
+    display: none;
+  }
+  /* A new message fades in and settles. It never slides across the page. */
+  :where(.jsy .jsy-toast-region__stack > *) {
+    transition:
+      opacity var(--jsy-motion-duration-panel) var(--jsy-motion-enter),
+      translate var(--jsy-motion-duration-panel) var(--jsy-motion-enter);
+  }
+  @starting-style {
+    :where(.jsy .jsy-toast-region__stack > *) {
+      opacity: 0;
+      translate: 0 var(--jsy-motion-distance);
+    }
+  }
+  :where(.jsy .jsy-toast-region--viewport) {
+    /* Clear of the rounded corners and the home bar of a phone. */
+    --_jsy-side: max(
+      var(--jsy-gap-inline),
+      env(safe-area-inset-left, 0px),
+      env(safe-area-inset-right, 0px)
+    );
+    --_jsy-above: max(var(--jsy-gap-inline), env(safe-area-inset-top, 0px));
+    /* A message never covers an action, so it stands above the bars at the lower edge. */
+    --_jsy-below: max(
+      var(--jsy-gap-inline) +
+      var(--jsy-bars-height, calc(var(--_jsy-bars, 0rem) * var(--jsy-scale))),
+      env(safe-area-inset-bottom, 0px)
+    );
+    position: fixed;
+    z-index: var(--jsy-layer-toast);
+    inset-block-end: var(--_jsy-below);
+    inset-inline-end: var(--_jsy-side);
+    inline-size: min(26rem, 100% - 2 * var(--_jsy-side));
+    max-block-size: calc(100dvb - var(--_jsy-above) - var(--_jsy-below));
+    overflow: auto;
+    border-radius: var(--jsy-radius-default);
+  }
+  /* The page says how high its bars reach. Without a script each kind counts with its usual height. */
+  :where(html:has(.jsy .jsy-selection__bar:not([hidden], [hidden] *, dialog *))) {
+    --_jsy-bars: 4.5rem;
+  }
+  @media (min-height: 30rem) {
+    :where(html:has(.jsy .jsy-toolbar--sticky-end:not([hidden], [hidden] *, dialog *))) {
+      --_jsy-bars: 4.5rem;
+    }
+  }
+  @media (width < 44rem) {
+    :where(html:has(.jsy .jsy-navigation--bottom:not([hidden], [hidden] *, dialog *))) {
+      --_jsy-bars: 4.5rem;
+    }
+  }
+  :where(html:has(.jsy .jsy-consent:not([hidden], [hidden] *, dialog *))) {
+    --_jsy-bars: 11rem;
+  }
+  :where(.jsy .jsy-toast-region--top) {
+    inset-block: var(--_jsy-above) auto;
+  }
+  :where(.jsy .jsy-toast-region--start) {
+    inset-inline: var(--_jsy-side) auto;
+  }
+  :where(.jsy .jsy-toast-region--center) {
+    inset-inline: 0;
+    margin-inline: auto;
+  }
+  /* A short message is no part of a printed page. */
+  @media print {
+    :where(.jsy .jsy-toast-region--viewport) {
+      display: none;
+    }
+  }
+}
+
+@layer jsy.joins {
+  /* It covers the page, so a border in its own colour sets it apart. */
+  :where(.jsy .jsy-toast-region--viewport :where(.jsy-notice)) {
+    border-width: max(1px, var(--jsy-line-state));
+  }
+}

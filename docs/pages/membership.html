@@ -1,0 +1,133 @@
+<div class="guide-intro">
+  <p>Show what each plan costs and gives, where somebody stands today and the one step that comes next. No tricks, no hurry.</p>
+</div>
+<div class="jsy-manual__examples">
+  <template data-example="One plan" data-note="The name, the price, for whom it is, the step and what it holds. Always in this order." data-quick>
+    <section class="jsy-offer" aria-labelledby="one-offer">
+      <h3 class="jsy-offer__name" id="one-offer">Reader</h3>
+      <p class="jsy-offer__price"><strong>€6</strong> a month<small>Stop at the end of any month</small></p>
+      <p>For people who want to read everything.</p>
+      <a class="jsy-button jsy-button--primary" href="./reading-room.html">Become a reader</a>
+      <ul class="jsy-points">
+        <li>All articles and films</li>
+        <li>Readings back to 1961</li>
+      </ul>
+    </section>
+  </template>
+  <template data-example="An article for readers" data-note="The beginning is real text. Then one box says what follows and what to do.">
+    <article class="jsy-stack">
+      <h3>The night of 1.9 metres</h3>
+      <p>In March 1962 the water rose faster than anybody had seen. One man with a pencil noticed it first.</p>
+      <p class="jsy-clip jsy-clip--lines" style="--jsy-lines:2">He had read the gauge at six in the morning, as on every other day, and the number was wrong. Not a little wrong, but by half a metre. So he walked back down to the wall and read it again, and then he ran.</p>
+      <section class="jsy-box">
+        <div class="jsy-state__message">
+          <span class="jsy-state__sign jsy-state__sign--action"><!-- glyph Lock --></span>
+          <h4>The rest is for readers</h4>
+          <p>Six more minutes, two charts and a film.</p>
+          <div class="jsy-state__actions">
+            <a class="jsy-button jsy-button--primary" href="./membership.html">See the plans</a>
+            <a class="jsy-button jsy-button--quiet" href="./sign-in.html">I have a plan</a>
+          </div>
+        </div>
+      </section>
+    </article>
+  </template>
+  <template data-example="Where a member stands" data-note="Six moments of one plan: paid, due, failed, paused, ending and ended. A page shows one of them. Each names a date and what stays open." data-wide>
+    <div class="jsy-grid" style="--jsy-column-min:22em">
+      <section class="jsy-box jsy-stack">
+        <div class="jsy-health jsy-health--positive">
+          <span class="jsy-health__sign"><!-- glyph Check --></span>
+          <div class="jsy-health__text">
+            <h3>Paid until 16 June</h3>
+            <p>The next €6 comes from the card that ends in 42.</p>
+          </div>
+          <button type="button" class="jsy-button">See the bills</button>
+        </div>
+      </section>
+      <section class="jsy-box jsy-stack">
+        <div class="jsy-health jsy-health--running">
+          <span class="jsy-health__sign"><!-- glyph Calendar --></span>
+          <div class="jsy-health__text">
+            <h3>€60 is due on 20 May</h3>
+            <p>For the next year. You need to do nothing if the card that ends in 42 is still right.</p>
+          </div>
+          <button type="button" class="jsy-button">Check the card</button>
+        </div>
+      </section>
+      <section class="jsy-box jsy-stack">
+        <div class="jsy-health jsy-health--negative">
+          <span class="jsy-health__sign"><!-- glyph Error --></span>
+          <div class="jsy-health__text">
+            <h3>The payment did not go through</h3>
+            <p>The bank refused it on 16 May. You can read everything until 30 May.</p>
+          </div>
+          <button type="button" class="jsy-button jsy-button--primary">Pay now</button>
+        </div>
+      </section>
+      <section class="jsy-box jsy-stack">
+        <div class="jsy-health">
+          <span class="jsy-health__sign"><!-- glyph Pause --></span>
+          <div class="jsy-health__text">
+            <h3>Your plan rests until 1 September</h3>
+            <p>You pay nothing until then. Your notes and comments stay.</p>
+          </div>
+          <button type="button" class="jsy-button">Go on now</button>
+        </div>
+      </section>
+      <section class="jsy-box jsy-stack">
+        <div class="jsy-health jsy-health--warning">
+          <span class="jsy-health__sign"><!-- glyph Pending --></span>
+          <div class="jsy-health__text">
+            <h3>Your plan ends on 30 June</h3>
+            <p>You can read everything until that day. Your notes stay for a year.</p>
+          </div>
+          <button type="button" class="jsy-button jsy-button--primary">Keep the plan</button>
+        </div>
+      </section>
+      <section class="jsy-box jsy-stack">
+        <div class="jsy-health">
+          <span class="jsy-health__sign"><!-- glyph Moon --></span>
+          <div class="jsy-health__text">
+            <h3>Your plan ended on 30 April</h3>
+            <p>Your notes stay here until 30 April next year. They wait for you.</p>
+          </div>
+          <button type="button" class="jsy-button">Come back</button>
+        </div>
+      </section>
+    </div>
+  </template>
+  <template data-example="Three plans and two ways to pay" data-note="Switch between monthly and yearly. The current plan and the suggestion are named in words." data-wide data-full>
+    <!-- example -->
+  </template>
+</div>
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>One plan.</strong> The button says what happens, not only “Buy”.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Three plans and two ways to pay.</strong> The form sends <code>plan</code> and <code>period</code>. No script is needed.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-offers</code></td><td>A <code>form</code> around the switch and the plans. The radios have the values <code>month</code> and <code>year</code>.</td></tr>
+      <tr><td><code>.jsy-offers__plans</code></td><td>As many plans in a row as fit. <code>--jsy-column-min</code> sets how narrow one may get, 15em by default.</td></tr>
+      <tr><td><code>.jsy-offer</code></td><td>One plan with exactly five parts: name, price, one sentence, the step and the points. They line up across the plans.</td></tr>
+      <tr><td><code>.jsy-offer--recommended</code></td><td>Give one plan the line in the action colour. Say it in a <code>.jsy-badge</code> too.</td></tr>
+      <tr><td><code>.jsy-offer__name</code></td><td>The heading, with room for a badge at its end.</td></tr>
+      <tr><td><code>.jsy-offer__price</code></td><td>The amount in <code>strong</code>, then the period and a <code>small</code> line.</td></tr>
+      <tr><td><code>.jsy-points</code></td><td>What the plan holds, each point with a <a href="./small-text.html#points">check mark</a>. Start with <strong>Everything a visitor has</strong> and list only what is added.</td></tr>
+      <tr><td><code>data-jsy-period</code></td><td>Mark what belongs to <code>month</code> or <code>year</code>. The other one disappears.</td></tr>
+    </tbody>
+  </table>
+  <h2>What your page does</h2>
+  <ul>
+    <li>Leave the locked part out of the HTML. A class cannot protect it.</li>
+    <li>Use <a href="./status.html">the health sign</a> for the state of a plan, always with a date.</li>
+    <li>Let people stop a plan in as few steps as they started it.</li>
+    <li>Keep notes, comments and downloads readable when a plan ends, and say for how long.</li>
+    <li>Mark an article for members in every list, with <code>.jsy-badge--subtle</code> and the word <strong>Readers</strong>.</li>
+  </ul>
+  <a href="./sign-in.html">Let members in →</a>
+</article>

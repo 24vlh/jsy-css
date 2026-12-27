@@ -1,0 +1,67 @@
+<div class="guide-intro">
+  <p>Show a few measurements that readers can compare at a glance. Use a table when they need to compare many records.</p>
+</div>
+<div class="jsy-manual__examples">
+  <template data-example="Values with actions" data-note="Use .jsy-facts--actions when rows include controls.">
+    <dl class="jsy-facts jsy-facts--actions">
+      <div>
+        <dt>Record</dt>
+        <dd><span class="jsy-facts__value">harbour-all-stations-morning-readings.csv</span><button type="button" class="jsy-button" popovertarget="reading-details">Details</button></dd>
+      </div>
+      <div><dt>Last reading</dt><dd>10:30</dd></div>
+    </dl>
+    <div class="jsy-popover" id="reading-details" popover>Six stations recorded a reading at 10:30.</div>
+  </template>
+  <template data-example="Key number" data-note="Put the quantity beside its label, then add a short interpretation." data-quick>
+    <dl class="jsy-metric">
+      <dt>Ready</dt><dd>4 of 6</dd><dd>Two stations are still checking in.</dd>
+    </dl>
+  </template>
+  <template data-example="Supporting facts" data-note="Use a definition list for values with different units or formats." data-wide>
+    <dl class="jsy-facts">
+      <div><dt>Recorded</dt><dd>12:30</dd></div>
+      <div><dt>Water level</dt><dd>1.8 m</dd></div>
+    </dl>
+  </template>
+  <template data-example="Good, late and failed" data-note="The colour repeats what the label says." data-wide>
+    <div class="jsy-grid" style="--jsy-column-min:11em">
+      <dl class="jsy-metric jsy-metric--positive"><dt>Copied</dt><dd>41</dd><dd>In the last night</dd></dl>
+      <dl class="jsy-metric jsy-metric--warning"><dt>Delayed</dt><dd>2</dd><dd>Waiting for a disk</dd></dl>
+      <dl class="jsy-metric jsy-metric--negative"><dt>Failed</dt><dd>3</dd><dd>Outer pier, since 02:10</dd></dl>
+      <dl class="jsy-metric jsy-metric--long"><dt>Readings kept</dt><dd>1,234,567,890</dd><dd>Since the first gauge</dd></dl>
+    </div>
+  </template>
+  <template data-example="Monitor a station network" data-note="Read the network totals, then inspect one delayed station. Increase the text size to see the labels move above their values as space runs out." data-wide data-full>
+    <!-- example -->
+  </template>
+</div>
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Key number.</strong> Put the quantity beside its label, then add a short interpretation.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Monitor a station network.</strong> Pair every measurement with a label and unit. Use a definition list for supporting values and reserve controls for the rows that need them.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-metric</code></td><td>Emphasise a single measurement and its label.</td></tr>
+      <tr><td><code>.jsy-metric--positive</code></td><td>Highlight a favourable result with its text description.</td></tr>
+      <tr><td><code>.jsy-metric--warning</code></td><td>Call out a value that requires attention.</td></tr>
+      <tr><td><code>.jsy-facts</code></td><td>Use on a definition list for paired terms and values.</td></tr>
+      <tr><td><code>.jsy-facts--stacked</code></td><td>Add to <code>dl.jsy-facts</code> to keep each value below its label even on wide screens. Group each <code>dt</code> and <code>dd</code> in a <code>div</code>.</td></tr>
+      <tr><td><code>.jsy-facts--actions</code></td><td>Align optional controls with the values while keeping passive rows short.</td></tr>
+      <tr><td><code>.jsy-facts__value</code></td><td>Wrap long strings independently of a neighbouring button.</td></tr>
+      <tr><td><code>.jsy-metric--negative</code></td><td>Mark a value that shows a failure. Say so in the label too.</td></tr>
+      <tr><td><code>.jsy-metric--long</code></td><td>Use for a value of nine digits or more. It gets smaller with its card instead of breaking in two. Give it a column of its own, because the card takes the width it is given.</td></tr>
+    </tbody>
+  </table>
+  <h2>Pair a value with its meaning</h2>
+  <p>Use a <code>dl.jsy-metric</code> for a single measure. Put its label in a <code>dt</code>, the value in the first <code>dd</code> and optional context in a second <code>dd</code>. Group related measures with <code>.jsy-grid</code>. The column width here scales with the text.</p>
+  <p>Use <code>.jsy-metric--positive</code> or <code>.jsy-metric--warning</code> only when the label also conveys the meaning. The application defines the reporting interval and calculates the totals.</p>
+  <p>For one object, group each term and value in a <code>div</code> inside <code>dl.jsy-facts</code>. Pairs wrap independently of the page width. Add <code>.jsy-facts--stacked</code> to keep values below their labels.</p>
+  <a href="./tables.html">Compare several stations in a table →</a>
+  <h2>Using the examples</h2>
+  <p>Use <code>.jsy-facts--actions</code> when rows include controls. Wrap a long value in <code>.jsy-facts__value</code> so it can break across lines beside the action. Passive rows use only the space needed by their text. Below 23em the label moves above the action row. Short passive values stay beside their labels down to 11em.</p>
+</article>

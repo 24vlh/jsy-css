@@ -1,0 +1,55 @@
+<div class="guide-intro">
+  <p>Add to a list without losing the place. The reader decides when, and the end of the page stays in reach.</p>
+</div>
+<div class="jsy-manual__examples">
+  <template data-example="A button with a purpose" data-note="Say how much is here and what the next press brings." data-quick>
+    <div class="jsy-more">
+      <p class="jsy-more__count">24 of 86 films</p>
+      <progress class="jsy-progress" value="24" max="86" aria-hidden="true"></progress>
+      <a class="jsy-button" href="?page=2" rel="next">Show 24 more films</a>
+    </div>
+  </template>
+  <template data-example="A long page" data-note="The browser draws the second section when it comes near. Search on the page and links still find it.">
+    <section class="jsy-box">
+      <h3>Morning</h3>
+      <p>The first boat leaves at six.</p>
+    </section>
+    <section class="jsy-box jsy-defer" style="--jsy-defer-height:8rem">
+      <h3>Afternoon</h3>
+      <p>The lock closes for an hour at two.</p>
+    </section>
+  </template>
+  <template data-example="A log that grows" data-note="Press the button and go on reading at the first new day. Switch on loading near the end and scroll. After two loads the list waits for you. The days are part of the example and nothing is sent." data-wide data-full>
+    <!-- example -->
+  </template>
+</div>
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>A button with a purpose.</strong> The link leads to the next page of the list. It works without a script and for search engines.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>A log that grows.</strong> The script replaces the link with a button, adds the entries in place and moves the focus to the first new one.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-more</code></td><td>The end of a list that has more. It centres the number, the button and a message.</td></tr>
+      <tr><td><code>.jsy-more__count</code></td><td>How much is shown and how much there is.</td></tr>
+      <tr><td><code>.jsy-more-entry</code></td><td>Let a new entry arrive with a short movement.</td></tr>
+      <tr><td><code>.jsy-defer</code></td><td>Let the browser skip a section while it is out of view. Use it on whole sections of a long page, not on single rows.</td></tr>
+      <tr><td><code>--jsy-defer-height</code></td><td>The expected height of a deferred section, 30rem by default. A close guess keeps the scroll bar calm.</td></tr>
+    </tbody>
+  </table>
+  <h2>What your page does</h2>
+  <p>Save <a href="./example-load-more.js" download>example-load-more.js</a> beside the HTML. Without it the link opens a longer list.</p>
+  <ul>
+    <li>Set <code>aria-busy="true"</code> on the button while it loads and leave it enabled. It keeps the focus.</li>
+    <li>After a press, move the focus to the first new entry. After loading by itself, leave the focus alone.</li>
+    <li>Stop loading by itself after two times. Otherwise nobody reaches the footer.</li>
+    <li>Write the length of the list into the address, so Back and reload return to the same place.</li>
+    <li>When a load fails, keep the list and let the same button try again.</li>
+    <li>Do not put <code>.jsy-defer</code> around the first screen, a sticky part or a dialog.</li>
+  </ul>
+  <a href="./records.html">Use pages instead →</a>
+</article>

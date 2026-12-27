@@ -1,0 +1,208 @@
+@layer jsy.base {
+  :where(.jsy, .jsy *),
+  :where(.jsy, .jsy *)::before,
+  :where(.jsy, .jsy *)::after {
+    box-sizing: border-box;
+  }
+
+  :where(.jsy) {
+    background-color: var(--jsy-color-canvas);
+    color: var(--jsy-color-text);
+    font-family: var(--jsy-font-body);
+    font-size: var(--jsy-type-body);
+    line-height: var(--jsy-line-height-body);
+    overflow-wrap: anywhere;
+    accent-color: var(--jsy-color-action);
+    /* A phone turned sideways keeps the text size that the page asks for. */
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  :where(body.jsy) {
+    margin: 0;
+  }
+
+  :where(.jsy :is(h1, h2, h3, h4, h5, h6)) {
+    font-weight: 600;
+    line-height: var(--jsy-line-height-heading);
+    letter-spacing: var(--jsy-tracking-heading);
+    text-wrap: balance;
+    margin-block: 0 0.5em;
+  }
+  :where(.jsy h1) {
+    font-size: var(--jsy-type-title);
+    line-height: var(--jsy-line-height-title);
+    letter-spacing: var(--jsy-tracking-title);
+  }
+  :where(.jsy h2) {
+    font-size: var(--jsy-type-heading);
+  }
+  :where(.jsy h3) {
+    font-size: var(--jsy-type-lead);
+    line-height: var(--jsy-line-height-lead);
+  }
+  :where(.jsy :is(h4, h5, h6)) {
+    font-size: 1em;
+    line-height: var(--jsy-line-height-body);
+    letter-spacing: normal;
+  }
+  /* The place that a link or a script moves to keeps some space above it. */
+  :where(.jsy [id][tabindex="-1"]) {
+    scroll-margin-block-start: var(--jsy-gap);
+  }
+  /* Give words the size of a heading without making them one. */
+  :where(.jsy .jsy-text-title) {
+    font-size: var(--jsy-type-title);
+    line-height: var(--jsy-line-height-title);
+    letter-spacing: var(--jsy-tracking-title);
+    font-weight: 600;
+  }
+  :where(.jsy .jsy-text-heading) {
+    font-size: var(--jsy-type-heading);
+    line-height: var(--jsy-line-height-heading);
+    letter-spacing: var(--jsy-tracking-heading);
+    font-weight: 600;
+  }
+  :where(.jsy .jsy-text-action) {
+    color: var(--jsy-color-action);
+  }
+  :where(.jsy .jsy-text-muted) {
+    color: var(--jsy-color-text-muted);
+  }
+  /* Keep the line breaks that someone typed. */
+  :where(.jsy .jsy-text-lines) {
+    white-space: pre-wrap;
+  }
+  :where(.jsy p) {
+    max-inline-size: var(--jsy-content-measure);
+    margin-block: 0 1em;
+    text-wrap: pretty;
+  }
+  /* A match that a search found. */
+  :where(.jsy mark) {
+    padding-inline: 0.125em;
+    border-radius: 0.1875em;
+    background-color: var(--jsy-color-mark);
+    color: var(--jsy-color-on-mark);
+  }
+  :where(.jsy small) {
+    font-size: var(--jsy-type-small);
+    line-height: var(--jsy-line-height-small);
+  }
+  /* Code reads from left to right in every language. Its signs keep their order in a page that does
+     not. */
+  :where(.jsy :is(pre, code, kbd, samp)) {
+    direction: ltr;
+    unicode-bidi: isolate;
+    font-family: var(--jsy-font-mono);
+    /* Some fonts join signs. The two strokes of an address then look like one letter and a space. */
+    font-variant-ligatures: none;
+  }
+  :where(.jsy pre) {
+    overflow: auto;
+  }
+  /* A browser may end a line after any hyphen, and an option that is torn there reads as another
+     command. A whole word moves to the next line instead and breaks only when it is longer than a
+     line. Code in a sentence is whole by itself. A box of its own would lose the line of a link or
+     of a deleted text. */
+  :where(.jsy .jsy-whole, .jsy code:not(:is(pre, a, del, ins, s) *)) {
+    display: inline-block;
+    max-inline-size: 100%;
+  }
+  :where(.jsy :is(ul, ol)) {
+    padding-inline-start: 1.35em;
+  }
+  :where(.jsy li + li) {
+    margin-block-start: 0.5em;
+  }
+  /* It only chooses the file. The frame around it reaches the picture itself. */
+  :where(.jsy picture) {
+    display: contents;
+    border-radius: inherit;
+  }
+  :where(.jsy :is(img, video, svg)) {
+    max-inline-size: 100%;
+  }
+  :where(.jsy :is(img, video)) {
+    block-size: auto;
+  }
+  /* An SVG in the page itself fills its frame. */
+  :where(.jsy svg.jsy-drawing) {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+  }
+  /* A picture keeps its own colours, also in high contrast. */
+  :where(.jsy svg.jsy-drawing--picture) {
+    border-radius: var(--jsy-radius-panel);
+    forced-color-adjust: none;
+  }
+
+  :where(.jsy a:any-link) {
+    color: var(--jsy-color-action);
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: max(1px, 0.07em);
+  }
+  :where(.jsy a:any-link:hover) {
+    color: var(--jsy-color-action-hover);
+    text-decoration-thickness: 0.12em;
+  }
+
+  :where(.jsy :is(button, input, select, textarea)) {
+    font: inherit;
+    max-inline-size: 100%;
+  }
+  :where(
+    .jsy button,
+    .jsy select,
+    .jsy
+      input:not([type="checkbox"], [type="radio"], [type="range"], [type="image"], [type="hidden"])
+  ) {
+    min-block-size: var(--jsy-control-target);
+  }
+  :where(.jsy button) {
+    min-inline-size: var(--jsy-control-target);
+  }
+  :where(.jsy :is(button:enabled, summary)) {
+    cursor: pointer;
+  }
+  /* Two quick taps press twice. They never zoom the page. */
+  :where(.jsy :is(button, summary, label, a, input)) {
+    touch-action: manipulation;
+  }
+  :where(.jsy :disabled) {
+    cursor: not-allowed;
+  }
+  :where(.jsy, .jsy *)::selection {
+    background: var(--jsy-color-action);
+    color: var(--jsy-color-on-action);
+  }
+}
+
+@layer jsy.joins {
+  /* What takes the focus or what a link leads to stops clear of every bar that stays in view. The
+     element around a bar says how much room it needs, and everything inside reads it here. Where each
+     control looked for the bar itself, one changed word made the browser style a long page again. */
+  :where(.jsy *) {
+    scroll-margin-block-start: var(--_jsy-room-toolbar, revert-layer);
+    scroll-margin-block-end: var(--_jsy-room-toolbar-end, revert-layer);
+  }
+  :where(.jsy [id]) {
+    scroll-margin-block-start: var(--_jsy-room-masthead, var(--_jsy-room-toolbar, revert-layer));
+  }
+  :where(.jsy :is(a, button, input, select, textarea, summary, [tabindex])) {
+    scroll-margin-block-start: var(
+      --_jsy-room-masthead,
+      var(--_jsy-room-banner, var(--_jsy-room-toolbar, revert-layer))
+    );
+    scroll-margin-block-end: var(--_jsy-room-consent, var(--_jsy-room-toolbar-end, revert-layer));
+  }
+  /* Only a phone has its menu at the lower edge. */
+  @container jsy-shell (inline-size < 44em) {
+    :where(.jsy :is(a, button, input, select, textarea, summary, [tabindex])) {
+      scroll-margin-block-end: var(
+        --_jsy-room-consent,
+        var(--_jsy-room-toolbar-end, var(--_jsy-room-menu, revert-layer))
+      );
+    }
+  }
+}

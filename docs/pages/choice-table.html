@@ -1,0 +1,114 @@
+<div class="guide-intro">
+  <p>Many choices of the same kind in one view: rights for roles, ways to be told, letters for people. On a phone each row becomes its own small group.</p>
+</div>
+<div class="jsy-manual__examples">
+  <template data-example="Who gets which letter" data-note="In a narrow place every choice carries its own word." data-quick>
+    <div class="jsy-choice-table">
+      <table>
+        <thead><tr><th scope="col">Letter</th><th scope="col" id="to-ines">Ines</th><th scope="col" id="to-sami">Sami</th></tr></thead>
+        <tbody>
+          <tr>
+            <th scope="row" id="morning">Morning report</th>
+            <td><label class="jsy-choice-table__cell"><input type="checkbox" class="jsy-checkbox" checked aria-labelledby="morning to-ines"><span class="jsy-choice-table__label">Ines</span></label></td>
+            <td><label class="jsy-choice-table__cell"><input type="checkbox" class="jsy-checkbox" aria-labelledby="morning to-sami"><span class="jsy-choice-table__label">Sami</span></label></td>
+          </tr>
+          <tr>
+            <th scope="row" id="warnings">Warnings</th>
+            <td><label class="jsy-choice-table__cell"><input type="checkbox" class="jsy-checkbox" checked aria-labelledby="warnings to-ines"><span class="jsy-choice-table__label">Ines</span></label></td>
+            <td><label class="jsy-choice-table__cell"><input type="checkbox" class="jsy-checkbox" checked aria-labelledby="warnings to-sami"><span class="jsy-choice-table__label">Sami</span></label></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </template>
+  <template data-example="A choice that is fixed" data-note="Something that cannot be switched off stays in the table and says why.">
+    <div class="jsy-choice-table">
+      <table>
+        <thead><tr><th scope="col">What this site keeps</th><th scope="col" id="keep-yes">Allow</th><th scope="col" id="keep-no">Refuse</th></tr></thead>
+        <tbody>
+          <tr>
+            <th scope="row"><span id="keep-session">Your sign-in</span> <small>Without it every page would ask again</small></th>
+            <td><label class="jsy-choice-table__cell"><input type="radio" class="jsy-radio" name="keep-session" checked disabled aria-labelledby="keep-session keep-yes"><span class="jsy-choice-table__label">Allow</span></label></td>
+            <td><label class="jsy-choice-table__cell"><input type="radio" class="jsy-radio" name="keep-session" disabled aria-labelledby="keep-session keep-no"><span class="jsy-choice-table__label">Refuse</span></label></td>
+          </tr>
+          <tr>
+            <th scope="row"><span id="keep-count">Counting visits</span> <small>Numbers only, no names</small></th>
+            <td><label class="jsy-choice-table__cell"><input type="radio" class="jsy-radio" name="keep-count" aria-labelledby="keep-count keep-yes"><span class="jsy-choice-table__label">Allow</span></label></td>
+            <td><label class="jsy-choice-table__cell"><input type="radio" class="jsy-radio" name="keep-count" checked aria-labelledby="keep-count keep-no"><span class="jsy-choice-table__label">Refuse</span></label></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </template>
+  <template data-example="How somebody wants to be told" data-note="One radio for each row. The arrow keys move inside the row, Tab goes to the next one." data-wide>
+    <div class="jsy-choice-table">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">What happens</th>
+            <th scope="col" id="way-now">At once</th>
+            <th scope="col" id="way-day">Once a day</th>
+            <th scope="col" id="way-never">Never</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row" id="event-reply">Somebody replies to me</th>
+            <td><label class="jsy-choice-table__cell"><input type="radio" class="jsy-radio" name="tell-reply" value="now" aria-labelledby="event-reply way-now" checked><span class="jsy-choice-table__label">At once</span></label></td>
+            <td><label class="jsy-choice-table__cell"><input type="radio" class="jsy-radio" name="tell-reply" value="day" aria-labelledby="event-reply way-day"><span class="jsy-choice-table__label">Once a day</span></label></td>
+            <td><label class="jsy-choice-table__cell"><input type="radio" class="jsy-radio" name="tell-reply" value="never" aria-labelledby="event-reply way-never"><span class="jsy-choice-table__label">Never</span></label></td>
+          </tr>
+          <tr>
+            <th scope="row" id="event-late">A station is late</th>
+            <td><label class="jsy-choice-table__cell"><input type="radio" class="jsy-radio" name="tell-late" value="now" aria-labelledby="event-late way-now" checked><span class="jsy-choice-table__label">At once</span></label></td>
+            <td><label class="jsy-choice-table__cell"><input type="radio" class="jsy-radio" name="tell-late" value="day" aria-labelledby="event-late way-day"><span class="jsy-choice-table__label">Once a day</span></label></td>
+            <td><label class="jsy-choice-table__cell"><input type="radio" class="jsy-radio" name="tell-late" value="never" aria-labelledby="event-late way-never"><span class="jsy-choice-table__label">Never</span></label></td>
+          </tr>
+          <tr>
+            <th scope="row" id="event-article">A new article</th>
+            <td><label class="jsy-choice-table__cell"><input type="radio" class="jsy-radio" name="tell-article" value="now" aria-labelledby="event-article way-now"><span class="jsy-choice-table__label">At once</span></label></td>
+            <td><label class="jsy-choice-table__cell"><input type="radio" class="jsy-radio" name="tell-article" value="day" aria-labelledby="event-article way-day" checked><span class="jsy-choice-table__label">Once a day</span></label></td>
+            <td><label class="jsy-choice-table__cell"><input type="radio" class="jsy-radio" name="tell-article" value="never" aria-labelledby="event-article way-never"><span class="jsy-choice-table__label">Never</span></label></td>
+          </tr>
+          <tr>
+            <th scope="row" id="event-helpful">Somebody finds my comment helpful</th>
+            <td><label class="jsy-choice-table__cell"><input type="radio" class="jsy-radio" name="tell-helpful" value="now" aria-labelledby="event-helpful way-now"><span class="jsy-choice-table__label">At once</span></label></td>
+            <td><label class="jsy-choice-table__cell"><input type="radio" class="jsy-radio" name="tell-helpful" value="day" aria-labelledby="event-helpful way-day"><span class="jsy-choice-table__label">Once a day</span></label></td>
+            <td><label class="jsy-choice-table__cell"><input type="radio" class="jsy-radio" name="tell-helpful" value="never" aria-labelledby="event-helpful way-never" checked><span class="jsy-choice-table__label">Never</span></label></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </template>
+  <template data-example="Roles and rights" data-note="Scroll down and the roles stay in view. The whole cell takes the press. The owner always has every right, so that column is fixed and says why. Saving is simulated." data-wide data-full>
+    <!-- example -->
+  </template>
+</div>
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Who gets which letter.</strong> The name of a choice comes from its row and its column.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Roles and rights.</strong> A native table with native checkboxes inside a form. It needs no script.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-choice-table</code></td><td>Hold the table. Below 36em each row becomes a group with its name above the choices.</td></tr>
+      <tr><td><code>.jsy-choice-table__scroll</code></td><td>A named <code>section</code> with <code>tabindex="0"</code> for a long table. The headings of rows and columns stay in view. <code>--jsy-choice-table-height</code> sets the height, 36rem at most by default.</td></tr>
+      <tr><td><code>.jsy-choice-table__cell</code></td><td>A <code>label</code> around a <code>.jsy-checkbox</code> or a <code>.jsy-radio</code>. Name the input with <code>aria-labelledby</code> and the <code>id</code> of its row and its column.</td></tr>
+      <tr><td><code>.jsy-choice-table__label</code></td><td>The word of the column. It appears where the headings have no room.</td></tr>
+      <tr><td><code>scope="rowgroup"</code></td><td>A row that names the rows below it. Give each group its own <code>tbody</code>.</td></tr>
+    </tbody>
+  </table>
+  <h2>What your page does</h2>
+  <p>The optional script <a href="./example-choice-table.js" download>example-choice-table.js</a> counts the changes until they are saved.</p>
+  <ul>
+    <li>Say what a right allows in a few words below its name.</li>
+    <li>Leave a fixed choice in the table, disabled, and give the reason in the heading.</li>
+    <li>Save all changes together. Somebody who changes ten rights waits once.</li>
+    <li>Check every right on the server too.</li>
+  </ul>
+  <a href="./activity-log.html">See who changed a right →</a>
+</article>

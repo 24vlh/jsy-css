@@ -1,0 +1,96 @@
+<div class="guide-intro">
+  <p>Everything that happened while somebody was away, newest first, with one thing to do for each entry.</p>
+</div>
+<div class="jsy-manual__examples">
+  <template data-example="Unread and read" data-note="A dot and bold words mark what is new. A screen reader hears the word “Unread”." data-quick>
+    <div class="jsy-inbox">
+      <ul class="jsy-inbox__list">
+        <li class="jsy-inbox__entry" data-jsy-unread>
+          <span class="jsy-dot"></span>
+          <span class="jsy-avatar" data-jsy-tone="4" aria-hidden="true">IR</span>
+          <span class="jsy-inbox__text">
+            <a class="jsy-inbox__open" href="./comments.html"><span class="jsy-sr-only">Unread: </span>Ines Roy replied to your comment</a>
+            <span class="jsy-inbox__detail"><time datetime="2026-05-16T19:02">19:02</time> · “The text now says 40 cm.”</span>
+          </span>
+        </li>
+        <li class="jsy-inbox__entry">
+          <span class="jsy-dot"></span>
+          <span class="jsy-avatar jsy-avatar--square" aria-hidden="true"><!-- glyph Archive --></span>
+          <span class="jsy-inbox__text">
+            <a class="jsy-inbox__open" href="./history.html">The weekly copy is complete</a>
+            <span class="jsy-inbox__detail"><time datetime="2026-05-16T18:10">18:10</time> · 1,344 readings</span>
+          </span>
+        </li>
+      </ul>
+    </div>
+  </template>
+  <template data-example="Nothing yet" data-note="A new member sees this first. It says what will appear and lets them choose.">
+    <div class="jsy-state__message">
+      <span class="jsy-state__sign jsy-state__sign--action"><!-- glyph Notifications --></span>
+      <h3>No notifications yet</h3>
+      <p>Replies to your comments and news from your stations appear here.</p>
+      <div class="jsy-state__actions"><a class="jsy-button" href="./choice-table.html">Choose what you hear about</a></div>
+    </div>
+  </template>
+  <template data-example="The bell" data-note="No number means nothing new. From a hundred on, the exact number helps nobody.">
+    <div class="jsy-cluster" style="--jsy-gap-inline:1.5rem">
+      <button type="button" class="jsy-button jsy-button--quiet jsy-button--icon jsy-bell" aria-label="Notifications, none unread"><!-- glyph Notifications --></button>
+      <button type="button" class="jsy-button jsy-button--quiet jsy-button--icon jsy-bell" aria-label="Notifications, 3 unread"><!-- glyph Notifications --><span class="jsy-count jsy-count--new" aria-hidden="true">3</span></button>
+      <button type="button" class="jsy-button jsy-button--quiet jsy-button--icon jsy-bell" aria-label="Notifications, more than 99 unread"><!-- glyph Notifications --><span class="jsy-count jsy-count--new" aria-hidden="true">99+</span></button>
+    </div>
+  </template>
+  <template data-example="One thing to do" data-note="In a narrow place the button stands below the words. The rest of the entry opens the station.">
+    <div class="jsy-inbox">
+      <ul class="jsy-inbox__list">
+        <li class="jsy-inbox__entry" data-jsy-unread>
+          <span class="jsy-dot"></span>
+          <span class="jsy-avatar jsy-avatar--square" aria-hidden="true"><!-- glyph Activity --></span>
+          <span class="jsy-inbox__text">
+            <a class="jsy-inbox__open" href="./east-channel.html"><span class="jsy-sr-only">Unread: </span>East channel has sent nothing since 09:45</a>
+            <span class="jsy-inbox__detail"><time datetime="2026-05-16T10:30">10:30</time> · Two readings are missing</span>
+          </span>
+          <a class="jsy-button jsy-inbox__action" href="./people.html">Tell the night watch</a>
+        </li>
+      </ul>
+    </div>
+  </template>
+  <template data-example="From an app bar and as a page" data-note="Open the bell, read an entry or mark all as read, and see both places change. In this preview an entry stays on the page instead of opening its target." data-wide data-full>
+    <!-- example -->
+  </template>
+</div>
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Unread and read.</strong> The entry carries <code>data-jsy-unread</code>. Its link covers the whole row.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>From an app bar and as a page.</strong> The panel is a native popover, so it opens without a script. The same entries stand on the page, with more days and a filter.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-bell</code></td><td>A button with an icon and a <code>.jsy-count</code>. Put the number into <code>aria-label</code> too. Set <code>data-jsy-arrived</code> on the count when something new comes in.</td></tr>
+      <tr><td><code>.jsy-inbox</code></td><td>Hold the header and the days. It fits a panel and a page.</td></tr>
+      <tr><td><code>.jsy-inbox--popover</code></td><td>Add it together with <code>.jsy-popover</code> and the <code>popover</code> attribute. The header and the footer stay in view.</td></tr>
+      <tr><td><code>.jsy-inbox__header</code></td><td>The heading and <strong>Mark all as read</strong>.</td></tr>
+      <tr><td><code>.jsy-inbox__footer</code></td><td>The way from the panel to the page.</td></tr>
+      <tr><td><code>.jsy-inbox__day</code></td><td>The heading of a day. Use it as the name of its list.</td></tr>
+      <tr><td><code>.jsy-inbox__list</code></td><td>The entries of one day.</td></tr>
+      <tr><td><code>.jsy-inbox__entry</code></td><td>One entry with a <code>.jsy-dot</code>, a <code>.jsy-avatar</code> and the words. Set <code>data-jsy-unread</code> while it is new.</td></tr>
+      <tr><td><code>.jsy-inbox__text</code></td><td>Hold the link and the detail.</td></tr>
+      <tr><td><code>.jsy-inbox__open</code></td><td>The link to the thing that the entry speaks of. The whole row is its target.</td></tr>
+      <tr><td><code>.jsy-inbox__detail</code></td><td>One quiet line with the time and the content.</td></tr>
+      <tr><td><code>.jsy-inbox__action</code></td><td>The one thing to do, as a button or a link. It stands at the end of a wide row and below the words in a narrow one.</td></tr>
+    </tbody>
+  </table>
+  <h2>What your page does</h2>
+  <p>Save <a href="./example-inbox.js" download>example-inbox.js</a> beside the HTML to try it. Without a script the bell opens the panel and every entry leads to its target.</p>
+  <ul>
+    <li>Mark an entry as read when somebody opens it, not when it only comes into view.</li>
+    <li>Offer <strong>Undo</strong> after <strong>Mark all as read</strong>.</li>
+    <li>Keep an entry in its place while the list is open. Sort it in when the list opens again.</li>
+    <li>Announce a new entry once in an <code>output</code> and never move the focus to it.</li>
+    <li>Send the same number to every open window of the application.</li>
+  </ul>
+  <a href="./notifications.html">Show a short message that goes away again →</a>
+</article>

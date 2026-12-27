@@ -1,0 +1,3 @@
+/* Every selector weighs nothing, so the layer decides and the order of the files never does. A rule
+   for a part that stands on or inside another part belongs to jsy.joins. */
+@layer jsy.tokens, jsy.base, jsy.layout, jsy.components, jsy.patterns, jsy.joins, jsy.utilities;

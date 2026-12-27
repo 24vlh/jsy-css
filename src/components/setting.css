@@ -1,0 +1,106 @@
+@import "../layers.css";
+
+@layer jsy.components {
+  /* Settings that belong together, one below the other. Thin lines part them. */
+  :where(.jsy .jsy-settings) {
+    min-inline-size: 0;
+    border: 1px solid var(--jsy-color-frame);
+    border-block-color: var(--jsy-color-border);
+  }
+  :where(.jsy ul.jsy-settings) {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  :where(.jsy .jsy-settings > * + .jsy-setting) {
+    border-block-start: 1px solid var(--jsy-color-border);
+  }
+  /* The words at the start and one control at the end. Without room for both the control goes below. */
+  :where(.jsy .jsy-setting) {
+    --jsy-icon-size: 1.25em;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem var(--jsy-gap);
+    min-inline-size: 0;
+    min-block-size: calc(var(--jsy-control-target) + 2 * var(--jsy-row-padding));
+    margin: 0;
+    padding: var(--jsy-row-padding) 0.75rem;
+    color: var(--jsy-color-text);
+  }
+  /* A sign stands before the line of the words. What goes below them begins on that line too. */
+  :where(.jsy .jsy-setting:has(> svg:first-child)) {
+    padding-inline-start: calc(0.75rem + var(--jsy-icon-size) + var(--jsy-gap));
+  }
+  :where(.jsy .jsy-setting > svg:first-child) {
+    margin-inline-start: calc(-1 * (var(--jsy-icon-size) + var(--jsy-gap)));
+    color: var(--jsy-color-text-muted);
+  }
+  :where(.jsy .jsy-setting__text) {
+    /* Long words may break before the control goes below. Short ones need only their own width. */
+    flex: 1 1 auto;
+    inline-size: 12em;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+  @supports (inline-size: calc-size(max-content, min(size, 12em))) {
+    :where(.jsy .jsy-setting__text) {
+      inline-size: calc-size(max-content, min(size, 12em));
+    }
+  }
+  :where(.jsy .jsy-setting__title) {
+    display: block;
+    font-weight: 600;
+  }
+  :where(.jsy .jsy-setting__hint) {
+    display: block;
+    max-inline-size: 34em;
+    margin: 0;
+    color: var(--jsy-color-text-muted);
+    font-size: var(--jsy-type-small);
+    line-height: var(--jsy-line-height-small);
+  }
+  :where(.jsy .jsy-setting__text > .jsy-field__error) {
+    margin-block-start: 0.25rem;
+  }
+  :where(.jsy .jsy-setting__control) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--jsy-gap-inline);
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    color: var(--jsy-color-text-muted);
+  }
+  /* A quiet button keeps its place at the end of the row, also below the words. */
+  :where(.jsy .jsy-setting__control:has(> .jsy-button--quiet:only-child)) {
+    margin-inline-start: auto;
+  }
+  /* The whole row belongs to its switch, its checkbox or its page. */
+  :where(.jsy label.jsy-setting, .jsy a.jsy-setting) {
+    cursor: pointer;
+    text-decoration: none;
+  }
+  :where(.jsy label.jsy-setting:has(:disabled)) {
+    cursor: not-allowed;
+    color: var(--jsy-color-disabled);
+  }
+  @media (hover: hover) {
+    :where(.jsy label.jsy-setting:has(:enabled):hover, .jsy a.jsy-setting:any-link:hover) {
+      background-color: var(--jsy-color-hover);
+      box-shadow: inset 0 0 0 var(--jsy-line-state) var(--jsy-color-action);
+    }
+  }
+  :where(.jsy label.jsy-setting:has(:enabled):active, .jsy a.jsy-setting:any-link:active) {
+    background-color: var(--jsy-color-pressed);
+    box-shadow: inset 0 0 0 var(--jsy-line-state) var(--jsy-color-action);
+  }
+  :where(.jsy label.jsy-setting:has(input[aria-busy="true"])) {
+    cursor: progress;
+  }
+  @media (forced-colors: active) {
+    :where(.jsy label.jsy-setting:has(:disabled)) {
+      color: GrayText;
+    }
+  }
+}

@@ -1,0 +1,133 @@
+<!-- biome-ignore-all lint/a11y/useAriaPropsForRole: Native checkboxes expose their checked state. -->
+<div class="guide-intro">
+  <p>One row for one setting: its name, one sentence that explains it, and the control at the end. A narrow window puts the control below the words.</p>
+</div>
+<div class="jsy-manual__examples">
+  <template data-example="A row that is one big target" data-note="Press anywhere in the row. The switch, the name and the explanation belong together." data-quick>
+    <div class="jsy-settings">
+      <label class="jsy-setting">
+        <span class="jsy-setting__text">
+          <span class="jsy-setting__title" id="captions-title">Captions</span>
+          <span class="jsy-setting__hint" id="captions-hint">Show the words of every film.</span>
+        </span>
+        <span class="jsy-switch"><input type="checkbox" role="switch" checked aria-labelledby="captions-title" aria-describedby="captions-hint"></span>
+      </label>
+      <label class="jsy-setting">
+        <span class="jsy-setting__text">
+          <span class="jsy-setting__title" id="next-title">Play the next film</span>
+          <span class="jsy-setting__hint" id="next-hint">Starts five seconds after the end.</span>
+        </span>
+        <span class="jsy-switch"><input type="checkbox" role="switch" aria-labelledby="next-title" aria-describedby="next-hint"></span>
+      </label>
+    </div>
+  </template>
+  <template data-example="When saving fails" data-note="The bar says what happened, where everybody sees it. The changes are still there and the same button tries again.">
+    <form class="jsy-stack" aria-label="Station">
+      <div class="jsy-settings">
+        <div class="jsy-setting">
+          <div class="jsy-setting__text">
+            <label class="jsy-setting__title" for="failed-name">Station name</label>
+          </div>
+          <div class="jsy-setting__control">
+            <input class="jsy-text-input" id="failed-name" name="name" value="Outer pier north">
+          </div>
+        </div>
+      </div>
+      <div class="jsy-toolbar jsy-toolbar--sticky-end">
+        <span class="jsy-status jsy-status--negative" role="alert">Not saved. The station did not answer.</span>
+        <div class="jsy-cluster jsy-toolbar__end">
+          <button class="jsy-button" type="reset">Discard</button>
+          <button class="jsy-button jsy-button--primary" type="button">Save again</button>
+        </div>
+      </div>
+    </form>
+  </template>
+  <template data-example="A change that takes a moment" data-note="Turn both on. The first change succeeds. The second fails, so the switch goes back and the row says why. Both answers are simulated." data-script="slow-switch">
+    <div class="jsy-stack jsy-stack--tight" data-slow-group>
+      <div class="jsy-settings">
+        <label class="jsy-setting">
+          <span class="jsy-setting__text">
+            <span class="jsy-setting__title" id="guest-title" data-name>Guest network</span>
+            <span class="jsy-setting__hint" id="guest-hint">Visitors reach the internet and nothing else.</span>
+          </span>
+          <span class="jsy-switch"><input type="checkbox" role="switch" data-slow aria-labelledby="guest-title" aria-describedby="guest-hint"></span>
+        </label>
+        <label class="jsy-setting">
+          <span class="jsy-setting__text">
+            <span class="jsy-setting__title" id="camera-title" data-name>Quay camera</span>
+            <span class="jsy-setting__hint" id="camera-hint">Records only while something moves.</span>
+            <span class="jsy-field__error" id="camera-error"></span>
+          </span>
+          <span class="jsy-switch"><input type="checkbox" role="switch" data-slow="fails" aria-labelledby="camera-title" aria-describedby="camera-hint camera-error"></span>
+        </label>
+      </div>
+      <output class="jsy-sr-only"></output>
+    </div>
+  </template>
+  <template data-example="A button, a value and a page" data-note="A row with a button is no label. A row that leads to another page is one link, with the present value before the arrow." data-wide>
+    <div class="jsy-settings">
+      <div class="jsy-setting">
+        <!-- glyph Key -->
+        <div class="jsy-setting__text">
+          <span class="jsy-setting__title">Station key</span>
+          <span class="jsy-setting__hint">Used since 3 March. A new key replaces it at once.</span>
+        </div>
+        <div class="jsy-setting__control"><a class="jsy-button" href="./confirmation.html">Replace the key</a></div>
+      </div>
+      <div class="jsy-setting">
+        <!-- glyph Disk -->
+        <div class="jsy-setting__text">
+          <span class="jsy-setting__title">Storage</span>
+          <span class="jsy-setting__hint">Readings of the last two years.</span>
+        </div>
+        <div class="jsy-setting__control">3.2 GB of 8 GB</div>
+      </div>
+      <a class="jsy-setting" href="./colour.html">
+        <!-- glyph Contrast -->
+        <span class="jsy-setting__text">
+          <span class="jsy-setting__title">Appearance</span>
+          <span class="jsy-setting__hint">Colours, contrast and text size.</span>
+        </span>
+        <span class="jsy-setting__control">Follows the system <!-- glyph Arrow right --></span>
+      </a>
+    </div>
+  </template>
+  <template data-example="Settings that are saved together" data-note="Change two settings. A bar at the bottom of the window counts them and stays in view until you save or discard. Saving is simulated and nothing leaves this page." data-wide data-full>
+    <!-- example -->
+  </template>
+</div>
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>A row that is one big target.</strong> Make the row a <code>label</code> and put the switch at its end. Point <code>aria-labelledby</code> at the name and <code>aria-describedby</code> at the explanation, so a screen reader does not read one long name.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Settings that are saved together.</strong> Put related rows in one <code>.jsy-settings</code> below a heading. Add the bar at the end of the form when the changes apply only after Save.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-settings</code></td><td>Frame the rows that belong together, with a line between them.</td></tr>
+      <tr><td><code>.jsy-setting</code></td><td>One row. Use a <code>label</code> for a switch or a checkbox, an <code>a</code> for a page and a <code>div</code> for everything else. An icon can stand first.</td></tr>
+      <tr><td><code>.jsy-setting__text</code></td><td>Hold the name, the explanation and a correction with <code>.jsy-field__error</code>. Add <code>.jsy-field--validate</code> to the row, and the correction waits until the browser refuses the value.</td></tr>
+      <tr><td><code>.jsy-setting__title</code></td><td>Name the setting in two to four words. Use a <code>label</code> with <code>for</code> when the row holds a field.</td></tr>
+      <tr><td><code>.jsy-setting__hint</code></td><td>Say in one sentence what changes for the person.</td></tr>
+      <tr><td><code>.jsy-setting__control</code></td><td>Hold the control at the end, or the present value before an arrow. It goes below the words when there is no room beside them.</td></tr>
+      <tr><td><code>.jsy-toolbar--sticky-end</code></td><td>Add to a <code>.jsy-toolbar</code> at the end of a form. The bar stays at the bottom of the window until the end of the form comes into view. On a phone it takes the place of a menu there, which waits at the end of the page.</td></tr>
+      <tr><td><code>--jsy-toolbar-height</code></td><td>Set on the form when the bar is higher than 6.5rem. A focused field above the bar then stays in full view.</td></tr>
+    </tbody>
+  </table>
+  <h2>Save at once or save together</h2>
+  <p>Let a switch act at once when the change stands alone and can be taken back, such as captions. Show the <a href="./switches.html">waiting state</a> while a device answers. Collect the changes and use the bar when they depend on each other or when they interrupt something, such as the address of a router. Never mix both ways in one group.</p>
+  <h2>What your page does</h2>
+  <p>Save <a href="./example-settings.js" download>example-settings.js</a> beside the HTML to try the bar. Without the script the bar is always there and the form is sent as usual.</p>
+  <ul>
+    <li>Show the bar as soon as one setting differs from what is saved, and hide it when the last change is undone by hand.</li>
+    <li>Keep the bar and the changes when saving fails. Say in the bar what happened and let the same button try again.</li>
+    <li>Save what was there when somebody pressed the button. A change that comes meanwhile keeps the bar.</li>
+    <li>Ask before somebody leaves with changes that are not saved. <a href="./confirmation.html">Confirmation</a> shows how.</li>
+    <li>When the bar disappears, move the focus to the form and say the result in an <code>output</code>.</li>
+    <li>Offer the search of the page when there are more than about thirty settings.</li>
+  </ul>
+  <a href="./confirmation.html">Ask before a step that cannot be undone →</a>
+</article>

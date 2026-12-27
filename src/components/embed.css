@@ -1,0 +1,89 @@
+@import "../layers.css";
+
+@layer jsy.components {
+  /* A film or a map from another site. Nothing leaves the page before someone asks for it. */
+  :where(.jsy .jsy-embed) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--jsy-gap-inline);
+    align-content: start;
+    min-inline-size: 0;
+    margin: 0;
+  }
+  :where(.jsy .jsy-embed__frame) {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    min-inline-size: 0;
+    aspect-ratio: var(--jsy-media-ratio, 16 / 9);
+    border-radius: var(--jsy-radius-panel);
+    background-color: var(--jsy-color-surface);
+  }
+  :where(.jsy .jsy-embed__frame > *) {
+    grid-area: 1 / 1;
+  }
+  :where(.jsy .jsy-embed__frame > .jsy-poster) {
+    aspect-ratio: auto;
+    block-size: 100%;
+  }
+  /* The player appears over the picture when it is ready, never as an empty white area. */
+  :where(.jsy .jsy-embed__frame > iframe) {
+    position: absolute;
+    inset: 0;
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    border: 0;
+    border-radius: inherit;
+    transition: opacity var(--jsy-motion-duration-page) var(--jsy-motion-enter);
+  }
+  :where(.jsy .jsy-embed:not([data-jsy-state="playing"]) > .jsy-embed__frame > iframe) {
+    opacity: 0;
+    pointer-events: none;
+  }
+  /* A message has an edge, also where the surface has the colour of the page. */
+  :where(
+    .jsy .jsy-embed:is([data-jsy-state="blocked"], [data-jsy-state="missing"]) > .jsy-embed__frame
+  ) {
+    border: 1px solid var(--jsy-color-border);
+  }
+  :where(.jsy .jsy-embed__title) {
+    margin: 0;
+    font-size: var(--jsy-type-lead);
+    font-weight: 600;
+    line-height: var(--jsy-line-height-lead);
+  }
+  /* Who sends the film, and what that site learns. */
+  :where(.jsy .jsy-embed__source) {
+    max-inline-size: var(--jsy-content-measure);
+    margin: 0;
+    color: var(--jsy-color-text-muted);
+    font-size: var(--jsy-type-small);
+    line-height: var(--jsy-line-height-small);
+  }
+  @media (forced-colors: active) {
+    :where(.jsy .jsy-embed__frame) {
+      outline: 1px solid CanvasText;
+    }
+  }
+  @media print {
+    :where(.jsy .jsy-embed__frame > iframe, .jsy .jsy-embed .jsy-poster__play) {
+      display: none;
+    }
+  }
+}
+
+@layer jsy.joins {
+  /* The spinner takes the place of the play sign. */
+  :where(.jsy .jsy-embed:not([data-jsy-state="loading"]) :where(.jsy-embed__wait)),
+  :where(.jsy .jsy-embed[data-jsy-state="loading"] .jsy-poster__play > :where(.jsy-icon)) {
+    display: none;
+  }
+  :where(
+    .jsy .jsy-embed:is([data-jsy-state="blocked"], [data-jsy-state="missing"]) :where(.jsy-poster)
+  ),
+  :where(.jsy .jsy-embed:not([data-jsy-state="blocked"]) :where([data-jsy-for="blocked"])),
+  :where(.jsy .jsy-embed:not([data-jsy-state="missing"]) :where([data-jsy-for="missing"])) {
+    display: none;
+  }
+}

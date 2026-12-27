@@ -1,0 +1,22 @@
+name: Something does not work
+description: A part looks wrong, does the wrong thing or cannot be used
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Version of JSY CSS, browser and system
+      placeholder: 1.0.0-rc.1.build.207, Firefox 150, Windows 11
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: What did you do, what happened, and what did you expect?
+      description: If the guide shows it too, name the page. Leave out passwords, keys and personal data, also in pictures.
+    validations:
+      required: true
+  - type: textarea
+    id: code
+    attributes:
+      label: The smallest piece of HTML that shows it
+      render: html

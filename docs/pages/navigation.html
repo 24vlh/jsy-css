@@ -1,0 +1,39 @@
+<div class="guide-intro">
+  <p>Separate the path through an application from the commands that act on the current item.</p>
+</div>
+<div class="jsy-manual__examples">
+  <template data-example="Hierarchy" data-note="Link each parent and use plain text for the current page." data-quick data-wide>
+    <nav class="jsy-breadcrumbs" aria-label="Reading path">
+      <ol><li><a href="./journal.html">Journal</a></li><li><span aria-current="page">Field notes</span></li></ol>
+    </nav>
+  </template>
+  <template data-example="Find and act on a record" data-note="Tab into the station actions. Use Left and Right, Home or End. Open Report time and press Escape to return to its button. View curve opens this station’s chart." data-wide data-full>
+    <!-- example -->
+  </template>
+</div>
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Hierarchy.</strong> Link each parent and use plain text for the current page.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Find and act on a record.</strong> Separate the path to the record from commands that change it. Name each navigation region by purpose.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-breadcrumbs</code></td><td>Apply to the path navigation. Keep the current page last.</td></tr>
+      <tr><td><code>.jsy-toolbar</code></td><td>Arrange related commands across a row that can wrap.</td></tr>
+      <tr><td><code>.jsy-toolbar__end</code></td><td>Move secondary actions to the end of the available space.</td></tr>
+      <tr><td><code>.jsy-toolbar--bottom</code></td><td>Line up buttons with fields that have a label above them.</td></tr>
+      <tr><td><code>.jsy-toolbar--sticky</code></td><td>Keep the toolbar in view while its results scroll. It scrolls away in a small window. In a window of its own, a dialog or a popover it goes to the very edge, whatever space surrounds the content.</td></tr>
+      <tr><td><code>--jsy-toolbar-offset</code></td><td>The height of a bar that already stays at the top. Set it on the element around the toolbar and its results.</td></tr>
+      <tr><td><code>--jsy-toolbar-height</code></td><td>Set it on the same element when a sticky toolbar is higher than 6.5rem. A focused control then stops below the toolbar and never under it.</td></tr>
+    </tbody>
+  </table>
+  <h2>Separate location from actions</h2>
+  <p>Use a named <code>nav.jsy-breadcrumbs</code> with an ordered list. Link the ancestors and mark the last item with <code>aria-current="page"</code>. The separators follow the reading direction and have no spoken text. In a narrow space a long path keeps only the way back to the parent.</p>
+  <p>Use <code>.jsy-toolbar</code> for layout, <code>.jsy-cluster</code> to keep related actions together and <code>.jsy-toolbar__end</code> to align a group or command with the trailing edge. The controls retain their own size and keyboard behaviour.</p>
+  <p>Save <a href="./example-navigation.js" download>example-navigation.js</a> beside the HTML for the command toolbar. It gives the group one Tab stop and remembers the last focused command. Without the script, each control stays in the normal Tab order. Keep native field navigation when a row contains search or filter controls.</p>
+  <a href="./list-details.html">Inspect a selection beside its list →</a>
+</article>

@@ -1,0 +1,163 @@
+@import "../layers.css";
+
+@layer jsy.components {
+  /* A number beside a name, such as the unread messages of a menu entry. */
+  :where(.jsy .jsy-count) {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    min-inline-size: calc(1.5rem * var(--jsy-scale));
+    min-block-size: calc(1.5rem * var(--jsy-scale));
+    padding-inline: 0.5em;
+    border-radius: 2em;
+    background-color: var(--jsy-color-surface);
+    color: var(--jsy-color-text);
+    font-size: var(--jsy-type-small);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    white-space: nowrap;
+    box-shadow: inset 0 0 0 min(1px, var(--jsy-line-state)) currentColor;
+  }
+  /* Something new that waits for the reader. */
+  :where(.jsy .jsy-count--new) {
+    background-color: var(--jsy-color-action);
+    color: var(--jsy-color-on-action);
+    print-color-adjust: exact;
+  }
+  :where(.jsy .jsy-count--negative) {
+    background-color: var(--jsy-color-negative);
+    color: var(--jsy-color-on-negative);
+    print-color-adjust: exact;
+  }
+
+  /* A mark without a number. Words for a screen reader stand beside it. */
+  :where(.jsy .jsy-dot) {
+    display: inline-block;
+    flex: none;
+    inline-size: calc(0.625rem * var(--jsy-scale));
+    block-size: calc(0.625rem * var(--jsy-scale));
+    border-radius: 50%;
+    background-color: var(--jsy-color-action);
+    print-color-adjust: exact;
+  }
+  :where(.jsy .jsy-dot--positive) {
+    background-color: var(--jsy-color-positive);
+  }
+  :where(.jsy .jsy-dot--warning) {
+    background-color: var(--jsy-color-warning);
+  }
+  :where(.jsy .jsy-dot--negative) {
+    background-color: var(--jsy-color-negative);
+  }
+  /* An empty ring says that somebody or something is not there. */
+  :where(.jsy .jsy-dot--none) {
+    border: 2px solid var(--jsy-color-text-muted);
+    background-color: var(--jsy-color-canvas);
+  }
+
+  /* Keys on a keyboard. Put each one in its own element. */
+  :where(.jsy .jsy-key) {
+    display: inline-block;
+    min-inline-size: 1.75em;
+    padding: 0.125em 0.4375em;
+    border: 1px solid var(--jsy-color-border-strong);
+    border-block-end-width: 2px;
+    border-radius: var(--jsy-radius-small);
+    background-color: var(--jsy-color-raised);
+    color: var(--jsy-color-text);
+    font-family: inherit;
+    font-size: var(--jsy-type-small);
+    line-height: 1.25;
+    text-align: center;
+    white-space: nowrap;
+  }
+  /* On a button the key takes the colour of the label. A touch screen has no keys to press. */
+  :where(.jsy .jsy-button > .jsy-key) {
+    margin-inline-end: -0.25rem;
+    border-color: color-mix(in srgb, currentColor 55%, transparent);
+    background-color: transparent;
+    color: inherit;
+    font-weight: 400;
+  }
+  @media (hover: none) and (pointer: coarse) {
+    :where(.jsy .jsy-button > .jsy-key) {
+      display: none;
+    }
+  }
+  :where(.jsy .jsy-keys) {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+  }
+
+  /* One line that ends in an ellipsis. The page offers the whole text somewhere. */
+  :where(.jsy .jsy-clip) {
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  /* Code inside is cut at the end of the line like the words around it. */
+  :where(.jsy .jsy-clip code) {
+    display: inline;
+  }
+  :where(.jsy .jsy-clip--lines) {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: var(--jsy-lines, 2);
+    line-clamp: var(--jsy-lines, 2);
+    white-space: normal;
+  }
+
+  /* A line between two parts, across the page or upright in a row. */
+  :where(.jsy .jsy-separator) {
+    inline-size: 100%;
+    margin: 0;
+    border: 0;
+    border-block-start: 1px solid var(--jsy-color-border);
+  }
+  :where(.jsy .jsy-separator--upright) {
+    align-self: stretch;
+    flex: none;
+    inline-size: 0;
+    min-block-size: 1.25em;
+    border-block-start: 0;
+    border-inline-start: 1px solid var(--jsy-color-border);
+  }
+  /* Words in the middle of the line, such as "or". */
+  :where(.jsy .jsy-separator--words) {
+    display: flex;
+    align-items: center;
+    gap: var(--jsy-gap-inline);
+    max-inline-size: none;
+    border: 0;
+    color: var(--jsy-color-text-muted);
+    font-size: var(--jsy-type-small);
+    line-height: var(--jsy-line-height-small);
+  }
+  :where(.jsy .jsy-separator--words)::before,
+  :where(.jsy .jsy-separator--words)::after {
+    content: "";
+    flex: 1;
+    border-block-start: 1px solid var(--jsy-color-border);
+  }
+
+  @media (forced-colors: active) {
+    :where(.jsy .jsy-count) {
+      border: 1px solid CanvasText;
+      background-color: Canvas;
+      color: CanvasText;
+      box-shadow: none;
+    }
+    :where(.jsy .jsy-dot) {
+      forced-color-adjust: none;
+      background-color: CanvasText;
+    }
+    :where(.jsy .jsy-dot--none) {
+      border-color: CanvasText;
+      background-color: Canvas;
+    }
+  }
+}

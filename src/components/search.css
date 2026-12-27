@@ -1,0 +1,379 @@
+@import "../layers.css";
+
+@layer jsy.components {
+  /* One field that finds everything. Without a script it is a plain search form. */
+  :where(.jsy .jsy-search) {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    min-inline-size: 0;
+    anchor-scope: --jsy-search;
+  }
+  :where(.jsy .jsy-search__field) {
+    --jsy-icon-size: 1.125em;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0 0.5rem;
+    min-inline-size: 0;
+    min-block-size: var(--jsy-control-target);
+    padding-inline: 0.6875rem 0.1875rem;
+    border: 1px solid var(--jsy-color-border-strong);
+    border-radius: var(--jsy-radius-default);
+    background-color: var(--jsy-color-raised);
+    anchor-name: --jsy-search;
+  }
+  :where(.jsy .jsy-search__field:hover) {
+    border-color: var(--jsy-color-text-muted);
+  }
+  :where(.jsy .jsy-search__field:has(> .jsy-search__input:focus-visible)) {
+    outline: var(--jsy-focus-width) solid var(--jsy-color-focus);
+    outline-offset: var(--jsy-focus-offset);
+  }
+  :where(.jsy .jsy-search__field > svg) {
+    color: var(--jsy-color-text-muted);
+  }
+  :where(.jsy input.jsy-search__input) {
+    flex: 1 1 5em;
+    min-inline-size: 0;
+    min-block-size: calc(var(--jsy-control-target) - 2px);
+    padding: 0.3em 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    line-height: 1.5;
+    text-overflow: ellipsis;
+  }
+  /* The whole field shows the focus. */
+  :where(.jsy .jsy-search__input:focus-visible) {
+    outline: none;
+  }
+  :where(.jsy .jsy-search__input)::placeholder {
+    color: var(--jsy-color-text-muted);
+    opacity: 1;
+  }
+  :where(.jsy .jsy-search__field > .jsy-button) {
+    flex: none;
+    min-inline-size: calc(var(--jsy-control-target) - 0.375rem);
+    min-block-size: calc(var(--jsy-control-target) - 0.375rem);
+  }
+  /* There is nothing to clear in an empty field. */
+  :where(.jsy .jsy-search__input:placeholder-shown ~ .jsy-search__clear) {
+    display: none;
+  }
+  /* A button with the look of the field opens the search dialog, for example in a page header. */
+  :where(.jsy button.jsy-search__field) {
+    inline-size: 100%;
+    padding-inline-end: 0.6875rem;
+    color: var(--jsy-color-text-muted);
+    text-align: start;
+    cursor: pointer;
+  }
+  :where(.jsy button.jsy-search__field > .jsy-search__words) {
+    flex: 1 1 auto;
+  }
+  /* The keys help only where there is a keyboard. */
+  :where(.jsy .jsy-search__shortcut) {
+    display: none;
+    flex: none;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    :where(.jsy .jsy-search__shortcut) {
+      display: inline-flex;
+    }
+  }
+
+  /* The suggestions lie above the page. The list scrolls and the last line stays. */
+  :where(.jsy .jsy-search__panel) {
+    position: absolute;
+    inset-block-start: 100%;
+    inset-inline: 0;
+    z-index: var(--jsy-layer-sticky);
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+    max-block-size: min(30rem, 70dvb);
+    margin: 0.375rem 0;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--jsy-color-border);
+    border-radius: var(--jsy-radius-panel);
+    background-color: var(--jsy-color-raised);
+    color: var(--jsy-color-text);
+    font: inherit;
+    text-align: start;
+    box-shadow: var(--jsy-shadow-overlay);
+    transition-property: opacity, translate;
+    transition-duration: var(--jsy-motion-duration);
+    transition-timing-function: var(--jsy-motion-enter);
+  }
+  @starting-style {
+    :where(.jsy .jsy-search__panel) {
+      opacity: 0;
+      translate: 0 calc(var(--jsy-motion-distance) / -2);
+    }
+  }
+  :where(.jsy .jsy-search__panel[popover]) {
+    position: fixed;
+    position-anchor: --jsy-search;
+    position-area: block-end;
+    position-try-fallbacks: flip-block;
+    inset: auto;
+    inline-size: anchor-size(width);
+    max-inline-size: calc(100dvi - 1rem);
+  }
+  :where(.jsy .jsy-search__results) {
+    flex: 0 1 auto;
+    gap: 0;
+    min-block-size: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    scroll-padding-block: 0.375rem;
+  }
+  :where(.jsy .jsy-search__results > .jsy-state__wait) {
+    padding: 0.375rem 0.75rem;
+  }
+  :where(.jsy .jsy-search__list) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.375rem;
+    min-inline-size: 0;
+    padding: 0.375rem;
+  }
+  :where(.jsy .jsy-search__heading) {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.5rem;
+    margin: 0;
+    padding: 0.375rem 0.75rem 0.25rem;
+    color: var(--jsy-color-text-muted);
+    font-size: var(--jsy-type-small);
+    font-weight: 600;
+    line-height: var(--jsy-line-height-small);
+  }
+  :where(.jsy .jsy-search__option) {
+    --jsy-icon-size: 1.25em;
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.125rem 0.75rem;
+    inline-size: 100%;
+    min-block-size: var(--jsy-control-target);
+    padding: 0.3125rem 0.75rem;
+    border: 0;
+    border-radius: var(--jsy-radius-default);
+    background-color: transparent;
+    color: var(--jsy-color-text);
+    font-weight: 400;
+    line-height: 1.375;
+    text-align: start;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  :where(.jsy .jsy-search__option:hover) {
+    background-color: var(--jsy-color-hover);
+    color: var(--jsy-color-text);
+    box-shadow: inset 0 0 0 min(1px, var(--jsy-line-state)) var(--jsy-color-action);
+  }
+  :where(.jsy .jsy-search__option:active) {
+    background-color: var(--jsy-color-pressed);
+  }
+  /* The entry that Enter opens: a soft colour and the bar of a chosen row. */
+  :where(.jsy .jsy-search__option[aria-selected="true"]) {
+    background-color: var(--jsy-color-action-soft);
+    box-shadow: inset 0 0 0 var(--jsy-line-state) var(--jsy-color-action);
+  }
+  :where(.jsy .jsy-search__option[aria-selected="true"])::before {
+    content: "";
+    position: absolute;
+    inset-block: 0.5rem;
+    inset-inline-start: 0;
+    inline-size: var(--jsy-line-selected);
+    border-radius: calc(var(--jsy-line-selected) / 2);
+    background-color: var(--jsy-color-action);
+  }
+  :where(.jsy .jsy-search__option > svg) {
+    color: var(--jsy-color-text-muted);
+  }
+  /* A frame of four to three. It keeps its place while a picture loads and when it is missing. */
+  :where(.jsy .jsy-search__picture) {
+    display: grid;
+    place-items: center;
+    flex: none;
+    inline-size: calc(var(--jsy-search-picture, 3rem) * var(--jsy-scale));
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: var(--jsy-radius-small);
+    background-color: var(--jsy-color-surface);
+    color: var(--jsy-color-text-muted);
+  }
+  :where(.jsy .jsy-search__picture > svg) {
+    grid-area: 1 / 1;
+  }
+  :where(.jsy .jsy-search__words) {
+    display: grid;
+    flex: 1 1 7em;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+  :where(.jsy .jsy-search__title) {
+    min-inline-size: 0;
+    text-wrap: pretty;
+  }
+  :where(.jsy .jsy-search__detail) {
+    color: var(--jsy-color-text-muted);
+    font-size: var(--jsy-type-small);
+    line-height: var(--jsy-line-height-small);
+  }
+  /* In a list that changes with every letter the match is bold. Colour would flicker. */
+  :where(.jsy .jsy-search__option mark) {
+    padding: 0;
+    background: none;
+    color: inherit;
+    font-weight: 600;
+  }
+  /* The last entry of a group that has more. The arrow keys reach it like every other entry. */
+  :where(.jsy .jsy-search__all) {
+    color: var(--jsy-color-action);
+  }
+  /* A short word or the shortcut that does the same. */
+  :where(.jsy .jsy-search__end) {
+    flex: none;
+    max-inline-size: 100%;
+    margin-inline-start: auto;
+    color: var(--jsy-color-text-muted);
+    font-size: var(--jsy-type-small);
+    line-height: var(--jsy-line-height-small);
+  }
+  :where(.jsy .jsy-search__footer) {
+    display: flex;
+    flex: none;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem var(--jsy-gap);
+    padding: 0.25rem 0.375rem;
+    border-block-start: 1px solid var(--jsy-color-border);
+    color: var(--jsy-color-text-muted);
+    font-size: var(--jsy-type-small);
+    line-height: var(--jsy-line-height-small);
+  }
+  /* What the keys do. A phone has none of them. */
+  :where(.jsy .jsy-search__keys) {
+    display: none;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.375rem;
+    padding-inline: 0.375rem;
+  }
+  :where(.jsy .jsy-search__keys > span) {
+    margin-inline-end: 0.5rem;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    :where(.jsy .jsy-search__keys) {
+      display: flex;
+    }
+  }
+
+  /* A list that is always there takes its place in the page instead of lying above it. */
+  :where(.jsy .jsy-search--inline .jsy-search__panel) {
+    position: static;
+    max-block-size: none;
+    margin-block-end: 0;
+    box-shadow: none;
+    transition: none;
+  }
+  :where(.jsy .jsy-search-dialog > .jsy-search) {
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    block-size: 100%;
+  }
+  :where(.jsy .jsy-search-dialog .jsy-search__field) {
+    min-block-size: calc(var(--jsy-control-target) + 0.75rem);
+    padding-inline: 1.125rem 0.5rem;
+    border: 0;
+    border-block-end: 1px solid var(--jsy-color-border);
+    border-radius: 0;
+    background: none;
+    font-size: var(--jsy-type-lead);
+  }
+  /* The only field of the dialog always has the caret. A line below it is enough. */
+  :where(.jsy .jsy-search-dialog .jsy-search__field:has(> .jsy-search__input:focus-visible)) {
+    outline: none;
+    border-block-end-color: var(--jsy-color-focus);
+  }
+  :where(.jsy .jsy-search-dialog .jsy-search__field > .jsy-button) {
+    font-size: var(--jsy-type-body);
+  }
+  :where(.jsy .jsy-search-dialog .jsy-search__panel) {
+    position: static;
+    max-block-size: none;
+    min-block-size: 5rem;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    transition: none;
+  }
+  :where(.jsy .jsy-search-dialog .jsy-search__footer) {
+    min-block-size: calc(var(--jsy-control-target) - 0.25rem);
+    padding-inline: 1.125rem 0.75rem;
+  }
+  @media (forced-colors: active) {
+    :where(.jsy .jsy-search__option[aria-selected="true"]) {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+      text-decoration: none;
+    }
+    :where(.jsy .jsy-search__option[aria-selected="true"])::before {
+      forced-color-adjust: none;
+      background-color: Highlight;
+    }
+  }
+  @media print {
+    :where(.jsy .jsy-search__panel) {
+      display: none;
+    }
+  }
+}
+
+@layer jsy.joins {
+  :where(
+    :where(
+        .jsy .jsy-search__picture,
+        .jsy .jsy-search__picture > :is(picture, .jsy-media),
+        .jsy .jsy-search__picture > .jsy-media > picture
+      )
+      > :is(img, .jsy-media)
+  ) {
+    display: block;
+    grid-area: 1 / 1;
+    inline-size: 100%;
+    block-size: 100%;
+    min-block-size: 0;
+    object-fit: cover;
+  }
+
+  /* The same field and list in a dialog. Its height stays while the list changes.
+     These rules hold in either order of the two stylesheets. */
+  :where(.jsy dialog.jsy-dialog.jsy-search-dialog) {
+    inline-size: 42rem;
+    block-size: min(32rem, 100dvb - 2rem);
+    margin-block-start: min(6rem, 8dvb);
+    border-color: var(--jsy-color-border);
+    background-color: var(--jsy-color-raised);
+  }
+  @media (width < 44rem) {
+    :where(.jsy dialog.jsy-dialog.jsy-search-dialog) {
+      inline-size: 100%;
+      max-inline-size: 100%;
+      block-size: 100dvb;
+      max-block-size: 100dvb;
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+    }
+  }
+}

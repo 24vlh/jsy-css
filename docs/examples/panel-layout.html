@@ -1,0 +1,175 @@
+<div id="sample" class="jsy" data-jsy-appearance="light" data-jsy-density="compact">
+  <div class="jsy-panel-layout jsy-panel-layout--framed" data-copies>
+    <div class="jsy-panel-layout__panes">
+      <section class="jsy-panel-layout__list jsy-stack" aria-labelledby="copies-title">
+        <div class="jsy-list-tools">
+          <h3 id="copies-title" tabindex="-1">Copied folders</h3>
+          <button type="button" class="jsy-button jsy-button--primary" data-add hidden>
+            <!-- glyph Add --> Add folder
+          </button>
+        </div>
+        <noscript>Opening details and starting a copy requires JavaScript.</noscript>
+        <div class="jsy-record-list">
+          <div class="jsy-record-list__layout">
+            <div class="jsy-record-list__header" aria-hidden="true">
+              <span></span><span>Folder</span><span class="jsy-record__optional">Copied to</span><span>State</span><span></span>
+            </div>
+            <ul class="jsy-record-list__rows">
+              <li class="jsy-record" data-name="Daily reports">
+                <span class="jsy-record__mark"><!-- glyph Folder --></span>
+                <div class="jsy-record__title">
+                  <button type="button" class="jsy-record__open">Daily reports</button>
+                  <small class="jsy-record__optional">Readings / Daily</small>
+                </div>
+                <span class="jsy-record__detail jsy-record__optional">Archive disk</span>
+                <div class="jsy-record__state">
+                  <span class="jsy-status jsy-status--positive">Copied today</span>
+                </div>
+                <div class="jsy-record__actions">
+                  <button type="button" class="jsy-button" data-copy aria-label="Copy now: Daily reports" hidden>Copy now</button>
+                  <button type="button" class="jsy-button jsy-button--icon jsy-button--quiet" aria-label="More for Daily reports" aria-haspopup="menu" popovertarget="copy-menu" hidden><!-- glyph More --></button>
+                </div>
+              </li>
+              <li class="jsy-record" data-name="Station photos">
+                <span class="jsy-record__mark"><!-- glyph Folder --></span>
+                <div class="jsy-record__title">
+                  <button type="button" class="jsy-record__open">Station photos</button>
+                  <small class="jsy-record__optional">Pictures / Stations</small>
+                </div>
+                <span class="jsy-record__detail jsy-record__optional">Archive disk</span>
+                <div class="jsy-record__state">
+                  <span class="jsy-status jsy-status--positive">Copied yesterday</span>
+                </div>
+                <div class="jsy-record__actions">
+                  <button type="button" class="jsy-button" data-copy aria-label="Copy now: Station photos" hidden>Copy now</button>
+                  <button type="button" class="jsy-button jsy-button--icon jsy-button--quiet" aria-label="More for Station photos" aria-haspopup="menu" popovertarget="copy-menu" hidden><!-- glyph More --></button>
+                </div>
+              </li>
+              <li class="jsy-record" data-name="Water level charts">
+                <span class="jsy-record__mark"><!-- glyph Folder --></span>
+                <div class="jsy-record__title">
+                  <button type="button" class="jsy-record__open">Water level charts</button>
+                  <small class="jsy-record__optional">Readings / Charts</small>
+                </div>
+                <span class="jsy-record__detail jsy-record__optional">Travel disk</span>
+                <div class="jsy-record__state">
+                  <span class="jsy-status jsy-status--warning">Disk not connected</span>
+                </div>
+                <div class="jsy-record__actions">
+                  <button type="button" class="jsy-button" data-look aria-label="Look again: Water level charts" hidden>Look again</button>
+                  <button type="button" class="jsy-button jsy-button--icon jsy-button--quiet" aria-label="More for Water level charts" aria-haspopup="menu" popovertarget="copy-menu" hidden><!-- glyph More --></button>
+                </div>
+              </li>
+              <li class="jsy-record" data-name="Gauge settings">
+                <span class="jsy-record__mark"><!-- glyph Folder --></span>
+                <div class="jsy-record__title">
+                  <button type="button" class="jsy-record__open">Gauge settings</button>
+                  <small class="jsy-record__optional">Gauges / Settings</small>
+                </div>
+                <span class="jsy-record__detail jsy-record__optional">Archive disk</span>
+                <div class="jsy-record__state">
+                  <span class="jsy-status jsy-status--none">Never copied</span>
+                </div>
+                <div class="jsy-record__actions">
+                  <button type="button" class="jsy-button" data-copy aria-label="Copy now: Gauge settings" hidden>Copy now</button>
+                  <button type="button" class="jsy-button jsy-button--icon jsy-button--quiet" aria-label="More for Gauge settings" aria-haspopup="menu" popovertarget="copy-menu" hidden><!-- glyph More --></button>
+                </div>
+              </li>
+              <li class="jsy-record" data-name="Old field notes">
+                <span class="jsy-record__mark"><!-- glyph Folder --></span>
+                <div class="jsy-record__title">
+                  <button type="button" class="jsy-record__open">Old field notes</button>
+                  <small class="jsy-record__optional">Notes / Before 2020</small>
+                </div>
+                <span class="jsy-record__detail jsy-record__optional">Archive disk</span>
+                <div class="jsy-record__state">
+                  <span class="jsy-status jsy-status--positive">Copied 2 December</span>
+                </div>
+                <div class="jsy-record__actions">
+                  <button type="button" class="jsy-button" data-copy aria-label="Copy now: Old field notes" hidden>Copy now</button>
+                  <button type="button" class="jsy-button jsy-button--icon jsy-button--quiet" aria-label="More for Old field notes" aria-haspopup="menu" popovertarget="copy-menu" hidden><!-- glyph More --></button>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+      <section class="jsy-side-panel" data-details aria-labelledby="details-title" hidden>
+        <header class="jsy-side-panel__header">
+          <button type="button" class="jsy-button jsy-button--icon jsy-button--quiet jsy-side-panel__back" data-close aria-label="Back to the list"><!-- glyph Arrow left --></button>
+          <h3 class="jsy-side-panel__title" id="details-title" tabindex="-1">Details</h3>
+          <button type="button" class="jsy-button jsy-button--icon jsy-button--quiet jsy-side-panel__close" data-close aria-label="Close details"><!-- glyph Close --></button>
+        </header>
+        <div class="jsy-side-panel__body jsy-stack">
+          <div data-state></div>
+          <dl class="jsy-facts">
+            <div><dt>Folder</dt><dd data-folder></dd></div>
+            <div><dt>Copied to</dt><dd data-target></dd></div>
+            <div><dt>Repeats</dt><dd>Every day at 20:00</dd></div>
+          </dl>
+        </div>
+        <footer class="jsy-side-panel__actions">
+          <p data-reason hidden>Connect the disk, then look again.</p>
+          <button type="button" class="jsy-button jsy-button--primary" data-run>Copy now</button>
+        </footer>
+      </section>
+      <form class="jsy-side-panel" data-form aria-labelledby="form-title" hidden>
+        <header class="jsy-side-panel__header">
+          <button type="button" class="jsy-button jsy-button--icon jsy-button--quiet jsy-side-panel__back" data-close aria-label="Back to the list"><!-- glyph Arrow left --></button>
+          <h3 class="jsy-side-panel__title" id="form-title" tabindex="-1">Add folder</h3>
+          <button type="button" class="jsy-button jsy-button--icon jsy-button--quiet jsy-side-panel__close" data-close aria-label="Close form"><!-- glyph Close --></button>
+        </header>
+        <div class="jsy-side-panel__body jsy-stack">
+          <label class="jsy-field">
+            <span class="jsy-field__label">Name</span>
+            <input class="jsy-text-input" name="name" required maxlength="60" autocomplete="off">
+          </label>
+          <label class="jsy-field">
+            <span class="jsy-field__label">Copy to</span>
+            <select class="jsy-select" name="target"><option>Archive disk</option><option>Travel disk</option></select>
+          </label>
+        </div>
+        <footer class="jsy-side-panel__actions">
+          <button type="button" class="jsy-button" data-cancel>Cancel</button>
+          <button type="submit" class="jsy-button jsy-button--primary">Add folder</button>
+        </footer>
+      </form>
+    </div>
+    <output class="jsy-sr-only" data-live></output>
+    <div id="copy-menu" class="jsy-popover jsy-menu" role="menu" aria-label="Folder actions" popover>
+      <button type="button" role="menuitem" tabindex="-1" data-show><!-- glyph Information --> Show details</button>
+      <hr>
+      <button type="button" role="menuitem" tabindex="-1" class="jsy-menu__item--negative" data-remove><!-- glyph Delete --> Remove from the list</button>
+    </div>
+    <dialog class="jsy-dialog jsy-dialog--compact" id="copy-remove" aria-labelledby="remove-title">
+      <form method="dialog">
+        <header class="jsy-dialog__header"><h2 class="jsy-dialog__title" id="remove-title">Remove this folder?</h2></header>
+        <div class="jsy-dialog__body"><p>Its copies stay on the disk. No new copies are made.</p></div>
+        <footer class="jsy-dialog__footer">
+          <button type="submit" class="jsy-button" value="">Keep it</button>
+          <button type="submit" class="jsy-button jsy-button--negative" value="remove">Remove folder</button>
+        </footer>
+      </form>
+    </dialog>
+    <template data-row>
+      <li class="jsy-record">
+        <span class="jsy-record__mark"><!-- glyph Folder --></span>
+        <div class="jsy-record__title">
+          <button type="button" class="jsy-record__open"></button>
+          <small class="jsy-record__optional">New folder</small>
+        </div>
+        <span class="jsy-record__detail jsy-record__optional"></span>
+        <div class="jsy-record__state"></div>
+        <div class="jsy-record__actions">
+          <button type="button" class="jsy-button" data-copy>Copy now</button>
+          <button type="button" class="jsy-button jsy-button--icon jsy-button--quiet" aria-haspopup="menu" popovertarget="copy-menu"><!-- glyph More --></button>
+        </div>
+      </li>
+    </template>
+    <template data-tone="found"><span class="jsy-status jsy-status--none">Not copied today</span></template>
+    <template data-tone="none"><span class="jsy-status jsy-status--none">Never copied</span></template>
+    <template data-tone="running"><span class="jsy-status jsy-status--running"><span data-percent>Copying</span></span><progress class="jsy-progress" max="100" aria-label="Copied"></progress></template>
+    <template data-tone="stopped"><span class="jsy-status jsy-status--warning">Stopped before the end</span></template>
+    <template data-tone="done"><span class="jsy-status jsy-status--positive">Copied just now</span></template>
+  </div>
+</div>

@@ -1,0 +1,107 @@
+<div id="sample" class="jsy jsy-stack" data-jsy-appearance="light">
+  <search><form class="jsy-stack" action="./search-results.html">
+    <div class="jsy-search"><div class="jsy-search__field">
+      <!-- glyph Search -->
+      <label class="jsy-sr-only" for="results-query">Search the harbour library</label>
+      <input class="jsy-search__input" id="results-query" name="q" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Stations, articles, films and reports" value="tide">
+      <button type="button" class="jsy-button jsy-button--quiet jsy-button--icon jsy-search__clear" aria-label="Clear the search" data-clear hidden><!-- glyph Close --></button>
+      <button type="submit" class="jsy-button">Search</button>
+    </div></div>
+    <fieldset class="jsy-segmented" aria-label="Kind of result">
+      <label><input type="radio" name="kind" value="" checked>All <small data-count>8</small></label>
+      <label><input type="radio" name="kind" value="article">Articles <small data-count>3</small></label>
+      <label><input type="radio" name="kind" value="film">Films <small data-count>2</small></label>
+      <label><input type="radio" name="kind" value="station">Stations <small data-count>2</small></label>
+      <label><input type="radio" name="kind" value="report">Reports <small data-count>1</small></label>
+    </fieldset>
+    <div class="jsy-cluster jsy-cluster--between">
+      <h3 id="results-title" tabindex="-1">8 results for “tide”</h3>
+      <label class="jsy-cluster">Order
+        <select class="jsy-select jsy-select--fit" name="order">
+          <option value="">Best match</option>
+          <option value="new">Newest first</option>
+        </select>
+      </label>
+    </div>
+    <output class="jsy-sr-only"></output>
+  </form></search>
+  <ol class="jsy-results" aria-labelledby="results-title">
+    <li data-kind="article" data-date="2026-05-16"><article class="jsy-result">
+      <p class="jsy-result__path">Field guide › Tides</p>
+      <h4 class="jsy-result__title"><a href="./article.html">How to read a <mark>tide</mark> chart</a></h4>
+      <p class="jsy-result__excerpt">The line rises towards high <mark>tide</mark> and falls towards low <mark>tide</mark>. Read across first, then up to the height. The steep part between them is when the water moves fastest.</p>
+      <p class="jsy-result__meta"><span class="jsy-badge jsy-badge--subtle">Article</span><time datetime="2026-05-16">16 May 2026</time><span>6 minutes</span></p>
+      <img class="jsy-result__picture" src="./images/north-basin.svg" width="1800" height="830" loading="lazy" alt="">
+    </article></li>
+    <li data-kind="film" data-date="2026-04-28"><article class="jsy-result">
+      <p class="jsy-result__path">Films › South quay</p>
+      <h4 class="jsy-result__title"><a href="./theatre.html">Spring <mark>tide</mark> at South quay</a></h4>
+      <p class="jsy-result__excerpt">Twelve seconds show a whole day. Watch the third step of the quay disappear as the spring <mark>tide</mark> comes in.</p>
+      <p class="jsy-result__meta"><span class="jsy-badge jsy-badge--subtle">Film</span><time datetime="2026-04-28">28 April 2026</time><span>12 seconds</span></p>
+      <img class="jsy-result__picture" src="./images/south-quay.svg" width="1800" height="830" loading="lazy" alt="">
+    </article></li>
+    <li data-kind="article" data-date="2026-04-02"><article class="jsy-result">
+      <p class="jsy-result__path">Field guide › Instruments</p>
+      <h4 class="jsy-result__title"><a href="./technical.html">Draw your own <mark>tide</mark> curve</a></h4>
+      <p class="jsy-result__excerpt">Six readings are enough for a first curve. Mark the high <mark>tide</mark>, mark the low <mark>tide</mark> and join them with a calm hand.</p>
+      <p class="jsy-result__meta"><span class="jsy-badge jsy-badge--subtle">Article</span><time datetime="2026-04-02">2 April 2026</time><span>12 minutes</span></p>
+    </article></li>
+    <li data-kind="station" data-date="2026-05-16"><article class="jsy-result">
+      <p class="jsy-result__path">Stations › Inner harbour</p>
+      <h4 class="jsy-result__title"><a href="./north-basin.html">North basin</a></h4>
+      <p class="jsy-result__excerpt">The gauge stands behind the lock, so the <mark>tide</mark> arrives here twenty minutes later than at Outer pier. It reports every 15 minutes.</p>
+      <p class="jsy-result__meta"><span class="jsy-badge jsy-badge--subtle">Station</span><time datetime="2026-05-16">16 May 2026</time><span>1.6 m at 10:30</span></p>
+      <img class="jsy-result__picture" src="./images/north-basin.svg" width="1800" height="830" loading="lazy" alt="">
+    </article></li>
+    <li data-kind="article" data-date="2026-02-11"><article class="jsy-result">
+      <p class="jsy-result__path">Journal › Essays</p>
+      <h4 class="jsy-result__title"><a href="./essay.html">How big is the bay?</a></h4>
+      <p class="jsy-result__excerpt">At low <mark>tide</mark> you can walk around the bay in an afternoon. At high <mark>tide</mark> the same walk needs a boat and a good map.</p>
+      <p class="jsy-result__meta"><span class="jsy-badge jsy-badge--subtle">Article</span><time datetime="2026-02-11">11 February 2026</time><span>9 minutes</span></p>
+      <img class="jsy-result__picture" src="./images/western-inlet.svg" width="1800" height="830" loading="lazy" alt="">
+    </article></li>
+    <li data-kind="station" data-date="2026-05-16"><article class="jsy-result">
+      <p class="jsy-result__path">Stations › Outer harbour</p>
+      <h4 class="jsy-result__title"><a href="./outer-pier.html">Outer pier</a></h4>
+      <p class="jsy-result__excerpt">The first station to feel the <mark>tide</mark>. In a storm it reads up to half a metre more than the table says.</p>
+      <p class="jsy-result__meta"><span class="jsy-badge jsy-badge--subtle">Station</span><time datetime="2026-05-16">16 May 2026</time><span>2.9 m at 10:30</span></p>
+      <img class="jsy-result__picture" src="./images/outer-pier.svg" width="1800" height="830" loading="lazy" alt="">
+    </article></li>
+    <li data-kind="report" data-date="2026-05-16"><article class="jsy-result">
+      <p class="jsy-result__path">Report desk › May</p>
+      <h4 class="jsy-result__title"><a href="./desk.html">Morning report, 16 May</a></h4>
+      <p class="jsy-result__excerpt">Four stations reported on time. Harbour entrance and East channel were late, and the <mark>tide</mark> was 10 cm above the table.</p>
+      <p class="jsy-result__meta"><span class="jsy-badge jsy-badge--subtle">Report</span><time datetime="2026-05-16">16 May 2026</time><span>Six stations</span></p>
+    </article></li>
+    <li data-kind="film" data-date="2025-11-20"><article class="jsy-result">
+      <p class="jsy-result__path">Films › North basin</p>
+      <h4 class="jsy-result__title"><a href="./video.html">The lock opens</a></h4>
+      <p class="jsy-result__excerpt">Two boats wait for the <mark>tide</mark> in North basin. The gate moves as soon as the water is level on both sides.</p>
+      <p class="jsy-result__meta"><span class="jsy-badge jsy-badge--subtle">Film</span><time datetime="2025-11-20">20 November 2025</time><span>12 seconds</span></p>
+      <img class="jsy-result__picture" src="./images/north-basin.svg" width="1800" height="830" loading="lazy" alt="">
+    </article></li>
+    <li data-kind="report" data-date="2026-04-09" hidden><article class="jsy-result">
+      <p class="jsy-result__path">Report desk › April</p>
+      <h4 class="jsy-result__title"><a href="./desk.html">Storm over Outer pier</a></h4>
+      <p class="jsy-result__excerpt">The wind pressed the water into the harbour for three hours. No gauge was damaged.</p>
+      <p class="jsy-result__meta"><span class="jsy-badge jsy-badge--subtle">Report</span><time datetime="2026-04-09">9 April 2026</time><span>Six stations</span></p>
+      <img class="jsy-result__picture" src="./images/outer-pier.svg" width="1800" height="830" loading="lazy" alt="">
+    </article></li>
+    <li data-kind="station" data-date="2026-05-16" hidden><article class="jsy-result">
+      <p class="jsy-result__path">Stations › Outer harbour</p>
+      <h4 class="jsy-result__title"><a href="./east-channel.html">East channel</a></h4>
+      <p class="jsy-result__excerpt">A quiet gauge beside the channel mark. Boats leave on this side in the morning.</p>
+      <p class="jsy-result__meta"><span class="jsy-badge jsy-badge--subtle">Station</span><time datetime="2026-05-16">16 May 2026</time><span>1.4 m at 09:45</span></p>
+      <img class="jsy-result__picture" src="./images/east-channel.svg" width="1800" height="830" loading="lazy" alt="">
+    </article></li>
+  </ol>
+  <div class="jsy-state__message" data-none hidden>
+    <span class="jsy-state__sign"><!-- glyph Search --></span>
+    <h4>Nothing fits “<span data-said></span>”</h4>
+    <p data-advice></p>
+    <div class="jsy-state__actions">
+      <button type="button" class="jsy-button jsy-button--primary" data-widen>Search all kinds</button>
+      <a class="jsy-button" href="./coast.html">Browse the stations</a>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,336 @@
+@import "../layers.css";
+
+@layer jsy.components {
+  :where(.jsy .jsy-field) {
+    display: grid;
+    align-content: start;
+    gap: calc(var(--jsy-gap-inline) * 0.625);
+    grid-template-columns: minmax(0, 1fr);
+    min-inline-size: 0;
+  }
+  :where(.jsy .jsy-field__label) {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.25em var(--jsy-gap-inline);
+    font-weight: 600;
+  }
+  /* One question with several controls. The legend is its label. */
+  :where(.jsy fieldset.jsy-field) {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  :where(.jsy fieldset.jsy-field > legend.jsy-field__label) {
+    inline-size: 100%;
+    padding: 0;
+    margin-block-end: calc(var(--jsy-gap-inline) * 0.625);
+  }
+  :where(.jsy .jsy-field__label small) {
+    margin-inline-start: auto;
+    color: var(--jsy-color-text-muted);
+    font-weight: 400;
+  }
+  :where(.jsy :is(.jsy-field__hint, .jsy-field__error)) {
+    margin: 0;
+    font-size: var(--jsy-type-small);
+    line-height: var(--jsy-line-height-small);
+    color: var(--jsy-color-text-muted);
+  }
+  :where(.jsy .jsy-field__error) {
+    position: relative;
+    --_jsy-sign-size: calc(1.125rem * var(--jsy-scale));
+    padding-inline-start: calc(1.5rem * var(--jsy-scale));
+    color: var(--jsy-color-negative);
+  }
+  :where(.jsy .jsy-field__error)::before {
+    content: "";
+    position: absolute;
+    inset-block-start: calc((var(--jsy-line-height-small) * 1em - var(--_jsy-sign-size)) / 2);
+    inset-inline-start: 0;
+    inline-size: var(--_jsy-sign-size);
+    block-size: var(--_jsy-sign-size);
+    background-color: currentColor;
+    mask-image: var(--jsy-sign-negative);
+    mask-position: center;
+    mask-repeat: no-repeat;
+    mask-size: contain;
+    print-color-adjust: exact;
+  }
+  /* A picture of the application's own replaces the sign. */
+  :where(.jsy .jsy-field__error:has(> .jsy-icon)) {
+    padding-inline-start: 0;
+  }
+  :where(.jsy .jsy-field__error:has(> .jsy-icon))::before {
+    content: none;
+  }
+  /* Several corrections in one list share the sign. */
+  :where(.jsy ul.jsy-field__error) {
+    list-style: none;
+  }
+  :where(.jsy ul.jsy-field__error > li + li) {
+    margin-block-start: 0.25em;
+  }
+  /*
+   * A new form shows no error. The browser marks a field after somebody has used it. A message that
+   * waits takes no room, and it is hidden without `display`, so that the rule below can hold it.
+   */
+  :where(
+    .jsy .jsy-field__error:empty,
+    .jsy .jsy-field--validate:not(:has(:user-invalid, [aria-invalid="true"])) .jsy-field__error
+  ) {
+    position: absolute;
+    visibility: hidden;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: clip;
+  }
+  /*
+   * A press takes the focus from a field, and that is the moment when its message comes or goes. While
+   * the pointer or a key is down, the message stays as it was, or the button would move away from the
+   * press. The change waits in the delay of a transition and comes at once when the press is over.
+   */
+  :where(.jsy .jsy-field__error) {
+    transition: none;
+  }
+  :where(.jsy:active .jsy-field__error) {
+    transition: 1s step-end 1000000s allow-discrete;
+    transition-property: position, visibility, inline-size, block-size, overflow;
+  }
+  /* The hint or the correction at the start and the number of characters at the end. */
+  :where(.jsy .jsy-field__foot) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25em var(--jsy-gap-inline);
+  }
+  :where(.jsy .jsy-field__count) {
+    margin-inline-start: auto;
+    font-size: var(--jsy-type-small);
+    line-height: var(--jsy-line-height-small);
+    font-variant-numeric: tabular-nums;
+    color: var(--jsy-color-text-muted);
+  }
+  :where(.jsy .jsy-field__count[data-jsy-over]) {
+    color: var(--jsy-color-negative);
+    font-weight: 600;
+  }
+  :where(.jsy :is(input.jsy-text-input, textarea.jsy-textarea, select.jsy-select)) {
+    display: block;
+    inline-size: 100%;
+    min-inline-size: 0;
+    min-block-size: var(--jsy-control-target);
+    padding: 0.3em 0.6875rem;
+    border: 1px solid var(--jsy-color-border-strong);
+    border-radius: var(--jsy-radius-default);
+    background-color: var(--jsy-color-raised);
+    color: var(--jsy-color-text);
+    font-weight: 400;
+    line-height: 1.5;
+  }
+  :where(.jsy textarea.jsy-textarea) {
+    resize: vertical;
+    padding-block: 0.375em;
+  }
+  /* As tall as its text, from three lines up to half the window. An older browser keeps the rows. */
+  @supports (field-sizing: content) {
+    :where(.jsy textarea.jsy-textarea.jsy-textarea--grow) {
+      field-sizing: content;
+      min-block-size: calc(3lh + 0.75em + 2px);
+      max-block-size: 50dvb;
+    }
+  }
+  /* As wide as its longest choice. */
+  :where(.jsy select.jsy-select.jsy-select--fit) {
+    inline-size: auto;
+    max-inline-size: 100%;
+  }
+  :where(.jsy select.jsy-select:enabled) {
+    cursor: pointer;
+  }
+  /* The same arrow in every browser. Two pieces of a line meet at its tip. */
+  :where(.jsy select.jsy-select:not([multiple], [size])) {
+    --_jsy-arrow:
+      transparent calc(50% - 0.053em), currentColor calc(50% - 0.034em) calc(50% + 0.034em),
+      transparent calc(50% + 0.053em);
+    appearance: none;
+    padding-inline-end: 2.25em;
+    background-image:
+      linear-gradient(45deg, var(--_jsy-arrow)), linear-gradient(-45deg, var(--_jsy-arrow));
+    background-position:
+      right 1.125em center,
+      right 0.75em center;
+    background-repeat: no-repeat;
+    background-size: 0.375em 0.375em;
+  }
+  :where(.jsy select.jsy-select:not([multiple], [size]):dir(rtl)) {
+    background-position:
+      left 0.75em center,
+      left 1.125em center;
+  }
+  :where(.jsy :is(.jsy-text-input, .jsy-textarea))::placeholder {
+    color: var(--jsy-color-text-muted);
+    opacity: 1;
+  }
+  @media (hover: hover) {
+    :where(.jsy :is(.jsy-text-input, .jsy-textarea, .jsy-select):hover) {
+      border-color: var(--jsy-color-text-muted);
+    }
+  }
+  :where(.jsy :is(.jsy-text-input, .jsy-textarea, .jsy-select):focus-visible) {
+    border-color: var(--jsy-color-text-muted);
+  }
+  :where(.jsy :is(.jsy-text-input, .jsy-textarea)[readonly]) {
+    background-color: var(--jsy-color-surface-soft);
+    color: var(--jsy-color-text-muted);
+  }
+  :where(
+    .jsy :is(.jsy-text-input, .jsy-textarea, .jsy-select):is([aria-invalid="true"], :user-invalid)
+  ) {
+    border-color: var(--jsy-color-negative);
+    box-shadow: inset 0 0 0 1px var(--jsy-color-negative);
+  }
+  :where(.jsy :is(.jsy-text-input, .jsy-textarea, .jsy-select):disabled) {
+    background-color: var(--jsy-color-surface-soft);
+    border: 1px var(--jsy-line-disabled) var(--jsy-color-disabled-border);
+    box-shadow: none;
+    color: var(--jsy-color-disabled);
+    cursor: not-allowed;
+    opacity: 1;
+  }
+  /* A field with a unit, an icon or a small button inside it. One edge goes round all of them. */
+  :where(.jsy .jsy-field__group) {
+    display: flex;
+    align-items: center;
+    min-inline-size: 0;
+    min-block-size: var(--jsy-control-target);
+    border: 1px solid var(--jsy-color-border-strong);
+    border-radius: var(--jsy-radius-default);
+    background-color: var(--jsy-color-raised);
+    color: var(--jsy-color-text);
+  }
+  :where(.jsy .jsy-field__group > input.jsy-text-input) {
+    flex: 1 1 4em;
+    min-block-size: calc(var(--jsy-control-target) - 2px);
+    border: 0;
+    border-radius: calc(var(--jsy-radius-default) - 1px);
+    outline: none;
+    background-color: transparent;
+    box-shadow: none;
+  }
+  :where(.jsy :is(.jsy-field__prefix, .jsy-field__suffix)) {
+    --jsy-icon-size: 1.125em;
+    display: flex;
+    align-items: center;
+    flex: none;
+    max-inline-size: 45%;
+    color: var(--jsy-color-text-muted);
+    line-height: 1.5;
+  }
+  :where(.jsy .jsy-field__prefix) {
+    padding-inline-start: 0.6875rem;
+  }
+  :where(.jsy .jsy-field__suffix) {
+    padding-inline-end: 0.6875rem;
+  }
+  /* Words such as https:// continue in the value. An icon keeps its distance. */
+  :where(.jsy .jsy-field__prefix + .jsy-text-input) {
+    padding-inline-start: var(--_jsy-field-sign, 0.125rem);
+  }
+  :where(.jsy .jsy-field__group:has(> .jsy-field__prefix > svg)) {
+    --_jsy-field-sign: 0.5rem;
+  }
+  :where(.jsy .jsy-field__group > .jsy-text-input:not(:last-child)) {
+    padding-inline-end: 0.375rem;
+  }
+  :where(.jsy .jsy-field__group > .jsy-button) {
+    min-inline-size: calc(var(--jsy-control-target) - 0.375rem);
+    min-block-size: calc(var(--jsy-control-target) - 0.375rem);
+    margin-inline-end: calc(0.1875rem - 1px);
+  }
+  @media (hover: hover) {
+    :where(.jsy .jsy-field__group:has(> .jsy-text-input:hover)) {
+      border-color: var(--jsy-color-text-muted);
+    }
+  }
+  :where(.jsy .jsy-field__group:has(> .jsy-text-input:focus-visible)) {
+    border-color: var(--jsy-color-text-muted);
+    outline: var(--jsy-focus-width) solid var(--jsy-color-focus);
+    outline-offset: var(--jsy-focus-offset);
+  }
+  :where(.jsy .jsy-field__group:has(> .jsy-text-input[readonly])) {
+    background-color: var(--jsy-color-surface-soft);
+  }
+  :where(.jsy .jsy-field__group:has(> .jsy-text-input:is([aria-invalid="true"], :user-invalid))) {
+    border-color: var(--jsy-color-negative);
+    box-shadow: inset 0 0 0 1px var(--jsy-color-negative);
+  }
+  :where(.jsy .jsy-field__group:has(> .jsy-text-input:disabled)) {
+    background-color: var(--jsy-color-surface-soft);
+    border: 1px var(--jsy-line-disabled) var(--jsy-color-disabled-border);
+    box-shadow: none;
+    color: var(--jsy-color-disabled);
+  }
+  /* Nothing to clear yet. The place stays free, so the text never jumps. */
+  :where(
+    .jsy
+      .jsy-field__group:has(> input:is(:placeholder-shown, :disabled, [readonly]))
+      > .jsy-field__clear
+  ) {
+    visibility: hidden;
+  }
+  /* The browser's own button would do the same thing twice. */
+  :where(.jsy .jsy-field__group > input)::-ms-reveal {
+    display: none;
+  }
+  :where(.jsy .jsy-field__group:has(> .jsy-field__clear:not([hidden]))) {
+    --_jsy-field-cancel: none;
+  }
+  :where(.jsy .jsy-field__group > input)::-webkit-search-cancel-button {
+    display: var(--_jsy-field-cancel, revert-layer);
+  }
+  /* A short code that is read and typed digit by digit. */
+  :where(.jsy input.jsy-text-input--code) {
+    inline-size: 9.5em;
+    max-inline-size: 100%;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.2em;
+  }
+  :where(.jsy input.jsy-range[type="range"]) {
+    inline-size: 100%;
+    min-inline-size: 0;
+    min-block-size: var(--jsy-control-target);
+    margin: 0;
+    accent-color: var(--jsy-color-action);
+  }
+  :where(.jsy input.jsy-range:enabled) {
+    cursor: pointer;
+  }
+  @media (forced-colors: active) {
+    :where(.jsy .jsy-field__error)::before {
+      forced-color-adjust: none;
+      background-color: CanvasText;
+    }
+    /* The browser knows the system colours and signs. */
+    :where(.jsy select.jsy-select:not([multiple], [size])) {
+      appearance: auto;
+      background-image: none;
+    }
+    :where(
+      .jsy
+        :is(.jsy-text-input, .jsy-textarea, .jsy-select):is([aria-invalid="true"], :user-invalid),
+      .jsy .jsy-field__group:has(> .jsy-text-input:is([aria-invalid="true"], :user-invalid))
+    ) {
+      border: 2px dashed;
+    }
+    :where(
+      .jsy :is(.jsy-text-input, .jsy-textarea, .jsy-select):disabled,
+      .jsy .jsy-field__group:has(> .jsy-text-input:disabled)
+    ) {
+      color: GrayText;
+      border-color: GrayText;
+    }
+    :where(.jsy .jsy-field__group > .jsy-text-input) {
+      border: 0;
+    }
+  }
+}

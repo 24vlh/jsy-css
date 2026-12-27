@@ -1,0 +1,80 @@
+<div class="guide-intro">
+  <p>People ask, answer and correct each other below an article, a film or a note. A long list stays easy to read, also on a phone.</p>
+</div>
+<div class="jsy-manual__examples">
+  <template data-example="One comment" data-note="The time leads to this comment, so people can share it. Every action has a word." data-quick>
+    <article class="jsy-comment" id="one-comment" aria-labelledby="one-comment-by">
+      <span class="jsy-avatar" data-jsy-tone="2" aria-hidden="true">PV</span>
+      <header class="jsy-comment__head">
+        <span class="jsy-comment__name" id="one-comment-by">Pavel Vik</span>
+        <a class="jsy-comment__time" href="#one-comment"><time datetime="2026-05-15T18:30">15 May, 18:30</time></a>
+      </header>
+      <p class="jsy-comment__text">A small correction: the tube is 40 cm wide, not 30. I helped to weld it.</p>
+      <div class="jsy-comment__actions">
+        <button type="button" class="jsy-button jsy-button--quiet" aria-pressed="false"><!-- glyph Arrow up --> Helpful 22</button>
+        <button type="button" class="jsy-button jsy-button--quiet">Reply</button>
+      </div>
+    </article>
+  </template>
+  <template data-example="Waiting and removed" data-note="A removed comment leaves one line, so its replies still make sense.">
+    <div class="jsy-stack">
+      <article class="jsy-comment" aria-labelledby="waiting-comment-by">
+        <span class="jsy-avatar" data-jsy-tone="3" aria-hidden="true">SA</span>
+        <header class="jsy-comment__head">
+          <span class="jsy-comment__name" id="waiting-comment-by">Sami Aho</span>
+          <time datetime="2026-05-16T10:20">16 May, 10:20</time>
+        </header>
+        <p class="jsy-comment__text">Is there a picture of the old gauge?</p>
+        <p class="jsy-status jsy-status--waiting">Waiting for approval. Only you can see it.</p>
+      </article>
+      <article class="jsy-comment">
+        <span class="jsy-avatar jsy-avatar--more" aria-hidden="true"><!-- glyph Delete --></span>
+        <p class="jsy-comment__head">Removed by the harbour team, because it named a private address.</p>
+      </article>
+    </div>
+  </template>
+  <template data-example="Comments below an article" data-note="Write, reply, edit, hide, report and sort. The preview answers instead of a server. Your drafts stay in this browser. Choose the comment that does not arrive to see how nothing gets lost." data-wide data-full>
+    <!-- example -->
+  </template>
+</div>
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>One comment.</strong> Show an action only to people who may use it.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Comments below an article.</strong> Every comment is in the HTML and readable without a script. The script shows the first ones and brings the rest on request.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-comments</code></td><td>Hold the heading, the composer and the list. In a column below 34em the words take the whole width.</td></tr>
+      <tr><td><code>.jsy-comments__list</code></td><td>An <code>ol</code> with one <code>li</code> for each conversation. From twenty on, the browser draws only those near the window.</td></tr>
+      <tr><td><code>.jsy-comment</code></td><td>An <code>article</code> with its own <code>id</code> and the name of its writer as label. The comment that a link leads to gets a soft colour.</td></tr>
+      <tr><td><code>.jsy-comment__head</code></td><td>Name, role, time and <strong>Edited</strong>. A removed comment has only this line.</td></tr>
+      <tr><td><code>.jsy-comment__name</code></td><td>The name, as text or as a link.</td></tr>
+      <tr><td><code>.jsy-comment__time</code></td><td>A link to the comment around its <code>time</code>.</td></tr>
+      <tr><td><code>.jsy-comment__more</code></td><td>The button at the end of the first line that opens a <code>.jsy-menu</code>.</td></tr>
+      <tr><td><code>.jsy-comment__text</code></td><td>The words. Add <code>.jsy-text-lines</code> to keep the line breaks that somebody typed, and <code>.jsy-clip .jsy-clip--lines</code> to start with the first lines of a long text.</td></tr>
+      <tr><td><code>.jsy-comment__actions</code></td><td>Helpful, Reply and Read all.</td></tr>
+      <tr><td><code>.jsy-comment__thread</code></td><td>A <code>details</code> with the number of replies as its summary. Add <code>.jsy-disclosure .jsy-disclosure--quiet</code>.</td></tr>
+      <tr><td><code>.jsy-comment__replies</code></td><td>The list of replies. There is one level. A reply to a reply stands below it on the same level.</td></tr>
+      <tr><td><code>.jsy-composer</code></td><td>The form for a comment, a reply or an edit. Set <code>data-jsy-over</code> while the text is too long.</td></tr>
+      <tr><td><code>.jsy-composer__frame</code></td><td>The frame around the field and its buttons.</td></tr>
+      <tr><td><code>.jsy-composer__text</code></td><td>The <code>textarea</code>. It grows from two lines up to fourteen. <code>--jsy-composer-lines</code> changes the first height.</td></tr>
+      <tr><td><code>.jsy-composer__foot</code></td><td>The row with the count and the buttons.</td></tr>
+      <tr><td><code>.jsy-composer__count</code></td><td>How many characters are used, and that the draft is saved.</td></tr>
+    </tbody>
+  </table>
+  <h2>What your page does</h2>
+  <p>Save <a href="./example-comments.js" download>example-comments.js</a> beside the HTML to try them. Without a script people can read everything and send a comment.</p>
+  <ul>
+    <li>Keep the draft for each comment until the server has confirmed it.</li>
+    <li>Never cut a text that is too long. Say how many characters are too many.</li>
+    <li>Give the focus back to the button that opened a reply, an edit or the menu.</li>
+    <li>Move the focus to the first new comment after <strong>Show older comments</strong>.</li>
+    <li>Insert words as text and never as HTML.</li>
+    <li>Show a comment that waits for approval to its writer only.</li>
+  </ul>
+  <a href="./inbox.html">Tell people that somebody replied →</a>
+</article>

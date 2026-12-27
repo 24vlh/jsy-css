@@ -1,0 +1,69 @@
+<div id="sample" class="jsy jsy-stack" data-jsy-appearance="light">
+  <label class="jsy-field jsy-measure" data-preview hidden><span class="jsy-field__label">Preview what happens next</span>
+    <select class="jsy-select">
+      <optgroup label="With a password">
+        <option value="right">Everything is right</option>
+        <option value="wrong">Address and password do not match</option>
+        <option value="many">Too many attempts</option>
+      </optgroup>
+      <optgroup label="With a passkey">
+        <option value="passkey">The passkey works</option>
+        <option value="stopped">Somebody stops the device</option>
+        <option value="unknown">The passkey is no longer valid</option>
+        <option value="missing">This browser has no passkeys</option>
+      </optgroup>
+    </select>
+  </label>
+  <section class="jsy-sign-in" aria-labelledby="sign-in-heading" data-sign-in>
+    <form class="jsy-sign-in__step" data-step="entry" action="#sample">
+      <h3 id="sign-in-heading" tabindex="-1">Sign in to the harbour desk</h3>
+      <div class="jsy-notice" id="sign-in-problem" tabindex="-1" data-problem hidden>
+        <div class="jsy-notice__content">
+          <strong class="jsy-notice__title"></strong>
+          <p class="jsy-notice__message"></p>
+        </div>
+      </div>
+      <div class="jsy-stack jsy-stack--tight" data-passkeys hidden>
+        <button type="button" class="jsy-button" data-passkey><!-- glyph Fingerprint --> <span>Sign in with a passkey</span></button>
+        <button type="button" class="jsy-button jsy-button--quiet" data-stop hidden>Stop waiting</button>
+        <div class="jsy-separator jsy-separator--words">or</div>
+      </div>
+      <label class="jsy-field"><span class="jsy-field__label">Email address</span>
+        <input type="email" class="jsy-text-input" name="address" autocomplete="username webauthn" required>
+      </label>
+      <div class="jsy-field">
+        <label class="jsy-field__label" for="sign-in-word">Password</label>
+        <div class="jsy-field__group">
+          <input type="password" class="jsy-text-input" id="sign-in-word" name="word" autocomplete="current-password" required>
+          <button type="button" class="jsy-button jsy-button--quiet jsy-button--icon" aria-label="Show password" hidden data-show-password><!-- glyph Eye --><!-- glyph Eye off --></button>
+        </div>
+      </div>
+      <button type="submit" class="jsy-button jsy-button--primary">Sign in</button>
+      <a class="jsy-link" href="./short-forms.html">Send me a link instead</a>
+    </form>
+    <form class="jsy-sign-in__step" data-step="code" action="#sample" aria-labelledby="code-step-heading" hidden>
+      <h3 id="code-step-heading" tabindex="-1">One more step</h3>
+      <p>We sent six numbers to the phone that ends in 27. They work for ten minutes.</p>
+      <div class="jsy-field">
+        <label class="jsy-field__label" for="sign-in-code">Code</label>
+        <div class="jsy-one-time-code"><input id="sign-in-code" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]+" required aria-describedby="sign-in-code-error" data-code></div>
+        <p class="jsy-field__error" id="sign-in-code-error" hidden></p>
+      </div>
+      <button type="submit" class="jsy-button jsy-button--primary">Continue</button>
+      <div class="jsy-cluster jsy-cluster--between">
+        <button type="button" class="jsy-button jsy-button--quiet" data-back>Back</button>
+        <button type="button" class="jsy-button jsy-button--quiet" data-resend>Send a new code</button>
+      </div>
+    </form>
+    <div class="jsy-sign-in__step" data-step="done" hidden>
+      <span class="jsy-state__sign jsy-state__sign--action"><!-- glyph Check --></span>
+      <h3 tabindex="-1">Good morning</h3>
+      <p>You are signed in on this device until you sign out.</p>
+      <div class="jsy-cluster">
+        <a class="jsy-button jsy-button--primary" href="./panel.html">Open the harbour desk</a>
+        <button type="button" class="jsy-button" data-back>Sign out</button>
+      </div>
+    </div>
+    <output class="jsy-sr-only"></output>
+  </section>
+</div>

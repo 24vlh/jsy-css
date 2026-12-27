@@ -1,0 +1,125 @@
+@layer jsy.layout {
+  :where(.jsy .jsy-wrap, .jsy.jsy-wrap) {
+    inline-size: min(var(--jsy-container-max), 100% - 2 * var(--jsy-gutter));
+    margin-inline: auto;
+  }
+  :where(.jsy .jsy-section, .jsy.jsy-section) {
+    padding-block: var(--jsy-section-space);
+  }
+  :where(.jsy .jsy-section--tight, .jsy.jsy-section--tight) {
+    padding-block: var(--jsy-inset);
+  }
+  :where(.jsy .jsy-section--divided) {
+    border-block-start: 1px solid var(--jsy-color-border);
+  }
+  /* A quiet strip across the page, such as the header of a report. */
+  :where(.jsy .jsy-band) {
+    padding-block: var(--jsy-gap-inline);
+    border-block-end: 1px solid var(--jsy-color-border);
+    background-color: var(--jsy-color-surface-soft);
+    --jsy-color-ground: var(--jsy-color-surface-soft);
+  }
+  /* A form or a short text looks lost across a whole page. */
+  :where(.jsy .jsy-measure, .jsy.jsy-measure) {
+    max-inline-size: var(--jsy-measure, 34em);
+  }
+  :where(.jsy .jsy-center) {
+    margin-inline: auto;
+  }
+  :where(.jsy .jsy-reading, .jsy.jsy-reading) {
+    max-inline-size: var(--jsy-reading-measure);
+    line-height: var(--jsy-line-height-reading);
+  }
+  /* Only the first heading of a reading page or a cover grows with the window. */
+  :where(.jsy .jsy-reading > h1, .jsy.jsy-reading > h1) {
+    font-size: var(--jsy-type-display);
+    letter-spacing: var(--jsy-tracking-display);
+    line-height: var(--jsy-line-height-display);
+  }
+  :where(.jsy .jsy-cluster, .jsy.jsy-cluster) {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--jsy-gap-inline);
+  }
+  :where(.jsy, .jsy *):where(.jsy-stack, .jsy-grid) {
+    display: grid;
+    gap: var(--jsy-gap);
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+  }
+  /* Three words for the distance between parts, the same for every arrangement. In a cluster it also
+     holds between the rows once its parts wrap. This one is for parts that belong together, such as a
+     name and its value. */
+  :where(.jsy, .jsy *):where(.jsy-stack--tight, .jsy-grid--tight, .jsy-cluster--tight) {
+    gap: var(--jsy-gap-inline);
+  }
+  /* For the parts of a page of an application, each with its own heading. */
+  :where(.jsy, .jsy *):where(.jsy-stack--sections, .jsy-grid--sections, .jsy-cluster--sections) {
+    gap: var(--jsy-gap-section);
+  }
+  /* For separate parts of a page. */
+  :where(.jsy, .jsy *):where(.jsy-stack--wide, .jsy-grid--wide, .jsy-cluster--wide) {
+    gap: var(--jsy-section-space);
+  }
+  :where(.jsy, .jsy *):where(.jsy-stack--middle) {
+    align-content: center;
+  }
+  :where(.jsy, .jsy *):where(.jsy-cluster--top, .jsy-grid--top) {
+    align-items: start;
+  }
+  :where(.jsy, .jsy *):where(.jsy-grid--middle) {
+    align-items: center;
+  }
+  /* A button lines up with the field beside it, not with the label above that field. */
+  :where(.jsy, .jsy *):where(.jsy-cluster--bottom) {
+    align-items: end;
+  }
+  /* Take the free space of a row. The rest wraps before this part gets too narrow to read. */
+  :where(.jsy .jsy-grow) {
+    flex: 1 1 var(--jsy-grow, 12em);
+    overflow-wrap: anywhere;
+  }
+  /* A group of fields needs no frame when a layout class already arranges it. */
+  :where(.jsy fieldset:is(.jsy-stack, .jsy-grid, .jsy-cluster)) {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  /* The first item at the start and the last at the end. */
+  :where(.jsy .jsy-cluster--between, .jsy.jsy-cluster--between) {
+    justify-content: space-between;
+  }
+  /* Things that belong together. The ground sets them apart, so they need no line. */
+  :where(.jsy .jsy-box, .jsy.jsy-box) {
+    min-inline-size: 0;
+    padding: var(--jsy-inset);
+    border: 1px solid var(--jsy-color-frame);
+    border-radius: var(--jsy-radius-panel);
+    background-color: var(--jsy-color-group);
+    --jsy-color-ground: var(--jsy-color-group);
+  }
+  /* What lies on something soft is light. */
+  :where(.jsy :is(.jsy-box, .jsy-band) > *, .jsy.jsy-box > *) {
+    --jsy-color-group: var(--jsy-color-canvas);
+  }
+  @container style(--jsy-color-group: var(--jsy-color-canvas)) {
+    :where(.jsy .jsy-box > *, .jsy.jsy-box > *) {
+      --jsy-color-group: var(--jsy-color-surface-soft);
+    }
+  }
+  :where(.jsy .jsy-grid, .jsy.jsy-grid) {
+    /* A column should still hold the same amount of text after a local scale change. */
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--jsy-column-min, 18em)), 1fr));
+  }
+  /* For short fields and values. Two of them fit beside each other in a side panel. */
+  :where(.jsy .jsy-grid--short, .jsy.jsy-grid--short) {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--jsy-column-min, 9em)), 1fr));
+  }
+  :where(.jsy, .jsy *):where(.jsy-stack, .jsy-grid, .jsy-cluster) > * {
+    margin-block: 0;
+  }
+  :where(.jsy, .jsy *):where(.jsy-stack, .jsy-grid, .jsy-cluster) > :where(:not(button)) {
+    min-inline-size: 0;
+  }
+}

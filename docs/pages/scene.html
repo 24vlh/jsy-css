@@ -1,0 +1,110 @@
+<div class="guide-intro">
+  <p>Lay a title, a length or a button over one picture or film. Do it where the picture opens something. Pictures that people compare or choose stay free, and their words stand below them.</p>
+</div>
+<div class="jsy-manual__examples">
+  <template data-example="A title on a picture" data-note="Choose a dark look or make the example narrow. The shade keeps the words readable, and longer words make the picture higher." data-quick data-wide>
+    <section class="jsy-scene" aria-labelledby="entrance-title">
+      <div class="jsy-scene__media"><img src="./images/harbour-entrance.svg" width="1800" height="830" alt=""></div>
+      <div class="jsy-scene__content">
+        <h3 class="jsy-scene__title" id="entrance-title">Between two tides</h3>
+        <p>Six hours at the harbour entrance, and a line that is never quite still.</p>
+        <div class="jsy-cluster">
+          <a class="jsy-button jsy-button--primary jsy-button--neutral" href="./article.html">Begin the story</a>
+          <a class="jsy-link" href="./articles.html">All stories</a>
+        </div>
+      </div>
+    </section>
+  </template>
+  <template data-example="A corner of the picture" data-note="A length, a state and a button. Each has a ground of its own. A press on the words goes to the picture below them." data-wide>
+    <div class="jsy-grid" style="--jsy-column-min:12em;--jsy-media-ratio:16 / 9">
+      <article class="jsy-card">
+        <div class="jsy-card__media"><img src="./films/south-quay.png" width="960" height="540" alt=""><span class="jsy-on-picture"><span class="jsy-sr-only">Length </span>0:16</span></div>
+        <div class="jsy-card__body"><h3 class="jsy-card__title"><a class="jsy-card__open" href="./south-quay.html">A day at South quay</a></h3></div>
+      </article>
+      <article class="jsy-card">
+        <div class="jsy-card__media"><img src="./images/east-channel.svg" width="1800" height="830" alt=""><span class="jsy-live-label jsy-on-picture jsy-on-picture--top jsy-on-picture--start" data-jsy-state="live">Live</span></div>
+        <div class="jsy-card__body"><h3 class="jsy-card__title"><a class="jsy-card__open" href="./east-channel.html">Fast water below the bridge</a></h3></div>
+      </article>
+      <article class="jsy-card">
+        <div class="jsy-card__media"><img src="./images/outer-pier.svg" width="1800" height="830" alt=""><span class="jsy-on-picture jsy-on-picture--top"><button type="button" class="jsy-button jsy-button--icon jsy-button--quiet" aria-label="About this picture" popovertarget="pier-note"><!-- glyph Information --></button></span></div>
+        <div class="jsy-card__body"><h3 class="jsy-card__title"><a class="jsy-card__open" href="./outer-pier.html">The hut at the outer pier</a></h3></div>
+        <div class="jsy-popover" popover id="pier-note">Drawn in autumn, from the end of the pier.</div>
+      </article>
+    </div>
+  </template>
+  <template data-example="Where the words stand" data-note="Put them where the picture has nothing to lose. The place, the shade and the sheet are choices of their own and go together." data-wide>
+    <div class="jsy-grid" style="--jsy-column-min:22em;--jsy-media-ratio:16 / 10">
+      <section class="jsy-scene jsy-scene--top">
+        <div class="jsy-scene__media"><img src="./images/western-inlet.svg" width="1800" height="830" alt=""></div>
+        <div class="jsy-scene__content"><h3 class="jsy-scene__title">At the top</h3><p>For a picture with its subject below.</p></div>
+      </section>
+      <section class="jsy-scene jsy-scene--middle jsy-scene--center">
+        <div class="jsy-scene__media"><img src="./images/south-quay.svg" width="1800" height="830" alt=""></div>
+        <div class="jsy-scene__content"><h3 class="jsy-scene__title">In the middle</h3><p>The shade covers the whole picture.</p></div>
+      </section>
+      <section class="jsy-scene jsy-scene--light jsy-scene--end">
+        <div class="jsy-scene__media"><img src="./images/outer-pier.svg" width="1800" height="830" alt=""></div>
+        <div class="jsy-scene__content"><h3 class="jsy-scene__title">Dark on light</h3><p>For a bright picture, here at the end of the line.</p></div>
+      </section>
+      <section class="jsy-scene jsy-scene--plate">
+        <div class="jsy-scene__media"><img src="./images/north-basin.svg" width="1800" height="830" alt=""></div>
+        <div class="jsy-scene__content"><h3 class="jsy-scene__title">On a sheet</h3><p>The rest of the picture keeps its colours.</p></div>
+      </section>
+    </div>
+  </template>
+  <template data-example="Below the picture on a phone" data-note="Both have the width of a phone. The second one gives the picture back and puts the words below it." data-wide>
+    <div class="jsy-grid jsy-measure" style="--jsy-column-min:14em">
+      <section class="jsy-scene">
+        <div class="jsy-scene__media"><img src="./films/north-basin.png" width="960" height="540" alt=""></div>
+        <div class="jsy-scene__content"><h3 class="jsy-scene__title">First light on the basin</h3><p>The water is as still as it gets.</p></div>
+      </section>
+      <section class="jsy-scene jsy-scene--fold">
+        <div class="jsy-scene__media"><img src="./films/north-basin.png" width="960" height="540" alt=""></div>
+        <div class="jsy-scene__content"><h3 class="jsy-scene__title">First light on the basin</h3><p>The water is as still as it gets.</p></div>
+      </section>
+    </div>
+  </template>
+  <template data-example="A film with its title" data-note="Press Watch the film. The words leave the picture, the controls of the film appear, and at the end the words are back. Nothing starts by itself." data-wide data-full>
+    <!-- example -->
+  </template>
+</div>
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>A title on a picture.</strong> Put the picture into <code>.jsy-scene__media</code> and the words into <code>.jsy-scene__content</code>. The order in the HTML is the order for a screen reader, and both orders work.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>A film with its title.</strong> The button is a link to the film, so it works without a script. The script plays the film in its place and sets <code>data-jsy-state="playing"</code>.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-scene</code></td><td>Hold one picture or film and the words on it. The picture gives the height until the words need more.</td></tr>
+      <tr><td><code>.jsy-scene__media</code></td><td>Hold the <code>img</code>, <code>picture</code> or <code>video</code>. It keeps its own shape. <code>--jsy-media-ratio</code> sets another one and <code>--jsy-media-position</code> the part that stays in view.</td></tr>
+      <tr><td><code>.jsy-scene__content</code></td><td>Hold the words and controls. They stand at the bottom, white on a dark shade, in a light and in a dark page. Buttons, links and signs in it follow by themselves. Another <a class="jsy-link" href="./buttons.html">ground for its buttons</a> is a class on the scene.</td></tr>
+      <tr><td><code>.jsy-scene__title</code></td><td>Give the heading a size that follows the width of the picture. Choose the level of the heading for its place in the page.</td></tr>
+      <tr><td><code>.jsy-scene--top</code>, <code>.jsy-scene--middle</code></td><td>Put the words at the top or in the middle. In the middle the shade covers the whole picture.</td></tr>
+      <tr><td><code>.jsy-scene--center</code>, <code>.jsy-scene--end</code></td><td>Put the words in the centre or at the end of the line.</td></tr>
+      <tr><td><code>.jsy-scene--light</code></td><td>Use dark words on a light shade, for a bright picture.</td></tr>
+      <tr><td><code>.jsy-scene--plate</code></td><td>Put the words on a sheet of their own. It is light or dark like the page, and the picture has no shade.</td></tr>
+      <tr><td><code>.jsy-scene--fold</code></td><td>Put the words below the picture where it is narrower than 36em.</td></tr>
+      <tr><td><code>--jsy-scene-shade</code></td><td>Set the colour of the shade, for example <code>rgb(12 34 56 / 80%)</code>.</td></tr>
+      <tr><td><code>data-jsy-state="playing"</code></td><td>Set on <code>.jsy-scene</code> while its film runs. The words leave and keep their room.</td></tr>
+      <tr><td><code>.jsy-on-picture</code></td><td>Put a length, a state or one button into the bottom corner at the end of a picture. Place it in the element that holds the picture, such as <code>.jsy-card__media</code>, <code>.jsy-media</code>, <code>.jsy-poster</code> or <code>.jsy-playlist__thumb</code>. A <code>.jsy-live-label</code> takes the class beside its own. With <code>.jsy-buttons-glass</code> on it the button itself lets the picture through.</td></tr>
+      <tr><td><code>.jsy-on-picture--top</code>, <code>.jsy-on-picture--start</code></td><td>Move it to the top or to the start of the line. Each class changes one direction.</td></tr>
+      <tr><td><code>--jsy-shadow-raised</code></td><td>Lift what lies on a picture with a shadow, for example in the theme of a gallery. It is <code>none</code> by default.</td></tr>
+    </tbody>
+  </table>
+  <h2>When words may lie on a picture</h2>
+  <ul>
+    <li>One picture opens a story, a film or a part of the site, and the words belong to it.</li>
+    <li>A length or “Live” in a corner decides whether somebody opens it, and the corner has nothing to show.</li>
+  </ul>
+  <p>In a <a href="./media-library.html">library</a>, a <a href="./gallery.html">gallery</a> or a list to choose from, leave the pictures free. A length in a small picture covers what somebody compares there. A <a href="./cover.html">cover</a> puts the words beside the picture.</p>
+  <h2>What keeps the words readable</h2>
+  <p>Behind the words the shade is the same everywhere and fades only above them. With its usual colour every text reads at least 4.5 to 1 on a white picture and on a black one, also a small one in the quieter colour. For a colour of your own keep 74% when it is dark and 84% when it is light. Less is right only when you know the picture. In high contrast and in forced colours the ground is solid. On paper the words stand below the picture.</p>
+  <p>Keep the words in the HTML and never in the image. Then they can be enlarged, translated, read aloud and found. A link in the words has a line below it and the colour of the text, because a colour of the app has no fixed distance to a picture. A message about an error stands beside the picture.</p>
+  <h2>A film below the words</h2>
+  <p>Save <a href="./example-scene.js" download>example-scene.js</a> beside the HTML. A press starts the film and gives it the focus and its own controls. At the end the words come back, and the focus returns to the button when it was in the film. A film that starts by itself needs a button to stop it, and it stays still for people who ask for less motion.</p>
+  <a href="./cover.html">Put the words beside the picture →</a>
+</article>

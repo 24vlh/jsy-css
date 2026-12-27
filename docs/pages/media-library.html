@@ -1,0 +1,88 @@
+<div class="guide-intro">
+  <p>Find a picture by looking at it. Choose one to read its details, or tick several to work with all of them.</p>
+</div>
+<div class="jsy-manual__examples">
+  <template data-example="A few pictures" data-note="Each tile is a link with a picture, a name and one quiet line. As many stand beside each other as fit." data-quick data-wide>
+    <ul class="jsy-tiles">
+      <li class="jsy-tile">
+        <a class="jsy-tile__open" href="./images/north-basin.svg">
+          <span class="jsy-tile__frame"><span class="jsy-media jsy-media--crop"><img src="./images/north-basin.svg" alt="A red and white lighthouse on a rocky point." loading="lazy" decoding="async"></span></span>
+          <span class="jsy-tile__name">Lighthouse at dawn</span>
+          <span class="jsy-tile__detail">Picture · 1.2 MB</span>
+        </a>
+      </li>
+      <li class="jsy-tile">
+        <a class="jsy-tile__open" href="./films/outer-pier.webm">
+          <span class="jsy-tile__frame"><span class="jsy-media jsy-media--crop"><img src="./films/outer-pier.png" alt="The view along the pier." loading="lazy" decoding="async"></span><span class="jsy-tile__length"><!-- glyph Play --> 0:12</span></span>
+          <span class="jsy-tile__name">Walk to the hut</span>
+          <span class="jsy-tile__detail">Film · 0.6 MB</span>
+        </a>
+      </li>
+      <li class="jsy-tile">
+        <a class="jsy-tile__open" href="./uploads.html">
+          <span class="jsy-tile__frame"><span class="jsy-media" data-jsy-state="failed"><span class="jsy-media__fallback">No picture yet</span></span></span>
+          <span class="jsy-tile__name">storm-night.webm</span>
+          <span class="jsy-tile__detail">Being prepared</span>
+        </a>
+      </li>
+    </ul>
+  </template>
+  <template data-example="Many pictures in groups" data-note="Each group has its name and its number. The box to tick, the sign and the count of notes stand below the picture, so nothing covers it and two pictures can be compared, also in the small size. Choose a size, tick pictures and press Shift for a range that may run across groups. Only the pictures near the window are drawn, so several hundred stay quick." data-wide>
+    <!-- demo picture-groups -->
+  </template>
+  <template data-example="A library" data-note="Choose a tile for its details. Tick several, or press Shift for all between two. With the keyboard, the library is one stop: arrow keys move, Space selects and Enter opens. Deleting here only empties the example." data-wide data-full>
+    <!-- example -->
+  </template>
+</div>
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>A few pictures.</strong> Use a list of links. Without a script each link opens the file itself.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>A library.</strong> The grid stands in a <a href="./panel-layout.html">list with a side panel</a>. The panel shows the whole picture, plays the film and holds the description. On a phone it covers the grid until someone goes back.</p>
+  <!-- implementation -->
+  <h2>Keyboard</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Key</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td>Arrow keys, Home, End</td><td>Move to another file. Open details follow.</td></tr>
+      <tr><td>Space</td><td>Select the file or take it out of the selection</td></tr>
+      <tr><td>Shift and Space, Shift and a click</td><td>Select everything between the last choice and this one</td></tr>
+      <tr><td>Ctrl and A</td><td>Select all</td></tr>
+      <tr><td>Enter</td><td>Open the details</td></tr>
+      <tr><td>Escape</td><td>Close the details, then clear the selection</td></tr>
+    </tbody>
+  </table>
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-tiles</code></td><td>Arrange the pictures. <code>--jsy-tile-size</code> sets the smallest width of a tile, 9rem by default. <code>--jsy-media-ratio</code> sets the shape of all pictures, 4 to 3 by default. Set both on the list or around it, because the box to tick needs them too.</td></tr>
+      <tr><td><code>data-jsy-tile-size</code></td><td>Set <code>small</code> or <code>large</code> on a list or on the element around several lists. Leave it out for the medium size.</td></tr>
+      <tr><td><code>.jsy-tile</code></td><td>Hold one picture with its link and its box to tick. The browser skips drawing it far from the window.</td></tr>
+      <tr><td><code>.jsy-tile__open</code></td><td>Use a link to the picture. Set <code>aria-current="true"</code> while its details are open.</td></tr>
+      <tr><td><code>.jsy-tile__frame</code></td><td>Hold a <a href="./responsive-images.html"><code>.jsy-media</code></a> frame, then the marks and the length. The tile gives each its place. Loading and a missing picture work as everywhere.</td></tr>
+      <tr><td><code>.jsy-tile__marks</code></td><td>Hold the sign of a state and a small count. They stand at the end of the line of the name. On a narrow tile they stand beside the box, and the name follows below. Write the word for the state and for the number in <code>.jsy-sr-only</code>.</td></tr>
+      <tr><td><code>.jsy-tile__length</code></td><td>Show the length of a film. It stands beside the marks.</td></tr>
+      <tr><td><code>.jsy-tile__name</code></td><td>Say in a few words what it shows. A file name alone says little.</td></tr>
+      <tr><td><code>.jsy-tile__detail</code></td><td>Show the kind and the size, or what is still missing. The small size leaves it out.</td></tr>
+      <tr><td><code>.jsy-tile__select</code></td><td>Use a label around a checkbox with <code>.jsy-checkbox</code>. It stands below the picture, before the name. Name the picture in <code>aria-label</code>. A chosen picture gets a frame and keeps its size.</td></tr>
+      <tr><td><code>.jsy-tile-group</code></td><td>Hold a heading and the list of one group.</td></tr>
+      <tr><td><code>.jsy-tile-group__title</code></td><td>Name the group and show its number in <code>.jsy-count</code>.</td></tr>
+    </tbody>
+  </table>
+  <h2>Compare pictures</h2>
+  <p>Nothing lies on a picture of a library, in any size. For one picture that opens something there are <a href="./scene.html">words on a picture</a>. Someone who has to choose between similar pictures sees each of them whole, also the chosen ones. Give a list of screens or drawings their own shape with <code>--jsy-media-ratio</code>, such as 16 to 10, and leave out <code>.jsy-media--crop</code> where the edges matter.</p>
+  <h2>What your page does</h2>
+  <p>Save <a href="./example-media-library.js" download>example-media-library.js</a> beside the HTML for selection, keyboard and details.</p>
+  <ul>
+    <li>Show the number of chosen pictures in the bar of a <code>.jsy-selection</code>. It stays in view while the list scrolls. Put only the list and the bar into it, so that the bar never covers the buttons above the list.</li>
+    <li>Give every picture <code>loading="lazy"</code>. Keep the tiles in the page, so that the search of the browser finds them.</li>
+    <li>Load small pictures for the grid and the whole file only in the panel. See <a href="./responsive-images.html">responsive images</a>.</li>
+    <li>Keep the selection when the list is sorted, filtered or continued. Say how many files are selected, also when some are out of view.</li>
+    <li>Say before deleting what else is affected.</li>
+    <li>Return the focus to the file after the panel closes, and to the next file after deleting.</li>
+    <li>Ask for the description where the picture is added. Mark files that have none.</li>
+  </ul>
+  <a href="./uploads.html">Add files to the library →</a>
+</article>

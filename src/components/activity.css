@@ -1,0 +1,161 @@
+@import "../layers.css";
+
+@layer jsy.components {
+  /* Who did what to which thing, and when. A thin line joins the entries of a day. */
+  :where(.jsy .jsy-activity) {
+    container: jsy-activity / inline-size;
+    min-inline-size: 0;
+  }
+  :where(.jsy .jsy-activity__day) {
+    margin: 0;
+    padding-block: var(--jsy-gap) 0.5rem;
+    color: var(--jsy-color-text-muted);
+    font-size: var(--jsy-type-small);
+    line-height: var(--jsy-line-height-small);
+    font-weight: 600;
+  }
+  :where(.jsy .jsy-activity > .jsy-activity__day:first-child) {
+    padding-block-start: 0;
+  }
+  :where(.jsy .jsy-activity__list) {
+    margin: 0;
+    padding: 0;
+    list-style-type: "";
+  }
+  :where(.jsy .jsy-activity__entry) {
+    --_jsy-activity-mark: calc(1.75rem * var(--jsy-scale));
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--_jsy-activity-mark) minmax(0, 1fr) auto;
+    column-gap: var(--jsy-gap-inline);
+    row-gap: 0.25rem;
+    margin: 0;
+    padding-block-end: var(--jsy-gap);
+  }
+  :where(.jsy .jsy-activity__entry:not(:nth-last-child(1 of :not([hidden]))))::before {
+    content: "";
+    position: absolute;
+    inset-block: calc(var(--_jsy-activity-mark) + 0.25rem) 0.25rem;
+    inset-inline-start: calc(var(--_jsy-activity-mark) / 2);
+    border-inline-start: 1px solid var(--jsy-color-border);
+  }
+  :where(.jsy .jsy-activity__entry > *) {
+    grid-column: 2 / -1;
+    min-inline-size: 0;
+    margin: 0;
+  }
+  :where(.jsy .jsy-activity__entry > .jsy-avatar) {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  :where(.jsy .jsy-activity__what) {
+    grid-column: 2;
+    /* The first line stands beside the middle of the mark. */
+    padding-block-start: calc((var(--_jsy-activity-mark) - 1lh) / 2);
+    overflow-wrap: anywhere;
+  }
+  :where(.jsy .jsy-activity__time) {
+    grid-column: 3;
+    grid-row: 1;
+    padding-block-start: calc((var(--_jsy-activity-mark) - 1lh) / 2);
+    color: var(--jsy-color-text-muted);
+    font-size: var(--jsy-type-small);
+    line-height: var(--jsy-line-height-small);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  :where(.jsy .jsy-activity__entry > .jsy-disclosure) {
+    font-size: var(--jsy-type-small);
+  }
+
+  /* A value before and after. The arrow follows the direction of the language. */
+  :where(.jsy .jsy-change) {
+    display: grid;
+    gap: 0.25rem;
+    margin: 0;
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+  }
+  :where(.jsy .jsy-change > div) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 0.75rem;
+  }
+  :where(.jsy .jsy-change dt) {
+    color: var(--jsy-color-text-muted);
+    font-size: var(--jsy-type-small);
+    line-height: var(--jsy-line-height-small);
+  }
+  :where(.jsy .jsy-change dd) {
+    margin: 0;
+  }
+  /* Numbers and units of one value never mix with those of the other, in either direction. */
+  :where(.jsy .jsy-change dd > :is(del, ins)) {
+    unicode-bidi: isolate;
+  }
+  :where(.jsy .jsy-change del) {
+    color: var(--jsy-color-text-muted);
+    text-decoration: line-through;
+  }
+  :where(.jsy .jsy-change ins) {
+    font-weight: 600;
+    text-decoration: none;
+  }
+  :where(.jsy .jsy-change dd > del + ins)::before {
+    content: "→";
+    margin-inline: 0.375em 0.5em;
+    color: var(--jsy-color-text-muted);
+    font-weight: 400;
+  }
+  :where(.jsy .jsy-change dd > del + ins:dir(rtl))::before {
+    content: "←";
+  }
+  /* A screen reader hears words instead of an arrow. */
+  @supports (content: "→" / "to") {
+    :where(.jsy .jsy-change dd > del + ins)::before {
+      content: "→" / "changed to";
+    }
+    :where(.jsy .jsy-change dd > del + ins:dir(rtl))::before {
+      content: "←" / "changed to";
+    }
+  }
+  /* Words that left and words that came, inside their sentence. */
+  :where(.jsy .jsy-change--text) {
+    display: block;
+    max-inline-size: var(--jsy-content-measure);
+  }
+  :where(.jsy .jsy-change--text :is(del, ins)) {
+    padding-inline: 0.1875em;
+    border-radius: 0.1875em;
+    color: var(--jsy-color-text);
+    font-weight: 400;
+    box-decoration-break: clone;
+  }
+  :where(.jsy .jsy-change--text del) {
+    background-color: var(--jsy-color-negative-soft);
+    text-decoration: line-through;
+  }
+  :where(.jsy .jsy-change--text ins) {
+    background-color: var(--jsy-color-positive-soft);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  /* In a narrow column the time follows the words. */
+  @container jsy-activity (inline-size < 26em) {
+    :where(.jsy .jsy-activity__what) {
+      grid-column: 2 / -1;
+    }
+    :where(.jsy .jsy-activity__time) {
+      grid-column: 2 / -1;
+      grid-row: auto;
+      padding-block-start: 0;
+    }
+  }
+  @media print {
+    :where(.jsy .jsy-activity__entry) {
+      break-inside: avoid;
+    }
+  }
+}

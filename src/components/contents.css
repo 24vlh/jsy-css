@@ -1,0 +1,118 @@
+@import "../layers.css";
+
+@layer jsy.components {
+  :where(.jsy .jsy-contents) {
+    min-inline-size: 0;
+  }
+  :where(.jsy .jsy-contents ul) {
+    list-style-type: "";
+    padding: 0;
+    margin: 0 0 var(--jsy-gap-inline);
+  }
+  :where(.jsy .jsy-contents li) {
+    margin: 0;
+  }
+  :where(.jsy .jsy-contents a) {
+    display: flex;
+    align-items: center;
+    min-block-size: var(--jsy-control-target);
+    padding: 0.375em var(--jsy-gap-inline);
+    border-radius: var(--jsy-radius-default);
+    color: var(--jsy-color-text);
+    line-height: 1.4;
+    text-decoration: none;
+  }
+  /* A subsection stands below its section. */
+  :where(.jsy .jsy-contents ul ul a) {
+    padding-inline-start: calc(var(--jsy-gap-inline) * 2.5);
+  }
+  :where(.jsy .jsy-contents ul ul ul a) {
+    padding-inline-start: calc(var(--jsy-gap-inline) * 4);
+  }
+  :where(.jsy .jsy-contents ul ul) {
+    margin: 0;
+  }
+  :where(.jsy .jsy-permalink) {
+    color: inherit;
+    text-decoration: none;
+  }
+  :where(.jsy .jsy-permalink > [aria-hidden="true"]) {
+    margin-inline-start: 0.35em;
+    color: var(--jsy-color-action);
+    font-weight: 400;
+    font-size: 0.8em;
+  }
+  :where(.jsy :target > .jsy-permalink, .jsy :target > :is(h2, h3) > .jsy-permalink) {
+    text-decoration: underline;
+    text-decoration-color: var(--jsy-color-action);
+    text-underline-offset: 0.16em;
+  }
+  :where(.jsy .jsy-sequence) {
+    display: flex;
+    flex-wrap: wrap;
+    min-inline-size: 0;
+    gap: var(--jsy-gap);
+    border-block-start: 1px solid var(--jsy-color-border);
+    padding-block-start: var(--jsy-gap);
+  }
+  :where(.jsy .jsy-sequence > a) {
+    flex: 1 1 14em;
+    display: grid;
+    gap: 0.25em;
+    align-content: start;
+    min-inline-size: 0;
+    min-block-size: var(--jsy-control-target);
+    color: var(--jsy-color-text);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  :where(.jsy .jsy-sequence > a[rel~="next"]) {
+    text-align: end;
+    justify-items: end;
+  }
+  :where(.jsy .jsy-sequence__direction) {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    font-weight: 400;
+    color: var(--jsy-color-action);
+    font-size: var(--jsy-type-small);
+    line-height: var(--jsy-line-height-small);
+  }
+  :where(.jsy .jsy-sequence__direction:dir(rtl) svg) {
+    transform: scaleX(-1);
+  }
+  :where(.jsy .jsy-contents a:hover) {
+    background-color: var(--jsy-color-hover);
+    box-shadow: inset 0 0 0 var(--jsy-line-state) var(--jsy-color-action);
+    color: var(--jsy-color-text);
+  }
+  :where(.jsy .jsy-contents a[aria-current="location"]) {
+    background-color: var(--jsy-color-chosen);
+    box-shadow: inset 0 0 0 var(--jsy-line-state) var(--jsy-color-action);
+    font-weight: 600;
+  }
+  /* Where the browser follows the scroll position itself, the list needs no script. */
+  @supports selector(:target-current) {
+    :where(.jsy .jsy-contents:not(:has([aria-current]))) {
+      --_jsy-contents-follow: auto;
+    }
+    :where(.jsy .jsy-contents ul:not(li > ul)) {
+      scroll-target-group: var(--_jsy-contents-follow, none);
+    }
+    :where(.jsy .jsy-contents a:target-current) {
+      background-color: var(--jsy-color-chosen);
+      box-shadow: inset 0 0 0 var(--jsy-line-state) var(--jsy-color-action);
+      font-weight: 600;
+    }
+  }
+  :where(.jsy .jsy-sequence a:hover, .jsy .jsy-permalink:hover) {
+    color: var(--jsy-color-action-hover);
+    text-decoration: underline;
+  }
+  @media (forced-colors: active) {
+    :where(.jsy .jsy-contents a:target-current) {
+      text-decoration: underline double;
+    }
+  }
+}

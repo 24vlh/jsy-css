@@ -1,0 +1,140 @@
+<div id="sample" class="jsy jsy-stack" data-jsy-appearance="light" data-inbox>
+  <div data-preview hidden><button type="button" class="jsy-button">Let a new one arrive</button></div>
+  <header class="jsy-cluster jsy-cluster--between">
+    <strong>Harbour desk</strong>
+    <button type="button" class="jsy-button jsy-button--quiet jsy-button--icon jsy-bell" popovertarget="inbox-panel" aria-label="Notifications, 3 unread" data-bell><!-- glyph Notifications --><span class="jsy-count jsy-count--new" aria-hidden="true">3</span></button>
+  </header>
+  <section class="jsy-popover jsy-inbox jsy-inbox--popover" id="inbox-panel" popover aria-labelledby="inbox-panel-heading">
+    <header class="jsy-inbox__header">
+      <h3 id="inbox-panel-heading">Notifications</h3>
+      <button type="button" class="jsy-button jsy-button--quiet" data-read-all hidden>Mark all as read</button>
+    </header>
+    <div data-list>
+      <h4 class="jsy-inbox__day" id="panel-today">Today</h4>
+      <ul class="jsy-inbox__list" aria-labelledby="panel-today">
+        <li class="jsy-inbox__entry" data-entry="reply" data-jsy-unread>
+          <span class="jsy-dot"></span>
+          <span class="jsy-avatar" data-jsy-tone="2" aria-hidden="true">TL</span>
+          <span class="jsy-inbox__text">
+            <a class="jsy-inbox__open" href="./comments.html"><span class="jsy-sr-only" data-unread>Unread: </span>Tomas Lind replied to your comment</a>
+            <span class="jsy-inbox__detail"><time datetime="2026-05-16T10:55">10:55</time> · “Take the middle one of three readings.”</span>
+          </span>
+          <a class="jsy-button jsy-inbox__action" href="./comments.html">Reply</a>
+        </li>
+        <li class="jsy-inbox__entry" data-entry="late" data-jsy-unread>
+          <span class="jsy-dot"></span>
+          <span class="jsy-avatar jsy-avatar--square" aria-hidden="true"><!-- glyph Activity --></span>
+          <span class="jsy-inbox__text">
+            <a class="jsy-inbox__open" href="./health.html"><span class="jsy-sr-only" data-unread>Unread: </span>East channel has sent nothing since 09:45</a>
+            <span class="jsy-inbox__detail"><time datetime="2026-05-16T10:30">10:30</time> · Two readings are missing</span>
+          </span>
+          <a class="jsy-button jsy-inbox__action" href="./health.html">Show the station</a>
+        </li>
+        <li class="jsy-inbox__entry" data-entry="invite" data-jsy-unread>
+          <span class="jsy-dot"></span>
+          <span class="jsy-avatar" data-jsy-tone="1" aria-hidden="true">NB</span>
+          <span class="jsy-inbox__text">
+            <a class="jsy-inbox__open" href="./people.html"><span class="jsy-sr-only" data-unread>Unread: </span>Nadia Berg invites you to the night watch</a>
+            <span class="jsy-inbox__detail"><time datetime="2026-05-16T08:12">08:12</time> · Friday, 22:00 to 06:00</span>
+          </span>
+          <a class="jsy-button jsy-inbox__action" href="./people.html">Answer</a>
+        </li>
+      </ul>
+      <h4 class="jsy-inbox__day" id="panel-yesterday">Yesterday</h4>
+      <ul class="jsy-inbox__list" aria-labelledby="panel-yesterday">
+        <li class="jsy-inbox__entry" data-entry="backup">
+          <span class="jsy-dot"></span>
+          <span class="jsy-avatar jsy-avatar--square" aria-hidden="true"><!-- glyph Archive --></span>
+          <span class="jsy-inbox__text">
+            <a class="jsy-inbox__open" href="./history.html"><span class="jsy-sr-only" data-unread hidden>Unread: </span>The weekly copy is complete</a>
+            <span class="jsy-inbox__detail"><time datetime="2026-05-15T23:10">23:10</time> · 1,344 readings from six stations</span>
+          </span>
+        </li>
+      </ul>
+    </div>
+    <footer class="jsy-inbox__footer"><a class="jsy-link jsy-link--action" href="#inbox-page">Show all</a></footer>
+  </section>
+  <hr class="jsy-separator">
+  <section class="jsy-inbox jsy-measure" id="inbox-page" tabindex="-1" aria-labelledby="inbox-heading" style="--jsy-measure:46em">
+    <header class="jsy-inbox__header">
+      <h3 id="inbox-heading">Notifications</h3>
+      <button type="button" class="jsy-button jsy-button--quiet" data-read-all hidden>Mark all as read</button>
+    </header>
+    <fieldset class="jsy-choices" data-filter hidden>
+      <legend class="jsy-sr-only">Show</legend>
+      <div class="jsy-segmented">
+        <label><input type="radio" name="inbox-show" value="all" checked>All</label>
+        <label><input type="radio" name="inbox-show" value="unread">Unread</label>
+      </div>
+    </fieldset>
+    <div data-list>
+      <h4 class="jsy-inbox__day" id="page-today">Today</h4>
+      <ul class="jsy-inbox__list" aria-labelledby="page-today">
+        <li class="jsy-inbox__entry" data-entry="reply" data-jsy-unread>
+          <span class="jsy-dot"></span>
+          <span class="jsy-avatar" data-jsy-tone="2" aria-hidden="true">TL</span>
+          <span class="jsy-inbox__text">
+            <a class="jsy-inbox__open" href="./comments.html"><span class="jsy-sr-only" data-unread>Unread: </span>Tomas Lind replied to your comment</a>
+            <span class="jsy-inbox__detail"><time datetime="2026-05-16T10:55">10:55</time> · “Take the middle one of three readings.”</span>
+          </span>
+          <a class="jsy-button jsy-inbox__action" href="./comments.html">Reply</a>
+        </li>
+        <li class="jsy-inbox__entry" data-entry="late" data-jsy-unread>
+          <span class="jsy-dot"></span>
+          <span class="jsy-avatar jsy-avatar--square" aria-hidden="true"><!-- glyph Activity --></span>
+          <span class="jsy-inbox__text">
+            <a class="jsy-inbox__open" href="./health.html"><span class="jsy-sr-only" data-unread>Unread: </span>East channel has sent nothing since 09:45</a>
+            <span class="jsy-inbox__detail"><time datetime="2026-05-16T10:30">10:30</time> · Two readings are missing</span>
+          </span>
+          <a class="jsy-button jsy-inbox__action" href="./health.html">Show the station</a>
+        </li>
+        <li class="jsy-inbox__entry" data-entry="invite" data-jsy-unread>
+          <span class="jsy-dot"></span>
+          <span class="jsy-avatar" data-jsy-tone="1" aria-hidden="true">NB</span>
+          <span class="jsy-inbox__text">
+            <a class="jsy-inbox__open" href="./people.html"><span class="jsy-sr-only" data-unread>Unread: </span>Nadia Berg invites you to the night watch</a>
+            <span class="jsy-inbox__detail"><time datetime="2026-05-16T08:12">08:12</time> · Friday, 22:00 to 06:00</span>
+          </span>
+          <a class="jsy-button jsy-inbox__action" href="./people.html">Answer</a>
+        </li>
+      </ul>
+      <h4 class="jsy-inbox__day" id="page-yesterday">Yesterday</h4>
+      <ul class="jsy-inbox__list" aria-labelledby="page-yesterday">
+        <li class="jsy-inbox__entry" data-entry="backup">
+          <span class="jsy-dot"></span>
+          <span class="jsy-avatar jsy-avatar--square" aria-hidden="true"><!-- glyph Archive --></span>
+          <span class="jsy-inbox__text">
+            <a class="jsy-inbox__open" href="./history.html"><span class="jsy-sr-only" data-unread hidden>Unread: </span>The weekly copy is complete</a>
+            <span class="jsy-inbox__detail"><time datetime="2026-05-15T23:10">23:10</time> · 1,344 readings from six stations</span>
+          </span>
+        </li>
+        <li class="jsy-inbox__entry" data-entry="thanks">
+          <span class="jsy-dot"></span>
+          <span class="jsy-avatar" data-jsy-tone="5" aria-hidden="true">MH</span>
+          <span class="jsy-inbox__text">
+            <a class="jsy-inbox__open" href="./comments.html"><span class="jsy-sr-only" data-unread hidden>Unread: </span>Mira Holt found your comment helpful</a>
+            <span class="jsy-inbox__detail"><time datetime="2026-05-15T17:02">17:02</time> · “The old ladder is gone.”</span>
+          </span>
+        </li>
+      </ul>
+      <h4 class="jsy-inbox__day" id="page-earlier">Thursday, 14 May</h4>
+      <ul class="jsy-inbox__list" aria-labelledby="page-earlier">
+        <li class="jsy-inbox__entry" data-entry="letter">
+          <span class="jsy-dot"></span>
+          <span class="jsy-avatar jsy-avatar--square" aria-hidden="true"><!-- glyph Mail --></span>
+          <span class="jsy-inbox__text">
+            <a class="jsy-inbox__open" href="./journal.html"><span class="jsy-sr-only" data-unread hidden>Unread: </span>The May letter is out</a>
+            <span class="jsy-inbox__detail"><time datetime="2026-05-14T09:00">09:00</time> · The highest tide since March</span>
+          </span>
+          <a class="jsy-button jsy-button--quiet jsy-inbox__action" href="./journal.html">Read it</a>
+        </li>
+      </ul>
+    </div>
+    <div class="jsy-state__message" data-none hidden>
+      <span class="jsy-state__sign jsy-state__sign--action"><!-- glyph Check --></span>
+      <h4>You have read everything</h4>
+      <p>New replies, invitations and late stations appear here by themselves.</p>
+    </div>
+  </section>
+  <output class="jsy-sr-only"></output>
+</div>

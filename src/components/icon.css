@@ -1,0 +1,73 @@
+@import "../layers.css";
+
+@layer jsy.components {
+  :where(.jsy svg.jsy-icon) {
+    display: inline-block;
+    flex: none;
+    inline-size: var(--jsy-icon-size, 1.3125em);
+    block-size: var(--jsy-icon-size, 1.3125em);
+    vertical-align: -0.25em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  :where(.jsy svg.jsy-icon.jsy-icon--compact) {
+    inline-size: 0.75em;
+    block-size: 0.75em;
+    vertical-align: baseline;
+  }
+
+  :where(.jsy svg.jsy-icon.jsy-icon--large) {
+    inline-size: 2.625em;
+    block-size: 2.625em;
+    vertical-align: middle;
+    stroke-width: 1.45;
+  }
+
+  /* Without a class an icon has the look of every JSY application: a clear line and a soft fill.
+     These are for a page with a character of its own. The same tone also reaches the second path
+     inside an external SVG symbol. */
+  :where(.jsy svg.jsy-icon.jsy-icon--workstation) {
+    --jsy-icon-tone: 0;
+    stroke-linecap: square;
+    stroke-linejoin: bevel;
+    stroke-width: 1.8;
+  }
+  :where(.jsy svg.jsy-icon.jsy-icon--saas) {
+    --jsy-icon-tone: 0.1;
+    stroke-width: 1.6;
+  }
+  :where(.jsy svg.jsy-icon.jsy-icon--desktop) {
+    --jsy-icon-tone: 0.36;
+    stroke-width: 1.5;
+    stroke-linecap: square;
+  }
+  :where(.jsy svg.jsy-icon.jsy-icon--website) {
+    --jsy-icon-tone: 0.19;
+    stroke-width: 1.95;
+  }
+  :where(.jsy svg.jsy-icon.jsy-icon--social) {
+    --jsy-icon-tone: 0.55;
+    stroke-width: 2.15;
+  }
+  /* Keep thin outlines close to one pixel at the compact 12px size. */
+  :where(.jsy svg.jsy-icon.jsy-icon--compact:not(.jsy-icon--website, .jsy-icon--social)) {
+    stroke-width: 1.9;
+  }
+  :where(.jsy .jsy-icon__surface) {
+    fill: currentColor;
+    stroke: none;
+    opacity: var(--jsy-icon-tone, 0);
+  }
+  :where(.jsy svg.jsy-icon.jsy-icon--solid) {
+    fill: currentColor;
+    stroke: none;
+  }
+  /* An arrow along the line, such as next and back, turns round with the text. */
+  :where(.jsy svg.jsy-icon.jsy-icon--directional:dir(rtl)) {
+    transform: scaleX(-1);
+  }
+}

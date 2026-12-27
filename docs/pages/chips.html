@@ -1,0 +1,74 @@
+<div class="guide-intro">
+  <p>Short values in a row: choose some, remove one or follow a subject. Every chip shows what a press does.</p>
+</div>
+<div class="jsy-manual__examples">
+  <template data-example="Choose several" data-note="Press a chip to add or remove it. A tick marks each choice, and the chips beside it never move. Tab and Space work as with any checkbox." data-quick>
+    <fieldset class="jsy-choices">
+      <legend>Include in the report</legend>
+      <div class="jsy-cluster">
+        <label class="jsy-chip"><input type="checkbox" name="content" value="levels" checked>Water levels</label>
+        <label class="jsy-chip"><input type="checkbox" name="content" value="wind" checked>Wind</label>
+        <label class="jsy-chip"><input type="checkbox" name="content" value="notes">Shift notes</label>
+        <label class="jsy-chip"><input type="checkbox" name="content" value="film" disabled>Films</label>
+      </div>
+    </fieldset>
+  </template>
+  <template data-example="Choose one" data-note="With radio buttons a new choice replaces the last one. The arrow keys move between them.">
+    <fieldset class="jsy-choices">
+      <legend>Period</legend>
+      <div class="jsy-cluster">
+        <label class="jsy-chip"><input type="radio" name="chip-period" value="day" checked>Today</label>
+        <label class="jsy-chip"><input type="radio" name="chip-period" value="week">This week</label>
+        <label class="jsy-chip"><input type="radio" name="chip-period" value="month">This month</label>
+        <label class="jsy-chip"><input type="radio" name="chip-period" value="year">This year</label>
+      </div>
+    </fieldset>
+  </template>
+  <template data-example="Subjects to follow" data-note="Each chip is a link to its own page. The filled one is the page you are on.">
+    <nav class="jsy-cluster" aria-label="Subjects">
+      <a class="jsy-chip" href="./chips.html" aria-current="page">All subjects</a>
+      <a class="jsy-chip" href="./article.html">Tides</a>
+      <a class="jsy-chip" href="./essay.html">The bay</a>
+      <a class="jsy-chip" href="./gallery.html">Films and pictures</a>
+    </nav>
+  </template>
+  <template data-example="Fixed labels" data-note="A plain element shows a fact. It is grey and less tall, and a press does nothing.">
+    <div class="jsy-cluster">
+      <span class="jsy-chip">Morning report</span>
+      <span class="jsy-chip">Local time</span>
+    </div>
+  </template>
+  <template data-example="Manage selected items" data-note="Remove Harbour entrance with Space or Enter. Focus moves to East channel. Remove the remaining stations and use the search field to add one back." data-wide data-full>
+    <!-- example -->
+  </template>
+</div>
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Choose several.</strong> Put a checkbox or a radio inside each label. The browser keeps the state, the keys and the value in the form, without a script.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Manage selected items.</strong> Keep the original options available. Bind each remove button to one selected value and return focus to a neighbouring action after removal.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-chip</code></td><td>A short label in a frame. The element decides what it does.</td></tr>
+      <tr><td><code>span.jsy-chip</code></td><td>Show a fixed label.</td></tr>
+      <tr><td><code>label.jsy-chip</code></td><td>Choose with a checkbox or a radio inside the label. A tick marks the choice.</td></tr>
+      <tr><td><code>button.jsy-chip</code> with <code>aria-pressed</code></td><td>The same look for a filter that a script applies at once. Set <code>true</code> or <code>false</code> on each press.</td></tr>
+      <tr><td><code>button.jsy-chip</code></td><td>Remove one selected value. A cross stands after the name.</td></tr>
+      <tr><td><code>a.jsy-chip</code></td><td>Lead to a subject. Set <code>aria-current</code> on the page that is open.</td></tr>
+      <tr><td><code>.jsy-combobox</code></td><td>Group a search input with its toggle and result list.</td></tr>
+      <tr><td><code>.jsy-combobox__list</code></td><td>The surface below the input with the available options.</td></tr>
+      <tr><td><code>.jsy-choice</code></td><td>Align an input and its label, including text that wraps.</td></tr>
+    </tbody>
+  </table>
+  <h2>Choose the right chip</h2>
+  <p>Use choice chips for up to about eight short options that people compare at a glance. For longer names use <a href="./choices.html">checkboxes</a>, for a long list a <a href="./searchable-selection.html">searchable selection</a>, and for views of the same data a <a href="./segmented.html">segmented selection</a>. Group the chips in a <code>fieldset</code> with a <code>legend</code>.</p>
+  <h2>Make each removal explicit</h2>
+  <p>Use a <code>button</code> with <code>.jsy-chip</code> for a removable value. Name the action and its target, such as <strong>Remove North basin</strong>. A plain <code>span</code> with the same class displays a fixed label.</p>
+  <p>The <a href="./example-selection.js" download>example script</a> moves focus to the next chip, then the previous one if the last chip was removed. When none remain, focus returns to the input. The original multiple select works without scripts.</p>
+  <p>Try the same filters in the <a href="./panel.html#station-filters">control panel</a>. A selection narrows both report views while the station totals still describe the complete report.</p>
+  <a href="./date-time.html">Check a date or period →</a>
+</article>

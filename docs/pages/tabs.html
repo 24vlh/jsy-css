@@ -1,0 +1,69 @@
+<div class="guide-intro">
+  <p>Switch between peer views in one space. If readers need to compare two sections at once, use headings or disclosures.</p>
+</div>
+<div class="jsy-manual__examples">
+  <template data-example="Switch between two panels" data-note="Use Left and Right on the tabs to switch panels. With scripts off, both sections remain readable." data-quick data-script="tabs">
+    <div class="jsy-tabs">
+      <div class="jsy-tabs__list" role="tablist" aria-label="Transfer" hidden>
+        <button class="jsy-tabs__tab" type="button" role="tab" id="queue-tab"
+          aria-controls="queue" aria-selected="true">Queue</button>
+        <button class="jsy-tabs__tab" type="button" role="tab" id="sent-tab"
+          aria-controls="sent" aria-selected="false">Sent</button>
+      </div>
+      <section class="jsy-tabs__panel" id="queue"><h3>Queue</h3><p>2 files waiting</p></section>
+      <section class="jsy-tabs__panel" id="sent"><h3>Sent</h3><p>8 files delivered</p></section>
+    </div>
+  </template>
+  <template data-example="More tabs than room" data-note="The tabs stay in one row and scroll sideways. A cut name at the edge shows that there are more. The arrow keys and End bring each one into view." data-script="tabs">
+    <div class="jsy-tabs jsy-measure">
+      <div class="jsy-tabs__list" role="tablist" aria-label="Stations" hidden>
+        <button class="jsy-tabs__tab" type="button" role="tab" id="north-tab" aria-controls="north" aria-selected="true">North basin</button>
+        <button class="jsy-tabs__tab" type="button" role="tab" id="harbour-tab" aria-controls="harbour" aria-selected="false">Harbour entrance</button>
+        <button class="jsy-tabs__tab" type="button" role="tab" id="south-tab" aria-controls="south" aria-selected="false">South quay</button>
+        <button class="jsy-tabs__tab" type="button" role="tab" id="outer-tab" aria-controls="outer" aria-selected="false">Outer pier</button>
+        <button class="jsy-tabs__tab" type="button" role="tab" id="western-tab" aria-controls="western" aria-selected="false">Western inlet</button>
+        <button class="jsy-tabs__tab" type="button" role="tab" id="east-tab" aria-controls="east" aria-selected="false">East channel</button>
+      </div>
+      <section class="jsy-tabs__panel" id="north"><h3>North basin</h3><p>1.6 m at 10:30</p></section>
+      <section class="jsy-tabs__panel" id="harbour"><h3>Harbour entrance</h3><p>1.2 m at 09:50</p></section>
+      <section class="jsy-tabs__panel" id="south"><h3>South quay</h3><p>1.8 m at 10:30</p></section>
+      <section class="jsy-tabs__panel" id="outer"><h3>Outer pier</h3><p>2.1 m at 10:15</p></section>
+      <section class="jsy-tabs__panel" id="western"><h3>Western inlet</h3><p>1.4 m at 10:30</p></section>
+      <section class="jsy-tabs__panel" id="east"><h3>East channel</h3><p>1.4 m at 09:45</p></section>
+    </div>
+  </template>
+  <template data-example="Linked sections" data-note="Use ordinary links when both sections should stay visible without a tab controller.">
+    <nav class="jsy-cluster" aria-label="Report sections">
+      <a class="jsy-link" href="#chart-key">Chart key</a>
+      <a class="jsy-link" href="#chart-source">Data source</a>
+    </nav>
+    <p id="chart-key" tabindex="-1">The line follows the tide.</p>
+    <p id="chart-source" tabindex="-1">Readings come from the pier.</p>
+  </template>
+  <template data-example="Switch between station views" data-note="Focus Overview and use Left or Right to switch panels. Archive is unavailable. In the compact list, use Up or Down to move focus and Enter or Space to open the focused panel." data-wide data-full>
+    <!-- example -->
+  </template>
+</div>
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Switch between two panels.</strong> Give each tab an ID and set <code>aria-controls</code> to the ID of its panel. Start with one selected tab. The script reveals the controls and keeps one tab in the focus order.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Switch between station views.</strong> Connect each tab and panel by ID. Leave all sections readable until keyboard navigation and selection are ready.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-tabs</code></td><td>Group a tab list with its panels.</td></tr>
+      <tr><td><code>.jsy-tabs__list</code></td><td>Arrange the controls inside the named tablist. They stay in one row and scroll sideways when there is no room. With <code>aria-orientation="vertical"</code> they stand below each other.</td></tr>
+      <tr><td><code>.jsy-tabs__panel</code></td><td>Place the content of one view in a panel linked to its tab.</td></tr>
+      <tr><td><code>.jsy-tabs__tab</code></td><td>Use on a tab button. Update aria-selected as the active panel changes.</td></tr>
+    </tbody>
+  </table>
+  <h2>Match activation to the content</h2>
+  <p>Automatic activation works well when panels are already available. Use manual activation when opening a panel may take time. In both lists Home and End reach the first and last available tabs. Tab leaves the list and moves to the visible panel.</p>
+  <p>Use <code>.jsy-tabs</code> for the group and <code>.jsy-tabs__list</code> for its named tab list. Connect each <code>.jsy-tabs__tab</code> button to one <code>.jsy-tabs__panel</code> with a unique ID and <code>aria-controls</code>. Mark exactly one available tab selected. Up to about seven views suit tabs. For more use a <a href="./choices.html">selection list</a> or navigation.</p>
+  <p>Save <a href="./example-tabs.js" download>example-tabs.js</a> beside the HTML to enable tab navigation. The example uses <code>aria-orientation="vertical"</code> for the second list and <code>data-activation="manual"</code> to separate focus and selection. Without the script, each section is readable under its own heading.</p>
+  <a href="./dialogs.html">Open a dialog →</a>
+</article>

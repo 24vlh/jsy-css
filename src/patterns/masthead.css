@@ -1,0 +1,505 @@
+@import "../layers.css";
+
+@layer jsy.patterns {
+  /* The start of every page of a website: the name, the sections and a few tools. */
+  :where(.jsy .jsy-masthead) {
+    --_jsy-bar: calc(var(--jsy-control-target) + 2 * var(--jsy-gap-inline));
+    --_jsy-edge: max(var(--jsy-gutter), (100cqi - var(--jsy-container-max)) / 2);
+    container: jsy-masthead / inline-size;
+    anchor-name: --jsy-masthead;
+    anchor-scope: --jsy-masthead;
+    position: relative;
+    background-color: var(--jsy-color-canvas);
+    border-block-end: 1px solid var(--jsy-color-border);
+  }
+  :where(.jsy .jsy-masthead:has(details[open])) {
+    z-index: var(--jsy-layer-sticky);
+  }
+  :where(.jsy .jsy-masthead__bar) {
+    display: flex;
+    align-items: center;
+    gap: var(--jsy-gap-inline);
+    min-inline-size: 0;
+    min-block-size: var(--_jsy-bar);
+    padding-block: var(--jsy-gap-inline);
+  }
+  /* A name with a few links needs no menu. The links wrap below the name. */
+  :where(.jsy .jsy-masthead__bar:has(> .jsy-masthead__links)) {
+    flex-wrap: wrap;
+  }
+
+  /* Sections of the site. One with a submenu is a native details element. */
+  :where(.jsy .jsy-masthead__links) {
+    --_jsy-drop: 0px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.125rem;
+    min-inline-size: 0;
+  }
+  :where(.jsy .jsy-masthead__links > a, .jsy .jsy-masthead__links > details > summary) {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    min-inline-size: 0;
+    min-block-size: var(--jsy-control-target);
+    padding: 0.375em 0.625rem;
+    border-radius: var(--jsy-radius-default);
+    color: var(--jsy-color-text);
+    line-height: 1.375;
+    list-style: none;
+    text-decoration: none;
+    transition: background-color var(--jsy-motion-duration) var(--jsy-motion-easing);
+  }
+  :where(.jsy .jsy-masthead__links > details > summary)::-webkit-details-marker {
+    display: none;
+  }
+  :where(.jsy .jsy-masthead__links > details > summary)::after {
+    content: "";
+    flex: none;
+    inline-size: 0.4375em;
+    block-size: 0.4375em;
+    border-block-end: 0.109375em solid currentColor;
+    border-inline-end: 0.109375em solid currentColor;
+    transform: translateY(-0.125em) rotate(45deg);
+    transition: rotate var(--jsy-motion-duration-panel) var(--jsy-motion-enter);
+  }
+  :where(.jsy .jsy-masthead__links > details > summary:dir(rtl))::after {
+    transform: translateY(-0.125em) rotate(-45deg);
+  }
+  :where(.jsy .jsy-masthead__links > details[open] > summary)::after {
+    rotate: 180deg;
+  }
+  :where(.jsy .jsy-masthead__links > details[open] > summary) {
+    background-color: var(--jsy-color-hover);
+    box-shadow: inset 0 0 0 var(--jsy-line-state) var(--jsy-color-action);
+  }
+  @media (hover: hover) {
+    :where(
+      .jsy .jsy-masthead__links > a:any-link:hover,
+      .jsy .jsy-masthead__links > details > summary:hover
+    ) {
+      background-color: var(--jsy-color-hover);
+      box-shadow: inset 0 0 0 var(--jsy-line-state) var(--jsy-color-action);
+      color: var(--jsy-color-text);
+      text-decoration: none;
+    }
+  }
+  :where(
+    .jsy .jsy-masthead__links > a:any-link:active,
+    .jsy .jsy-masthead__links > details > summary:active
+  ) {
+    background-color: var(--jsy-color-pressed);
+  }
+  /* The section of this page. A submenu passes the mark on to its section by itself. */
+  :where(
+    .jsy .jsy-masthead__links > a[aria-current]:not([aria-current="false"]),
+    .jsy .jsy-masthead__links > details:has([aria-current]:not([aria-current="false"]))
+  ) {
+    --_jsy-here: "";
+    --_jsy-here-weight: 600;
+    --_jsy-here-fill: var(--jsy-color-chosen);
+    --_jsy-here-line: inset 0 0 0 var(--jsy-line-state) var(--jsy-color-action);
+    --_jsy-here-radius: var(--jsy-radius-default);
+  }
+  :where(.jsy .jsy-masthead__links > a, .jsy .jsy-masthead__links > details > summary) {
+    font-weight: var(--_jsy-here-weight, inherit);
+  }
+  :where(.jsy .jsy-masthead__links > a, .jsy .jsy-masthead__links > details > summary)::before {
+    content: var(--_jsy-here, none);
+    position: absolute;
+    inset: auto 0.625rem var(--_jsy-drop);
+    border-block-end: var(--jsy-line-selected) solid var(--jsy-color-action);
+  }
+
+  /* The submenu of one section, across the whole width below the header. */
+  :where(.jsy .jsy-masthead__panel) {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-start: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--jsy-inset);
+    max-block-size: 75dvh;
+    padding: var(--jsy-inset) var(--_jsy-edge);
+    overflow: auto;
+    overscroll-behavior: contain;
+    border-block-end: 1px solid var(--jsy-color-border);
+    background-color: var(--jsy-color-raised);
+    box-shadow: var(--jsy-shadow-overlay);
+    /* The shadow falls on the page only, never on the header above. */
+    clip-path: inset(0 0 -2rem);
+  }
+  :where(.jsy .jsy-masthead__links > details[open] > .jsy-masthead__panel) {
+    animation: jsy-masthead-enter var(--jsy-motion-duration-panel) var(--jsy-motion-enter);
+  }
+  @keyframes jsy-masthead-enter {
+    from {
+      opacity: 0;
+      translate: 0 calc(-1 * var(--jsy-motion-distance));
+    }
+  }
+  /* One picture beside the links, where there is room for it. */
+  :where(.jsy .jsy-masthead__feature) {
+    display: none;
+  }
+  :where(.jsy .jsy-masthead__feature > a) {
+    display: grid;
+    gap: 0.25rem;
+    color: var(--jsy-color-text);
+    text-decoration: none;
+  }
+  :where(.jsy .jsy-masthead__feature img) {
+    display: block;
+    inline-size: 100%;
+    margin-block-end: 0.5rem;
+    border-radius: var(--jsy-radius-default);
+    aspect-ratio: var(--jsy-media-ratio, 2 / 1);
+    object-fit: cover;
+    object-position: var(--jsy-media-position, center);
+  }
+  :where(.jsy .jsy-masthead__feature small) {
+    color: var(--jsy-color-text-muted);
+  }
+  @media (hover: hover) {
+    :where(.jsy .jsy-masthead__feature > a:hover) {
+      color: var(--jsy-color-action-hover);
+      text-decoration: underline;
+    }
+  }
+
+  /* Language and appearance, each a button with a small menu. */
+  :where(.jsy .jsy-masthead__settings, .jsy .jsy-masthead__tools) {
+    display: flex;
+    align-items: center;
+    flex: none;
+    gap: 0.25rem;
+  }
+  :where(.jsy .jsy-masthead__tools) {
+    margin-inline-start: auto;
+  }
+  :where(.jsy .jsy-masthead__label) {
+    margin: 0 0 0.5rem;
+    font-weight: 600;
+  }
+  :where(.jsy .jsy-popover.jsy-menu > .jsy-masthead__label) {
+    margin: 0;
+    padding: 0.5rem 0.625rem 0.25rem;
+    color: var(--jsy-color-text-muted);
+    font-size: var(--jsy-type-small);
+    line-height: var(--jsy-line-height-small);
+  }
+  :where(.jsy .jsy-masthead__setting > .jsy-popover .jsy-segmented) {
+    inline-size: 100%;
+  }
+  /* The one main button of the site. On a phone it stands in the menu. */
+  :where(.jsy .jsy-masthead__action) {
+    margin-inline-start: 0.5rem;
+    white-space: nowrap;
+  }
+
+  /* On a phone the menu is a page of its own. Its Close stands where Menu stood. */
+  :where(.jsy .jsy-masthead__menu:popover-open) {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--jsy-inset);
+    inline-size: 100%;
+    max-inline-size: none;
+    block-size: 100dvh;
+    max-block-size: none;
+    margin: 0;
+    /* Every word starts at the gutter. The lines and the marks reach a little beyond it. */
+    padding: 0 calc(var(--jsy-gutter) - 0.625rem)
+      calc(var(--jsy-inset) + env(safe-area-inset-bottom, 0px));
+    overflow: auto;
+    overscroll-behavior: contain;
+    border: 0;
+    background-color: var(--jsy-color-canvas);
+    color: var(--jsy-color-text);
+    animation: jsy-masthead-enter var(--jsy-motion-duration-panel) var(--jsy-motion-enter);
+  }
+  :where(.jsy .jsy-masthead__menu:popover-open > *) {
+    flex: none;
+    align-self: center;
+    inline-size: min(100%, 41.25rem);
+  }
+  :where(.jsy .jsy-masthead__title) {
+    min-inline-size: 0;
+    font-size: var(--jsy-type-lead);
+    font-weight: 600;
+    line-height: var(--jsy-line-height-lead);
+  }
+  :where(.jsy .jsy-masthead__menu:popover-open > .jsy-masthead__links) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  :where(.jsy .jsy-masthead__menu:popover-open > .jsy-masthead__links > *) {
+    border-block-start: 1px solid var(--jsy-color-border);
+  }
+  :where(.jsy .jsy-masthead__menu:popover-open > .jsy-masthead__links > :last-child) {
+    border-block-end: 1px solid var(--jsy-color-border);
+  }
+  :where(
+    .jsy .jsy-masthead__menu:popover-open > .jsy-masthead__links > a,
+    .jsy .jsy-masthead__menu:popover-open > .jsy-masthead__links > details > summary
+  ) {
+    min-block-size: calc(var(--jsy-control-target) + 0.75rem);
+    border-radius: 0;
+    font-size: var(--jsy-type-lead);
+    font-weight: 600;
+    line-height: var(--jsy-line-height-lead);
+  }
+  :where(.jsy .jsy-masthead__menu:popover-open > .jsy-masthead__links > details > summary) {
+    background-color: transparent;
+  }
+  :where(
+    .jsy .jsy-masthead__menu:popover-open > .jsy-masthead__links > a,
+    .jsy .jsy-masthead__menu:popover-open > .jsy-masthead__links > details > summary
+  )::before {
+    content: none;
+  }
+  :where(.jsy .jsy-masthead__menu:popover-open .jsy-masthead__panel) {
+    position: static;
+    max-block-size: none;
+    padding: 0 0.625rem var(--jsy-gap);
+    overflow: visible;
+    border: 0;
+    background-color: transparent;
+    box-shadow: none;
+    clip-path: none;
+  }
+  :where(.jsy .jsy-masthead__menu:popover-open .jsy-masthead__panel > .jsy-link-groups) {
+    gap: var(--jsy-gap);
+  }
+  /* The menu shows every setting at once, so nobody opens a menu inside a menu. */
+  :where(.jsy .jsy-masthead__menu:popover-open > .jsy-masthead__settings) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--jsy-gap);
+    padding-inline: 0.625rem;
+  }
+  /* A long name or large text sends the link of the account below it. */
+  :where(.jsy .jsy-masthead__foot > .jsy-person) {
+    flex-wrap: wrap;
+  }
+  :where(.jsy .jsy-masthead__foot > .jsy-person > .jsy-person__text) {
+    flex-basis: 7em;
+  }
+  /* The page behind the menu stays where it is. With a mouse the menu stops the wheel by itself. There
+     the page keeps its scroll bar, because without it everything would move aside. */
+  @media (pointer: coarse) {
+    :where(html:has(.jsy .jsy-masthead__menu:popover-open)) {
+      overflow: hidden;
+    }
+  }
+
+  /* The search takes over the row and Cancel gives it back. */
+  :where(.jsy .jsy-masthead__search:popover-open) {
+    position: fixed;
+    inset: 0 0 auto;
+    display: grid;
+    align-content: center;
+    inline-size: auto;
+    max-inline-size: none;
+    block-size: auto;
+    max-block-size: none;
+    min-block-size: var(--_jsy-bar);
+    margin: 0;
+    padding: var(--jsy-gap-inline) var(--_jsy-edge);
+    overflow: visible;
+    border: 0;
+    border-block-end: 1px solid var(--jsy-color-border);
+    background-color: var(--jsy-color-canvas);
+    color: var(--jsy-color-text);
+    animation: jsy-masthead-appear var(--jsy-motion-duration-panel) var(--jsy-motion-enter);
+  }
+  @keyframes jsy-masthead-appear {
+    from {
+      opacity: 0;
+    }
+  }
+  /* The row can stand lower on the page or belong to a header that follows the reader. */
+  @supports (inset-block-start: anchor(start)) {
+    :where(.jsy .jsy-masthead__search:popover-open) {
+      position-anchor: --jsy-masthead;
+      inset-block-start: anchor(start);
+      inset-inline: anchor(start) anchor(end);
+      min-block-size: anchor-size(block);
+    }
+  }
+  :where(.jsy .jsy-masthead__search > form) {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin: 0;
+  }
+  :where(.jsy .jsy-masthead__search > form > .jsy-text-input) {
+    flex: 1;
+    min-inline-size: 0;
+  }
+
+  @container jsy-masthead (max-width: 17em) {
+    :where(.jsy .jsy-masthead__bar) {
+      flex-wrap: wrap;
+    }
+  }
+  /* With room for every section the menu opens up into the row. */
+  @container jsy-masthead (min-width: 62em) {
+    :where(.jsy .jsy-masthead__menu:not(:popover-open)) {
+      display: contents;
+    }
+    :where(.jsy .jsy-masthead__menu:not(:popover-open) > .jsy-masthead__links) {
+      --_jsy-drop: calc(-1 * var(--jsy-gap-inline) - 1px);
+      flex: 1 1 auto;
+      margin-inline-start: var(--jsy-gap);
+    }
+    :where(
+      .jsy .jsy-masthead__menu:not(:popover-open) .jsy-masthead__panel:has(.jsy-masthead__feature)
+    ) {
+      grid-template-columns: minmax(0, 1fr) 17rem;
+    }
+    :where(.jsy .jsy-masthead__menu:not(:popover-open) .jsy-masthead__feature) {
+      display: block;
+    }
+  }
+
+  /* A header that stays in reach. In a low window, such as a phone on its side, it scrolls away. */
+  @media (min-height: 30rem) {
+    :where(.jsy .jsy-masthead--sticky) {
+      position: sticky;
+      inset-block-start: var(--jsy-masthead-top, 0px);
+      z-index: var(--jsy-layer-sticky);
+      transition: translate var(--jsy-motion-duration-panel) var(--jsy-motion-enter);
+    }
+    /* It makes room while someone reads on. The page itself never moves. */
+    :where(
+      .jsy .jsy-masthead--sticky[data-jsy-away="true"]:not(:focus-within, :has(details[open]))
+    ) {
+      translate: 0 calc(-100% - var(--jsy-masthead-top, 0px));
+      transition: translate var(--jsy-motion-duration-panel) var(--jsy-motion-leave);
+    }
+    /* An element of an application that holds nothing but the header leaves the layout to it. */
+    :where(.jsy :not([class]):has(> .jsy-masthead--sticky:only-child)) {
+      display: contents;
+    }
+    /* A heading or a control that somebody jumps to stays clear of the header, however deep both lie. */
+    :where(.jsy:has(.jsy-masthead--sticky)) {
+      /* The height of the header: its largest button, which grows with the text, and the space around it. */
+      --jsy-document-offset: calc(
+        max(var(--jsy-control-target), 2.125rem * var(--jsy-scale) + 2px) +
+        2 *
+        var(--jsy-gap-inline) +
+        var(--jsy-gap)
+      );
+      /* The base styles read this. */
+      --_jsy-room-masthead: var(--jsy-document-offset);
+    }
+    :where(.jsy :is(.jsy-masthead, dialog, [popover])) {
+      --_jsy-room-masthead: initial;
+    }
+  }
+  @media print {
+    :where(.jsy .jsy-masthead) {
+      position: static;
+    }
+  }
+}
+
+@layer jsy.joins {
+  /* Below each other the links are a menu, so the chosen one has its fill. */
+  :where(
+    .jsy .jsy-masthead__menu:popover-open > .jsy-masthead__links > a,
+    .jsy .jsy-masthead__menu:popover-open > .jsy-masthead__links > details > summary
+  ) {
+    border-radius: var(--_jsy-here-radius, revert-layer);
+    background-color: var(--_jsy-here-fill, revert-layer);
+    box-shadow: var(--_jsy-here-line, revert-layer);
+  }
+  :where(.jsy .jsy-masthead__head),
+  :where(.jsy .jsy-masthead__foot) {
+    display: none;
+  }
+  :where(.jsy .jsy-masthead__menu:popover-open > :where(.jsy-masthead__head)) {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--jsy-gap-inline);
+    min-block-size: var(--_jsy-bar);
+    margin-block-end: calc(-1 * var(--jsy-inset));
+    padding: var(--jsy-gap-inline) 0.625rem;
+    background-color: var(--jsy-color-canvas);
+  }
+  :where(.jsy .jsy-masthead__menu:popover-open .jsy-masthead__setting > :where(button)) {
+    display: none;
+  }
+  :where(
+    .jsy .jsy-masthead__menu:popover-open .jsy-masthead__setting > :where(.jsy-popover[popover])
+  ) {
+    /* A closed popover is invisible and ignores the pointer. Here its choices stand in the menu. */
+    opacity: 1;
+    pointer-events: auto;
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    inline-size: auto;
+    max-inline-size: none;
+    max-block-size: none;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    border: 0;
+    background-color: transparent;
+    box-shadow: none;
+  }
+  :where(
+    .jsy .jsy-masthead__menu:popover-open .jsy-masthead__setting :where(.jsy-masthead__label)
+  ) {
+    flex: 1 0 100%;
+    margin: 0;
+    padding: 0;
+    color: var(--jsy-color-text-muted);
+    font-size: var(--jsy-type-small);
+    line-height: var(--jsy-line-height-small);
+  }
+  :where(.jsy .jsy-masthead__menu:popover-open .jsy-masthead__setting :where(.jsy-menu__item)) {
+    inline-size: auto;
+    border-color: var(--jsy-color-border);
+  }
+  :where(.jsy .jsy-masthead__menu:popover-open > :where(.jsy-masthead__foot)) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--jsy-gap);
+    margin-block-start: auto;
+    padding: var(--jsy-gap) 0.625rem 0;
+    border-block-start: 1px solid var(--jsy-color-border);
+  }
+  @container jsy-masthead (max-width: 26em) {
+    :where(.jsy .jsy-masthead__account) {
+      display: none;
+    }
+  }
+  @container jsy-masthead (max-width: 36em) {
+    :where(.jsy .jsy-masthead__action) {
+      display: none;
+    }
+  }
+  @container jsy-masthead (min-width: 62em) {
+    :where(.jsy .jsy-masthead__toggle) {
+      display: none;
+    }
+  }
+  @media print {
+    :where(.jsy .jsy-masthead__bar > :where(:not(.jsy-identity))) {
+      display: none;
+    }
+  }
+}

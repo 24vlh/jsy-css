@@ -1,0 +1,65 @@
+@import "../layers.css";
+
+@layer jsy.components {
+  /* A code for a camera with its words beside it, or below it in a narrow space. */
+  :where(.jsy .jsy-qr) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--jsy-gap);
+    margin: 0;
+    min-inline-size: 0;
+  }
+  /* For a short address beside other things. */
+  :where(.jsy .jsy-qr--small) {
+    --jsy-qr-size: 9rem;
+  }
+  /*
+   * For settings or a key of about 200 characters. Such a code has up to 73 squares in a row, and
+   * each needs about four pixels. With so many squares a free edge of four is a smaller share.
+   */
+  :where(.jsy .jsy-qr--large) {
+    --jsy-qr-size: 20rem;
+    --_jsy-qr-edge: 0.07;
+  }
+  /*
+   * Cameras need dark squares on a light field with a free edge around them. The field therefore
+   * keeps its colours in every appearance, and its size when someone enlarges the text.
+   */
+  :where(.jsy .jsy-qr__code) {
+    flex: none;
+    box-sizing: border-box;
+    inline-size: min(100%, var(--jsy-qr-size, 13rem));
+    aspect-ratio: 1;
+    padding: calc(min(100%, var(--jsy-qr-size, 13rem)) * var(--_jsy-qr-edge, 0.11));
+    border: 1px solid var(--jsy-color-border);
+    border-radius: var(--jsy-radius-panel);
+    background-color: var(--jsy-color-paper);
+    color: var(--jsy-color-on-paper);
+    forced-color-adjust: none;
+    print-color-adjust: exact;
+  }
+  :where(.jsy .jsy-qr__code > :is(svg, img, canvas)) {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    fill: currentColor;
+    image-rendering: pixelated;
+    shape-rendering: crispEdges;
+  }
+  /* A picture that brings its own white edge needs no second one. */
+  :where(.jsy .jsy-qr__code--edged) {
+    padding: 0;
+    overflow: clip;
+  }
+  :where(.jsy .jsy-qr__text) {
+    display: grid;
+    flex: 1 1 16em;
+    gap: 0.5rem;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+  :where(.jsy .jsy-qr__text > *) {
+    margin: 0;
+  }
+}

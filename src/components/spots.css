@@ -1,0 +1,281 @@
+@import "../layers.css";
+
+@layer jsy.components {
+  /* Pictures with places on them, such as a screen with numbers. A place is percent of its picture,
+     so it stays where it belongs at every size. Two pictures stand beside each other, where there is
+     room, and below each other elsewhere. */
+  :where(.jsy .jsy-spots) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--jsy-column-min, 18em)), 1fr));
+    align-items: start;
+    gap: var(--jsy-gap);
+    min-inline-size: 0;
+  }
+  :where(.jsy .jsy-spots__view) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 0.25rem;
+    min-inline-size: 0;
+    margin: 0;
+    break-inside: avoid;
+  }
+  :where(.jsy .jsy-spots__view > figcaption) {
+    min-inline-size: 0;
+    line-height: 1.5rem;
+    font-weight: 600;
+  }
+  /* The page names the width and height of the picture file in pixels. */
+  :where(.jsy .jsy-spots__picture) {
+    --_jsy-natural: calc(var(--jsy-picture-width) * 1px);
+    --_jsy-shape: calc(var(--jsy-picture-width) / var(--jsy-picture-height));
+    position: relative;
+    isolation: isolate;
+    inline-size: min(100%, var(--_jsy-natural));
+    aspect-ratio: var(--jsy-picture-width) / var(--jsy-picture-height);
+    background-color: var(--jsy-color-surface);
+    outline: 1px solid var(--jsy-color-border-strong);
+    print-color-adjust: exact;
+  }
+  :where(
+    .jsy .jsy-spots__picture > :is(img, picture, .jsy-media),
+    .jsy .jsy-spots__picture > :is(picture, .jsy-media) img
+  ) {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    border-radius: 0;
+  }
+  /* A small picture grows to the width of its place. */
+  :where(.jsy .jsy-spots--wide .jsy-spots__picture) {
+    inline-size: 100%;
+  }
+
+  /* In a pane with a height of its own the whole picture stays in view, never larger than its file. */
+  :where(.jsy .jsy-spots--fit) {
+    --_jsy-caption: 0rem;
+    container: jsy-spots / size;
+    display: flex;
+    flex-wrap: wrap;
+    align-content: safe center;
+    justify-content: safe center;
+    block-size: var(--jsy-spots-height, 100%);
+    min-block-size: 12rem;
+  }
+  :where(.jsy .jsy-spots--fit:has(> .jsy-spots__view > figcaption)) {
+    --_jsy-caption: 1.75rem;
+  }
+  :where(.jsy .jsy-spots--fit > .jsy-spots__view > figcaption) {
+    inline-size: 0;
+    min-inline-size: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  :where(.jsy .jsy-spots--fit > .jsy-spots__view) {
+    grid-template-columns: auto;
+  }
+  :where(.jsy .jsy-spots--fit .jsy-spots__picture) {
+    inline-size: min(
+      100cqi,
+      (100cqb - var(--_jsy-caption)) *
+      var(--_jsy-shape),
+      var(--_jsy-natural)
+    );
+  }
+  /* Two pictures take the arrangement that shows them larger. */
+  :where(.jsy .jsy-spots--fit:has(> .jsy-spots__view + .jsy-spots__view) .jsy-spots__picture) {
+    --_jsy-beside: min(
+      (100cqi - var(--jsy-gap)) /
+      2 -
+      1px,
+      (100cqb - var(--_jsy-caption)) *
+      var(--_jsy-shape)
+    );
+    --_jsy-below: min(
+      100cqi,
+      ((100cqb - var(--jsy-gap)) / 2 - var(--_jsy-caption)) *
+      var(--_jsy-shape)
+    );
+    inline-size: min(max(var(--_jsy-beside), var(--_jsy-below)), var(--_jsy-natural));
+  }
+
+  /* A place counts from the left in every language, because the picture does not turn round. */
+  :where(.jsy .jsy-spot) {
+    position: absolute;
+    inset: calc(var(--jsy-spot-y, 0) * 1%) auto auto calc(var(--jsy-spot-x, 0) * 1%);
+    inline-size: calc(var(--jsy-spot-width, 0) * 1%);
+    block-size: calc(var(--jsy-spot-height, 0) * 1%);
+    min-inline-size: 0;
+    min-block-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--jsy-radius-small);
+    background: none;
+    color: inherit;
+  }
+  :where(.jsy span.jsy-spot) {
+    pointer-events: none;
+  }
+  :where(.jsy :is(a, button).jsy-spot) {
+    cursor: pointer;
+  }
+  /* A small place on a small picture still has room for a finger. */
+  :where(.jsy :is(a, button).jsy-spot:not(.jsy-spot--number))::after {
+    content: "";
+    position: absolute;
+    inset: 50% auto auto 50%;
+    inline-size: max(100%, 1.5rem);
+    block-size: max(100%, 1.5rem);
+    translate: -50% -50%;
+  }
+  /* Each mark has a line of its own and a light edge, so it stands out on any picture. */
+  :where(.jsy :is(.jsy-spot--next, .jsy-spot--change, .jsy-spot--area)) {
+    box-shadow: 0 0 0 calc(var(--_jsy-spot-line) + 2px) var(--jsy-color-canvas);
+  }
+  :where(.jsy .jsy-spot--next) {
+    --_jsy-spot-line: 2px;
+  }
+  :where(.jsy .jsy-spot--change) {
+    --_jsy-spot-line: 2px;
+  }
+  :where(.jsy .jsy-spot--area) {
+    --_jsy-spot-line: 3px;
+  }
+  :where(.jsy .jsy-spot--next:not(:focus-visible)) {
+    outline: 2px dashed var(--jsy-color-action);
+  }
+  :where(.jsy .jsy-spot--change:not(:focus-visible)) {
+    outline: 2px solid var(--jsy-color-warning);
+  }
+  :where(.jsy .jsy-spot--area:not(:focus-visible)) {
+    outline: 3px solid var(--jsy-color-action);
+  }
+  @media (hover: hover) {
+    :where(.jsy :is(a, button).jsy-spot:not(.jsy-spot--number):hover) {
+      background-color: var(--jsy-color-hover);
+    }
+    :where(.jsy :is(a, button).jsy-spot:not(.jsy-spot--number, :focus-visible):hover) {
+      outline: 2px solid var(--jsy-color-action);
+    }
+  }
+
+  /* A number points at its place with its middle and stays inside the picture. */
+  :where(.jsy .jsy-spot--number) {
+    --_jsy-spot-size: calc(1.75rem * var(--jsy-scale));
+    --_jsy-spot-half: calc(var(--_jsy-spot-size) / 2);
+    z-index: 1;
+    inset: clamp(var(--_jsy-spot-half), var(--jsy-spot-y, 0) * 1%, 100% - var(--_jsy-spot-half))
+      auto auto
+      clamp(
+        var(--_jsy-spot-half),
+        var(--jsy-spot-x, 0) *
+        1% +
+        var(--jsy-spot-shift, 0) *
+        var(--_jsy-spot-size),
+        100% -
+        var(--_jsy-spot-half)
+      );
+    display: grid;
+    place-items: center;
+    inline-size: auto;
+    min-inline-size: var(--_jsy-spot-size);
+    block-size: var(--_jsy-spot-size);
+    padding-inline: 0.375rem;
+    border: 2px solid var(--jsy-color-canvas);
+    border-radius: 2em;
+    background-color: var(--jsy-color-action);
+    color: var(--jsy-color-on-action);
+    font-size: var(--jsy-type-small);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    text-decoration: none;
+    translate: -50% -50%;
+    print-color-adjust: exact;
+  }
+  /* What is done is hollow, so nobody has to know the colours. */
+  :where(.jsy .jsy-spot--number[data-jsy-tone="positive"]) {
+    background-color: var(--jsy-color-canvas);
+    box-shadow: inset 0 0 0 2px var(--jsy-color-positive);
+    color: var(--jsy-color-positive);
+  }
+  /* Where numbers touch, the one in use comes to the front. */
+  :where(
+    .jsy
+      .jsy-spot--number:is(
+        :hover,
+        :focus-visible,
+        [aria-expanded="true"],
+        [aria-current]:not([aria-current="false"])
+      )
+  ) {
+    z-index: 2;
+  }
+  @media (hover: hover) {
+    :where(.jsy :is(a, button).jsy-spot--number:hover) {
+      box-shadow: 0 0 0 2px var(--jsy-color-action);
+    }
+  }
+  /* Numbers about the whole picture wait in its corner. */
+  :where(.jsy .jsy-spots__whole) {
+    position: absolute;
+    inset-block-start: 0.5rem;
+    inset-inline-end: 0.5rem;
+    z-index: 1;
+    display: grid;
+    gap: 0.375rem;
+  }
+  :where(.jsy .jsy-spots__whole > .jsy-spot--number) {
+    position: static;
+    translate: none;
+  }
+
+  /* While somebody marks a place, a drag does not take the picture or its words along. */
+  :where(.jsy .jsy-spots__picture--marking) {
+    cursor: crosshair;
+    user-select: none;
+    touch-action: pan-x pan-y pinch-zoom;
+  }
+  :where(.jsy .jsy-spots__picture--marking :is(img, a)) {
+    -webkit-user-drag: none;
+  }
+  :where(.jsy .jsy-spots__picture [popover]) {
+    cursor: auto;
+    user-select: text;
+  }
+
+  @media (forced-colors: active) {
+    :where(.jsy .jsy-spot:not(.jsy-spot--number)) {
+      border: 0;
+    }
+    :where(.jsy :is(.jsy-spot--next, .jsy-spot--area):not(:focus-visible)) {
+      outline-color: Highlight;
+    }
+    :where(.jsy .jsy-spot--change:not(:focus-visible)) {
+      outline-color: CanvasText;
+    }
+    :where(.jsy .jsy-spot--number) {
+      border: 2px solid CanvasText;
+      background-color: Canvas;
+      color: CanvasText;
+    }
+    :where(.jsy .jsy-spot--number[data-jsy-tone="positive"]) {
+      border-style: dashed;
+    }
+  }
+  /* Paper shows the marks and leaves out what only a press would show. */
+  @media print {
+    :where(.jsy .jsy-spots--fit) {
+      container-type: inline-size;
+      block-size: auto;
+      min-block-size: 0;
+    }
+    :where(.jsy .jsy-spots--fit .jsy-spots__picture) {
+      --_jsy-beside: 100cqi;
+      --_jsy-below: 100cqi;
+      inline-size: min(100cqi, var(--_jsy-natural));
+    }
+  }
+}

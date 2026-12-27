@@ -1,0 +1,108 @@
+<div class="guide-intro">
+  <p>Ask before a step that cannot be undone. Name what is lost, make the safe answer the easy one and let the red button say what it does.</p>
+</div>
+<div class="jsy-manual__examples">
+  <template data-example="Ask once" data-note="Open it and press Enter. The draft stays, because the safe button has the focus. Escape keeps it as well. This needs no script." data-quick>
+    <div>
+      <button type="button" class="jsy-button" commandfor="delete-draft" command="show-modal" aria-haspopup="dialog">Delete draft</button>
+      <dialog class="jsy-dialog jsy-dialog--compact" id="delete-draft" role="alertdialog" aria-labelledby="draft-title" aria-describedby="draft-words">
+        <div class="jsy-dialog__body jsy-stack">
+          <h3 class="jsy-dialog__title" id="draft-title">Delete this draft?</h3>
+          <p id="draft-words">“Morning readings” and its two pictures are removed. This cannot be undone.</p>
+        </div>
+        <form method="dialog" class="jsy-dialog__footer">
+          <button class="jsy-button" type="submit" value="keep" autofocus>Keep draft</button>
+          <button class="jsy-button jsy-button--negative" type="submit" value="delete">Delete draft</button>
+        </form>
+      </dialog>
+    </div>
+  </template>
+  <template data-example="Type the name first" data-note="For the rare step that destroys a lot. The red button answers only after the name is typed exactly. Keep disk works at any time." data-script="confirmation">
+    <div>
+      <button type="button" class="jsy-button" commandfor="erase-disk" command="show-modal" aria-haspopup="dialog">Erase disk</button>
+      <dialog class="jsy-dialog jsy-dialog--compact" id="erase-disk" role="alertdialog" aria-labelledby="erase-title" aria-describedby="erase-words" data-typed>
+        <form method="dialog" class="jsy-dialog__body jsy-stack" id="erase-form" autocomplete="off">
+          <h3 class="jsy-dialog__title" id="erase-title">Erase the disk Archive?</h3>
+          <p id="erase-words">All 1,204 recordings on it are lost. There is no copy.</p>
+          <div class="jsy-field jsy-field--validate">
+            <label class="jsy-field__label" for="erase-name">Type Archive to confirm</label>
+            <input class="jsy-text-input" id="erase-name" required pattern="Archive" spellcheck="false" autocapitalize="off" aria-describedby="erase-error">
+            <span class="jsy-field__error" id="erase-error">Type the name exactly as above.</span>
+          </div>
+        </form>
+        <div class="jsy-dialog__footer">
+          <button class="jsy-button" type="submit" form="erase-form" value="keep" formnovalidate>Keep disk</button>
+          <button class="jsy-button jsy-button--negative" type="submit" form="erase-form" value="erase">Erase disk</button>
+        </div>
+      </dialog>
+    </div>
+  </template>
+  <template data-example="Leave with unsaved changes" data-note="Change the note, then press Escape, press outside or choose Cancel. Each asks the same question. Without a change the editor closes at once." data-wide data-script="confirmation">
+    <div data-draft>
+      <button type="button" class="jsy-button" commandfor="note-editor" command="show-modal" aria-haspopup="dialog">Edit note</button>
+      <dialog class="jsy-dialog" id="note-editor" closedby="any" aria-labelledby="note-title">
+        <header class="jsy-dialog__header"><h3 class="jsy-dialog__title" id="note-title">Shift note</h3></header>
+        <form method="dialog" class="jsy-dialog__body" id="note-form">
+          <label class="jsy-field"><span class="jsy-field__label">Note</span>
+            <textarea class="jsy-textarea" rows="3">The gauge is clear of weed.</textarea>
+          </label>
+        </form>
+        <div class="jsy-dialog__footer">
+          <button class="jsy-button" type="submit" form="note-form" formnovalidate value="cancel" data-cancel>Cancel</button>
+          <button class="jsy-button jsy-button--primary" type="submit" form="note-form" value="save">Save note</button>
+        </div>
+      </dialog>
+      <dialog class="jsy-dialog jsy-dialog--compact" id="note-leave" role="alertdialog" aria-labelledby="leave-title" aria-describedby="leave-words">
+        <div class="jsy-dialog__body jsy-stack">
+          <h3 class="jsy-dialog__title" id="leave-title">Discard your changes?</h3>
+          <p id="leave-words">The note goes back to its last saved version.</p>
+        </div>
+        <form method="dialog" class="jsy-dialog__footer">
+          <button class="jsy-button" type="submit" value="stay" autofocus>Keep editing</button>
+          <button class="jsy-button jsy-button--negative" type="submit" value="discard">Discard changes</button>
+        </form>
+      </dialog>
+    </div>
+  </template>
+  <template data-example="Delete and wait for the answer" data-note="Delete a report. The red button shows the wait, and nothing closes the dialog before the answer is there. Let the next answer fail to see the way back. No report is really deleted." data-wide data-full>
+    <!-- example -->
+  </template>
+</div>
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Ask once.</strong> Give a native <code>dialog</code> the role <code>alertdialog</code>, name it with its question and describe it with the loss. Put <code>autofocus</code> on the safe button.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Delete and wait for the answer.</strong> One dialog serves the whole list. The script fills in the name, waits for the archive and moves the focus to the next report.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-dialog--compact</code></td><td>Keep a question narrow, so it is read in one look.</td></tr>
+      <tr><td><code>.jsy-dialog__title</code></td><td>Hold the question. Repeat the name of the thing in it.</td></tr>
+      <tr><td><code>.jsy-dialog__footer</code></td><td>Hold two buttons: the safe answer first, the red one last.</td></tr>
+      <tr><td><code>.jsy-button--negative</code></td><td>Mark the button that deletes. Use the same verb as the question.</td></tr>
+      <tr><td><code>role="alertdialog"</code></td><td>Tell a screen reader to read the question and the loss at once. Connect both with <code>aria-labelledby</code> and <code>aria-describedby</code>.</td></tr>
+      <tr><td><code>closedby="any"</code></td><td>Let a press outside close a dialog. It sends a <code>cancel</code> event first, which a script can stop while there are changes.</td></tr>
+    </tbody>
+  </table>
+  <h2>First see if you can do without</h2>
+  <p>People answer a question they see every day without reading it. If a step can be taken back, do it at once and offer <strong>Undo</strong> in a <a href="./notifications.html">notification</a>. Ask only when something is lost for good, costs money or interrupts other people.</p>
+  <h2>Choose the words</h2>
+  <ul>
+    <li>Ask with the verb and the name: <strong>Delete the March report?</strong> Never “Are you sure?”.</li>
+    <li>Say what goes with it, such as its charts and notes, and who else is affected.</li>
+    <li>Answer with verbs: <strong>Keep report</strong> and <strong>Delete report</strong>. Yes and No need the question to be read.</li>
+    <li>Keep typing the name for the few steps that destroy a lot. It slows everybody down.</li>
+  </ul>
+  <h2>What your page does</h2>
+  <p>Save <a href="./example-confirmation.js" download>example-confirmation.js</a> beside the HTML to try the waiting state and the unsaved note. The first example works alone in browsers with command buttons. Elsewhere call <code>showModal()</code> on the dialog.</p>
+  <ul>
+    <li>While the answer is on its way, set <code>aria-busy="true"</code> on the red button, ignore a second press and stop the <code>cancel</code> event. Do not disable it, because that takes the focus away.</li>
+    <li>When it fails, say so in the dialog, say that nothing was removed and offer to try again.</li>
+    <li>When it succeeds, close the dialog, say the result in an <code>output</code> and move the focus to the next item.</li>
+    <li>Check the right to delete on the server too. The question is a courtesy and no protection.</li>
+  </ul>
+  <a href="./tooltips.html">Explain an action with a tooltip →</a>
+</article>

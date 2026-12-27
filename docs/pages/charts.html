@@ -1,0 +1,143 @@
+<div class="guide-intro">
+  <p>A chart answers one question at a glance. The numbers behind it stay one step away, for reading, copying and checking.</p>
+</div>
+<div class="jsy-manual__examples">
+  <template data-example="Compare a few things" data-note="Bars that lie down leave room for names. The largest comes first and every bar ends in its number. This is an ordinary table, so nothing else is needed." data-quick>
+    <figure class="jsy-chart">
+      <table class="jsy-bars" style="--jsy-chart-max:48">
+        <caption class="jsy-sr-only">Reports sent in March</caption>
+        <thead class="jsy-sr-only"><tr><th scope="col">Station</th><th scope="col">Reports</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">North basin</th><td style="--jsy-value:48">48</td></tr>
+          <tr><th scope="row">Harbour entrance</th><td style="--jsy-value:39">39</td></tr>
+          <tr><th scope="row">South quay</th><td style="--jsy-value:22">22</td></tr>
+          <tr><th scope="row">Outer pier</th><td style="--jsy-value:6">6</td></tr>
+          <tr><th scope="row">East channel</th><td><span class="jsy-text-muted">Not reported</span></td></tr>
+        </tbody>
+      </table>
+    </figure>
+  </template>
+  <template data-example="Parts of a whole" data-note="One bar shows how a whole divides. The amounts stand beside the names, so nobody has to measure by eye. Six parts are the most that people can tell apart.">
+    <figure class="jsy-chart">
+      <figcaption>
+        <h3 class="jsy-chart__title">412 GB of 512 GB in use</h3>
+        <p class="jsy-chart__note">Archive disk, today at 10:30</p>
+      </figcaption>
+      <div class="jsy-share" aria-hidden="true">
+        <span data-jsy-series="1" style="--jsy-value:214"></span>
+        <span data-jsy-series="2" style="--jsy-value:136"></span>
+        <span data-jsy-series="3" style="--jsy-value:62"></span>
+        <span data-jsy-series="rest" style="--jsy-value:100"></span>
+      </div>
+      <ul class="jsy-legend">
+        <li data-jsy-series="1">Films <span class="jsy-legend__value">214 GB</span></li>
+        <li data-jsy-series="2">Pictures <span class="jsy-legend__value">136 GB</span></li>
+        <li data-jsy-series="3">Readings <span class="jsy-legend__value">62 GB</span></li>
+        <li data-jsy-series="rest">Free <span class="jsy-legend__value">100 GB</span></li>
+      </ul>
+    </figure>
+  </template>
+  <template data-example="Two years side by side" data-note="Move over the columns or press the arrow keys to read a quarter. Two or three series fit side by side. With more, draw lines." data-wide>
+    <figure class="jsy-chart" data-read-chart>
+      <figcaption>
+        <h3 class="jsy-chart__title">Visitors on the quay</h3>
+        <p class="jsy-chart__note">Thousands of people in each quarter</p>
+      </figcaption>
+      <ul class="jsy-legend" aria-label="Years"><li data-jsy-series="1">2024</li><li data-jsy-series="2">2025</li></ul>
+      <div class="jsy-chart__plot" style="--jsy-chart-max:60;--jsy-chart-height:13em">
+        <div class="jsy-chart__scale" aria-hidden="true"><span>60</span><span>40</span><span>20</span><span>0</span></div>
+        <div class="jsy-chart__columns" aria-hidden="true">
+          <div><span class="jsy-chart__bar" data-jsy-series="1" style="--jsy-value:14"></span><span class="jsy-chart__bar" data-jsy-series="2" style="--jsy-value:17"></span></div>
+          <div><span class="jsy-chart__bar" data-jsy-series="1" style="--jsy-value:33"></span><span class="jsy-chart__bar" data-jsy-series="2" style="--jsy-value:41"></span></div>
+          <div><span class="jsy-chart__bar" data-jsy-series="1" style="--jsy-value:52"></span><span class="jsy-chart__bar" data-jsy-series="2" style="--jsy-value:56"></span></div>
+          <div><span class="jsy-chart__bar" data-jsy-series="1" style="--jsy-value:24"></span><span class="jsy-chart__bar" data-jsy-series="2" style="--jsy-value:22"></span></div>
+        </div>
+        <div class="jsy-chart__labels" aria-hidden="true"><span>Jan to Mar</span><span>Apr to Jun</span><span>Jul to Sep</span><span>Oct to Dec</span></div>
+        <input class="jsy-chart__reader" type="range" min="0" max="3" value="3" aria-label="Visitors, quarter by quarter" hidden>
+        <div class="jsy-chart__reading" aria-hidden="true">
+          <strong>October to December</strong>
+          <ul class="jsy-legend jsy-legend--rows">
+            <li data-jsy-series="1">2024 <span class="jsy-legend__value">24</span></li>
+            <li data-jsy-series="2">2025 <span class="jsy-legend__value">22</span></li>
+          </ul>
+        </div>
+      </div>
+      <details class="jsy-disclosure">
+        <summary>The numbers as a table</summary>
+        <div class="jsy-disclosure__body">
+          <table class="jsy-table" aria-label="Visitors on the quay in thousands">
+            <thead><tr><th scope="col">Quarter</th><th scope="col" class="jsy-table__number">2024</th><th scope="col" class="jsy-table__number">2025</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">January to March</th><td class="jsy-table__number">14</td><td class="jsy-table__number">17</td></tr>
+              <tr><th scope="row">April to June</th><td class="jsy-table__number">33</td><td class="jsy-table__number">41</td></tr>
+              <tr><th scope="row">July to September</th><td class="jsy-table__number">52</td><td class="jsy-table__number">56</td></tr>
+              <tr><th scope="row">October to December</th><td class="jsy-table__number">24</td><td class="jsy-table__number">22</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </figure>
+  </template>
+  <template data-example="A year at the harbour" data-note="Move over a picture, or move to it with Tab and press the arrow keys. Point at a name to find its line. A gap means that nobody counted, which is not the same as zero." data-wide data-full>
+    <!-- example -->
+  </template>
+</div>
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Compare a few things.</strong> Write the table first. Then set the largest number once as <code>--jsy-chart-max</code> and every number again as <code>--jsy-value</code> on its cell.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>A year at the harbour.</strong> Lines for a change over time, columns for amounts in equal periods. Both share the scale, the labels, the legend and the way to read a value.</p>
+  <!-- implementation -->
+  <h2>Which picture for which question</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Question</th><th>Picture</th></tr></thead>
+    <tbody>
+      <tr><td>Which one is larger?</td><td>Bars, with the largest first</td></tr>
+      <tr><td>How does a whole divide?</td><td>One bar in parts, up to six</td></tr>
+      <tr><td>How does something change over time?</td><td>Lines, up to four</td></tr>
+      <tr><td>How much in each period, and of what?</td><td>Columns, side by side or stacked</td></tr>
+      <tr><td>What is it now?</td><td>A number with a small line, as on <a href="./trends.html">Trends and sparklines</a></td></tr>
+      <tr><td>What exactly?</td><td>A <a href="./tables.html">table</a></td></tr>
+    </tbody>
+  </table>
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>data-jsy-series</code></td><td>Set 1 to 6 on every mark of a series and on its name in the legend. A series keeps its number when others are filtered out. Use <code>rest</code> for free space or for everything that is not the point.</td></tr>
+      <tr><td><code>.jsy-chart</code></td><td>Hold one chart with its title, legend, picture and table. Use a <code>figure</code>.</td></tr>
+      <tr><td><code>.jsy-chart__title</code></td><td>Say what is counted.</td></tr>
+      <tr><td><code>.jsy-chart__note</code></td><td>Give the unit, the period and the reason for a gap.</td></tr>
+      <tr><td><code>.jsy-chart__plot</code></td><td>Arrange the picture, its scale and its labels. Set <code>--jsy-chart-max</code> to the top of the scale. <code>--jsy-chart-height</code> changes the height.</td></tr>
+      <tr><td><code>.jsy-chart__scale</code></td><td>Hold one <code>span</code> for each value, from the top down to zero. Each of them draws its own line.</td></tr>
+      <tr><td><code>.jsy-chart__labels</code></td><td>Hold one <code>span</code> for each period. Little room hides some of them.</td></tr>
+      <tr><td><code>.jsy-chart__columns</code></td><td>Hold one element for each period with its bars inside.</td></tr>
+      <tr><td><code>.jsy-chart__columns--stacked</code></td><td>Put the bars of a period on top of each other. The first one stands at the bottom.</td></tr>
+      <tr><td><code>.jsy-chart__bar</code></td><td>Draw one value. Set <code>--jsy-value</code> to the number itself.</td></tr>
+      <tr><td><code>.jsy-chart__missing</code></td><td>Fill a period without a value, and explain the pattern in the legend.</td></tr>
+      <tr><td><code>.jsy-chart__lines</code></td><td>Use an SVG with <code>viewBox="0 0 100 100"</code> and <code>preserveAspectRatio="none"</code>. Draw every line with <code>.jsy-trend__line</code>. Across, 0 is the first period and 100 the last. Down, 0 is the top of the scale and 100 is zero.</td></tr>
+      <tr><td><code>.jsy-chart__reader</code></td><td>Use a range input over the picture. It gives the keyboard one stop and tells a screen reader the values.</td></tr>
+      <tr><td><code>.jsy-chart__cursor</code></td><td>Mark the chosen period between lines. In columns, set <code>data-jsy-current</code> on the period instead.</td></tr>
+      <tr><td><code>.jsy-chart__point</code></td><td>Mark one value on a line. Set <code>--jsy-value</code> and hide it when the value is missing.</td></tr>
+      <tr><td><code>.jsy-chart__reading</code></td><td>Show the values of the chosen period. In a narrow space it stands below the picture and always shows one period.</td></tr>
+      <tr><td><code>.jsy-legend</code></td><td>Name the series. Each entry draws the mark of its series.</td></tr>
+      <tr><td><code>.jsy-legend--lines</code></td><td>Draw a short line instead of a square.</td></tr>
+      <tr><td><code>.jsy-legend--rows</code></td><td>Put the series below each other with their values in a column.</td></tr>
+      <tr><td><code>.jsy-legend__value</code></td><td>Hold the number of a series.</td></tr>
+      <tr><td><code>.jsy-share</code></td><td>Draw a whole in parts. Set <code>--jsy-value</code> on each part. The parts fill the bar by themselves.</td></tr>
+      <tr><td><code>.jsy-bars</code></td><td>Draw a table with a name and a number in each row. <code>--jsy-bars-name</code> sets the width for the names and <code>--jsy-bars-room</code> the room for the numbers.</td></tr>
+    </tbody>
+  </table>
+  <h2>What your page does</h2>
+  <p>Save <a href="./example-charts.js" download>example-charts.js</a> beside the HTML. It reads the table below each picture, so the numbers exist only once. Without the script the picture and the table stay.</p>
+  <ul>
+    <li>Set <code>--jsy-chart-at</code> on the picture to the place of the chosen period in percent, and <code>data-jsy-active</code> while someone reads it.</li>
+    <li>Put the period and all its values into <code>aria-valuetext</code>. The picture itself is hidden from assistive technology, because the table says the same.</li>
+    <li>Start every scale at zero and use round numbers. Never give one picture two scales. Draw two pictures.</li>
+    <li>Break a line where a value is missing. Do not connect across the gap.</li>
+    <li>With more than four lines, show the most important ones and offer a choice.</li>
+    <li>While new numbers load, keep the old picture. See <a href="./data-states.html">data states</a>.</li>
+  </ul>
+  <a href="./trends.html">Follow one line in detail →</a>
+</article>

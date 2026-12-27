@@ -1,0 +1,89 @@
+@import "../layers.css";
+
+@layer jsy.patterns {
+  /* Plans beside each other. The same parts of all plans stand on the same line. */
+  :where(.jsy .jsy-offers) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--jsy-gap);
+    margin: 0;
+    min-inline-size: 0;
+  }
+  :where(.jsy .jsy-offers__plans) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--jsy-column-min, 15em)), 1fr));
+    gap: var(--jsy-gap);
+  }
+  :where(.jsy .jsy-offer) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto 1fr;
+    gap: var(--jsy-gap);
+    min-inline-size: 0;
+    padding: var(--jsy-inset);
+    border: 1px solid var(--jsy-color-frame);
+    border-radius: var(--jsy-radius-panel);
+    background-color: var(--jsy-color-group);
+    --jsy-color-ground: var(--jsy-color-group);
+  }
+  :where(.jsy .jsy-offer > *) {
+    --jsy-color-group: var(--jsy-color-canvas);
+  }
+  @container style(--jsy-color-group: var(--jsy-color-canvas)) {
+    :where(.jsy .jsy-offer > *) {
+      --jsy-color-group: var(--jsy-color-surface-soft);
+    }
+  }
+  @supports (grid-template-rows: subgrid) {
+    :where(.jsy .jsy-offers__plans > .jsy-offer) {
+      grid-row: span 5;
+      grid-template-rows: subgrid;
+    }
+  }
+  :where(.jsy .jsy-offer > *) {
+    margin-block: 0;
+    min-inline-size: 0;
+  }
+  /* "You have this plan" stands where the other plans have their button. */
+  :where(.jsy .jsy-offer > .jsy-status) {
+    align-self: center;
+  }
+  :where(.jsy .jsy-offer--recommended) {
+    border-color: var(--jsy-color-action);
+    box-shadow: inset 0 0 0 1px var(--jsy-color-action);
+  }
+  :where(.jsy .jsy-offer__name) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.25rem var(--jsy-gap-inline);
+    font-size: var(--jsy-type-lead);
+    line-height: var(--jsy-line-height-lead);
+  }
+  :where(.jsy .jsy-offer__price) {
+    color: var(--jsy-color-text-muted);
+  }
+  :where(.jsy .jsy-offer__price strong) {
+    color: var(--jsy-color-text);
+    font-size: var(--jsy-type-title);
+    font-weight: 600;
+    line-height: var(--jsy-line-height-title);
+    font-variant-numeric: tabular-nums;
+  }
+  :where(.jsy .jsy-offer__price small) {
+    display: block;
+  }
+  /* The two radios switch every price. No script is needed. */
+  :where(
+    .jsy .jsy-offers:has(input[value="month"]:checked) [data-jsy-period="year"],
+    .jsy .jsy-offers:has(input[value="year"]:checked) [data-jsy-period="month"]
+  ) {
+    display: none;
+  }
+  @media (forced-colors: active) {
+    :where(.jsy .jsy-offer--recommended) {
+      border: 2px solid Highlight;
+    }
+  }
+}

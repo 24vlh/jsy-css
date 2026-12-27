@@ -1,0 +1,170 @@
+<div class="guide-intro">
+  <p>Keep navigation and the current task together as the workspace changes width. A simple page needs only a header and main content.</p>
+</div>
+<div class="jsy-manual__examples">
+  <template data-example="Short navigation" data-note="For a few destinations, a labelled navigation group can replace an application shell. Each link still works on its own." data-quick data-wide>
+    <nav class="jsy-cluster" aria-label="Tools">
+      <a class="jsy-link" href="./desktop.html">Desktop</a>
+      <a class="jsy-link" href="./desk.html">Reports</a>
+      <a class="jsy-link" href="./rounds.html">Visits</a>
+    </nav>
+  </template>
+  <template data-example="Pages in one row" data-note="Make the example narrow. The buttons in the header keep their signs, and the row of pages scrolls sideways when it needs more room." data-wide>
+    <div class="jsy-shell jsy-shell--framed">
+      <header class="jsy-shell__header">
+        <strong class="jsy-shell__title">Harbour station</strong>
+        <div class="jsy-cluster">
+          <a class="jsy-button jsy-button--quiet" href="./activity-reports.html"><!-- glyph Activity --><span class="jsy-shell__label">Activity</span></a>
+          <a class="jsy-button jsy-button--quiet" href="./manual.html"><!-- glyph Help --><span class="jsy-shell__label">Help</span></a>
+        </div>
+      </header>
+      <nav class="jsy-navigation jsy-navigation--top" aria-label="Pages">
+        <a class="jsy-navigation__item" href="#station-home" aria-current="page">Home</a>
+        <a class="jsy-navigation__item" href="./records.html">Readings</a>
+        <a class="jsy-navigation__item" href="./plan.html">Schedule</a>
+        <a class="jsy-navigation__item" href="./administration.html">People</a>
+      </nav>
+      <div class="jsy-shell__content" id="station-home">
+        <p>All six instruments report on time.</p>
+      </div>
+    </div>
+  </template>
+  <template data-example="A longer menu" data-note="Make the example narrow. The menu makes room for the work and opens with the button at the end of the header. Its own button, Escape or a press beside it closes it." data-wide data-script="shell-menu">
+    <div class="jsy-shell jsy-shell--framed">
+      <header class="jsy-shell__header">
+        <strong class="jsy-shell__title">Harbour station</strong>
+        <button class="jsy-button jsy-button--quiet jsy-button--icon jsy-shell__menu" type="button" popovertarget="station-places" aria-label="Menu"><!-- glyph Menu --></button>
+      </header>
+      <div class="jsy-shell__body">
+        <div class="jsy-shell__sidebar" id="station-places" popover>
+          <button class="jsy-button jsy-button--quiet jsy-button--icon jsy-shell__close" type="button" popovertarget="station-places" popovertargetaction="hide" aria-label="Close menu"><!-- glyph Close --></button>
+          <nav class="jsy-navigation" aria-label="Places">
+            <a class="jsy-navigation__item" href="#station-today" aria-current="page"><!-- glyph Home -->Today</a>
+            <a class="jsy-navigation__item" href="./records.html"><!-- glyph Logs -->Readings</a>
+            <a class="jsy-navigation__item" href="./plan.html"><!-- glyph Calendar -->Schedule</a>
+            <a class="jsy-navigation__item" href="./files.html"><!-- glyph Folder -->Files</a>
+            <a class="jsy-navigation__item" href="./activity-log.html"><!-- glyph Activity -->History</a>
+            <a class="jsy-navigation__item" href="./administration.html"><!-- glyph Profile -->People</a>
+          </nav>
+        </div>
+        <div class="jsy-shell__content" id="station-today">
+          <p>All six instruments report on time.</p>
+        </div>
+      </div>
+    </div>
+  </template>
+  <template data-example="A search in the header" data-note="Make the example narrow. The sign opens the search over the whole line. The cross at its end empties the field, closes it and returns to the sign." data-wide data-script="header-search">
+    <div class="jsy-shell jsy-shell--framed">
+      <header class="jsy-shell__header">
+        <strong class="jsy-shell__title">Harbour station</strong>
+        <search class="jsy-shell__search" id="station-search" popover>
+          <form class="jsy-search" action="./search-results.html">
+            <div class="jsy-search__field">
+              <!-- glyph Search -->
+              <input class="jsy-search__input" name="q" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" aria-label="Find a station or a report" placeholder="Find a station or a report">
+              <button class="jsy-button jsy-button--quiet jsy-button--icon jsy-search__clear" type="reset" aria-label="Clear and close the search"><!-- glyph Close --></button>
+            </div>
+          </form>
+        </search>
+        <span class="jsy-cluster">
+          <button class="jsy-button jsy-button--quiet jsy-button--icon jsy-shell__find" type="button" popovertarget="station-search" aria-label="Search"><!-- glyph Search --></button>
+          <a class="jsy-button jsy-button--quiet" href="./administration.html"><!-- glyph Team --><span class="jsy-shell__label">People</span></a>
+        </span>
+      </header>
+      <div class="jsy-shell__content"><p>All six instruments report on time.</p></div>
+    </div>
+  </template>
+  <template data-example="Wait for a lost connection" data-note="Put the message first in the shell. It stays at the top while the page scrolls. Remove it when the connection is back and leave the page as it was." data-wide>
+    <div class="jsy-shell jsy-shell--framed">
+      <div class="jsy-shell__banner" role="status">
+        <div class="jsy-notice jsy-notice--warning jsy-notice--row">
+          <div class="jsy-notice__content">
+            <strong class="jsy-notice__title">No connection to the station</strong>
+            <p class="jsy-notice__message">Trying again by itself. The readings below are from 10:30.</p>
+            <div class="jsy-notice__actions"><a class="jsy-button" href="./shells.html">Try now</a></div>
+          </div>
+        </div>
+      </div>
+      <div class="jsy-shell__content"><p>Water height 2.41 m</p></div>
+    </div>
+  </template>
+  <template data-example="One task on the page" data-note="Use this for signing in or for one step of a setup. The form stays in the middle and fills a narrow screen." data-wide>
+    <div class="jsy-shell jsy-shell--framed">
+      <header class="jsy-shell__header"><strong class="jsy-shell__title">Harbour station</strong></header>
+      <div class="jsy-shell__content jsy-shell__content--task">
+        <form class="jsy-stack" action="./shells.html">
+          <h3>Sign in</h3>
+          <div class="jsy-field">
+            <label class="jsy-field__label" for="task-name">Name</label>
+            <input class="jsy-text-input" id="task-name" autocomplete="username" required>
+          </div>
+          <button class="jsy-button jsy-button--primary" type="submit">Continue</button>
+        </form>
+      </div>
+    </div>
+  </template>
+  <template data-example="Pages in reach of the thumb" data-note="Make the example narrow. The row moves to the bottom and each icon stands above its word. With more room it is the row below the header." data-wide>
+    <div class="jsy-shell jsy-shell--framed">
+      <header class="jsy-shell__header"><strong class="jsy-shell__title">Harbour station</strong></header>
+      <nav class="jsy-navigation jsy-navigation--bottom" aria-label="Main pages">
+        <a class="jsy-navigation__item" href="./shells.html" aria-current="page"><!-- glyph Activity -->Today</a>
+        <a class="jsy-navigation__item" href="./records.html"><!-- glyph Trend -->Readings</a>
+        <a class="jsy-navigation__item" href="./history.html"><!-- glyph Logs -->Events<span class="jsy-count jsy-count--new">3<span class="jsy-sr-only"> new</span></span></a>
+        <a class="jsy-navigation__item" href="./administration.html"><!-- glyph Team -->People</a>
+      </nav>
+      <div class="jsy-shell__content">
+        <p>High water at 14:20. Four of six stations have reported since 10:15.</p>
+      </div>
+    </div>
+  </template>
+  <template data-example="Move between app sections" data-note="Close Menu, reopen it and switch to Compact rail. Resize the example or increase the text size. The same navigation moves above the report when it needs more room." data-wide data-full>
+    <!-- example -->
+  </template>
+</div>
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Short navigation.</strong> For a few destinations, a labelled navigation group can replace an application shell. Each link still works on its own.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Move between app sections.</strong> Place navigation and the main workspace in separate labelled regions. Keep the active destination visible when the sidebar collapses.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-shell</code></td><td>Contain the navigation, header and primary work area.</td></tr>
+      <tr><td><code>.jsy-shell--framed</code></td><td>Draw an edge around a shell embedded in another page.</td></tr>
+      <tr><td><code>.jsy-shell--page</code></td><td>Use with <code>.jsy-shell</code> for an application that fills at least the dynamic viewport height. Longer content can extend the page.</td></tr>
+      <tr><td><code>.jsy-shell__body</code></td><td>Arrange the navigation and work area.</td></tr>
+      <tr><td><code>.jsy-shell__content</code></td><td>Hold the work. It is a sheet on the soft ground of the shell. With <code>.jsy-stack</code> its sections keep their distance by themselves.</td></tr>
+      <tr><td><code>.jsy-shell__footer</code></td><td>Place supporting information after the work area.</td></tr>
+      <tr><td><code>.jsy-shell__header</code></td><td>Place the name, the search and the commands across the top. In a narrow window they share one line.</td></tr>
+      <tr><td><code>.jsy-shell__title</code></td><td>Give the heading in the header a compact size and remove its default margins. Use the heading level that fits your page.</td></tr>
+      <tr><td><code>.jsy-shell__sidebar</code></td><td>Hold the menu beside the work. Below 44em a menu of up to five pages stands at the lower edge of the window. Give a longer one <code>popover</code> and an <code>id</code>, and open it with <code>.jsy-shell__menu</code>.</td></tr>
+      <tr><td><code>.jsy-shell__menu</code></td><td>Add to a button in the header that opens a longer menu with <code>popovertarget</code>. It shows only below 44em. The browser opens and closes the menu without a script.</td></tr>
+      <tr><td><code>.jsy-shell__close</code></td><td>Add to a button at the start of a longer menu that closes it, with <code>popovertarget</code> and <code>popovertargetaction="hide"</code>. It shows only below 44em, where the menu lies above the page.</td></tr>
+      <tr><td><code>.jsy-shell__search</code></td><td>Add to a <code>search</code> element in the header, with <code>popover</code> and an <code>id</code>. With room its field stands in the middle of the line. Below 44em it opens over the line. Typed words stay in view.</td></tr>
+      <tr><td><code>.jsy-shell__find</code></td><td>Add to the button in the header that opens the search with <code>popovertarget</code>. It shows only below 44em.</td></tr>
+      <tr><td><code>.jsy-shell__rail</code></td><td>Add to a button in the header that makes the menu small. It shows only from 44em on, where the menu stands beside the work.</td></tr>
+      <tr><td><code>.jsy-navigation</code></td><td>Group related destinations in a workspace.</td></tr>
+      <tr><td><code>.jsy-navigation--rail</code></td><td>Add to <code>.jsy-navigation</code> to stack each icon above a short, visible label. Put <code>.jsy-navigation__item</code> links directly inside. The host controls when to switch layouts.</td></tr>
+      <tr><td><code>.jsy-navigation__item</code></td><td>Style each destination and mark the active one with aria-current.</td></tr>
+      <tr><td><code>.jsy-shell__label</code></td><td>Wrap the words of a header button that also has a sign. Below 44em the sign stays and screen readers still read the words.</td></tr>
+      <tr><td><code>.jsy-shell__banner</code></td><td>Place one <a href="./notices.html">notice</a> that concerns the whole application at the top. It stays in view while the page scrolls.</td></tr>
+      <tr><td><code>.jsy-shell__content--task</code></td><td>Add to <code>.jsy-shell__content</code> to put one form or question in the middle of the page.</td></tr>
+      <tr><td><code>.jsy-navigation--top</code></td><td>Add to <code>.jsy-navigation</code> below the header to show the pages of the application in one row. In a narrow space it starts at the current page and scrolls sideways.</td></tr>
+      <tr><td><code>.jsy-navigation--bottom</code></td><td>Use instead of <code>.jsy-navigation--top</code> for two to five main pages with an icon and a word. Below 44em the row stays at the bottom of the window, above that it looks like the row on top. It takes its own space, so it never covers the end of the page. In a framed shell it stays at the end of the frame. A <code>.jsy-count</code> may follow the word.</td></tr>
+      <tr><td><code>.jsy-shell--window</code></td><td>Fill the height of the window and let the menu and the content scroll on their own. See <a href="./panes.html">panes</a>.</td></tr>
+      <tr><td><code>.jsy-shell__aside</code></td><td>Add a second pane after the content, for notes or properties.</td></tr>
+      <tr><td><code>--jsy-content-max</code></td><td>Set the greatest width of the content on the shell or on <code>.jsy-shell__content</code>, for example <code>90rem</code>. Rows and tables then stay readable on a very wide screen.</td></tr>
+      <tr><td><code>--jsy-sticky-offset</code></td><td>The height that already stays at the top. The shell sets 4.5rem for a banner. Set your own value on the shell when the message is longer.</td></tr>
+    </tbody>
+  </table>
+  <h2>Fit the shell to its container</h2>
+  <p>Place <code>.jsy-shell__header</code>, <code>.jsy-shell__body</code> and the optional <code>.jsy-shell__footer</code> in <code>.jsy-shell</code>. Use <code>.jsy-shell--framed</code> for an embedded surface or <code>.jsy-shell--page</code> to fill at least the viewport height. The document scrolls as content grows and the menu stays in view. <code>.jsy-shell--window</code> scrolls each part on its own instead.</p>
+  <p>The bottom row also works without a shell. Place it below the header, directly in the same element as the rest of the page. That element becomes one column, and the row stands last in it on a phone. Paper leaves the menu and the rows of pages out.</p>
+  <p>Below 44em the work comes first. The header keeps to one line. A search in it shows only its sign, <code>.jsy-shell__find</code>. The sign opens the search over the whole line, and <code>.jsy-search__clear</code> at the end of the field empties and closes it. Save <a href="./example-header-search.js" download>example-header-search.js</a> beside the HTML for that. Without the script the sign opens the search, the cross empties it and a press beside it closes it. A menu of up to five pages moves to the lower edge by itself. A longer one is closed until somebody presses <code>.jsy-shell__menu</code>. When its links stay on the same page, close it with <code>hidePopover()</code>. Save <a href="./example-shell-menu.js" download>example-shell-menu.js</a> beside the HTML as well. It leads the keyboard focus from the menu to its button and back when the window changes its width.</p>
+  <p>Inside the body, place a named sidebar before <code>.jsy-shell__content</code>. A native <code>details.jsy-shell__sidebar</code> can close with Enter or Space. At 44em of available width it sits alongside the content. Set <code>--jsy-sidebar-size</code> to a CSS length on the open sidebar. Its default is 14em.</p>
+  <p>Group <code>.jsy-navigation__item</code> links in a named <code>nav.jsy-navigation</code>. Mark the current destination with <code>aria-current</code>. Use <code>.jsy-navigation--rail</code> for icons with short visible labels. Save <a href="./example-shells.js" download>example-shells.js</a> beside the HTML to switch layouts in this example. The <a href="./panel.html">control panel</a> uses an 8em rail without a script.</p>
+  <a href="./navigation.html">Add breadcrumbs and a toolbar →</a>
+</article>

@@ -1,0 +1,192 @@
+<div class="guide-intro">
+  <p>Collect a value, explain any limits and show a correction beside the control. Use choices when only a few answers are valid.</p>
+</div>
+<div class="jsy-manual__examples">
+  <template data-example="Text with a hint" data-note="Connect the hint to the input. The label stays visible as the person types." data-quick>
+    <div class="jsy-field">
+      <label class="jsy-field__label" for="list-name">List name</label>
+      <input type="text" class="jsy-text-input" id="list-name" required aria-describedby="list-hint">
+      <small class="jsy-field__hint" id="list-hint">Use a short name for the sidebar.</small>
+    </div>
+  </template>
+  <template data-example="Select one option" data-note="Let the browser provide the picker when the list is short.">
+    <label class="jsy-field">
+      <span class="jsy-field__label">Unit</span>
+      <select class="jsy-select"><option>Metres</option><option>Centimetres</option></select>
+    </label>
+  </template>
+  <template data-example="A unit, a beginning or an icon" data-note="The words stand inside the edge of the field and are part of its name, so a screen reader says “Download limit, Mbps”. Click the unit to reach the field.">
+    <div class="jsy-grid jsy-grid--short">
+      <div class="jsy-field">
+        <label class="jsy-field__label" for="download-limit">Download limit</label>
+        <div class="jsy-field__group">
+          <input class="jsy-text-input" id="download-limit" type="number" min="1" max="1000" value="250">
+          <label class="jsy-field__suffix" for="download-limit">Mbps</label>
+        </div>
+      </div>
+      <div class="jsy-field">
+        <label class="jsy-field__label" for="router-address">Router address</label>
+        <div class="jsy-field__group">
+          <label class="jsy-field__prefix" for="router-address">192.168.</label>
+          <input class="jsy-text-input" id="router-address" inputmode="decimal" value="1.1">
+        </div>
+      </div>
+    </div>
+  </template>
+  <template data-example="Search with a button to clear it" data-note="Type a word. The cross appears, and one press empties the field and keeps the cursor in it." data-script="clear-field">
+    <div class="jsy-field">
+      <label class="jsy-field__label" for="report-search">Find a report</label>
+      <div class="jsy-field__group">
+        <span class="jsy-field__prefix"><!-- glyph Search --></span>
+        <input class="jsy-text-input" id="report-search" type="search" autocomplete="off" placeholder="Station or date">
+        <button class="jsy-button jsy-button--quiet jsy-button--icon jsy-field__clear" type="button" aria-label="Clear the search" hidden data-clear-field><!-- glyph Close --></button>
+      </div>
+    </div>
+  </template>
+  <template data-example="Longer text with a limit" data-note="Write a few lines. The field grows with them, up to half the window. Text above the limit stays, and the counter says how much to take out." data-script="count-characters">
+    <div class="jsy-field">
+      <label class="jsy-field__label" for="observation">Observation <small>Optional</small></label>
+      <textarea class="jsy-textarea jsy-textarea--grow" id="observation" rows="3" aria-describedby="observation-hint observation-error"></textarea>
+      <div class="jsy-field__foot">
+        <span class="jsy-field__hint" id="observation-hint">What did you see at the gauge?</span>
+        <span class="jsy-field__count" data-count="160">Up to 160 characters</span>
+      </div>
+      <span class="jsy-field__error" id="observation-error"></span>
+      <output class="jsy-sr-only"></output>
+    </div>
+  </template>
+  <template data-example="Several corrections" data-note="When one value breaks two rules, name both at once. One sign stands for the whole list.">
+    <div class="jsy-field">
+      <label class="jsy-field__label" for="new-password">New password</label>
+      <input class="jsy-text-input" id="new-password" type="password" autocomplete="new-password" value="basin" aria-invalid="true" aria-describedby="new-password-errors">
+      <ul class="jsy-field__error" id="new-password-errors">
+        <li>Use at least 14 characters.</li>
+        <li>Leave out the name of your station.</li>
+      </ul>
+    </div>
+  </template>
+  <template data-example="One question with two fields" data-note="The legend names the question once. Enter 120 as the latitude and leave the field to see the correction for both.">
+    <fieldset class="jsy-field jsy-field--validate" aria-describedby="position-hint position-error">
+      <legend class="jsy-field__label">Position of the station <small>Optional</small></legend>
+      <span class="jsy-field__hint" id="position-hint">In degrees, as on a chart.</span>
+      <div class="jsy-grid jsy-grid--short">
+        <label class="jsy-field"><span>Latitude</span>
+          <input class="jsy-text-input" type="number" min="-90" max="90" step="any" value="49.2">
+        </label>
+        <label class="jsy-field"><span>Longitude</span>
+          <input class="jsy-text-input" type="number" min="-180" max="180" step="any" value="-2.1">
+        </label>
+      </div>
+      <span class="jsy-field__error" id="position-error">Latitude goes from -90 to 90 and longitude from -180 to 180.</span>
+    </fieldset>
+  </template>
+  <template data-example="Range" data-note="Use the arrow keys to make small adjustments. A range suits a setting that can be judged visually.">
+    <label class="jsy-field">
+      <span class="jsy-field__label">Preview brightness</span>
+      <input class="jsy-range" type="range" min="0" max="100" value="60">
+    </label>
+  </template>
+  <template data-example="Read-only value" data-note="Select or copy the existing code. A read-only input keeps its place in keyboard navigation.">
+    <label class="jsy-field">
+      <span class="jsy-field__label">Reference code</span>
+      <input type="text" class="jsy-text-input" value="Q-024" readonly name="reference">
+    </label>
+  </template>
+  <template data-example="Disabled input" data-note="A disabled control is skipped when tabbing and omitted during submission. Explain what would enable it.">
+    <label class="jsy-field">
+      <span class="jsy-field__label">Delivery</span>
+      <select class="jsy-select" disabled aria-describedby="delivery-hint"><option>By email</option></select>
+      <small id="delivery-hint" class="jsy-field__hint">Choose a contact first.</small>
+    </label>
+  </template>
+  <template data-example="Immediate correction" data-note="Change 8 to 12 and leave the field. The browser marks a value only after somebody has entered it, so a new form opens without errors." data-wide>
+    <div class="jsy-field jsy-field--validate">
+      <label class="jsy-field__label" for="batch-size">Batch size</label>
+      <input type="number" class="jsy-text-input" id="batch-size" required min="1" max="10" value="8" aria-describedby="batch-help">
+      <span class="jsy-field__error" id="batch-help">Choose 1 to 10 items.</span>
+    </div>
+  </template>
+  <template data-example="Password" data-note="Type something and choose the eye. The value is hidden again before the form is sent." data-script="show-password">
+    <div class="jsy-field">
+      <label class="jsy-field__label" for="station-password">Password</label>
+      <div class="jsy-field__group">
+        <input class="jsy-text-input" id="station-password" type="password" autocomplete="current-password" aria-describedby="password-hint">
+        <button class="jsy-button jsy-button--quiet jsy-button--icon" type="button" aria-label="Show password" hidden data-show-password><!-- glyph Eye --><!-- glyph Eye off --></button>
+      </div>
+      <span class="jsy-field__hint" id="password-hint">At least 14 characters.</span>
+    </div>
+  </template>
+  <template data-example="Code with six digits" data-note="Phones offer the number keys and the code from a message. Leading zeros are kept because the value is text.">
+    <div class="jsy-field">
+      <label class="jsy-field__label" for="sign-in-code">Code from your app</label>
+      <input class="jsy-text-input jsy-text-input--code" id="sign-in-code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6">
+    </div>
+  </template>
+  <template data-example="Two short fields in one row" data-note="The fields fit beside each other in a side panel. Enlarge the text and they go below each other.">
+    <div class="jsy-grid jsy-grid--short">
+      <div class="jsy-field">
+        <label class="jsy-field__label" for="release-password">Password</label>
+        <input class="jsy-text-input" id="release-password" type="password" autocomplete="current-password">
+      </div>
+      <div class="jsy-field">
+        <label class="jsy-field__label" for="release-code">Code from your app</label>
+        <input class="jsy-text-input jsy-text-input--code" id="release-code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6">
+      </div>
+    </div>
+  </template>
+  <template data-example="Validate a station report" data-note="The reading limit comes back with an error. Clear the report name too and choose Check settings. The list above the form names both, and each link leads to its field. Nothing is saved." data-wide data-full>
+    <!-- example -->
+  </template>
+</div>
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Text with a hint.</strong> Connect the hint to the input. The label stays visible as the person types.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Validate a station report.</strong> Give each control a stable ID and a visible label. Keep the hint while the correction shows. After a failed check the list above the form takes the focus and leads to each field.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-field</code></td><td>Group one control with its label, hint and feedback. On a <code>fieldset</code> it groups several controls that answer one question.</td></tr>
+      <tr><td><code>.jsy-field--validate</code></td><td>Keep the correction hidden until a control inside is <code>:user-invalid</code> or has <code>aria-invalid="true"</code>.</td></tr>
+      <tr><td><code>.jsy-field__error</code></td><td>Describe a rejected value and how to correct it. The stylesheet draws the sign before the words. Use a <code>ul</code> with this class for several corrections.</td></tr>
+      <tr><td><code>.jsy-field__hint</code></td><td>Show persistent guidance. Reference its ID from the control.</td></tr>
+      <tr><td><code>.jsy-field__label</code></td><td>Keep the visible label separate from the editable value. A <code>small</code> inside it says Optional or Required at the end of the row. Mark the rarer of the two.</td></tr>
+      <tr><td><code>.jsy-field__foot</code></td><td>Put the hint and the counter in one row below the control.</td></tr>
+      <tr><td><code>.jsy-field__count</code></td><td>Show how many characters are used. Set <code>data-jsy-over</code> while there are too many.</td></tr>
+      <tr><td><code>.jsy-text-input</code></td><td>Style a native input while keeping its type and constraints.</td></tr>
+      <tr><td><code>.jsy-select</code></td><td>Style a native select with the same arrow in every browser. Its list of choices stays native.</td></tr>
+      <tr><td><code>.jsy-select--fit</code></td><td>Make the select as wide as its longest choice.</td></tr>
+      <tr><td><code>.jsy-textarea</code></td><td>Style a multiline control and allow its value to wrap.</td></tr>
+      <tr><td><code>.jsy-textarea--grow</code></td><td>Let the field grow with its text, up to half the height of the window. A browser without this ability keeps the rows and the handle.</td></tr>
+      <tr><td><code>.jsy-range</code></td><td>Use on an input of type range with an accessible label.</td></tr>
+      <tr><td><code>.jsy-field__group</code></td><td>Draw one edge round a text field and what stands beside it: a unit, an icon or a small button such as the eye that shows a password.</td></tr>
+      <tr><td><code>.jsy-field__prefix</code></td><td>Words or an icon before the value. Use a second <code>label</code> for words, so a click reaches the field.</td></tr>
+      <tr><td><code>.jsy-field__suffix</code></td><td>Words after the value, such as a unit.</td></tr>
+      <tr><td><code>.jsy-field__clear</code></td><td>Add to the button that empties the field. It shows only while the field has a value. The input needs a <code>placeholder</code> for that.</td></tr>
+      <tr><td><code>.jsy-text-input--code</code></td><td>Add to <code>.jsy-text-input</code> for a short code that is typed digit by digit.</td></tr>
+    </tbody>
+  </table>
+  <h2>Connect a field</h2>
+  <p>Use <code>.jsy-field</code> to arrange the label, control and description. Match the label’s <code>for</code> to a unique control <code>id</code>. Reference help or error text by its ID in <code>aria-describedby</code>.</p>
+  <dl>
+    <dt>Input</dt><dd><code>.jsy-text-input</code> supports text, search, email, password, URL, telephone and number inputs. Set the native type and autocomplete for the task.</dd>
+    <dt>Textarea</dt><dd><code>.jsy-textarea</code> respects the initial row count and allows vertical resizing. Add <code>.jsy-textarea--grow</code> for notes of any length.</dd>
+    <dt>Select</dt><dd><code>.jsy-select</code> keeps the native menu, keyboard controls and multiple selection.</dd>
+    <dt>Range</dt><dd><code>.jsy-range</code> keeps the browser slider. The host sets limits, step and any displayed value.</dd>
+  </dl>
+  <h2>Tell users how to correct an error</h2>
+  <p>For immediate feedback, add <code>.jsy-field--validate</code> and put the error anywhere in the field. A <a href="./settings.html">settings row</a> takes the class too. The message follows the native constraints you set. The example uses <code>required</code>, <code>min</code> and <code>max</code>.</p>
+  <p>The browser supplies <code>:user-invalid</code> after interaction. The page can also set <code>aria-invalid="true"</code> and supply a specific correction in <code>.jsy-field__error</code>. Clear both when the problem is resolved.</p>
+  <p>A press on a button takes the focus from a field, and that is when its message comes or goes. The message waits until the press is over, so the button stays under the pointer. With the keyboard it comes at once. Your page needs no script for this. Leave the text of the message in place and switch it with <code>aria-invalid</code>. A message that you empty or hide with <code>hidden</code> changes the form immediately.</p>
+  <h3>List the errors above a long form</h3>
+  <p>A long form hides its errors below the edge of the window. After a failed check show an error notice above the first field, with one link for each correction. Move the focus to the notice, so it is read out and Tab reaches the first link. A link puts its field in the middle of the window and the cursor in it. Keep the correction beside the field as well.</p>
+  <p>Save <a href="./example-fields.js" download>example-fields.js</a> beside the HTML to try it. Without the script the browser stops at the first field that needs a correction. If your server finds the errors, send the page back with the notice open and <code>aria-invalid="true"</code> on each field.</p>
+  <h3>Limit the length</h3>
+  <p>Prefer a counter to <code>maxlength</code>, which cuts a pasted text without a word. Count while people type, let them go over the limit and refuse to send until the text fits.</p>
+  <p>Read-only text remains focusable and selectable. A disabled control cannot be edited or submitted. Keep a visible label even when a placeholder is present.</p>
+  <p>With JavaScript enabled, the complete example’s code includes your selected interval, reading limit and slider value. The report name and notes keep their original example text when you copy the markup.</p>
+  <a href="./choices.html">Group related choices →</a>
+</article>

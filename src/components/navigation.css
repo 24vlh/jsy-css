@@ -1,0 +1,374 @@
+@import "../layers.css";
+
+@layer jsy.components {
+  :where(.jsy .jsy-skip:focus) {
+    position: absolute;
+    inset-block-start: var(--jsy-gap-inline);
+    inset-inline-start: var(--jsy-gap-inline);
+    z-index: var(--jsy-layer-sticky);
+    max-inline-size: calc(100% - 2 * var(--jsy-gap-inline));
+  }
+  :where(.jsy .jsy-navigation) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+  }
+  :where(.jsy .jsy-navigation__item) {
+    display: flex;
+    position: relative;
+    flex: 1 1 11em;
+    min-inline-size: 0;
+    align-items: center;
+    gap: var(--jsy-gap-inline);
+    min-block-size: var(--jsy-control-target);
+    padding: 0.4em var(--jsy-gap-inline);
+    color: var(--jsy-color-text);
+    border: 1px solid transparent;
+    border-radius: var(--jsy-radius-default);
+    text-decoration: none;
+  }
+  :where(.jsy .jsy-navigation__item:any-link:hover) {
+    background-color: var(--jsy-color-hover);
+    box-shadow: inset 0 0 0 var(--jsy-line-state) var(--jsy-color-action);
+    color: var(--jsy-color-text);
+  }
+  /* The fill, the bold words and the colour of the sign tell where one is. */
+  :where(.jsy .jsy-navigation__item[aria-current]:not([aria-current="false"])) {
+    background-color: var(--jsy-color-chosen);
+    box-shadow: inset 0 0 0 var(--jsy-line-state) var(--jsy-color-action);
+    font-weight: 600;
+  }
+  :where(.jsy .jsy-navigation__item[aria-current]:not([aria-current="false"]) > .jsy-icon) {
+    color: var(--jsy-color-action);
+  }
+  /* The sign of a state stands in the place of an icon and has its size, so all words line up. */
+  :where(.jsy .jsy-navigation__item > .jsy-status:first-child) {
+    --jsy-icon-size: 1.3125em;
+    flex: none;
+    font-size: inherit;
+    line-height: inherit;
+  }
+  /* The icons of a row stand level, also beside a label that takes two lines. */
+  :where(.jsy .jsy-navigation--rail > .jsy-navigation__item) {
+    flex-basis: 5em;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 0.25em;
+    text-align: center;
+    padding: 0.625em 0.25em;
+    font-size: var(--jsy-type-small);
+    line-height: var(--jsy-line-height-small);
+  }
+  /* The pages of an application in one row below its header. A narrow row scrolls sideways. */
+  :where(.jsy :is(.jsy-navigation--top, .jsy-navigation--bottom)) {
+    flex-wrap: nowrap;
+    gap: 0;
+    overflow-x: auto;
+    scroll-snap-type: inline mandatory;
+    scrollbar-width: thin;
+    border-block-end: 1px solid var(--jsy-color-border);
+  }
+  /* The row starts at the current page. That page holds the row for a moment, then it scrolls freely. */
+  :where(
+    .jsy
+      :is(.jsy-navigation--top, .jsy-navigation--bottom)
+      > [aria-current]:not([aria-current="false"])
+  ) {
+    animation: jsy-navigation-start 0.1s;
+  }
+  @keyframes jsy-navigation-start {
+    from,
+    to {
+      scroll-snap-align: center;
+    }
+  }
+  /* Its side fades where more pages follow. */
+  @property --_jsy-edge-start {
+    syntax: "<length>";
+    inherits: false;
+    initial-value: 0px;
+  }
+  @property --_jsy-edge-end {
+    syntax: "<length>";
+    inherits: false;
+    initial-value: 0px;
+  }
+  @supports (animation-timeline: scroll()) {
+    :where(.jsy :is(.jsy-navigation--top, .jsy-navigation--bottom)) {
+      --_jsy-edge-to: right;
+      mask: linear-gradient(
+        to var(--_jsy-edge-to),
+        transparent,
+        black var(--_jsy-edge-start),
+        black calc(100% - var(--_jsy-edge-end)),
+        transparent
+      );
+      animation:
+        jsy-edge-start linear both,
+        jsy-edge-end linear both;
+      animation-timeline: scroll(self inline);
+      animation-range:
+        0 3rem,
+        calc(100% - 3rem) 100%;
+    }
+    :where(.jsy :is(.jsy-navigation--top, .jsy-navigation--bottom):dir(rtl)) {
+      --_jsy-edge-to: left;
+    }
+  }
+  @keyframes jsy-edge-start {
+    to {
+      --_jsy-edge-start: 2.5rem;
+    }
+  }
+  @keyframes jsy-edge-end {
+    from {
+      --_jsy-edge-end: 2.5rem;
+    }
+  }
+  :where(.jsy :is(.jsy-navigation--top, .jsy-navigation--bottom) > .jsy-navigation__item) {
+    flex: none;
+    gap: 0.5rem;
+    min-block-size: calc(var(--jsy-control-target) + 0.5rem);
+    padding: 0.375em 0.75rem;
+    border: 0;
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+    color: var(--jsy-color-text-muted);
+  }
+  :where(
+    .jsy :is(.jsy-navigation--top, .jsy-navigation--bottom) > .jsy-navigation__item:focus-visible
+  ) {
+    outline-offset: calc(-1 * var(--jsy-focus-width));
+  }
+  :where(
+    .jsy
+      :is(.jsy-navigation--top, .jsy-navigation--bottom)
+      > .jsy-navigation__item[aria-current]:not([aria-current="false"])
+  ) {
+    background-color: transparent;
+    box-shadow: none;
+    color: var(--jsy-color-text);
+  }
+  :where(
+    .jsy
+      :is(.jsy-navigation--top, .jsy-navigation--bottom)
+      > .jsy-navigation__item[aria-current]:not([aria-current="false"])
+  )::before {
+    content: "";
+    position: absolute;
+    inset: auto 0.75rem 0;
+    block-size: var(--jsy-line-selected);
+    border-radius: calc(var(--jsy-line-selected) / 2);
+    background-color: var(--jsy-color-action);
+  }
+  /* Up to five pages. On a phone they stand at the bottom, in reach of the thumb. The bar comes last
+     in the column of its frame, so it covers neither the end of the page nor its own neighbours. */
+  :where(.jsy, .jsy *):where(
+    :has(> .jsy-navigation--bottom, > :not([class]) > .jsy-navigation--bottom:only-child)
+  ) {
+    container: jsy-shell / inline-size;
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+  }
+  :where(.jsy, .jsy *):where(
+    :has(> .jsy-navigation--bottom, > :not([class]) > .jsy-navigation--bottom:only-child)
+  ):where(:not(.jsy-shell)) {
+    min-block-size: 100dvh;
+  }
+  /* An element of an application that holds nothing but the row leaves the layout to it. */
+  :where(.jsy :not([class]):has(> :is(.jsy-navigation--top, .jsy-navigation--bottom):only-child)) {
+    container: none;
+    display: contents;
+  }
+  :where(.jsy .jsy-navigation--bottom) {
+    flex: none;
+  }
+  @container jsy-shell (inline-size < 44em) {
+    :where(.jsy .jsy-navigation--bottom) {
+      position: var(--_jsy-menu-position, sticky);
+      z-index: var(--jsy-layer-bar);
+      inset-block-end: 0;
+      order: 1;
+      flex-wrap: wrap;
+      margin-block-start: auto;
+      padding: 0.25rem max(0.25rem, env(safe-area-inset-right))
+        max(0.25rem, env(safe-area-inset-bottom)) max(0.25rem, env(safe-area-inset-left));
+      overflow: visible;
+      scroll-snap-type: none;
+      border-block: 1px solid var(--jsy-color-border);
+      border-block-end: 0;
+      background-color: var(--jsy-color-surface-soft);
+      mask: none;
+      animation: none;
+    }
+    /* A menu beside the work moves here too when it has no more than five pages. The shell places it. */
+    :where(
+      .jsy
+        .jsy-shell__sidebar:not([popover], details:not([open])):not(
+          :has(> .jsy-navigation > :nth-child(6), > :not(summary, .jsy-navigation))
+        )
+        > .jsy-navigation
+    ) {
+      gap: 0;
+    }
+    /* Equal columns as long as every word fits. Large text makes a second row and stays whole. */
+    :where(
+      .jsy
+        :is(
+          .jsy-navigation--bottom,
+          .jsy-shell__sidebar:not([popover], details:not([open])):not(
+              :has(> .jsy-navigation > :nth-child(6), > :not(summary, .jsy-navigation))
+            )
+            > .jsy-navigation
+        )
+        > .jsy-navigation__item
+    ) {
+      flex: 1 1 0;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 0.125rem;
+      min-inline-size: min-content;
+      max-inline-size: 100%;
+      min-block-size: calc(var(--jsy-control-target) + 0.75rem);
+      padding: 0.375rem 0.125rem;
+      border-radius: var(--jsy-radius-default);
+      font-size: var(--jsy-type-small);
+      line-height: var(--jsy-line-height-small);
+      text-align: center;
+      overflow-wrap: break-word;
+    }
+    :where(
+      .jsy .jsy-navigation--bottom > .jsy-navigation__item[aria-current]:not([aria-current="false"])
+    ) {
+      background-color: var(--jsy-color-chosen);
+      box-shadow: inset 0 0 0 var(--jsy-line-state) var(--jsy-color-action);
+    }
+    :where(.jsy .jsy-navigation--bottom > .jsy-navigation__item)::before {
+      content: none;
+    }
+    :where(
+      .jsy
+        :is(
+          .jsy-navigation--bottom,
+          .jsy-shell__sidebar:not([popover], details:not([open])):not(
+              :has(> .jsy-navigation > :nth-child(6), > :not(summary, .jsy-navigation))
+            )
+            > .jsy-navigation
+        )
+    ) {
+      --_jsy-number-place: absolute;
+      --_jsy-number-top: 0.1875rem;
+      /* At the upper corner of the sign. A large number grows over the sign and never leaves its page. */
+      --_jsy-number-end: max(0px, 50% - 1.75rem * var(--jsy-scale));
+      --_jsy-number-size: calc(1.125rem * var(--jsy-scale));
+      --_jsy-number-space: 0.25rem;
+      --_jsy-number-type: calc(0.75rem * var(--jsy-scale));
+    }
+  }
+  /* Whatever takes the focus stops above the bar, beside it or deeper in the page. The base styles
+     read this on a phone. */
+  :where(
+    :is(.jsy, .jsy *):has(
+      > :is(.jsy-navigation--bottom, .jsy-shell__sidebar),
+      > :not([class]) > :is(.jsy-navigation--bottom, .jsy-shell__sidebar):only-child
+    )
+  ) {
+    --_jsy-room-menu: calc(6em + env(safe-area-inset-bottom));
+  }
+  :where(.jsy :is(.jsy-navigation--bottom, .jsy-shell__sidebar)) {
+    --_jsy-room-menu: initial;
+  }
+  :where(.jsy .jsy-breadcrumbs > ol) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 var(--jsy-gap-inline);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  :where(.jsy .jsy-breadcrumbs > ol > li) {
+    display: flex;
+    gap: var(--jsy-gap-inline);
+    align-items: center;
+    margin: 0;
+    min-inline-size: 0;
+    min-block-size: var(--jsy-control-target);
+  }
+  :where(.jsy .jsy-breadcrumbs > ol > li > a) {
+    display: inline-flex;
+    align-items: center;
+    min-inline-size: 0;
+    min-block-size: var(--jsy-control-target);
+  }
+  :where(.jsy .jsy-breadcrumbs > ol > li + li)::before {
+    content: "";
+    inline-size: 0.45em;
+    block-size: 0.45em;
+    flex: none;
+    border-block-start: 0.12em solid var(--jsy-color-text-muted);
+    border-inline-end: 0.12em solid var(--jsy-color-text-muted);
+    transform: rotate(45deg);
+  }
+  :where(.jsy .jsy-breadcrumbs > ol > li:dir(rtl))::before {
+    transform: rotate(-45deg);
+  }
+  :where(.jsy .jsy-breadcrumbs [aria-current]:not([aria-current="false"])) {
+    font-weight: 600;
+  }
+  /* A long path has no room on a phone. The way back to the parent is what
+     people need there. A path whose parent is no link stays whole. */
+  :where(.jsy .jsy-breadcrumbs:has(> ol > li:nth-child(3)):has(> ol > li:nth-last-child(2) > a)) {
+    container: jsy-breadcrumbs / inline-size;
+    flex: 1 1 14em;
+    min-inline-size: 0;
+  }
+  @container jsy-breadcrumbs (inline-size < 26em) {
+    :where(.jsy .jsy-breadcrumbs > ol > li)::before {
+      /* The tip of the turned arrow stays inside the page. */
+      margin-inline-start: 0.125em;
+      transform: rotate(-135deg);
+    }
+    :where(.jsy .jsy-breadcrumbs > ol > li:dir(rtl))::before {
+      transform: rotate(135deg);
+    }
+  }
+  @media print {
+    :where(.jsy .jsy-navigation--top) {
+      mask: none;
+    }
+  }
+  @media (forced-colors: active) {
+    :where(.jsy .jsy-navigation__item[aria-current]:not([aria-current="false"])) {
+      text-decoration: underline double;
+    }
+    :where(
+      .jsy .jsy-navigation--top > .jsy-navigation__item[aria-current]:not([aria-current="false"])
+    )::before {
+      background-color: Highlight;
+    }
+  }
+}
+
+@layer jsy.joins {
+  :where(.jsy .jsy-navigation > .jsy-navigation__item > .jsy-count) {
+    position: var(--_jsy-number-place, revert-layer);
+    inset-block-start: var(--_jsy-number-top, revert-layer);
+    inset-inline-end: var(--_jsy-number-end, revert-layer);
+    min-inline-size: var(--_jsy-number-size, revert-layer);
+    min-block-size: var(--_jsy-number-size, revert-layer);
+    padding-inline: var(--_jsy-number-space, revert-layer);
+    font-size: var(--_jsy-number-type, revert-layer);
+  }
+  @container jsy-breadcrumbs (inline-size < 26em) {
+    :where(.jsy .jsy-breadcrumbs > ol > li:not(:nth-last-child(2))) {
+      display: none;
+    }
+  }
+  @media print {
+    :where(.jsy .jsy-navigation--bottom) {
+      display: none;
+    }
+  }
+}

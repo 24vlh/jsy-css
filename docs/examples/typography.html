@@ -1,0 +1,30 @@
+<div id="sample" class="jsy jsy-stack specimen" data-jsy-appearance="light">
+  <div class="letters" aria-hidden="true">Aa</div>
+  <div>
+    <h3>IBM Plex Sans</h3>
+    <p class="alphabet">Ăă Ââ Îî Șș Țț &nbsp; 0123456789 &nbsp; &amp; ? ! @ #</p>
+  </div>
+  <fieldset class="jsy-choices">
+    <legend>Weight</legend>
+    <div class="jsy-segmented">
+      <label><input type="radio" name="weight" value="400" checked>Regular 400</label>
+      <label><input type="radio" name="weight" value="600">Semibold 600</label>
+      <label><input type="radio" name="weight" value="700">Bold 700</label>
+    </div>
+  </fieldset>
+  <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: A keyboard stop lets readers scroll the table with the arrow keys. -->
+  <section class="jsy-table-scroll" aria-label="Text sizes" tabindex="0">
+    <table class="jsy-table">
+      <caption>Five sizes for every page</caption>
+      <thead><tr><th scope="col">Looks like</th><th scope="col">Use</th><th scope="col">Token</th></tr></thead>
+      <tbody>
+        <tr><td><span class="jsy-text-title">Morning report</span></td><td>Name of the page</td><td><code>title</code></td></tr>
+        <tr><td><span class="jsy-text-heading">Six stations</span></td><td>Part of a page</td><td><code>heading</code></td></tr>
+        <tr><td><span class="lead">Water is rising</span></td><td>Smaller part, first sentence</td><td><code>lead</code></td></tr>
+        <tr><td>All gauges have reported.</td><td>Text and controls</td><td><code>body</code></td></tr>
+        <tr><td><small>Last reading at 10:30</small></td><td>Detail</td><td><code>small</code></td></tr>
+      </tbody>
+    </table>
+  </section>
+  <p>Text size of this region <span id="type-size">follows your browser</span></p>
+</div>

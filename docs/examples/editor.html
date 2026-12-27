@@ -1,0 +1,82 @@
+<!-- biome-ignore-all lint/a11y/useAriaPropsForRole: Native checkbox switches expose their live checked state. A static aria-checked would become stale. -->
+<div id="sample" class="jsy jsy-stack" data-jsy-appearance="light">
+  <label class="jsy-field__label" for="article-text">Text of the article</label>
+  <section class="jsy-editor" aria-label="Article" data-editor>
+    <form id="article-form" action="#article-text"></form>
+    <div class="jsy-editor__bar" role="toolbar" aria-label="Format the text" aria-controls="article-text" hidden>
+      <button type="button" class="jsy-button jsy-button--icon jsy-button--quiet" data-tool="heading" aria-label="Heading" title="Heading"><svg class="jsy-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M18 5v14M6 12h12"/></svg></button>
+      <button type="button" class="jsy-button jsy-button--icon jsy-button--quiet" data-tool="bold" aria-label="Bold" title="Bold (Ctrl B)" aria-keyshortcuts="Control+B"><svg class="jsy-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h6a3.5 3.5 0 0 1 0 7H7zM7 12h7a3.5 3.5 0 0 1 0 7H7z"/></svg></button>
+      <button type="button" class="jsy-button jsy-button--icon jsy-button--quiet" data-tool="italic" aria-label="Italic" title="Italic (Ctrl I)" aria-keyshortcuts="Control+I"><svg class="jsy-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5h8M6 19h8M14 5l-4 14"/></svg></button>
+      <span class="jsy-separator jsy-separator--upright"></span>
+      <button type="button" class="jsy-button jsy-button--icon jsy-button--quiet" data-tool="bullets" aria-label="List" title="List (Ctrl Shift 8)" aria-keyshortcuts="Control+Shift+8"><svg class="jsy-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12M4 6h.1M4 12h.1M4 18h.1"/></svg></button>
+      <button type="button" class="jsy-button jsy-button--icon jsy-button--quiet" data-tool="numbers" aria-label="Numbered list" title="Numbered list (Ctrl Shift 7)" aria-keyshortcuts="Control+Shift+7"><svg class="jsy-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6h11M10 12h11M10 18h11M3 4.5 4.5 4v4.5M3 15.5q3-1.5 2.75.75L3 20h3"/></svg></button>
+      <button type="button" class="jsy-button jsy-button--icon jsy-button--quiet" data-tool="quote" aria-label="Quote" title="Quote"><svg class="jsy-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v14M9 8h12M9 12h12M9 16h7"/></svg></button>
+      <span class="jsy-separator jsy-separator--upright"></span>
+      <button type="button" class="jsy-button jsy-button--icon jsy-button--quiet" data-tool="link" aria-label="Link" title="Link (Ctrl K)" aria-keyshortcuts="Control+K"><svg class="jsy-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14l4-4M7 11 5 13a4.25 4.25 0 0 0 6 6l3-3M17 13l2-2a4.25 4.25 0 0 0-6-6l-3 3"/></svg></button>
+      <button type="button" class="jsy-button jsy-button--icon jsy-button--quiet" data-tool="picture" aria-label="Picture" title="Picture"><!-- glyph Image --></button>
+      <button type="button" class="jsy-button jsy-button--icon jsy-button--quiet" data-tool="code" aria-label="Code" title="Code"><!-- glyph Code --></button>
+      <div class="jsy-editor__end">
+        <button type="button" class="jsy-button jsy-button--quiet" data-preview aria-pressed="false"><!-- glyph Eye --> Preview</button>
+        <button type="button" class="jsy-button jsy-button--icon jsy-button--quiet" data-full aria-pressed="false" aria-label="Fill the window" title="Fill the window"><!-- glyph Expand --></button>
+      </div>
+    </div>
+    <div class="jsy-editor__panes">
+      <textarea class="jsy-editor__text" id="article-text" name="article" form="article-form" rows="16" spellcheck="true" aria-describedby="article-help">## Before you start
+
+A tide chart shows **when** the water is high and **how** high it is. You need the chart of your harbour and a watch.
+
+1. Find the day in the left column.
+2. Read the time of the next high water.
+3. Compare the height with the depth that your boat needs.
+
+> The chart counts from the lowest water of the year, not from the sea bed.
+
+![A red and white lighthouse on a rocky point.](./images/north-basin.svg)
+
+Read [the technical guide](./technical.html) for the details.</textarea>
+      <section class="jsy-editor__preview" aria-label="Preview"></section>
+    </div>
+    <div class="jsy-editor__footer">
+      <span class="jsy-editor__count" id="article-help">Written in Markdown</span>
+      <span class="jsy-status jsy-status--positive" data-state>Saved</span>
+      <button type="submit" class="jsy-button" form="article-form">Save</button>
+    </div>
+    <output class="jsy-sr-only"></output>
+    <dialog class="jsy-dialog jsy-dialog--compact" aria-labelledby="link-title" data-ask="link">
+      <form method="dialog">
+        <header class="jsy-dialog__header"><h2 class="jsy-dialog__title" id="link-title">Insert a link</h2></header>
+        <div class="jsy-dialog__body jsy-stack">
+          <label class="jsy-field"><span class="jsy-field__label">Words</span><input class="jsy-text-input" name="words" required autocomplete="off"></label>
+          <label class="jsy-field"><span class="jsy-field__label">Address</span><input class="jsy-text-input" name="address" required autocomplete="off" placeholder="https://" pattern="(https?://|mailto:|\.{0,2}/|#)\S+" title="An address that starts with https:// or with a slash"></label>
+        </div>
+        <footer class="jsy-dialog__footer">
+          <button type="button" class="jsy-button" data-cancel>Cancel</button>
+          <button type="submit" class="jsy-button jsy-button--primary" value="insert">Insert</button>
+        </footer>
+      </form>
+    </dialog>
+    <dialog class="jsy-dialog jsy-dialog--compact" aria-labelledby="picture-title" data-ask="picture">
+      <form method="dialog">
+        <header class="jsy-dialog__header"><h2 class="jsy-dialog__title" id="picture-title">Insert a picture</h2></header>
+        <div class="jsy-dialog__body jsy-stack">
+          <label class="jsy-field"><span class="jsy-field__label">Picture</span>
+            <select class="jsy-select" name="address">
+              <option value="./images/north-basin.svg" data-words="A red and white lighthouse on a rocky point.">North basin</option>
+              <option value="./images/harbour-entrance.svg" data-words="A sailboat passes a crane on the east wharf.">Harbour entrance</option>
+              <option value="./images/south-quay.svg" data-words="A fishing boat sits off a row of red roofs.">South quay</option>
+              <option value="./images/outer-pier.svg" data-words="A lamp lights the hut at the end of a wooden pier.">Outer pier</option>
+              <option value="./images/western-inlet.svg" data-words="A lone paddler crosses a gap between wooded banks.">Western inlet</option>
+              <option value="./images/east-channel.svg" data-words="A tug approaches the centre span of a suspension bridge.">East channel</option>
+            </select>
+          </label>
+          <label class="jsy-field"><span class="jsy-field__label">Description</span><textarea class="jsy-textarea" name="words" rows="2" required></textarea><span class="jsy-field__hint">For people who cannot see it.</span></label>
+        </div>
+        <footer class="jsy-dialog__footer">
+          <button type="button" class="jsy-button" data-cancel>Cancel</button>
+          <button type="submit" class="jsy-button jsy-button--primary" value="insert">Insert</button>
+        </footer>
+      </form>
+    </dialog>
+  </section>
+  <label class="jsy-switch" data-demo data-offline hidden><input type="checkbox" role="switch"> Pretend that the connection is gone</label>
+</div>

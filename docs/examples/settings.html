@@ -1,0 +1,77 @@
+<!-- biome-ignore-all lint/a11y/useAriaPropsForRole: Native checkbox switches expose their live checked state. A static aria-checked would become stale. -->
+<div id="sample" class="jsy" data-jsy-appearance="light">
+  <form class="jsy-stack jsy-stack--sections" aria-label="Station settings" autocomplete="off" data-settings>
+    <section class="jsy-stack jsy-stack--tight" aria-labelledby="readings-heading">
+      <h3 id="readings-heading">Readings</h3>
+      <div class="jsy-settings">
+        <div class="jsy-setting">
+          <div class="jsy-setting__text">
+            <label class="jsy-setting__title" for="interval">Reporting interval</label>
+            <span class="jsy-setting__hint" id="interval-hint">A shorter interval uses more battery.</span>
+          </div>
+          <div class="jsy-setting__control">
+            <select class="jsy-select jsy-select--fit" id="interval" name="interval" aria-describedby="interval-hint">
+              <option>Every 5 minutes</option>
+              <option selected>Every 15 minutes</option>
+              <option>Every hour</option>
+            </select>
+          </div>
+        </div>
+        <div class="jsy-setting jsy-field--validate">
+          <div class="jsy-setting__text">
+            <label class="jsy-setting__title" for="warn-above">Warn above</label>
+            <span class="jsy-setting__hint" id="warn-hint">The harbour office gets a message at this height.</span>
+            <span class="jsy-field__error" id="warn-error">Enter a height from 0 to 9 metres, such as 2.8.</span>
+          </div>
+          <div class="jsy-setting__control">
+            <div class="jsy-field__group">
+              <input class="jsy-text-input" id="warn-above" name="warn" type="number" min="0" max="9" step="0.1" value="2.8" required aria-describedby="warn-hint warn-error">
+              <label class="jsy-field__suffix" for="warn-above">m</label>
+            </div>
+          </div>
+        </div>
+        <label class="jsy-setting">
+          <span class="jsy-setting__text">
+            <span class="jsy-setting__title" id="offline-title">Keep readings while offline</span>
+            <span class="jsy-setting__hint" id="offline-hint">The station holds up to seven days and sends them later.</span>
+          </span>
+          <span class="jsy-switch"><input type="checkbox" role="switch" name="offline" checked aria-labelledby="offline-title" aria-describedby="offline-hint"></span>
+        </label>
+      </div>
+    </section>
+    <section class="jsy-stack jsy-stack--tight" aria-labelledby="sharing-heading">
+      <h3 id="sharing-heading">Sharing</h3>
+      <div class="jsy-settings">
+        <label class="jsy-setting">
+          <span class="jsy-setting__text">
+            <span class="jsy-setting__title" id="public-title">Show on the public page</span>
+            <span class="jsy-setting__hint" id="public-hint">Anyone can read the latest height. Older readings stay with the team.</span>
+          </span>
+          <span class="jsy-switch"><input type="checkbox" role="switch" name="public" aria-labelledby="public-title" aria-describedby="public-hint"></span>
+        </label>
+        <label class="jsy-setting">
+          <span class="jsy-setting__text">
+            <span class="jsy-setting__title" id="live-title">Send to the live map</span>
+            <span class="jsy-setting__hint" id="live-hint">Connect the station to the network first.</span>
+          </span>
+          <span class="jsy-switch"><input type="checkbox" role="switch" name="live" disabled aria-labelledby="live-title" aria-describedby="live-hint"></span>
+        </label>
+        <a class="jsy-setting" href="./people.html">
+          <span class="jsy-setting__text">
+            <span class="jsy-setting__title">People with access</span>
+            <span class="jsy-setting__hint">Who can read and change this station.</span>
+          </span>
+          <span class="jsy-setting__control">4 people <!-- glyph Arrow right --></span>
+        </a>
+      </div>
+    </section>
+    <output class="jsy-field__hint">All changes saved</output>
+    <div class="jsy-toolbar jsy-toolbar--sticky-end" data-save-bar>
+      <strong data-changes>Changes apply after you save them</strong>
+      <div class="jsy-cluster jsy-toolbar__end">
+        <button class="jsy-button" type="reset">Discard</button>
+        <button class="jsy-button jsy-button--primary" type="submit">Save changes</button>
+      </div>
+    </div>
+  </form>
+</div>

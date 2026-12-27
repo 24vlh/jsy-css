@@ -1,0 +1,55 @@
+<div class="guide-intro">
+  <p>Pick colours that keep text, actions and feedback readable across backgrounds.</p>
+</div>
+<div class="jsy-manual__examples">
+  <template data-example="Action on a soft surface" data-note="An action inherits the theme. Switch the accent and check that the link keeps its underline." data-quick>
+    <div style="background:var(--jsy-color-action-soft);padding:var(--jsy-gap)">
+      <a class="jsy-link" href="./actions.html">Choose an action</a>
+    </div>
+  </template>
+  <template data-example="Fixed meaning" data-note="A low reserve stays a warning across all seven themes. The words identify the problem even without colour.">
+    <p style="color:var(--jsy-color-warning);background:var(--jsy-color-warning-soft);padding:var(--jsy-gap)">
+      <strong>Low reserve</strong> · Only 4 GB remain.
+    </p>
+  </template>
+  <template data-example="Every colour and its name" data-note="Change the theme and the appearance. The names stay and the values change. Use the name in your styles, for example var(--jsy-color-action)." data-wide data-full>
+    <!-- example -->
+  </template>
+</div>
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Action on a soft surface.</strong> An action inherits the theme. Switch the accent and check that the link keeps its underline.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Every colour and its name.</strong> Choose a colour by its job, never by its look. Then every theme and appearance fits by itself.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy</code></td><td>Set on the body or a parent region to scope JSY typography, colours and spacing.</td></tr>
+      <tr><td><code>.jsy-grid</code></td><td>Fit as many columns as the available width allows. Change --jsy-column-min on the grid to adjust the preferred width.</td></tr>
+      <tr><td><code>.jsy-link</code></td><td>Style an inline destination with a visible underline.</td></tr>
+      <tr><td><code>data-jsy-appearance</code></td><td>Choose light, dark, contrast or system on a surface.</td></tr>
+      <tr><td><code>data-jsy-theme</code></td><td>Set the accent to rust, blue, green, teal, indigo, violet or slate. None of them looks like a yes, a warning or a no. Blue is close to the colour of a note.</td></tr>
+    </tbody>
+  </table>
+  <h2>Pair foregrounds and backgrounds</h2>
+  <p>Use the <code>--jsy-color-</code> prefix for these roles. For instance, <code>var(--jsy-color-border-strong)</code> draws an essential boundary.</p>
+  <dl>
+    <dt>Backgrounds</dt><dd><code>canvas</code>, <code>surface</code>, <code>surface-soft</code> and <code>raised</code> support <code>text</code> and <code>text-muted</code>. Use <code>raised</code> for panels, dialogs, menus and lists.</dd>
+    <dt>Boundaries</dt><dd>Use <code>border</code> for decoration, <code>border-strong</code> for required edges and <code>focus</code> for keyboard focus.</dd>
+    <dt>Actions</dt><dd>Links use <code>action</code>, <code>action-hover</code> and <code>action-pressed</code>. Use <code>on-action</code> on solid fills, ordinary text on <code>action-soft</code>.</dd>
+    <dt>Neutral</dt><dd>A <a class="jsy-link" href="./buttons.html">main button without the colour of the app</a> uses <code>neutral</code> with <code>on-neutral</code> for its label. No theme changes them.</dd>
+    <dt>Pointer</dt><dd>Lay <code>hover</code> and <code>pressed</code> over any background. Both are translucent. Keep <code>disabled</code> for controls that cannot be used.</dd>
+    <dt>Feedback</dt><dd>Pair <code>info</code>, <code>positive</code>, <code>warning</code> and <code>negative</code> with their matching <code>-soft</code> background. Name the state in text. Use <code>on-negative</code> for the label of a filled red button.</dd>
+    <dt>Overlays</dt><dd>Place <code>backdrop</code> behind an overlay. Keep the text on an opaque surface.</dd>
+  </dl>
+  <h2>Use your own accent</h2>
+  <p>Set <code>data-jsy-theme="custom"</code> and supply both colours. Test the combination on each surface in both appearances. Contrast mode uses a fixed yellow and black pair.</p>
+  <pre><code>.jsy[data-jsy-theme="custom"] {
+  --jsy-theme-action: light-dark(#4b2576, #ddc2ff);
+  --jsy-theme-on-action: light-dark(white, #21183d);
+}</code></pre>
+  <a href="./typography.html">Explore typography →</a>
+</article>

@@ -1,0 +1,72 @@
+<div id="sample" class="jsy jsy-stack" data-jsy-appearance="light">
+  <form class="jsy-stack" id="report-states" aria-labelledby="reports-heading">
+    <label class="jsy-field jsy-measure" hidden><span class="jsy-field__label">Preview a state</span>
+      <select class="jsy-select" name="state">
+        <option value="ready">Ready</option>
+        <option value="loading">Loading for the first time</option>
+        <option value="refreshing">Refreshing</option>
+        <option value="stale">Old, because the refresh failed</option>
+        <option value="empty">Empty</option>
+        <option value="no-match">No match</option>
+        <option value="failed">Failed</option>
+        <option value="offline">Offline</option>
+        <option value="no-access">No access</option>
+      </select>
+    </label>
+    <h3 id="reports-heading">North basin · Last hour</h3>
+    <output class="jsy-sr-only"></output>
+    <section class="jsy-state" data-jsy-state="ready" aria-labelledby="reports-heading" aria-busy="false" style="--jsy-state-height:13rem">
+      <div class="jsy-state__wait" data-jsy-for="loading">
+        <span class="jsy-skeleton jsy-skeleton--table jsy-skeleton--pulse" aria-hidden="true" style="--jsy-skeleton-count:4"></span>
+      </div>
+      <div class="jsy-notice jsy-notice--warning jsy-notice--row" data-jsy-for="stale">
+        <div class="jsy-notice__content">
+          <strong class="jsy-notice__title">These readings are from 10:32</strong>
+          <p class="jsy-notice__message">The last refresh did not get through.</p>
+          <div class="jsy-notice__actions"><button type="button" class="jsy-button">Try again</button></div>
+        </div>
+      </div>
+      <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: A keyboard stop lets readers scroll the table with the arrow keys. -->
+      <section class="jsy-table-scroll" data-jsy-for="ready refreshing stale" aria-labelledby="reports-heading" tabindex="0">
+        <table class="jsy-table" aria-label="North basin water levels" style="--jsy-table-min:20em">
+          <thead><tr><th scope="col">Local time</th><th scope="col">Wind</th><th scope="col" class="jsy-table__number">Height (m)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">10:30</th><td>West, light</td><td class="jsy-table__number">1.6</td></tr>
+            <tr><th scope="row">10:15</th><td>West, light</td><td class="jsy-table__number">1.5</td></tr>
+            <tr><th scope="row">10:00</th><td>Not reported</td><td class="jsy-table__number">1.4</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <div class="jsy-state__message" data-jsy-for="empty">
+        <span class="jsy-state__sign"><!-- glyph Activity --></span>
+        <h4>No readings in this hour</h4>
+        <p>North basin reports every 15 minutes. The first reading of the day arrives at 06:00.</p>
+        <div class="jsy-state__actions"><button type="button" class="jsy-button">Show yesterday</button></div>
+      </div>
+      <div class="jsy-state__message" data-jsy-for="no-match">
+        <span class="jsy-state__sign"><!-- glyph Search --></span>
+        <h4>No reading above 2 m</h4>
+        <p>The highest reading in this hour is 1.6 m.</p>
+        <div class="jsy-state__actions"><button type="button" class="jsy-button">Clear the filter</button></div>
+      </div>
+      <div class="jsy-state__message" data-jsy-for="failed">
+        <span class="jsy-state__sign jsy-state__sign--negative"><!-- glyph Error --></span>
+        <h4>The readings did not load</h4>
+        <p>The station did not answer within ten seconds. Your filter is still set.</p>
+        <div class="jsy-state__actions"><button type="button" class="jsy-button jsy-button--primary">Try again</button></div>
+      </div>
+      <div class="jsy-state__message" data-jsy-for="offline">
+        <span class="jsy-state__sign jsy-state__sign--warning"><!-- glyph Globe --></span>
+        <h4>You are offline</h4>
+        <p>The readings load by themselves as soon as the connection is back.</p>
+        <div class="jsy-state__actions"><button type="button" class="jsy-button">Try now</button></div>
+      </div>
+      <div class="jsy-state__message" data-jsy-for="no-access">
+        <span class="jsy-state__sign"><!-- glyph Lock --></span>
+        <h4>Only the harbour team can read this</h4>
+        <p>Ask the harbour office for access to North basin.</p>
+        <div class="jsy-state__actions"><a class="jsy-link jsy-link--action" href="./people.html">Show who can help</a></div>
+      </div>
+    </section>
+  </form>
+</div>

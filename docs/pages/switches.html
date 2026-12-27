@@ -1,0 +1,47 @@
+<!-- biome-ignore-all lint/a11y/useAriaPropsForRole: Native checkboxes expose their checked state. -->
+<div class="guide-intro">
+  <p>Use an on or off control for a setting that takes effect immediately. For choices submitted together, use checkboxes.</p>
+</div>
+<div class="jsy-manual__examples">
+  <template data-example="One setting" data-note="Click the text to toggle the setting. The checkbox exposes its own checked state." data-quick>
+    <label class="jsy-switch"><input type="checkbox" role="switch" checked> Show captions</label>
+  </template>
+  <template data-example="Unavailable setting" data-note="Keep the reason for unavailability visible beside the control.">
+    <label class="jsy-switch"><input type="checkbox" role="switch" disabled aria-describedby="device-needed"> Sync readings</label>
+    <small id="device-needed">Connect a device first.</small>
+  </template>
+  <template data-example="A change that takes a moment" data-note="Turn the guest network on. The thumb becomes a ring until the router answers. A second press waits, and the label stays the same. The answer is simulated." data-script="slow-switch">
+    <div class="jsy-stack jsy-stack--tight" data-slow-group>
+      <label class="jsy-switch"><input type="checkbox" role="switch" data-slow><span data-name>Guest network</span></label>
+      <output class="jsy-field__hint">Guest network is off</output>
+    </div>
+  </template>
+  <template data-example="Change a preference" data-note="Click a setting or focus it and press Space. The thumb moves to the other end of the track. These sample settings stay on this page." data-wide data-full>
+    <!-- example -->
+  </template>
+</div>
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>One setting.</strong> Click the text to toggle the setting. The checkbox exposes its own checked state.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Change a preference.</strong> Keep the visible label constant as the checked state changes. Use a checkbox when you need the value in a form submission.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-switch</code></td><td>Place a native checkbox and its stable label in one switch control. In a row that is a label itself, use a <code>span</code> with this class.</td></tr>
+      <tr><td><code>aria-busy="true"</code></td><td>Set on the input while a change is on its way. The thumb turns into a ring.</td></tr>
+      <tr><td><code>.jsy-stack</code></td><td>Arrange direct children vertically with the shared block gap.</td></tr>
+      <tr><td><code>.jsy-grid</code></td><td>Fit as many columns as the available width allows. Change --jsy-column-min on the grid to adjust the preferred width.</td></tr>
+    </tbody>
+  </table>
+  <h2>Label the setting</h2>
+  <p>Wrap an <code>input type="checkbox"</code> with <code>role="switch"</code> in a <code>label</code> with <code>.jsy-switch</code>. Keep the label the same in both states. The native checked state supplies the value and the whole label is a target.</p>
+  <h3>Wait for the answer</h3>
+  <p>Move the switch at once and set <code>aria-busy="true"</code> on the input. Ignore a press while it is busy, but do not disable the input, because that takes the focus away. When the answer arrives, remove the attribute and say the result in an <code>output</code>. If the change failed, put the switch back and say why beside it. Leave out the ring for a change that takes less than half a second.</p>
+  <p>Save <a href="./example-slow-switch.js" download>example-slow-switch.js</a> beside the HTML to try it. For a page with many settings see <a href="./settings.html">Settings rows</a>.</p>
+  <p>Use <code>disabled</code> for unavailable settings and explain why with <code>aria-describedby</code>. The compact group keeps its own spacing. Direction, appearance and text size follow the surrounding region.</p>
+  <a href="./quantities.html">Adjust a quantity →</a>
+</article>

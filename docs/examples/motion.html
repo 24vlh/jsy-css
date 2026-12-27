@@ -1,0 +1,63 @@
+<div id="sample" class="jsy jsy-stack jsy-stack--wide" data-jsy-appearance="light" data-motion>
+  <section class="jsy-stack" aria-labelledby="motion-come">
+    <div class="jsy-cluster jsy-cluster--between">
+      <h3 id="motion-come">Come and go</h3>
+      <button class="jsy-button" type="button" data-toggle-note hidden>Take the note away</button>
+    </div>
+    <div class="jsy-notice jsy-motion" id="motion-note">
+      <div class="jsy-notice__content"><strong class="jsy-notice__title">North basin reports again</strong><p class="jsy-notice__message">The next reading arrives at 10:45.</p></div>
+    </div>
+  </section>
+  <section class="jsy-stack" aria-labelledby="motion-build">
+    <div class="jsy-cluster jsy-cluster--between">
+      <h3 id="motion-build">Build up a list</h3>
+      <button class="jsy-button" type="button" data-replay="motion-readings" hidden>Build it again</button>
+    </div>
+    <ul class="jsy-outcomes jsy-motion-list" id="motion-readings">
+      <li><span class="jsy-status jsy-status--positive">North basin, reported at 10:30</span></li>
+      <li><span class="jsy-status jsy-status--positive">Harbour entrance, reported at 10:30</span></li>
+      <li><span class="jsy-status jsy-status--positive">South quay, reported at 10:29</span></li>
+      <li><span class="jsy-status jsy-status--warning">Outer pier, waiting since 10:15</span></li>
+      <li><span class="jsy-status jsy-status--positive">Western inlet, reported at 10:31</span></li>
+      <li><span class="jsy-status jsy-status--positive">East channel, reported at 10:30</span></li>
+    </ul>
+  </section>
+  <section class="jsy-stack" aria-labelledby="motion-grow" data-grow>
+    <h3 id="motion-grow" tabindex="-1">Grow into the page</h3>
+    <div class="jsy-grid jsy-motion-view" data-cards style="--jsy-column-min:14em">
+      <article class="jsy-card">
+        <div class="jsy-card__media"><img class="jsy-motion-grow" src="./images/south-quay.svg" alt="" width="1800" height="830" style="--jsy-motion-name:south-quay"></div>
+        <div class="jsy-card__body"><h4 class="jsy-card__title"><a class="jsy-link" href="./south-quay.html" data-open="motion-south-quay">South quay</a></h4><p>Two peaks and a crane.</p></div>
+      </article>
+      <article class="jsy-card">
+        <div class="jsy-card__media"><img class="jsy-motion-grow" src="./images/east-channel.svg" alt="" width="1800" height="830" style="--jsy-motion-name:east-channel"></div>
+        <div class="jsy-card__body"><h4 class="jsy-card__title"><a class="jsy-link" href="./east-channel.html" data-open="motion-east-channel">East channel</a></h4><p>A bridge above fast water.</p></div>
+      </article>
+    </div>
+    <article class="jsy-stack jsy-motion-view" id="motion-south-quay" hidden>
+      <img class="jsy-motion-grow" src="./images/south-quay.svg" alt="The crane at South quay above calm water." width="1800" height="830" style="--jsy-motion-name:south-quay">
+      <h4 class="jsy-text-heading" tabindex="-1">South quay</h4>
+      <p>The water reaches the second ring of the quay twice a day. The crane beside the gauge has not moved since the summer.</p>
+      <div><button class="jsy-button" type="button" data-back><!-- glyph Arrow left -->All stations</button></div>
+    </article>
+    <article class="jsy-stack jsy-motion-view" id="motion-east-channel" hidden>
+      <img class="jsy-motion-grow" src="./images/east-channel.svg" alt="The bridge across the East channel." width="1800" height="830" style="--jsy-motion-name:east-channel">
+      <h4 class="jsy-text-heading" tabindex="-1">East channel</h4>
+      <p>The channel is narrow, so the water runs fast below the bridge. The highest reading of the day is 2.4 m.</p>
+      <div><button class="jsy-button" type="button" data-back><!-- glyph Arrow left -->All stations</button></div>
+    </article>
+  </section>
+  <section class="jsy-stack" aria-labelledby="motion-step" data-steps>
+    <h3 id="motion-step">Step through a series</h3>
+    <ol class="jsy-stack" data-pages>
+      <li class="jsy-motion-view"><strong>Look for the peaks.</strong> The highest points say when the water stands highest.</li>
+      <li class="jsy-motion-view"><strong>Measure the time between them.</strong> About twelve hours means two tides in a day.</li>
+      <li class="jsy-motion-view"><strong>Compare the heights.</strong> Two peaks of different height are normal.</li>
+    </ol>
+    <div class="jsy-cluster" data-controls hidden>
+      <button class="jsy-button" type="button" data-step="-1">Previous</button>
+      <button class="jsy-button" type="button" data-step="1">Next</button>
+      <output>Page 1 of 3</output>
+    </div>
+  </section>
+</div>

@@ -1,0 +1,50 @@
+<div id="sample" class="jsy jsy-stack" data-jsy-appearance="light" data-reports>
+  <div class="jsy-cluster jsy-cluster--between">
+    <h3 id="old-reports" tabindex="-1">Old reports</h3>
+    <label class="jsy-choice" hidden><input class="jsy-checkbox" type="checkbox" data-fail> Let the next answer fail</label>
+  </div>
+  <ul class="jsy-settings" aria-labelledby="old-reports">
+    <li class="jsy-setting" data-report="March report" data-detail="The report, 31 charts and 4 notes are removed for the whole team.">
+      <!-- glyph Report -->
+      <div class="jsy-setting__text">
+        <strong class="jsy-setting__title">March report</strong>
+        <span class="jsy-setting__hint">31 charts, 4 notes</span>
+      </div>
+      <div class="jsy-setting__control"><button class="jsy-button jsy-button--quiet" type="button" aria-label="Delete March report" aria-haspopup="dialog" hidden>Delete</button></div>
+    </li>
+    <li class="jsy-setting" data-report="February report" data-detail="The report and its 28 charts are removed for the whole team.">
+      <!-- glyph Report -->
+      <div class="jsy-setting__text">
+        <strong class="jsy-setting__title">February report</strong>
+        <span class="jsy-setting__hint">28 charts</span>
+      </div>
+      <div class="jsy-setting__control"><button class="jsy-button jsy-button--quiet" type="button" aria-label="Delete February report" aria-haspopup="dialog" hidden>Delete</button></div>
+    </li>
+    <li class="jsy-setting" data-report="January report" data-detail="The report, 30 charts and 1 film are removed for the whole team.">
+      <!-- glyph Report -->
+      <div class="jsy-setting__text">
+        <strong class="jsy-setting__title">January report</strong>
+        <span class="jsy-setting__hint">30 charts, 1 film</span>
+      </div>
+      <div class="jsy-setting__control"><button class="jsy-button jsy-button--quiet" type="button" aria-label="Delete January report" aria-haspopup="dialog" hidden>Delete</button></div>
+    </li>
+  </ul>
+  <output class="jsy-field__hint">3 reports</output>
+  <noscript>Deleting a report here needs JavaScript.</noscript>
+  <dialog class="jsy-dialog jsy-dialog--compact" id="delete-report" role="alertdialog" aria-labelledby="delete-title" aria-describedby="delete-words">
+    <div class="jsy-dialog__body jsy-stack">
+      <h3 class="jsy-dialog__title" id="delete-title">Delete the report?</h3>
+      <p id="delete-words"><span data-detail>The report is removed for the whole team.</span> This cannot be undone.</p>
+      <div class="jsy-notice jsy-notice--error" role="alert" data-problem hidden>
+        <div class="jsy-notice__content">
+          <strong class="jsy-notice__title">The report is still there</strong>
+          <p class="jsy-notice__message">The archive did not answer. Try again, or keep the report for now.</p>
+        </div>
+      </div>
+    </div>
+    <div class="jsy-dialog__footer">
+      <button class="jsy-button" type="button" data-keep>Keep report</button>
+      <button class="jsy-button jsy-button--negative" type="button" data-delete>Delete report</button>
+    </div>
+  </dialog>
+</div>

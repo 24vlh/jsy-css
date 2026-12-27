@@ -1,0 +1,159 @@
+@import "../layers.css";
+
+@layer jsy.components {
+  /* The native input covers the label, including its text and icon. */
+  :where(.jsy label.jsy-drop-area) {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    text-align: center;
+    gap: var(--jsy-gap-inline);
+    padding: var(--jsy-inset);
+    min-block-size: var(--jsy-control-target);
+    background: var(--jsy-color-surface-soft);
+    border: 1px dashed var(--jsy-color-border-strong);
+    border-radius: var(--jsy-radius-panel);
+  }
+  :where(.jsy .jsy-drop-area > input[type="file"]) {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  :where(.jsy .jsy-drop-area > strong) {
+    color: var(--_jsy-drop-ink, var(--jsy-color-action));
+    text-decoration: var(--_jsy-drop-line, underline);
+    text-underline-offset: 0.2em;
+  }
+  @media (hover: hover) {
+    :where(.jsy .jsy-drop-area:hover) {
+      background: var(--jsy-color-action-soft);
+      border-color: var(--jsy-color-action);
+      border-style: solid;
+    }
+  }
+  :where(.jsy .jsy-drop-area:is(:active, [data-dragging])) {
+    background: var(--jsy-color-action-soft);
+    border-color: var(--jsy-color-action);
+    border-style: solid;
+  }
+  /* The transparent input cannot show that something is wrong, so its frame does. */
+  :where(.jsy .jsy-drop-area:has(> input:is([aria-invalid="true"], :user-invalid))) {
+    border: 1px solid var(--jsy-color-negative);
+    box-shadow: inset 0 0 0 1px var(--jsy-color-negative);
+  }
+  :where(.jsy .jsy-drop-area:has(:focus-visible)) {
+    outline: var(--jsy-focus-width) solid var(--jsy-color-focus);
+    outline-offset: var(--jsy-focus-offset);
+  }
+  :where(.jsy .jsy-drop-area:has(:disabled)) {
+    --_jsy-drop-ink: currentColor;
+    --_jsy-drop-line: none;
+    color: var(--jsy-color-disabled);
+    background: var(--jsy-color-canvas);
+    border: 1px dashed var(--jsy-color-disabled-border);
+  }
+  :where(.jsy .jsy-drop-area > input:disabled) {
+    cursor: not-allowed;
+  }
+
+  :where(.jsy input.jsy-file[type="file"]) {
+    container: jsy-file / inline-size;
+    display: block;
+    inline-size: 100%;
+    min-inline-size: 0;
+    padding: var(--jsy-gap-inline);
+    border: 1px dashed var(--jsy-color-border-strong);
+    border-radius: var(--jsy-radius-panel);
+    background: var(--jsy-color-surface-soft);
+    color: var(--jsy-color-text);
+    text-overflow: ellipsis;
+    cursor: pointer;
+  }
+  /* The button of the browser looks like every second button. */
+  :where(.jsy input.jsy-file[type="file"])::file-selector-button {
+    font: inherit;
+    font-weight: 600;
+    min-block-size: var(--jsy-control-target);
+    max-inline-size: 100%;
+    margin-inline-end: var(--jsy-gap-inline);
+    white-space: normal;
+    overflow-wrap: anywhere;
+    border: 1px solid var(--jsy-color-button-line);
+    border-radius: var(--jsy-radius-default);
+    background: var(--jsy-color-button);
+    color: var(--jsy-color-text);
+    padding: 0.375em var(--jsy-gap-inline);
+    cursor: inherit;
+  }
+  @container jsy-file (width < 18em) {
+    :where(.jsy .jsy-file)::file-selector-button {
+      display: block;
+      margin-inline-end: 0;
+      margin-block-end: 0.25em;
+    }
+  }
+  @media (hover: hover) {
+    :where(.jsy .jsy-file:enabled:hover)::file-selector-button {
+      background: var(--jsy-color-button-hover);
+    }
+  }
+  :where(.jsy .jsy-file:enabled:active)::file-selector-button {
+    background: var(--jsy-color-button-pressed);
+  }
+  :where(.jsy .jsy-file:is([aria-invalid="true"], :user-invalid)) {
+    border: 2px solid var(--jsy-color-negative);
+  }
+  :where(.jsy .jsy-file:disabled) {
+    color: var(--jsy-color-text-muted);
+    cursor: not-allowed;
+  }
+  :where(.jsy .jsy-file:disabled)::file-selector-button {
+    border: 1px var(--jsy-line-disabled) var(--jsy-color-frame-off);
+    background: var(--jsy-color-button-off);
+    color: var(--jsy-color-disabled);
+  }
+  @media (forced-colors: active) {
+    :where(.jsy .jsy-drop-area:has(> input:is([aria-invalid="true"], :user-invalid))) {
+      border: 3px dashed CanvasText;
+    }
+    :where(.jsy .jsy-file:enabled)::file-selector-button {
+      background: ButtonFace;
+      color: ButtonText;
+      border-color: ButtonText;
+    }
+  }
+  :where(.jsy .jsy-file-list) {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    min-inline-size: 0;
+  }
+  :where(.jsy .jsy-file-list__item) {
+    display: flex;
+    gap: var(--jsy-gap-inline);
+    align-items: center;
+    flex-wrap: wrap;
+    padding-block: var(--jsy-row-padding);
+    border-block-start: 1px solid var(--jsy-color-border);
+    margin: 0;
+  }
+  :where(.jsy .jsy-file-list__details) {
+    flex: 1 1 12em;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+  :where(.jsy .jsy-file-list__size, .jsy .jsy-file-list__error) {
+    display: block;
+    font-size: var(--jsy-type-small);
+    line-height: var(--jsy-line-height-small);
+    color: var(--jsy-color-text-muted);
+  }
+  :where(.jsy .jsy-file-list__error) {
+    color: var(--jsy-color-negative);
+  }
+}

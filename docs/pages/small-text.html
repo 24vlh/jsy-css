@@ -1,0 +1,67 @@
+<div class="guide-intro">
+  <p>Small parts of a text: a count, a dot, a key, a cut text, a line, a marked match and a list of points.</p>
+</div>
+<div class="jsy-manual__examples">
+  <template data-example="Counts" data-note="A count says how many. Fill it only when something new waits for the reader." data-quick>
+    <div class="jsy-cluster">
+      <span>Messages <span class="jsy-count jsy-count--new">4<span class="jsy-sr-only"> unread</span></span></span>
+      <span>Drafts <span class="jsy-count">12</span></span>
+      <span>Failed <span class="jsy-count jsy-count--negative">2</span></span>
+    </div>
+  </template>
+  <template data-example="Keys" data-note="Name each key as it is printed on the keyboard.">
+    <p class="jsy-cluster">Press <span class="jsy-keys"><kbd class="jsy-key">Ctrl</kbd><kbd class="jsy-key">K</kbd></span> to find a station.</p>
+  </template>
+  <template data-example="A key on a button" data-note="Who presses the same buttons all day learns the keys here. Touch screens leave them out. The script of your page listens for the key.">
+    <div class="jsy-cluster">
+      <button type="button" class="jsy-button jsy-button--primary" aria-keyshortcuts="A">Accept <kbd class="jsy-key" aria-hidden="true">A</kbd></button>
+      <button type="button" class="jsy-button" aria-keyshortcuts="C">Comment <kbd class="jsy-key" aria-hidden="true">C</kbd></button>
+    </div>
+  </template>
+  <template data-example="Text with an end" data-note="Cut a name after one line and a preview after a few. The whole text is always one step away.">
+    <div class="jsy-measure jsy-stack jsy-stack--tight">
+      <strong class="jsy-clip" title="Morning report of the harbour office for all six stations, second corrected edition with the late readings">Morning report of the harbour office for all six stations, second corrected edition with the late readings</strong>
+      <p class="jsy-clip jsy-clip--lines" style="--jsy-lines:3">Water rose faster than expected between six and eight. The crew moved two boats from the north basin to the south quay and closed the outer pier. By ten the level was back to normal and all six stations reported again. The office wrote a short note about each change, and the next tide passed without a new alarm. Both boats return on Friday.</p>
+    </div>
+  </template>
+  <template data-example="Points" data-note="A long point continues under its first word. Put an icon first in a point and it takes the place of the check mark." data-anchor="points">
+    <ul class="jsy-points jsy-measure">
+      <li>Readings from all six stations every ten minutes, also at night and while the harbour office is closed</li>
+      <li>A report every morning</li>
+      <li><!-- glyph Lock -->The archive back to 1961, which opens with a reader’s card</li>
+    </ul>
+  </template>
+  <template data-example="A small inbox" data-note="Counts in the menu, a dot for the unread entry, a marked match in the preview and the keys below." data-wide data-full>
+    <!-- example -->
+  </template>
+</div>
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Counts.</strong> Put the number inside the link or heading that it belongs to. Add a hidden word when the number alone says too little.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>A small inbox.</strong> No script is needed.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-count</code></td><td>Show a number beside a name. Write 99+ above 99.</td></tr>
+      <tr><td><code>.jsy-count--new</code></td><td>Fill it with the theme colour for something unread.</td></tr>
+      <tr><td><code>.jsy-count--negative</code></td><td>Count failures.</td></tr>
+      <tr><td><code>.jsy-dot</code></td><td>Mark one entry as new. Put a hidden word beside it.</td></tr>
+      <tr><td><code>.jsy-dot--positive</code>, <code>.jsy-dot--warning</code>, <code>.jsy-dot--negative</code></td><td>Show a state where there is no room for words. Prefer <code>.jsy-status</code>, which has a different shape for each state.</td></tr>
+      <tr><td><code>.jsy-dot--none</code></td><td>An empty ring for somebody or something that is not there.</td></tr>
+      <tr><td><code>.jsy-key</code></td><td>One key, on a <code>kbd</code> element. On a button add <code>aria-hidden="true"</code> and name the key in <code>aria-keyshortcuts</code>.</td></tr>
+      <tr><td><code>.jsy-keys</code></td><td>Keys that are pressed together.</td></tr>
+      <tr><td><code>.jsy-clip</code></td><td>End one line with an ellipsis. Never cut an error, a price or a warning.</td></tr>
+      <tr><td><code>.jsy-clip--lines</code></td><td>End after two lines. Change the number with <code>--jsy-lines</code>.</td></tr>
+      <tr><td><code>.jsy-separator</code></td><td>Draw a line between two parts, on an <code>hr</code> element.</td></tr>
+      <tr><td><code>.jsy-separator--upright</code></td><td>Draw it between two groups of a row, on a <code>span</code>.</td></tr>
+      <tr><td><code>.jsy-separator--words</code></td><td>Put a word in the middle of the line.</td></tr>
+      <tr><td><code>.jsy-points</code></td><td>List short points with a check mark each. Use a <code>ul</code>. Inside a <code>label</code>, where a list is not allowed, use a <code>small</code> or <code>span</code> with one <code>span</code> for each point. An icon that comes first in a point replaces the check mark.</td></tr>
+      <tr><td><code>mark</code></td><td>Show the part of a text that a search found. It needs no class.</td></tr>
+    </tbody>
+  </table>
+  <a href="./status.html">Say what state something is in →</a>
+</article>

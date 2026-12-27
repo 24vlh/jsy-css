@@ -1,0 +1,59 @@
+<div class="guide-intro">
+  <p>Help a reviewer compare an earlier snapshot with a later one and identify gaps in the evidence.</p>
+</div>
+<div class="jsy-manual__examples">
+  <template data-example="Unverified differences" data-note="Identify missing values in the comparison. A missing value cannot establish that the earlier version was empty." data-quick data-wide>
+    <div>
+      <span class="jsy-status jsy-status--warning">Earlier revision unavailable</span>
+      <p>Current size · 8 GB. Change in size unknown.</p>
+    </div>
+  </template>
+  <template data-example="Versions of a paper" data-note="A reader who followed an old link learns at once that a newer version exists, and what it corrects. Every version stays readable." data-wide>
+    <div class="jsy-stack">
+      <div class="jsy-notice jsy-notice--row">
+        <div class="jsy-notice__content">
+          <strong class="jsy-notice__title">You are reading version 2</strong>
+          <p class="jsy-notice__message">Version 3 of 12 March 2026 corrects table 2. The conclusion is the same.</p>
+          <div class="jsy-notice__actions"><a class="jsy-button" href="#paper-3">Read version 3</a></div>
+        </div>
+      </div>
+      <h3 id="paper-versions">Versions of “Two unequal tides”</h3>
+      <ol class="jsy-timeline" reversed aria-labelledby="paper-versions">
+        <li id="paper-3"><time datetime="2026-03-12">12 March 2026</time><a class="jsy-link" href="#paper-3"><strong>Version 3</strong></a> <span class="jsy-badge jsy-badge--subtle">Newest</span><div>Table 2 used the wrong zero point. All heights in it are now 12 cm lower.</div></li>
+        <li id="paper-2" aria-current="step"><time datetime="2025-11-02">2 November 2025</time><a class="jsy-link" href="#paper-2"><strong>Version 2</strong></a> <span class="jsy-badge jsy-badge--subtle">You read this one</span><div>Added the measurements of the outer pier. <a class="jsy-link" href="./activity-log.html">What changed since version 1</a></div></li>
+        <li id="paper-1"><time datetime="2025-09-09">9 September 2025</time><a class="jsy-link" href="#paper-1"><strong>Version 1</strong></a><div>First publication.</div></li>
+      </ol>
+    </div>
+  </template>
+  <template data-example="Compare versions over time" data-note="Compare a saved snapshot with an earlier revision. Open the oldest comparison to see how a gap in the record affects the result." data-wide data-full>
+    <!-- example -->
+  </template>
+</div>
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Unverified differences.</strong> Identify missing values in the comparison. A missing value cannot establish that the earlier version was empty.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Compare versions over time.</strong> Label each version with its source and time. Distinguish a verified difference from a comparison that has yet to run.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-timeline</code></td><td>Show an ordered history of changes.</td></tr>
+      <tr><td><code>.jsy-comparison</code></td><td>Group rows that compare the same property across alternatives.</td></tr>
+      <tr><td><code>.jsy-comparison__field</code></td><td>Label the property being compared.</td></tr>
+      <tr><td><code>.jsy-comparison__row</code></td><td>Keep a single field and its values together when columns stack.</td></tr>
+      <tr><td><code>.jsy-comparison__values</code></td><td>Lay out the values for one property.</td></tr>
+      <tr><td><code>.jsy-comparison__values--pair</code></td><td>Use two value slots for the original and proposed values.</td></tr>
+      <tr><td><code>.jsy-disclosure</code></td><td>Style a native details element. Its first child must be a summary.</td></tr>
+      <tr><td><code>.jsy-disclosure__body</code></td><td>Group the content revealed below the summary.</td></tr>
+    </tbody>
+  </table>
+  <h2>Compare known values</h2>
+  <p>Add <code>.jsy-comparison__values--pair</code> to a <a href="./changes.html">comparison</a> with two values. Keep both version labels beside every field so the comparison reads in order when stacked.</p>
+  <p>The host supplies revision identifiers, history and differences. Use “Unknown” when the evidence cannot establish a value. Only mark a field as removed when the source confirms its removal.</p>
+  <h2>Keep every version of a text readable</h2>
+  <p>Give each version its own address and a date. A page that is not the newest says so above the text, names what the newest one corrects and links to it. Say also when the conclusion stays the same, so a reader who quoted the old version knows whether to act. Mark the version in view with <code>aria-current="step"</code>.</p>
+  <p>Open the <a href="./explorer.html">resource explorer</a> to inspect more records. Its destination review always uses the latest snapshot.</p>
+</article>

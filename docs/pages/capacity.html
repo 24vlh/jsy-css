@@ -1,0 +1,68 @@
+<div class="guide-intro">
+  <p>Make the usable space and any reserve clear before someone adds more data.</p>
+</div>
+<div class="jsy-manual__examples">
+  <template data-example="Known limit" data-note="Supply a real total and show the units next to the meter." data-quick>
+    <label for="used-space">Storage · 6 of 10 GB used</label>
+    <meter class="jsy-meter" id="used-space" min="0" max="10" value="6">60%</meter>
+  </template>
+  <template data-example="Unreported limit" data-note="Keep the known amount visible without inventing a percentage.">
+    <dl class="jsy-facts"><div><dt>Storage</dt><dd>6 GB used · total unknown</dd></div></dl>
+  </template>
+  <template data-example="Capacity by kind" data-note="One bar, a part for each kind and the same kinds in words. The number in the setting decides the width." data-wide>
+    <figure class="jsy-capacity">
+      <figcaption class="jsy-capacity__title"><span>Archive disk</span><span>412 of 500 GB used</span></figcaption>
+      <div class="jsy-capacity__bar" aria-hidden="true">
+        <span style="--jsy-share:186"></span>
+        <span style="--jsy-share:121"></span>
+        <span style="--jsy-share:74"></span>
+        <span style="--jsy-share:31"></span>
+        <span class="jsy-capacity__free" style="--jsy-share:88"></span>
+      </div>
+      <ul class="jsy-capacity__legend">
+        <li><span>Films</span><span>186 GB</span></li>
+        <li><span>Pictures</span><span>121 GB</span></li>
+        <li><span>Readings</span><span>74 GB</span></li>
+        <li><span>Reports</span><span>31 GB</span></li>
+        <li class="jsy-capacity__free"><span>Free</span><span>88 GB</span></li>
+      </ul>
+    </figure>
+  </template>
+  <template data-example="Check disk and cache limits" data-note="Compare the used space, the total and the reserve. Open Storage to see which environments contribute to disk usage." data-wide data-full>
+    <!-- example -->
+  </template>
+</div>
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Known limit.</strong> Supply a real total and show the units next to the meter.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Check disk and cache limits.</strong> Supply the used amount and capacity in the same unit. Set the warning threshold separately and print the amount remaining beside the gauge.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-meter</code></td><td>Show the current value within a known range. Always write the value beside it, because the empty part of the bar is faint.</td></tr>
+      <tr><td><code>.jsy-meter--warning</code></td><td>Mark a value near a limit. Print the threshold or remaining capacity too.</td></tr>
+      <tr><td><code>.jsy-meter--negative</code></td><td>Add to a <code>meter.jsy-meter</code> when the measured value crosses your critical threshold. State the problem in words and keep <code>min</code>, <code>max</code> and <code>value</code> accurate.</td></tr>
+      <tr><td><code>.jsy-metric</code></td><td>Emphasise a single measurement and its label.</td></tr>
+      <tr><td><code>.jsy-status--warning</code></td><td>Identify a condition that needs attention.</td></tr>
+      <tr><td><code>.jsy-capacity</code></td><td>Use on a <code>figure</code> that shows what fills a disk, a line or a budget.</td></tr>
+      <tr><td><code>.jsy-capacity__title</code></td><td>Name the thing and say how much of it is used.</td></tr>
+      <tr><td><code>.jsy-capacity__bar</code></td><td>Hold one empty element for each kind, in the order of the legend. Hide the bar from assistive technology, because the legend says it all.</td></tr>
+      <tr><td><code>--jsy-share</code></td><td>Set on each part of the bar. Use the measured number itself. The bar works out the widths.</td></tr>
+      <tr><td><code>.jsy-capacity__legend</code></td><td>List the kinds with their values. The first six take the <a href="./colour.html">chart colours</a> in order, each with its own pattern.</td></tr>
+      <tr><td><code>.jsy-capacity__free</code></td><td>Mark what is left, last in the bar and in the legend.</td></tr>
+      <tr><td><code>--jsy-capacity-column</code></td><td>Set the least width of a legend entry. The default is 13em.</td></tr>
+    </tbody>
+  </table>
+  <h2>Use a meter for a known range</h2>
+  <p>Apply <code>.jsy-meter</code> to a labelled <code>meter</code>. Provide a valid range, a value, units and a visible text equivalent. Use <a href="./progress.html">progress</a> to show how far a task has advanced.</p>
+  <p>The host supplies any thresholds and can add <code>.jsy-meter--warning</code> or <code>.jsy-meter--negative</code> alongside an explanation. The disk reserves 4 GB of its 64 GB. With 48 GB in use, 12 GB remain available.</p>
+  <p>Omit the meter for unknown totals, missing readings or values outside the range. Show the reported numbers so the reader can investigate.</p>
+  <h2>Show what takes the space</h2>
+  <p>Use <code>.jsy-capacity</code> when the next question is what to delete. Order the kinds by size and join the small ones under Other. More than six kinds are hard to tell apart. A link in a legend entry can lead to the files.</p>
+  <p>The bar, the legend and the patterns stay readable without colour, in high contrast and on paper.</p>
+  <a href="./trends.html">Explore a time series →</a>
+</article>

@@ -1,0 +1,84 @@
+<div class="guide-intro">
+  <p>Give readers a clear destination, whether it’s a reference, a file or the next page.</p>
+</div>
+<div class="jsy-manual__examples">
+  <template data-example="Links in a paragraph" data-note="The main reference stands out in the sentence. The supporting link to the gauge has a quieter underline." data-quick>
+      <p>Compare the morning and evening peaks in the
+        <a class="jsy-link" href="./images/day-curve.svg">daily tide chart</a>.
+      </p>
+      <a class="jsy-link jsy-link--quiet" href="./images/quay-gauge.svg">
+        See the water level gauge
+      </a>
+  </template>
+  <template data-example="Previous, current and next" data-note="The double underline marks the current topic. The arrow has a destination name for screen readers.">
+      <nav class="jsy-cluster" aria-label="Actions and icons">
+        <a class="jsy-link jsy-link--quiet" href="./buttons.html">
+          <!-- glyph Arrow left --> Buttons
+        </a>
+        <a class="jsy-link" href="./links.html" aria-current="page">Links</a>
+        <a class="jsy-link jsy-link--round" href="./icons.html" rel="next">
+          <span class="jsy-sr-only">Next page, icons</span>
+          <!-- glyph Arrow right -->
+        </a>
+      </nav>
+  </template>
+  <template data-example="Download an illustration" data-note="The same file supports two tasks. Open it in the browser or save it under a readable filename." data-full>
+      <div class="jsy-stack">
+        <strong>Western inlet · SVG · 1800 × 830</strong>
+        <div class="jsy-cluster">
+          <a class="jsy-link jsy-link--action" href="./images/western-inlet.svg"
+             download="Western inlet.svg">
+            <!-- glyph Download --> Download SVG
+          </a>
+          <a class="jsy-link" href="./images/western-inlet.svg">View original</a>
+        </div>
+      </div>
+  </template>
+  <template data-example="A destination that is not ready" data-note="Only the available report is a tab stop. The second item explains when its destination will be available.">
+      <div class="jsy-stack">
+        <strong>Monitoring reports</strong>
+        <div class="jsy-cluster">
+          <a class="jsy-link" href="./panel.html">Live readings</a>
+          <!-- biome-ignore lint/a11y: a link without a destination needs its role until publication -->
+          <a class="jsy-link" role="link" aria-disabled="true">Weekly report</a>
+        </div>
+        <small>The weekly report is available on Monday.</small>
+      </div>
+  </template>
+  <template data-example="Featured story and next steps" data-note="Both actions navigate. The filled link leads to the reading guide and the text action opens the collection." data-wide>
+    <!-- example -->
+  </template>
+</div>
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Links in a paragraph.</strong> Use an inline link for the tide chart and a quieter link for the measuring instrument. Each link opens an illustration.</p>
+  <!-- quick -->
+  <p><strong>Try it.</strong> Press Tab to reach the tide chart and Enter to open it. Go back and open the gauge. To use your own destinations, replace each <code>href</code> and write link text that makes sense on its own.</p>
+  <p>Use a <a class="jsy-link" href="./buttons.html">button</a> for a local command such as opening a menu. A link with a URL preserves browser actions such as copying the address and opening it in a new tab.</p>
+  <p>For selective loading, replace <code>all.css</code> with <code>foundation.css</code> followed by <code>components/link.css</code>. For a prominent destination, use the button classes on the anchor and load <code>components/button.css</code>. Keep one class family per anchor.</p>
+  <h2>Full implementation</h2>
+  <p><strong>Offer a preview and a download.</strong> Both links point to one illustration. Readers can inspect the original before they decide to save it.</p>
+  <!-- implementation -->
+  <h3>Use your own file</h3>
+  <p>Replace both <code>href</code> values with the same file URL. Give the first link a <code>download</code> filename with the right extension. Keep the second link free of that attribute. Update the title, format and dimensions to match your asset.</p>
+  <p><strong>Check the result.</strong> Serve the folder over HTTP. View original should display the SVG. Download SVG should offer <code>Western inlet.svg</code>. Try both with Tab and Enter.</p>
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class</th><th>Presentation and use</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-link</code></td><td>Underlined theme colour. Long text wraps within its container.</td></tr>
+      <tr><td><code>.jsy-link--quiet</code></td><td>Add to the base class for a muted footnote, attribution or supporting reference.</td></tr>
+      <tr><td><code>.jsy-link--action</code></td><td>Standalone destination with a larger hit area. Pairs a label with an optional icon. Avoid it mid-sentence because it increases the line height.</td></tr>
+      <tr><td><code>.jsy-link--round</code></td><td>Round icon target. Add <code>.jsy-sr-only</code> text or an <code>aria-label</code>. Load <code>components/icon.css</code> for JSY icons.</td></tr>
+      <tr><td><code>.jsy-button.jsy-button--primary</code></td><td>Two classes on one anchor for a filled destination. Its native role is still link.</td></tr>
+    </tbody>
+  </table>
+  <h2>Navigation and files</h2>
+  <h3>Mark the current page</h3>
+  <p>Give a group of links a named <code>nav</code>. Set <code>aria-current="page"</code> on one link. When the route changes, move that attribute to the new destination. Omit it on the other links.</p>
+  <h3>Handle unavailable destinations</h3>
+  <p>Remove <code>href</code> and show a reason alongside the item. Without an address the element is plain text for a screen reader, so add <code>role="link"</code>. <code>aria-disabled="true"</code> changes the appearance but leaves a supplied URL active. When the page is ready, restore the URL and remove both attributes.</p>
+  <h3>Offer a file</h3>
+  <p>Use <code>download</code> on a same-origin file. Its optional value suggests a filename. Give the file type and size if known. If the file is hosted elsewhere, configure the download response on that server. Leave off <code>download</code> for a normal preview.</p>
+  <p>Check that Tab reaches each available link and Enter follows it. Keep icons decorative with <code>aria-hidden="true"</code> when the text already names the destination.</p>
+</article>

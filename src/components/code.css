@@ -1,0 +1,173 @@
+@import "../layers.css";
+
+@layer jsy.components {
+  :where(.jsy .jsy-code) {
+    min-inline-size: 0;
+    margin: 0;
+    background: var(--jsy-color-group);
+    border: 1px solid var(--jsy-color-frame);
+    border-radius: var(--jsy-radius-panel);
+    line-height: var(--jsy-line-height-body);
+  }
+  :where(.jsy .jsy-code__header, .jsy .jsy-code__tools) {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--jsy-gap-inline);
+  }
+  :where(.jsy .jsy-code__header) {
+    justify-content: space-between;
+    padding: var(--jsy-gap-inline);
+    border-block-end: 1px solid var(--jsy-color-border);
+  }
+  :where(.jsy .jsy-code__tools) {
+    min-inline-size: 0;
+    font-size: var(--jsy-type-small);
+    line-height: var(--jsy-line-height-small);
+  }
+  :where(.jsy .jsy-code__tools > *) {
+    max-inline-size: 100%;
+  }
+  /* A message that has not come yet takes no place. It stays in the page, so that a screen reader
+     reads it as soon as it comes. */
+  :where(.jsy .jsy-code__tools > output:empty) {
+    position: absolute;
+  }
+  :where(.jsy .jsy-code__filename) {
+    display: block;
+    padding: var(--jsy-gap) var(--jsy-gap) 0;
+  }
+  :where(.jsy .jsy-code__source) {
+    margin: 0;
+    min-inline-size: 0;
+    padding: var(--jsy-gap);
+    overflow: auto;
+    font-size: var(--jsy-type-small);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    tab-size: 2;
+  }
+  /* Source reads from left to right on every page, so its signs stay where they belong. */
+  :where(.jsy :is(.jsy-code__source, .jsy-copy__value)) {
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+  :where(.jsy .jsy-code__source--scroll) {
+    white-space: pre;
+    overflow-wrap: normal;
+    overscroll-behavior-inline: contain;
+  }
+  /* One value to copy, such as a command or a key. It can also be selected by hand. */
+  :where(.jsy .jsy-copy) {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-inline-size: 0;
+    padding: 0.1875rem;
+    padding-inline-start: 0.875rem;
+    border: 1px solid var(--jsy-color-frame);
+    border-radius: var(--jsy-radius-default);
+    background-color: var(--jsy-color-group);
+  }
+  :where(.jsy .jsy-copy__value) {
+    flex: 1 1 0;
+    min-inline-size: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  /* For a moment the button itself says that the value was copied. */
+  :where(.jsy .jsy-button.jsy-button--copied) {
+    --_jsy-ink: var(--jsy-color-positive);
+    aspect-ratio: auto;
+    font-size: var(--jsy-type-small);
+  }
+  @media print {
+    :where(.jsy .jsy-copy > .jsy-button) {
+      display: none;
+    }
+    :where(.jsy .jsy-code__tools) {
+      display: none;
+    }
+    :where(.jsy .jsy-code__source--scroll) {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+  }
+  :where(.jsy .jsy-code__source--numbered) {
+    counter-reset: source-line;
+    padding: 0.85em 0;
+    line-height: 1.65;
+  }
+  :where(.jsy .jsy-code__source--numbered > code) {
+    white-space: normal;
+  }
+  :where(.jsy .jsy-code__line) {
+    white-space: pre-wrap;
+    display: block;
+    --_jsy-number: 3em;
+    padding-inline: calc(var(--_jsy-number) + 1.25em) 1em;
+    position: relative;
+    min-block-size: 1lh;
+    counter-increment: source-line;
+  }
+  :where(.jsy .jsy-code__line)::before {
+    content: counter(source-line);
+    position: absolute;
+    inset-inline-start: 0;
+    inline-size: var(--_jsy-number);
+    text-align: end;
+    color: var(--jsy-color-text-muted);
+    user-select: none;
+  }
+  /* A sign beside the number, a bar and a quiet background. No single one has to carry the meaning. */
+  :where(.jsy .jsy-code__line--added) {
+    --_jsy-line-tone: var(--jsy-color-positive);
+    --_jsy-line-fill: var(--jsy-color-positive-soft);
+    --_jsy-line-sign: "+";
+  }
+  :where(.jsy .jsy-code__line--removed) {
+    --_jsy-line-tone: var(--jsy-color-negative);
+    --_jsy-line-fill: var(--jsy-color-negative-soft);
+    --_jsy-line-sign: "−";
+  }
+  :where(.jsy .jsy-code__line--marked) {
+    --_jsy-line-tone: var(--jsy-color-action);
+    --_jsy-line-fill: var(--jsy-color-action-soft);
+    --_jsy-line-sign: "›";
+  }
+  :where(.jsy .jsy-code__line[class*="jsy-code__line--"]) {
+    border: 0;
+    border-radius: 0;
+    background-color: var(--_jsy-line-fill);
+    box-shadow: inset var(--jsy-line-selected) 0 var(--_jsy-line-tone);
+    color: inherit;
+    text-decoration: none;
+    print-color-adjust: exact;
+  }
+  :where(.jsy .jsy-code__line[class*="jsy-code__line--"])::after {
+    content: var(--_jsy-line-sign);
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: calc(var(--_jsy-number) + 0.3em);
+    color: var(--_jsy-line-tone);
+    font-weight: 600;
+    user-select: none;
+  }
+  /* The new file has no number for a line that is gone. */
+  :where(.jsy .jsy-code__line--removed) {
+    counter-increment: none;
+  }
+  :where(.jsy .jsy-code__line--removed)::before {
+    content: none;
+  }
+  :where(.jsy .jsy-code__keyword) {
+    color: var(--jsy-color-action);
+    font-weight: 600;
+  }
+  :where(.jsy .jsy-code__literal) {
+    color: var(--jsy-color-positive);
+  }
+  :where(.jsy .jsy-code__comment) {
+    color: var(--jsy-color-text-muted);
+  }
+}

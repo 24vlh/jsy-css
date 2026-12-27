@@ -1,0 +1,62 @@
+<div id="sample" class="jsy jsy-stack jsy-stack--wide" data-jsy-appearance="light" data-live>
+  <div class="jsy-stack">
+    <label class="jsy-field jsy-measure" hidden><span class="jsy-field__label">Preview a moment</span>
+      <select class="jsy-select" name="moment">
+        <option value="planned">Two days before</option>
+        <option value="soon">Nine minutes before</option>
+        <option value="live">While it runs</option>
+        <option value="ended">Shortly after</option>
+        <option value="recording">The next day</option>
+      </select>
+    </label>
+    <article class="jsy-live" data-jsy-state="planned" aria-labelledby="live-title">
+      <output class="jsy-sr-only"></output>
+      <div class="jsy-live__layout">
+        <div class="jsy-live__picture" style="--jsy-media-position:35% center"><img src="./images/harbour-entrance.svg" alt="" width="1800" height="830"></div>
+        <div class="jsy-live__body">
+          <p class="jsy-live__head">
+            <span class="jsy-live-label" data-jsy-state="planned" data-label>Planned</span>
+            <span data-jsy-for="soon" data-waiting>86 people wait</span>
+            <span data-jsy-for="live"><span data-viewers>214</span> watch now</span>
+            <span data-jsy-for="recording">48 minutes</span>
+          </p>
+          <h3 class="jsy-live__title" id="live-title">Night watch at the harbour entrance</h3>
+          <p class="jsy-live__when">
+            <time datetime="2027-01-16T19:00:00Z" data-start>16 January 2027, 19:00 UTC</time>
+            <small data-zone>19:00 at the harbour</small>
+          </p>
+          <p data-jsy-for="planned soon">Ines Roy follows the last ferry in and answers your questions about tides after dark.</p>
+          <p data-jsy-for="live">Ines Roy has been live for <span data-since>12 minutes</span>. You can go back to the start at any time.</p>
+          <p data-jsy-for="ended">Thank you for watching. The recording will be here tomorrow at noon.</p>
+          <p data-jsy-for="recording">With chapters and captions. The answers begin at minute 31.</p>
+          <div class="jsy-live__countdown" role="timer" aria-label="Time until the start" data-jsy-for="planned soon" data-countdown hidden></div>
+          <div class="jsy-live__actions">
+            <a class="jsy-button jsy-button--primary" data-jsy-for="planned" data-calendar download="night-watch.ics" href="data:text/calendar;charset=utf-8,BEGIN%3AVCALENDAR%0D%0AVERSION%3A2.0%0D%0APRODID%3ACoastal%20field%20notes%0D%0ABEGIN%3AVEVENT%0D%0AUID%3Anight-watch%0D%0ADTSTAMP%3A20261224T120000Z%0D%0ADTSTART%3A20270116T190000Z%0D%0ADTEND%3A20270116T200000Z%0D%0ASUMMARY%3ANight%20watch%20at%20the%20harbour%20entrance%0D%0AEND%3AVEVENT%0D%0AEND%3AVCALENDAR%0D%0A"><!-- glyph Calendar -->Add to calendar</a>
+            <a class="jsy-button jsy-button--primary" data-jsy-for="soon" href="./harbour-entrance.html">Take a seat</a>
+            <a class="jsy-button jsy-button--primary" data-jsy-for="live" href="./frame-player.html"><!-- glyph Play -->Watch now</a>
+            <a class="jsy-button" data-jsy-for="ended" href="./coast.html">See the next events</a>
+            <a class="jsy-button jsy-button--primary" data-jsy-for="recording" href="./frame-player.html"><!-- glyph Play -->Watch the recording</a>
+            <a class="jsy-link jsy-link--action" data-jsy-for="planned soon" href="./harbour-entrance.html">About this station</a>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+  <section class="jsy-stack" aria-labelledby="more-events">
+    <h3 id="more-events">More events</h3>
+    <div class="jsy-grid" style="--jsy-column-min:13em">
+      <article class="jsy-card">
+        <div class="jsy-card__media jsy-media"><img src="./images/outer-pier.svg" alt="" width="1800" height="830"></div>
+        <div class="jsy-card__body"><h4 class="jsy-card__title"><a class="jsy-link" href="./outer-pier.html">Ferry hour at Outer pier</a></h4><p class="jsy-card__meta"><span class="jsy-live-label" data-jsy-state="live">Live</span>1,208 watch now</p></div>
+      </article>
+      <article class="jsy-card">
+        <div class="jsy-card__media jsy-media"><img src="./images/south-quay.svg" alt="" width="1800" height="830"></div>
+        <div class="jsy-card__body"><h4 class="jsy-card__title"><a class="jsy-link" href="./south-quay.html">Breakfast with the crane</a></h4><p class="jsy-card__meta"><span class="jsy-live-label" data-jsy-state="planned">Saturday, 09:00</span>Tomas Lind · 30 minutes</p></div>
+      </article>
+      <article class="jsy-card">
+        <div class="jsy-card__media jsy-media"><img src="./images/north-basin.svg" alt="" width="1800" height="830"></div>
+        <div class="jsy-card__body"><h4 class="jsy-card__title"><a class="jsy-link" href="./north-basin.html">The lamp and the fog</a></h4><p class="jsy-card__meta"><span class="jsy-live-label" data-jsy-state="recording">Recording</span>Nadia Berg · 52 minutes</p></div>
+      </article>
+    </div>
+  </section>
+</div>

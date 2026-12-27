@@ -1,0 +1,44 @@
+@import "../layers.css";
+
+@layer jsy.components {
+  :where(.jsy meter.jsy-meter) {
+    display: block;
+    appearance: none;
+    inline-size: 100%;
+    min-inline-size: 0;
+    --_jsy-track-line: min(1px, var(--jsy-line-state));
+    block-size: calc(0.5rem + 2 * var(--_jsy-track-line));
+    border-radius: 1em;
+    border: var(--_jsy-track-line) solid var(--jsy-color-border);
+    overflow: hidden;
+    background: var(--jsy-color-track);
+    color: var(--jsy-color-action);
+  }
+  :where(.jsy .jsy-meter--warning) {
+    color: var(--jsy-color-warning);
+  }
+  :where(.jsy .jsy-meter--negative) {
+    color: var(--jsy-color-negative);
+  }
+  :where(.jsy .jsy-meter)::-webkit-meter-bar {
+    /* Chromium gives the bar the middle half of the track. */
+    grid-row: 1 / -1;
+    block-size: 100%;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+  :where(.jsy .jsy-meter)::-webkit-meter-optimum-value,
+  :where(.jsy .jsy-meter)::-webkit-meter-suboptimum-value,
+  :where(.jsy .jsy-meter)::-webkit-meter-even-less-good-value {
+    background: currentColor;
+  }
+  :where(.jsy .jsy-meter)::-moz-meter-bar {
+    background: currentColor;
+  }
+  @media (forced-colors: active) {
+    :where(.jsy meter.jsy-meter) {
+      appearance: auto;
+    }
+  }
+}

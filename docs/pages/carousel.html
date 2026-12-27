@@ -1,0 +1,67 @@
+<div class="guide-intro">
+  <p>Let readers browse a short sequence while keeping the main page compact. Use a grid when seeing every item together matters.</p>
+</div>
+<div class="jsy-manual__examples">
+  <template data-example="Swipe through a collection" data-note="Use Tab to reach each story. Swipe or scroll the list to see the next item." data-quick>
+    <div class="jsy-carousel">
+      <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: Keyboard users can scroll the list with the arrow keys. -->
+      <ul class="jsy-carousel__track" aria-label="Field stories" tabindex="0" style="--jsy-carousel-limit:1">
+        <li><div class="jsy-card"><div class="jsy-card__body">
+          <a class="jsy-link" href="./north-basin.html">Dawn at the basin</a>
+          <p>Two crests line up at the harbour entrance.</p>
+        </div></div></li>
+        <li><div class="jsy-card"><div class="jsy-card__body">
+          <a class="jsy-link" href="./south-quay.html">An evening at the quay</a>
+          <p>The second tide reaches the landing steps.</p>
+        </div></div></li>
+      </ul>
+    </div>
+  </template>
+  <template data-example="Side-by-side alternatives" data-note="If readers compare two options, keep both visible. The grid stacks when the available width runs out.">
+    <nav class="jsy-grid jsy-grid--short" aria-label="Compare stations">
+      <a class="jsy-link jsy-link--action" href="./north-basin.html">Two equal peaks</a>
+      <a class="jsy-link jsy-link--action" href="./south-quay.html">Uneven peaks</a>
+    </nav>
+  </template>
+  <template data-example="Buttons and dots without a script" data-note="Chromium browsers draw the two buttons and the dots themselves. In other browsers people swipe or use the arrow keys." data-wide>
+    <div class="jsy-carousel">
+      <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: Keyboard users can scroll the list with the arrow keys. -->
+      <ul class="jsy-carousel__track jsy-carousel__track--dots" aria-label="Harbour walks" tabindex="0" style="--jsy-carousel-limit:2">
+        <li><div class="jsy-card"><div class="jsy-card__body"><a class="jsy-link" href="./north-basin.html">Around the basin</a><p>Forty minutes, flat.</p></div></div></li>
+        <li><div class="jsy-card"><div class="jsy-card__body"><a class="jsy-link" href="./outer-pier.html">Out to the pier</a><p>One hour, windy.</p></div></div></li>
+        <li><div class="jsy-card"><div class="jsy-card__body"><a class="jsy-link" href="./east-channel.html">Under the bridge</a><p>Two hours, some steps.</p></div></div></li>
+        <li><div class="jsy-card"><div class="jsy-card__body"><a class="jsy-link" href="./western-inlet.html">Along the inlet</a><p>Three hours, quiet.</p></div></div></li>
+      </ul>
+    </div>
+  </template>
+  <template data-example="Browse stations in sequence" data-note="Swipe through the stations or focus the list and use the arrow keys. Follow a chart link to open the corresponding plot in the gallery." data-wide data-full>
+    <!-- example -->
+  </template>
+</div>
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Swipe through a collection.</strong> Label the focusable list and put one item in each direct child. Set <code>--jsy-carousel-limit</code> to the maximum number of items visible together. The track snaps to items without a script.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Browse stations in sequence.</strong> Give the collection a heading and each slide a destination. Keep the track scrollable when the optional controls are unavailable.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-carousel</code></td><td>Contain the heading, navigation controls and scrolling set.</td></tr>
+      <tr><td><code>.jsy-carousel__header</code></td><td>Place the heading and <code>.jsy-carousel__controls</code> together above the track. They sit at opposite ends and wrap when space runs out.</td></tr>
+      <tr><td><code>.jsy-carousel__arrow</code></td><td>Identify a direction control. Give the button a meaningful name.</td></tr>
+      <tr><td><code>.jsy-carousel__controls</code></td><td>Keep the previous and next actions together.</td></tr>
+      <tr><td><code>.jsy-carousel__track</code></td><td>Place the slides in one horizontally scrollable row.</td></tr>
+      <tr><td><code>.jsy-card__title</code></td><td>Apply the card heading size without changing its semantic level.</td></tr>
+      <tr><td><code>.jsy-carousel__track--dots</code></td><td>Add to the track to let the browser draw Previous, Next and one dot for each item. Do not combine it with <code>.jsy-carousel__controls</code>.</td></tr>
+      <tr><td><code>--jsy-carousel-previous</code></td><td>Set the spoken name of the first button in the language of the page, in quotes. The default is <code>"Previous"</code>. <code>--jsy-carousel-next</code> names the other one.</td></tr>
+      <tr><td><code>--jsy-carousel-limit</code></td><td>Set the largest number of items beside each other, from 1 to 4.</td></tr>
+    </tbody>
+  </table>
+  <h2>Keep every destination reachable</h2>
+  <p>The <code>.jsy-carousel__track</code> is a native horizontal list. It fits one to four whole cards to the available space. Set <code>--jsy-carousel-limit</code> to an integer from 1 to 4 to limit how many cards appear together. The default is 4.</p>
+  <p>Save <a href="./example-carousel.js" download>example-carousel.js</a> beside the HTML for the controls. The count includes partially visible items. Home and End take the focused list to either end. Left and Right move in the physical direction of the arrow, including in right-to-left layouts. Tab still reaches the individual links.</p>
+  <p>The example keeps the controls in place at the ends and hides them when all items fit. There is no automatic rotation. Native scrolling and links remain available without scripts. See the carousel after the <a href="./article.html#related-title">tide chart article</a>.</p>
+</article>

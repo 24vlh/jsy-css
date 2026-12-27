@@ -1,0 +1,136 @@
+@import "../layers.css";
+
+@layer jsy.patterns {
+  :where(.jsy .jsy-document) {
+    container: jsy-document / inline-size;
+    min-inline-size: 0;
+  }
+  /* How far through the text. It follows the page. */
+  :where(.jsy .jsy-document__progress) {
+    display: none;
+  }
+  @supports (animation-timeline: view()) {
+    :where(.jsy .jsy-document) {
+      view-timeline: --jsy-document block;
+    }
+    :where(.jsy .jsy-document__progress) {
+      display: block;
+      position: sticky;
+      z-index: var(--jsy-layer-sticky);
+      inset-block-start: var(--jsy-sticky-offset, 0px);
+      block-size: 3px;
+      margin-block-end: 0.5rem;
+      background-color: var(--jsy-color-action);
+      transform-origin: 0 50%;
+      scale: 0 1;
+      animation: jsy-document-progress linear both;
+      animation-timeline: --jsy-document;
+      animation-range: contain;
+    }
+    :where(.jsy .jsy-document__progress:dir(rtl)) {
+      transform-origin: 100% 50%;
+    }
+  }
+  @keyframes jsy-document-progress {
+    to {
+      scale: 1 1;
+    }
+  }
+  :where(.jsy .jsy-document__header) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--jsy-gap-inline);
+    margin-block-end: var(--jsy-inset);
+  }
+  :where(.jsy .jsy-document__header > *) {
+    margin: 0;
+  }
+  :where(.jsy .jsy-document__layout) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: var(--jsy-inset);
+  }
+  :where(.jsy .jsy-document__index, .jsy .jsy-document__body) {
+    min-inline-size: 0;
+  }
+  :where(.jsy .jsy-document__tools) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--jsy-gap-inline);
+    margin-block-start: var(--jsy-gap);
+  }
+  :where(.jsy .jsy-document__tools > .jsy-cluster) {
+    justify-content: space-between;
+    color: var(--jsy-color-text-muted);
+    font-size: var(--jsy-type-small);
+    line-height: var(--jsy-line-height-small);
+  }
+  :where(.jsy .jsy-document__markers) {
+    --_jsy-prose-space: var(--jsy-gap);
+    margin-block-start: var(--jsy-gap);
+    border-block-start: 1px solid var(--jsy-color-border);
+    padding-block-start: var(--jsy-gap-inline);
+    gap: var(--jsy-gap-inline) var(--jsy-gap);
+    font-size: var(--jsy-type-small);
+    line-height: var(--jsy-line-height-small);
+  }
+  :where(.jsy .jsy-document__markers a) {
+    margin-inline-start: auto;
+  }
+  :where(.jsy .jsy-document__read) {
+    margin-inline-start: auto;
+    padding-inline-start: 0.5em;
+    color: var(--jsy-color-action);
+    font-size: var(--jsy-type-small);
+    line-height: var(--jsy-line-height-small);
+    font-weight: 600;
+  }
+  :where(.jsy .jsy-document__body) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(var(--jsy-inset), 4cqi, var(--jsy-section-space));
+    inline-size: 100%;
+  }
+  :where(.jsy .jsy-document :is(section, summary, h2, h3)[id]) {
+    scroll-margin-block-start: var(--jsy-document-offset, 1rem);
+  }
+  @container jsy-document (min-width: 56em) {
+    :where(.jsy .jsy-document__layout) {
+      grid-template-columns: 16em minmax(0, 1fr);
+      gap: min(5cqi, 4rem);
+    }
+    :where(.jsy .jsy-document__index) {
+      position: sticky;
+      inset-block-start: var(--jsy-document-offset, 1rem);
+      max-block-size: calc(100dvh - var(--jsy-document-offset, 1rem) - 1rem);
+      overflow: auto;
+      padding: calc(var(--jsy-focus-width) + var(--jsy-focus-offset));
+    }
+  }
+  :where(.jsy .jsy-document--focus .jsy-document__layout) {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+  }
+  :where(.jsy .jsy-document--focus .jsy-document__index) {
+    position: static;
+    max-block-size: none;
+    inline-size: min(100%, var(--jsy-reading-measure));
+  }
+  :where(.jsy .jsy-document .jsy-document__extra, .jsy .jsy-document ~ .jsy-document__extra) {
+    margin-block-start: var(--jsy-section-space);
+  }
+  :where(.jsy:has(.jsy-document--focus) :is(.jsy-document__extra, .jsy-masthead)) {
+    display: none;
+  }
+  @media print {
+    :where(
+      .jsy :is(.jsy-document__index, .jsy-document__markers, .jsy-document__progress, .jsy-sequence)
+    ) {
+      display: none;
+    }
+    :where(.jsy .jsy-document__layout) {
+      display: block;
+    }
+  }
+}

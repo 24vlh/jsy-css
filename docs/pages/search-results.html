@@ -1,0 +1,60 @@
+<div class="guide-intro">
+  <p>A page of results that people read quickly: where it is, what it is called, the words around the match, and how old it is.</p>
+</div>
+<div class="jsy-manual__examples">
+  <template data-example="One result" data-note="The title is the only link. Mark the words that match in the title and in the text." data-quick>
+    <ol class="jsy-results">
+      <li><article class="jsy-result">
+        <p class="jsy-result__path">Field guide › Instruments</p>
+        <h3 class="jsy-result__title"><a href="./technical.html">Read a <mark>gauge</mark> in the dark</a></h3>
+        <p class="jsy-result__excerpt">Hold the lamp to the side. The scale of the <mark>gauge</mark> throws a shadow that shows every step.</p>
+        <p class="jsy-result__meta"><span class="jsy-badge jsy-badge--subtle">Article</span><time datetime="2026-03-12">12 March 2026</time></p>
+      </article></li>
+    </ol>
+  </template>
+  <template data-example="With a picture" data-note="Use a picture for a film or a place. On a phone it stands beside the title.">
+    <ol class="jsy-results">
+      <li><article class="jsy-result">
+        <p class="jsy-result__path">Films › Outer pier</p>
+        <h3 class="jsy-result__title"><a href="./theatre.html">Waves count to seven</a></h3>
+        <p class="jsy-result__excerpt">Is every seventh wave the highest? We counted for a day.</p>
+        <p class="jsy-result__meta"><span class="jsy-badge jsy-badge--subtle">Film</span><time datetime="2025-08-30">30 August 2025</time><span>12 seconds</span></p>
+        <img class="jsy-result__picture" src="./images/outer-pier.svg" width="1800" height="830" alt="">
+      </article></li>
+    </ol>
+  </template>
+  <template data-example="Search the harbour library" data-note="Choose a kind or search for storm. The address changes with the search, so a list of results can be shared. Try pier with Articles to see an empty list with a way out." data-wide data-full>
+    <!-- example -->
+  </template>
+</div>
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>One result.</strong> Keep the order: path, title, text, facts. Readers compare the same line from entry to entry.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Search the harbour library.</strong> The field, the kinds and the order are one form. Without a script it asks your server for the next list.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-results</code></td><td>The list of results. An ordered list, because the best match comes first.</td></tr>
+      <tr><td><code>.jsy-result</code></td><td>One result. Use an <code>article</code> or a <code>div</code> inside the list item.</td></tr>
+      <tr><td><code>.jsy-result__path</code></td><td>Where the page is, from the area to the topic.</td></tr>
+      <tr><td><code>.jsy-result__title</code></td><td>The heading with the link. A visited result turns quiet.</td></tr>
+      <tr><td><code>.jsy-result__excerpt</code></td><td>One or two sentences around the match, with <code>mark</code> on the words.</td></tr>
+      <tr><td><code>.jsy-result__meta</code></td><td>The kind, the date and one useful fact, such as the length.</td></tr>
+      <tr><td><code>.jsy-result__picture</code></td><td>An optional picture as the last element. Give it an empty <code>alt</code>, because the title already names the page.</td></tr>
+    </tbody>
+  </table>
+  <h2>What your page does</h2>
+  <p>Save <a href="./example-search-results.js" download>example-search-results.js</a> beside the HTML. It reads <code>q</code>, <code>kind</code> and <code>order</code> from the address and writes them back.</p>
+  <ul>
+    <li>Repeat the searched words in the heading and say the number in an <code>output</code>.</li>
+    <li>Show how many results each kind has, so nobody opens an empty list by accident.</li>
+    <li>Build <code>mark</code> from text. Never put the typed words into the page as HTML.</li>
+    <li>Let Back return to the earlier search.</li>
+    <li>For more than about twenty results add <a href="./records.html">pages</a> or <a href="./load-more.html">load more</a>.</li>
+  </ul>
+  <a href="./filters.html">Narrow a collection with filters →</a>
+</article>

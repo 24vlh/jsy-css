@@ -1,0 +1,407 @@
+@import "../layers.css";
+
+@layer jsy.components {
+  /* One line per thing the application looks after: what it is, how it is doing and what to do now. */
+  :where(.jsy .jsy-record-list) {
+    container: jsy-record-list / inline-size;
+    min-inline-size: 0;
+  }
+  :where(.jsy .jsy-record-list__layout) {
+    display: grid;
+    grid-template-columns:
+      auto minmax(0, 5fr) minmax(0, 4fr) var(--jsy-record-state, 14.375em)
+      minmax(max-content, var(--jsy-record-actions, 12em));
+    column-gap: 0.75rem;
+    font-variant-numeric: tabular-nums;
+  }
+  :where(.jsy :is(.jsy-record-list__header, .jsy-record-list__rows, .jsy-record)) {
+    margin: 0;
+    padding: 0;
+  }
+  :where(.jsy .jsy-record-list__header) {
+    padding-block-end: 0.25rem;
+    color: var(--jsy-color-text-muted);
+    font-size: var(--jsy-type-small);
+    line-height: var(--jsy-line-height-small);
+    font-weight: 600;
+  }
+  /* The names of the columns come in the order of the columns. The fourth stands above the states, also
+     when the third is hidden. */
+  :where(.jsy .jsy-record-list__header > :nth-child(4)) {
+    grid-column: 4;
+  }
+  :where(.jsy .jsy-record-list__rows) {
+    list-style-type: "";
+    border-block-end: 1px solid var(--jsy-color-border);
+  }
+  /* Several lists share their columns when they are in one layout. This row names the next list. */
+  :where(.jsy .jsy-record-list__group) {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding-block: var(--jsy-gap) 0.5rem;
+  }
+  :where(.jsy .jsy-record-list__layout > .jsy-record-list__group:first-child) {
+    padding-block-start: 0;
+  }
+  :where(.jsy .jsy-record-list__layout:not(:has(.jsy-record__state))) {
+    --jsy-record-state: 0px;
+  }
+  /* The states and the buttons have a width in letters and not a share, so all lists of a page line up,
+     also when their buttons differ and other parts stand between them. */
+  :where(.jsy .jsy-record-list__layout:not(:has(.jsy-record__actions))) {
+    --jsy-record-actions: 0px;
+  }
+  /* A row asks what it holds and tells its own parts. A part that follows such a question is styled again in
+     every row of the page whenever anything changes. */
+  :where(.jsy .jsy-record) {
+    --_jsy-record-words: 2;
+    --_jsy-record-ink: var(--jsy-color-text-muted);
+    --_jsy-record-quiet: initial;
+    --_jsy-record-clear: initial;
+    --_jsy-record-below: initial;
+    --_jsy-record-start: initial;
+    --_jsy-record-gap: initial;
+    position: relative;
+    isolation: isolate;
+    align-items: center;
+    min-block-size: calc(var(--jsy-row-height) + 1px);
+    padding-block: 0.25rem;
+    border-block-start: 1px solid var(--jsy-color-border);
+  }
+  :where(.jsy .jsy-record__mark) {
+    grid-column: 1;
+    display: grid;
+    place-items: center;
+    align-self: stretch;
+    padding-inline-start: 0.75rem;
+    color: var(--_jsy-record-ink);
+    --jsy-icon-size: calc(1.375rem * var(--jsy-scale));
+  }
+  /* A tick box keeps its own area above the row's action. */
+  :where(.jsy label.jsy-record__mark, .jsy .jsy-record__actions) {
+    position: relative;
+    z-index: 1;
+  }
+  :where(.jsy label.jsy-record__mark) {
+    cursor: pointer;
+  }
+  :where(.jsy .jsy-record__title) {
+    grid-column: var(--_jsy-record-words);
+    display: grid;
+    min-inline-size: 0;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+  /* A row without a further fact gives its place to the name. The columns stay, so the states of two
+     lists below each other still line up. */
+  :where(.jsy .jsy-record:not(:has(> .jsy-record__detail:not(:empty)))) {
+    --_jsy-record-words: 2 / span 2;
+  }
+  :where(.jsy .jsy-record__detail:empty) {
+    display: none;
+  }
+  :where(.jsy .jsy-record__title > small) {
+    color: var(--jsy-color-text-muted);
+    font-weight: 400;
+  }
+  :where(.jsy :is(a, button).jsy-record__open) {
+    justify-self: start;
+    /* The row is the target. The name keeps the height of its words. */
+    min-inline-size: 0;
+    min-block-size: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  /* The whole row opens the details. */
+  :where(.jsy .jsy-record__open)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: var(--jsy-radius-default);
+  }
+  :where(.jsy .jsy-record__open:focus-visible)::after {
+    outline: var(--jsy-focus-width) solid var(--jsy-color-focus);
+    outline-offset: calc(-1 * var(--jsy-focus-width));
+  }
+  :where(.jsy .jsy-record__detail) {
+    grid-column: 3;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+  :where(.jsy .jsy-record__state) {
+    grid-column: 4;
+    display: grid;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+  /* A second line and a bar start below the words of the state, not below its sign. */
+  :where(
+    .jsy .jsy-record__state:has(> .jsy-status[class*="jsy-status--"]),
+    .jsy .jsy-record__state:has(> .jsy-status > :is(.jsy-icon, .jsy-spinner))
+  ) {
+    --_jsy-sign-space: 1.625rem;
+  }
+  :where(.jsy .jsy-record__state > :is(small, .jsy-progress)) {
+    margin-inline-start: var(--_jsy-sign-space, 0);
+    font-size: var(--jsy-type-small);
+  }
+  :where(.jsy .jsy-record__state > small) {
+    color: var(--jsy-color-text-muted);
+  }
+  :where(.jsy .jsy-record__state > .jsy-progress) {
+    justify-self: stretch;
+    inline-size: auto;
+    margin-block-start: 0.3125rem;
+  }
+  :where(.jsy .jsy-record__actions) {
+    grid-column: 5;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.25rem;
+    /* As far from the end of the row as from its other edges, so no button touches its frame. */
+    padding-inline-end: 0.25rem;
+  }
+  /* The colour lies below the content and keeps the row's lines straight. */
+  :where(.jsy .jsy-record:has(.jsy-record__open):hover)::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    border-radius: var(--jsy-radius-default);
+    background-color: var(--jsy-color-hover);
+    box-shadow: inset 0 0 0 var(--jsy-line-state) var(--jsy-color-action);
+  }
+  /* A ticked record and the open one have the colour, and in high contrast a frame. The open one also has the bar. */
+  :where(
+    .jsy
+      .jsy-record:has(
+        > .jsy-record__mark :checked,
+        .jsy-record__open[aria-current]:not([aria-current="false"])
+      )
+  )::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    border-radius: var(--jsy-radius-default);
+    background-color: var(--jsy-color-action-soft);
+    box-shadow: inset 0 0 0 var(--jsy-line-state) var(--jsy-color-action);
+  }
+  :where(
+    .jsy .jsy-record:has(.jsy-record__open[aria-current]:not([aria-current="false"]))
+  )::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    inline-size: var(--jsy-line-selected);
+    border-radius: calc(var(--jsy-line-selected) / 2);
+    background-color: var(--jsy-color-action);
+  }
+  :where(.jsy .jsy-record:has(.jsy-record__open[aria-current]:not([aria-current="false"]))) {
+    --_jsy-record-ink: var(--jsy-color-action);
+  }
+  @container jsy-record-list (inline-size < 55em) {
+    :where(.jsy .jsy-record-list__layout) {
+      grid-template-columns:
+        auto minmax(0, 1fr) minmax(0, max-content) var(--jsy-record-state, 11.875em)
+        minmax(max-content, var(--jsy-record-actions, 9em));
+    }
+  }
+  @container jsy-record-list (inline-size < 45em) {
+    /* The words stand in the middle beside a higher button. The free rows above and below them take
+       what is left, however many lines the words have. */
+    :where(.jsy .jsy-record) {
+      grid-template-rows: 1fr repeat(3, auto) 1fr;
+      padding-block: 0.5rem;
+    }
+    :where(.jsy .jsy-record > *) {
+      grid-column: 2;
+    }
+    :where(.jsy .jsy-record > .jsy-record__title) {
+      grid-row: 2;
+    }
+    :where(.jsy .jsy-record > .jsy-record__detail) {
+      grid-row: 3;
+    }
+    :where(.jsy .jsy-record > .jsy-record__state) {
+      grid-row: 4;
+    }
+    :where(.jsy .jsy-record > .jsy-record__mark) {
+      grid-column: 1;
+      grid-row: 1 / -1;
+    }
+    :where(.jsy .jsy-record > .jsy-record__actions) {
+      grid-column: 3;
+      grid-row: 1 / -1;
+    }
+    :where(.jsy .jsy-record__detail) {
+      color: var(--jsy-color-text-muted);
+      font-size: var(--jsy-type-small);
+      line-height: var(--jsy-line-height-small);
+    }
+  }
+  /* On a phone the words need the room more than the space between the columns. */
+  @container jsy-record-list (inline-size < 30em) {
+    :where(.jsy .jsy-record-list__layout) {
+      column-gap: 0.5rem;
+    }
+  }
+  @media (forced-colors: active) {
+    :where(
+      .jsy
+        .jsy-record:has(
+          > .jsy-record__mark :checked,
+          .jsy-record__open:is(:hover, [aria-current]:not([aria-current="false"]))
+        )
+    )::after {
+      border: 2px solid Highlight;
+    }
+    :where(
+      .jsy .jsy-record:has(.jsy-record__open[aria-current]:not([aria-current="false"]))
+    )::before {
+      background-color: Highlight;
+    }
+    :where(.jsy .jsy-record__open[aria-current]:not([aria-current="false"])) {
+      text-decoration: underline double;
+    }
+  }
+}
+
+/* A row says that its words take the whole line, and its own parts read it. */
+@property --_jsy-record-line {
+  syntax: "*";
+  inherits: false;
+}
+
+@layer jsy.joins {
+  /* What every row offers stays quiet, also in the element of a menu button. A row that needs the person,
+     with a warning, a fault or a question, gets the button that shows. What such a menu opens keeps its
+     own look. */
+  :where(
+    .jsy
+      .jsy-record:not(
+        :has(
+          .jsy-record__state :is(.jsy-status--warning, .jsy-status--negative, .jsy-status--asked)
+        )
+      )
+  ) {
+    /* Nothing, so what stands beside it counts. Without this row it is no value at all. */
+    --_jsy-record-quiet: ;
+    --_jsy-record-clear: transparent;
+  }
+  :where(
+    .jsy
+      .jsy-record__actions
+      :is(a, button).jsy-button:not(
+        .jsy-button--primary,
+        .jsy-button--negative,
+        .jsy-record__actions :is([popover], dialog) *
+      )
+  ) {
+    --_jsy-record-words-ink: var(--_jsy-record-quiet) var(--_jsy-quiet);
+    --_jsy-record-hover: var(--_jsy-record-quiet) var(--jsy-color-hover);
+    --_jsy-record-pressed: var(--_jsy-record-quiet) var(--jsy-color-pressed);
+    --_jsy-fill: var(--_jsy-record-clear, revert-layer);
+    --_jsy-ink: var(--_jsy-record-words-ink, revert-layer);
+    --_jsy-edge: var(--_jsy-record-clear, revert-layer);
+    --_jsy-hover: var(--_jsy-record-hover, revert-layer);
+    --_jsy-pressed: var(--_jsy-record-pressed, revert-layer);
+    --_jsy-off: var(--_jsy-record-clear, revert-layer);
+    --_jsy-off-edge: var(--_jsy-record-clear, revert-layer);
+  }
+  /* Every row uses the columns of the list, so the parts line up. */
+  :where(.jsy :is(.jsy-record-list__header, .jsy-record-list__rows, .jsy-record)) {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+  }
+  :where(.jsy .jsy-record__open:focus-visible) {
+    outline: none;
+  }
+  @container jsy-record-list (inline-size < 55em) {
+    /* The side panel or the details page shows this too. */
+    :where(.jsy .jsy-record__optional:not(small)) {
+      display: none;
+    }
+  }
+  @container jsy-record-list (inline-size < 45em) {
+    :where(.jsy .jsy-record-list__header) {
+      display: none;
+    }
+    /* The words keep room for a long word, such as a number with nine digits. The buttons share the
+       rest. Before one of them would break a word, it goes below, see the end of this file. */
+    :where(.jsy .jsy-record-list__layout) {
+      grid-template-columns: auto minmax(min(100%, 7em), 1fr) minmax(min-content, auto);
+    }
+    :where(.jsy .jsy-record__actions) {
+      flex-wrap: wrap;
+    }
+    :where(.jsy :is(.jsy-record__title, .jsy-record__state) > small.jsy-record__optional) {
+      display: none;
+    }
+    :where(.jsy .jsy-record__detail.jsy-record__optional) {
+      display: block;
+    }
+  }
+  /* On a phone the button of a row that needs somebody would leave no room for the words. It goes below. */
+  @container jsy-record-list (inline-size < 30em) {
+    :where(
+      .jsy
+        .jsy-record:has(
+          .jsy-record__state :is(.jsy-status--warning, .jsy-status--negative, .jsy-status--asked)
+        ):has(> .jsy-record__actions > .jsy-button:not(.jsy-button--icon, .jsy-button--quiet))
+    ) {
+      grid-template-rows: repeat(5, auto);
+      --_jsy-record-line: 2 / -1;
+      --_jsy-record-below: 5;
+      --_jsy-record-start: flex-start;
+      --_jsy-record-gap: 0.375rem;
+    }
+    :where(.jsy .jsy-record > .jsy-record__actions) {
+      grid-row: var(--_jsy-record-below, revert-layer);
+      justify-content: var(--_jsy-record-start, revert-layer);
+      margin-block-start: var(--_jsy-record-gap, revert-layer);
+    }
+  }
+  /* With large text a phone has no room for a long word and a button in one line. The words take the
+     whole line then and the buttons go below, the ones with words first. The width counts in letters,
+     so it knows the size of the text. */
+  @container jsy-record-list (inline-size < 20em) {
+    :where(.jsy .jsy-record:has(> .jsy-record__actions > .jsy-button:not(.jsy-button--icon))) {
+      --_jsy-record-line: 2 / -1;
+      grid-template-rows: repeat(5, auto);
+    }
+    :where(.jsy .jsy-record__actions:has(> .jsy-button:not(.jsy-button--icon))) {
+      grid-row: 5;
+      justify-content: flex-start;
+      margin-block-start: 0.375rem;
+    }
+  }
+  :where(.jsy .jsy-record > :not(.jsy-record__mark)) {
+    --_jsy-record-line: inherit;
+    grid-column: var(--_jsy-record-line, revert-layer);
+  }
+  @container jsy-record-list (inline-size < 16em) {
+    :where(.jsy .jsy-record) {
+      grid-template-rows: repeat(5, auto);
+    }
+    :where(.jsy .jsy-record > :not(.jsy-record__mark)) {
+      grid-column: 2 / -1;
+    }
+    :where(.jsy .jsy-record__actions) {
+      grid-row: 5;
+      justify-content: flex-start;
+    }
+    :where(.jsy .jsy-record__actions:has(> *)) {
+      margin-block-start: 0.375rem;
+    }
+  }
+}

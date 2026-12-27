@@ -1,0 +1,162 @@
+@import "../layers.css";
+
+@layer jsy.patterns {
+  :where(.jsy .jsy-carousel) {
+    container: jsy-carousel / inline-size;
+    min-inline-size: 0;
+  }
+  :where(.jsy .jsy-carousel__header, .jsy .jsy-carousel__controls) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--jsy-gap-inline);
+  }
+  :where(.jsy .jsy-carousel__header) {
+    justify-content: space-between;
+    margin-block-end: var(--jsy-gap);
+  }
+  :where(.jsy .jsy-carousel__header > *) {
+    margin-block: 0;
+    min-inline-size: 0;
+  }
+  :where(.jsy .jsy-carousel__controls) {
+    font-variant-numeric: tabular-nums;
+  }
+  :where(.jsy .jsy-carousel__arrow:dir(rtl)) {
+    transform: scaleX(-1);
+  }
+  :where(.jsy .jsy-carousel__track) {
+    display: grid;
+    grid-auto-flow: column;
+    --_jsy-fit: 1;
+    --_jsy-columns: clamp(1, var(--jsy-carousel-limit, 4), var(--_jsy-fit));
+    grid-auto-columns: calc((100% + var(--jsy-gap)) / var(--_jsy-columns) - var(--jsy-gap));
+    gap: var(--jsy-gap);
+    min-inline-size: 0;
+    /* Room for the focus ring of a card. The track scrolls, so it would cut the ring off. */
+    --_jsy-ring: calc(var(--jsy-focus-width) + var(--jsy-focus-offset));
+    margin: calc(-1 * var(--_jsy-ring));
+    padding: var(--_jsy-ring) var(--_jsy-ring) var(--jsy-gap-inline);
+    scroll-padding-inline: var(--_jsy-ring);
+    list-style-type: "";
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scroll-snap-type: inline mandatory;
+  }
+  :where(.jsy .jsy-carousel__track > li) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    min-inline-size: 0;
+    margin: 0;
+    scroll-snap-align: start;
+  }
+  @container jsy-carousel (width >= 38em) {
+    :where(.jsy .jsy-carousel__track) {
+      --_jsy-fit: 2;
+    }
+  }
+  @container jsy-carousel (width >= 58em) {
+    :where(.jsy .jsy-carousel__track) {
+      --_jsy-fit: 3;
+    }
+  }
+  @container jsy-carousel (width >= 78em) {
+    :where(.jsy .jsy-carousel__track) {
+      --_jsy-fit: 4;
+    }
+  }
+  /* Buttons and dots that the browser makes itself. Swiping and the arrow keys work everywhere. */
+  @supports selector(::scroll-marker) {
+    :where(.jsy .jsy-carousel__track--dots) {
+      scroll-marker-group: after;
+      scrollbar-width: none;
+      anchor-name: --jsy-carousel;
+    }
+    :where(.jsy .jsy-carousel:has(> .jsy-carousel__track--dots)) {
+      position: relative;
+      anchor-scope: --jsy-carousel;
+    }
+    :where(.jsy .jsy-carousel__track--dots)::scroll-marker-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      min-block-size: var(--jsy-control-target);
+      margin-inline: calc(var(--jsy-control-target) + var(--jsy-gap-inline));
+      align-items: center;
+    }
+    :where(.jsy .jsy-carousel__track--dots > li)::scroll-marker {
+      content: "";
+      inline-size: 0.625rem;
+      block-size: 0.625rem;
+      margin: 0.4375rem;
+      border: 1px solid var(--jsy-color-border-strong);
+      border-radius: 50%;
+    }
+    :where(.jsy .jsy-carousel__track--dots)::scroll-button(*) {
+      position: absolute;
+      position-anchor: --jsy-carousel;
+      inset-block-start: calc(anchor(end) - var(--_jsy-ring));
+      inline-size: var(--jsy-control-target);
+      block-size: var(--jsy-control-target);
+      border: 1px solid var(--jsy-color-border-strong);
+      border-radius: var(--jsy-radius-default);
+      background-color: var(--jsy-color-raised);
+      color: var(--jsy-color-text);
+      font: inherit;
+      font-size: var(--jsy-type-title);
+      line-height: 1;
+      padding: 0 0 0.2em;
+      cursor: pointer;
+    }
+    /* The browser names these two by their side of the screen. */
+    /* biome-ignore lint/correctness/noUnknownTypeSelector: The name of a side, no element. */
+    :where(.jsy .jsy-carousel__track--dots)::scroll-button(left) {
+      content: "‹" / var(--_jsy-left, var(--jsy-carousel-previous, "Previous"));
+      left: calc(anchor(left) + var(--_jsy-ring));
+    }
+    /* biome-ignore lint/correctness/noUnknownTypeSelector: The name of a side, no element. */
+    :where(.jsy .jsy-carousel__track--dots)::scroll-button(right) {
+      content: "›" / var(--_jsy-right, var(--jsy-carousel-next, "Next"));
+      right: calc(anchor(right) + var(--_jsy-ring));
+    }
+    :where(.jsy .jsy-carousel__track--dots:dir(rtl)) {
+      --_jsy-left: var(--jsy-carousel-next, "Next");
+      --_jsy-right: var(--jsy-carousel-previous, "Previous");
+    }
+  }
+  @media print {
+    :where(.jsy .jsy-carousel__controls) {
+      display: none;
+    }
+    :where(.jsy .jsy-carousel__track) {
+      grid-auto-flow: row;
+      grid-auto-columns: auto;
+      overflow: visible;
+    }
+  }
+}
+
+@layer jsy.joins {
+  @supports selector(::scroll-marker) {
+    :where(.jsy .jsy-carousel__track--dots > li)::scroll-marker:target-current {
+      border-color: var(--jsy-color-action);
+      background-color: var(--jsy-color-action);
+    }
+    :where(.jsy .jsy-carousel__track--dots > li)::scroll-marker:focus-visible {
+      outline: var(--jsy-focus-width) solid var(--jsy-color-focus);
+      outline-offset: var(--jsy-focus-offset);
+    }
+    :where(.jsy .jsy-carousel__track--dots)::scroll-button(*):hover {
+      background-color: var(--jsy-color-surface);
+    }
+    :where(.jsy .jsy-carousel__track--dots)::scroll-button(*):focus-visible {
+      outline: var(--jsy-focus-width) solid var(--jsy-color-focus);
+      outline-offset: var(--jsy-focus-offset);
+    }
+    :where(.jsy .jsy-carousel__track--dots)::scroll-button(*):disabled {
+      border-color: var(--jsy-color-disabled-border);
+      color: var(--jsy-color-disabled);
+      cursor: default;
+    }
+  }
+}

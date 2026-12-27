@@ -1,0 +1,144 @@
+@import "../layers.css";
+
+@layer jsy.components {
+  /* One area for data that has to arrive. Change data-jsy-state and the right part shows. */
+  :where(.jsy .jsy-state) {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--jsy-gap);
+    align-content: start;
+    min-inline-size: 0;
+  }
+  :where(
+    .jsy .jsy-state[data-jsy-state="loading"] > [data-jsy-for]:not([data-jsy-for~="loading"]),
+    .jsy .jsy-state[data-jsy-state="refreshing"] > [data-jsy-for]:not([data-jsy-for~="refreshing"]),
+    .jsy .jsy-state[data-jsy-state="ready"] > [data-jsy-for]:not([data-jsy-for~="ready"]),
+    .jsy .jsy-state[data-jsy-state="stale"] > [data-jsy-for]:not([data-jsy-for~="stale"]),
+    .jsy .jsy-state[data-jsy-state="empty"] > [data-jsy-for]:not([data-jsy-for~="empty"]),
+    .jsy .jsy-state[data-jsy-state="no-match"] > [data-jsy-for]:not([data-jsy-for~="no-match"]),
+    .jsy .jsy-state[data-jsy-state="failed"] > [data-jsy-for]:not([data-jsy-for~="failed"]),
+    .jsy .jsy-state[data-jsy-state="offline"] > [data-jsy-for]:not([data-jsy-for~="offline"]),
+    .jsy .jsy-state[data-jsy-state="no-access"] > [data-jsy-for]:not([data-jsy-for~="no-access"])
+  ) {
+    /* biome-ignore lint/complexity/noImportantStyles: A hidden part stays hidden, whatever its own class says. */
+    display: none !important;
+  }
+  /* A quick answer never flashes a placeholder. */
+  :where(.jsy .jsy-state__wait) {
+    display: grid;
+    gap: var(--jsy-gap);
+    animation: jsy-state-appear var(--jsy-motion-duration) var(--jsy-state-delay, 300ms) both;
+  }
+  @keyframes jsy-state-appear {
+    from {
+      opacity: 0;
+    }
+  }
+  /* Old content stays readable while new content is on its way. */
+  :where(.jsy .jsy-state[data-jsy-state="refreshing"])::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset-block-start: 0;
+    inset-inline: 0;
+    block-size: 3px;
+    border-radius: 2px;
+    background:
+      linear-gradient(var(--jsy-color-action) 0 0) 0 / 30% 100% no-repeat
+      var(--jsy-color-action-soft);
+    animation:
+      jsy-state-appear var(--jsy-motion-duration) var(--jsy-state-delay, 300ms) both,
+      jsy-state-refresh 1.4s ease-in-out infinite alternate;
+  }
+  @keyframes jsy-state-refresh {
+    to {
+      background-position-x: 100%;
+    }
+  }
+
+  /* What happened, why and the one thing to do next. */
+  :where(.jsy .jsy-state__message) {
+    --jsy-icon-size: calc(1.5rem * var(--jsy-scale));
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 0.5rem;
+    min-block-size: var(--jsy-state-height, auto);
+    padding: var(--jsy-inset) var(--jsy-gap);
+    text-align: center;
+  }
+  :where(.jsy .jsy-state__message > *) {
+    max-inline-size: 30em;
+    margin: 0;
+  }
+  :where(.jsy .jsy-state__message > :is(h2, h3, h4)) {
+    font-size: var(--jsy-type-lead);
+    line-height: var(--jsy-line-height-lead);
+  }
+  :where(.jsy .jsy-state__message > p) {
+    color: var(--jsy-color-text-muted);
+    text-wrap: balance;
+  }
+  :where(.jsy .jsy-state__sign) {
+    display: grid;
+    place-items: center;
+    inline-size: calc(3rem * var(--jsy-scale));
+    block-size: calc(3rem * var(--jsy-scale));
+    margin-block-end: 0.25rem;
+    border-radius: 50%;
+    background-color: var(--jsy-color-surface);
+    color: var(--jsy-color-text-muted);
+  }
+  :where(.jsy .jsy-state__sign--action) {
+    background-color: var(--jsy-color-action-soft);
+    color: var(--jsy-color-action);
+  }
+  :where(.jsy .jsy-state__sign--warning) {
+    background-color: var(--jsy-color-warning-soft);
+    color: var(--jsy-color-warning);
+  }
+  :where(.jsy .jsy-state__sign--negative) {
+    background-color: var(--jsy-color-negative-soft);
+    color: var(--jsy-color-negative);
+  }
+  :where(.jsy .jsy-state__actions) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: var(--jsy-gap-inline);
+    margin-block-start: 0.5rem;
+  }
+  /* A card or a side panel has little height. There the sign stands beside the words. */
+  :where(.jsy .jsy-state__message--row) {
+    grid-template-columns: auto minmax(0, 1fr);
+    justify-items: start;
+    column-gap: var(--jsy-gap-inline);
+    row-gap: 0.25rem;
+    padding: var(--jsy-gap);
+    text-align: start;
+  }
+  :where(.jsy .jsy-state__message--row > *) {
+    grid-column: 2;
+  }
+  :where(.jsy .jsy-state__message--row > .jsy-state__sign) {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    inline-size: calc(2.5rem * var(--jsy-scale));
+    block-size: calc(2.5rem * var(--jsy-scale));
+    margin: 0;
+  }
+  :where(.jsy .jsy-state__message--row > .jsy-state__actions) {
+    justify-content: start;
+  }
+  @media (forced-colors: active) {
+    :where(.jsy .jsy-state__sign) {
+      border: 1px solid CanvasText;
+    }
+    :where(.jsy .jsy-state[data-jsy-state="refreshing"])::before {
+      forced-color-adjust: none;
+      background: linear-gradient(CanvasText 0 0) 0 / 30% 100% no-repeat Canvas;
+    }
+  }
+}

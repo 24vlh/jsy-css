@@ -1,0 +1,54 @@
+@import "../layers.css";
+
+@layer jsy.components {
+  /* Short points, such as what a plan holds. The second line of a point begins under its first word.
+     Use a list, or spans inside a label, where a list is not allowed. */
+  :where(.jsy .jsy-points) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 0.5em;
+    margin: 0;
+    padding: 0;
+    list-style-type: "";
+  }
+  :where(.jsy .jsy-points > *) {
+    display: block;
+    position: relative;
+    margin: 0;
+    padding-inline-start: 1.75em;
+  }
+  :where(.jsy .jsy-points > *)::before,
+  :where(.jsy .jsy-points > * > .jsy-icon:first-child) {
+    position: absolute;
+    inset-block-start: calc((1lh - 1.125em) / 2);
+    inset-inline-start: 0;
+    inline-size: 1.125em;
+    block-size: 1.125em;
+    color: var(--jsy-color-action);
+  }
+  :where(.jsy .jsy-points > *)::before {
+    content: "";
+    background-color: currentColor;
+    mask-image: var(--jsy-sign-positive);
+    mask-position: center;
+    mask-repeat: no-repeat;
+    mask-size: contain;
+    print-color-adjust: exact;
+  }
+  /* Below the words of a choice. */
+  :where(.jsy .jsy-choice .jsy-points) {
+    gap: 0.25em;
+    margin-block-start: 0.375em;
+  }
+  /* An icon of the page takes the place of the check mark. */
+  :where(.jsy .jsy-points > :has(> .jsy-icon:first-child))::before {
+    content: none;
+  }
+  @media (forced-colors: active) {
+    :where(.jsy .jsy-points > *)::before {
+      forced-color-adjust: none;
+      background-color: CanvasText;
+    }
+  }
+}

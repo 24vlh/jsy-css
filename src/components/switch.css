@@ -1,0 +1,114 @@
+@import "../layers.css";
+
+@layer jsy.components {
+  /* A label holds its switch. A row that is a label itself uses a span instead. */
+  :where(.jsy .jsy-switch) {
+    display: grid;
+    grid-template-columns: auto;
+    grid-auto-columns: minmax(0, auto);
+    grid-auto-flow: column;
+    justify-content: start;
+    align-items: start;
+    align-content: start;
+    gap: var(--jsy-gap-inline);
+    min-inline-size: 0;
+    min-block-size: var(--jsy-control-target);
+    padding-block: max(0.25rem, (var(--jsy-control-target) - 1.5em) / 2) 0.25rem;
+    cursor: pointer;
+  }
+  :where(.jsy .jsy-switch > input[type="checkbox"][role="switch"]) {
+    --_jsy-way: 1;
+    appearance: none;
+    flex: none;
+    display: inline-grid;
+    align-content: center;
+    inline-size: 2.5em;
+    block-size: 1.375em;
+    margin: 0.0625em 0;
+    padding: 0;
+    border: 1px solid var(--jsy-color-border-strong);
+    border-radius: 1em;
+    cursor: inherit;
+    background: var(--jsy-color-raised);
+    color: var(--jsy-color-border-strong);
+    transition: background-color var(--jsy-motion-duration) var(--jsy-motion-easing);
+  }
+  :where(.jsy .jsy-switch > input[type="checkbox"][role="switch"]:dir(rtl)) {
+    --_jsy-way: -1;
+  }
+  /* The finished thumb moves and grows, so nothing around it is laid out again. */
+  :where(.jsy .jsy-switch > input[type="checkbox"][role="switch"])::before {
+    content: "";
+    display: block;
+    inline-size: 1em;
+    block-size: 1em;
+    margin-inline-start: 0.125em;
+    border-radius: 50%;
+    background: currentColor;
+    scale: 0.75;
+    transition:
+      translate var(--jsy-motion-duration) var(--jsy-motion-easing),
+      scale var(--jsy-motion-duration) var(--jsy-motion-easing);
+  }
+  :where(.jsy .jsy-switch > input[role="switch"]:checked) {
+    background: var(--jsy-color-action);
+    border-color: var(--jsy-color-action);
+    color: var(--jsy-color-on-action);
+    print-color-adjust: exact;
+  }
+  :where(.jsy .jsy-switch > input[role="switch"]:checked)::before {
+    scale: 1;
+    translate: calc(var(--_jsy-way) * 1.125em) 0;
+  }
+  @media (hover: hover) {
+    :where(.jsy .jsy-switch > input[role="switch"]:enabled:hover:not(:focus-visible)) {
+      outline: 1px solid var(--jsy-color-text-muted);
+      outline-offset: 0;
+    }
+  }
+  /* The thumb swells a little under a finger. */
+  :where(.jsy .jsy-switch > input[role="switch"]:enabled:not(:checked):active)::before {
+    scale: 0.875;
+  }
+  /* The change is on its way. The thumb becomes a ring that turns, and the words stay. */
+  :where(.jsy .jsy-switch:has(> input[aria-busy="true"])) {
+    cursor: progress;
+  }
+  :where(.jsy .jsy-switch > input[role="switch"][aria-busy="true"])::before {
+    scale: 1;
+    border: 0.1875em solid color-mix(in srgb, currentColor 35%, transparent);
+    border-block-start-color: currentColor;
+    background: transparent;
+    animation: jsy-switch-wait 0.8s linear infinite;
+  }
+  @keyframes jsy-switch-wait {
+    to {
+      rotate: 1turn;
+    }
+  }
+  :where(.jsy .jsy-switch:has(> input:disabled)) {
+    cursor: not-allowed;
+    color: var(--jsy-color-disabled);
+  }
+  :where(.jsy .jsy-switch > input[role="switch"]:disabled) {
+    background: var(--jsy-color-surface-soft);
+    border: 1px var(--jsy-line-disabled) var(--jsy-color-disabled-border);
+    color: var(--jsy-color-disabled);
+  }
+  @media (forced-colors: active) {
+    :where(.jsy .jsy-switch > input[role="switch"]) {
+      forced-color-adjust: none;
+      background: ButtonText;
+      color: ButtonFace;
+      transition: none;
+    }
+    :where(.jsy .jsy-switch > input[role="switch"]:checked) {
+      background: Highlight;
+      color: HighlightText;
+    }
+    :where(.jsy .jsy-switch > input[role="switch"]:disabled) {
+      background: Canvas;
+      color: GrayText;
+    }
+  }
+}

@@ -1,0 +1,136 @@
+<div id="sample" class="jsy" data-jsy-appearance="light">
+  <form class="jsy-selection" aria-label="Reports" data-select-table>
+    <div class="jsy-cluster jsy-cluster--between">
+      <h3 id="reports-title">Reports</h3>
+      <label class="jsy-cluster" data-extra hidden>Show
+        <select class="jsy-select jsy-select--fit" data-filter>
+          <option value="">All reports</option>
+          <option value="open">To check</option>
+          <option value="late">Late</option>
+          <option value="checked">Checked</option>
+        </select>
+      </label>
+    </div>
+    <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: A keyboard stop lets readers scroll the table with the arrow keys. -->
+    <section class="jsy-table-scroll" aria-labelledby="reports-title" tabindex="0">
+      <table class="jsy-table" aria-labelledby="reports-title" style="--jsy-table-min:38em">
+        <thead><tr>
+          <th scope="col" class="jsy-selection__cell"><label><input class="jsy-checkbox" type="checkbox" aria-label="Select this page" data-page hidden></label></th>
+          <th scope="col" data-sort>Report</th>
+          <th scope="col">State</th>
+          <th scope="col" data-sort>Reader</th>
+          <th scope="col" class="jsy-table__number" data-sort>Received</th>
+        </tr></thead>
+        <tbody>
+          <tr data-state="open">
+            <td class="jsy-selection__cell"><label><input class="jsy-checkbox" type="checkbox" name="report" value="r-01" aria-label="Select North basin, morning"></label></td>
+            <th scope="row"><a class="jsy-link" href="./desk.html">North basin, morning</a></th>
+            <td><span class="jsy-status jsy-status--waiting">To check</span></td>
+            <td>Nadia Berg</td>
+            <td class="jsy-table__number"><time datetime="2026-05-16T10:30">16 May, 10:30</time></td>
+          </tr>
+          <tr data-state="late">
+            <td class="jsy-selection__cell"><label><input class="jsy-checkbox" type="checkbox" name="report" value="r-02" aria-label="Select Harbour entrance, morning"></label></td>
+            <th scope="row"><a class="jsy-link" href="./desk.html">Harbour entrance, morning</a></th>
+            <td><span class="jsy-status jsy-status--warning">Late</span></td>
+            <td>Tomas Lind</td>
+            <td class="jsy-table__number"><time datetime="2026-05-16T09:50">16 May, 09:50</time></td>
+          </tr>
+          <tr data-state="open">
+            <td class="jsy-selection__cell"><label><input class="jsy-checkbox" type="checkbox" name="report" value="r-03" aria-label="Select South quay, morning"></label></td>
+            <th scope="row"><a class="jsy-link" href="./desk.html">South quay, morning</a></th>
+            <td><span class="jsy-status jsy-status--waiting">To check</span></td>
+            <td>Ines Roy</td>
+            <td class="jsy-table__number"><time datetime="2026-05-16T10:29">16 May, 10:29</time></td>
+          </tr>
+          <tr data-state="checked">
+            <td class="jsy-selection__cell"><label><input class="jsy-checkbox" type="checkbox" name="report" value="r-04" aria-label="Select Outer pier, morning"></label></td>
+            <th scope="row"><a class="jsy-link" href="./desk.html">Outer pier, morning</a></th>
+            <td><span class="jsy-status jsy-status--positive">Checked</span></td>
+            <td>Nadia Berg</td>
+            <td class="jsy-table__number"><time datetime="2026-05-16T10:30">16 May, 10:30</time></td>
+          </tr>
+          <tr data-state="open">
+            <td class="jsy-selection__cell"><label><input class="jsy-checkbox" type="checkbox" name="report" value="r-05" aria-label="Select Western inlet, morning"></label></td>
+            <th scope="row"><a class="jsy-link" href="./desk.html">Western inlet, morning</a></th>
+            <td><span class="jsy-status jsy-status--waiting">To check</span></td>
+            <td>Ines Roy</td>
+            <td class="jsy-table__number"><time datetime="2026-05-16T10:28">16 May, 10:28</time></td>
+          </tr>
+          <tr data-state="late">
+            <td class="jsy-selection__cell"><label><input class="jsy-checkbox" type="checkbox" name="report" value="r-06" aria-label="Select East channel, morning"></label></td>
+            <th scope="row"><a class="jsy-link" href="./desk.html">East channel, morning</a></th>
+            <td><span class="jsy-status jsy-status--warning">Late</span></td>
+            <td>Tomas Lind</td>
+            <td class="jsy-table__number"><time datetime="2026-05-16T09:45">16 May, 09:45</time></td>
+          </tr>
+          <tr data-state="checked">
+            <td class="jsy-selection__cell"><label><input class="jsy-checkbox" type="checkbox" name="report" value="r-07" aria-label="Select North basin, night"></label></td>
+            <th scope="row"><a class="jsy-link" href="./desk.html">North basin, night</a></th>
+            <td><span class="jsy-status jsy-status--positive">Checked</span></td>
+            <td>Tomas Lind</td>
+            <td class="jsy-table__number"><time datetime="2026-05-15T22:30">15 May, 22:30</time></td>
+          </tr>
+          <tr data-state="checked">
+            <td class="jsy-selection__cell"><label><input class="jsy-checkbox" type="checkbox" name="report" value="r-08" aria-label="Select Harbour entrance, night"></label></td>
+            <th scope="row"><a class="jsy-link" href="./desk.html">Harbour entrance, night</a></th>
+            <td><span class="jsy-status jsy-status--positive">Checked</span></td>
+            <td>Tomas Lind</td>
+            <td class="jsy-table__number"><time datetime="2026-05-15T22:28">15 May, 22:28</time></td>
+          </tr>
+          <tr data-state="open">
+            <td class="jsy-selection__cell"><label><input class="jsy-checkbox" type="checkbox" name="report" value="r-09" aria-label="Select South quay, night"></label></td>
+            <th scope="row"><a class="jsy-link" href="./desk.html">South quay, night</a></th>
+            <td><span class="jsy-status jsy-status--waiting">To check</span></td>
+            <td>Ines Roy</td>
+            <td class="jsy-table__number"><time datetime="2026-05-15T22:30">15 May, 22:30</time></td>
+          </tr>
+          <tr data-state="open">
+            <td class="jsy-selection__cell"><label><input class="jsy-checkbox" type="checkbox" name="report" value="r-10" aria-label="Select Outer pier, night"></label></td>
+            <th scope="row"><a class="jsy-link" href="./desk.html">Outer pier, night</a></th>
+            <td><span class="jsy-status jsy-status--waiting">To check</span></td>
+            <td>Nadia Berg</td>
+            <td class="jsy-table__number"><time datetime="2026-05-15T22:15">15 May, 22:15</time></td>
+          </tr>
+          <tr data-state="checked">
+            <td class="jsy-selection__cell"><label><input class="jsy-checkbox" type="checkbox" name="report" value="r-11" aria-label="Select Western inlet, night"></label></td>
+            <th scope="row"><a class="jsy-link" href="./desk.html">Western inlet, night</a></th>
+            <td><span class="jsy-status jsy-status--positive">Checked</span></td>
+            <td>Ines Roy</td>
+            <td class="jsy-table__number"><time datetime="2026-05-15T22:30">15 May, 22:30</time></td>
+          </tr>
+          <tr data-state="open">
+            <td class="jsy-selection__cell"><label><input class="jsy-checkbox" type="checkbox" name="report" value="r-12" aria-label="Select East channel, night"></label></td>
+            <th scope="row"><a class="jsy-link" href="./desk.html">East channel, night</a></th>
+            <td><span class="jsy-status jsy-status--waiting">To check</span></td>
+            <td>Tomas Lind</td>
+            <td class="jsy-table__number"><time datetime="2026-05-15T22:29">15 May, 22:29</time></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+    <p data-empty hidden>No report has this state.</p>
+    <nav class="jsy-pagination" aria-label="Pages of reports" hidden>
+      <button type="button" class="jsy-button" data-previous>Previous</button>
+      <span data-range></span>
+      <button type="button" class="jsy-button" data-next>Next</button>
+    </nav>
+    <section class="jsy-selection__bar" aria-label="Selected reports">
+      <p class="jsy-selection__count">
+        <strong data-count>Ticked reports</strong>
+        <small data-elsewhere hidden></small>
+        <button type="button" class="jsy-button jsy-button--quiet" data-all hidden></button>
+        <button type="button" class="jsy-button jsy-button--quiet" data-none hidden>Clear</button>
+      </p>
+      <div class="jsy-selection__actions">
+        <button type="submit" class="jsy-button" name="action" value="check"><!-- glyph Check -->Mark as checked</button>
+        <button type="submit" class="jsy-button" name="action" value="remove"><!-- glyph Delete -->Delete</button>
+      </div>
+    </section>
+    <output class="jsy-sr-only" data-status></output>
+    <div class="jsy-cluster">
+      <output data-message></output>
+      <button type="button" class="jsy-button" data-undo hidden>Undo</button>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,67 @@
+<div class="guide-intro">
+  <p>Ask once and clearly, let people read on while they decide, and keep every outside service away until the answer is yes.</p>
+</div>
+<div class="jsy-manual__examples">
+  <template data-example="Content that waits" data-note="The place of the film says what is missing and why. The link works without any permission." data-quick>
+    <div class="jsy-gate">
+      <div class="jsy-state__message">
+        <span class="jsy-state__sign"><!-- glyph Map pin --></span>
+        <h3>The map waits for your permission</h3>
+        <p>It comes from another site, which learns your address when the map loads.</p>
+        <div class="jsy-state__actions"><a class="jsy-link jsy-link--action" href="./coast.html">Read the list of places</a></div>
+      </div>
+    </div>
+  </template>
+  <template data-example="A short question" data-note="Two answers with the same weight. Nobody has to search for the way to refuse.">
+    <section class="jsy-consent" aria-labelledby="count-title">
+      <form class="jsy-consent__layout" action="#count-title">
+        <div class="jsy-consent__text">
+          <h3 class="jsy-consent__title" id="count-title" tabindex="-1">May we count your visit?</h3>
+          <p>We count pages for 30 days, without your name.</p>
+        </div>
+        <div class="jsy-consent__answers">
+          <button type="submit" class="jsy-button" name="count" value="no">Refuse</button>
+          <button type="submit" class="jsy-button" name="count" value="yes">Accept</button>
+        </div>
+      </form>
+    </section>
+  </template>
+  <template data-example="Notice, choices and a film" data-note="Refuse, then open Privacy choices and allow films. The film loads only then. The answer is kept in this page and forgotten when you leave." data-wide data-full>
+    <!-- example -->
+  </template>
+</div>
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Content that waits.</strong> Use a gate wherever something from another site belongs into your text.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Notice, choices and a film.</strong> Make the notice the last part of the page. It stays at the lower edge of the window and has a place of its own at the end, so it never covers the last lines. <a href="./example-consent.html">Open the page by itself</a> and read on without answering.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-consent</code></td><td>The notice, a named <code>section</code> and the last child of the page. It scrolls inside itself when the choices need more room.</td></tr>
+      <tr><td><code>.jsy-consent__layout</code></td><td>On the <code>form</code>. Words and answers stand side by side from 44em.</td></tr>
+      <tr><td><code>.jsy-consent__text</code></td><td>The question and one sentence.</td></tr>
+      <tr><td><code>.jsy-consent__title</code></td><td>The question. It takes the focus when somebody opens the notice again.</td></tr>
+      <tr><td><code>.jsy-consent__answers</code></td><td>Refuse and Accept with the same size and the same look. Leave <code>.jsy-button--primary</code> out here.</td></tr>
+      <tr><td><code>.jsy-consent__choices</code></td><td>The <code>details</code> with one switch for each purpose.</td></tr>
+      <tr><td><code>.jsy-consent__purposes</code></td><td>The <code>fieldset</code> around the switches.</td></tr>
+      <tr><td><code>.jsy-consent__purpose</code></td><td>One switch with the name of the purpose, who gets what and for how long.</td></tr>
+      <tr><td><code>.jsy-gate</code></td><td>The place of something that waits. Name the purpose in <code>data-purpose</code>. The script sets <code>data-jsy-state="open"</code>. Set <code>--jsy-gate-height</code> to the height of the content.</td></tr>
+      <tr><td><code>data-jsy-for="waiting"</code></td><td>The message inside the gate that leaves when the content is there.</td></tr>
+    </tbody>
+  </table>
+  <h2>What your page does</h2>
+  <p>Save <a href="./example-consent.js" download>example-consent.js</a> beside the HTML to try it.</p>
+  <ul>
+    <li>Load nothing from others before the answer. Keep the content of a gate in a <code>template</code>.</li>
+    <li>Leave every switch off until somebody turns it on. Closing the page is no answer.</li>
+    <li>Store the answer, its date and the version of the question. Ask again only when a purpose is added.</li>
+    <li>Keep Privacy choices in the footer of every page. Changing an answer takes as few steps as giving it.</li>
+    <li>Take content away again when its purpose is refused later, and delete what was stored for it.</li>
+    <li>The page behind the notice stays usable. Do not move the focus into the notice when a page opens.</li>
+  </ul>
+  <a href="./embeds.html">Ask for one film only →</a>
+</article>

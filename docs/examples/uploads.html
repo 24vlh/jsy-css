@@ -1,0 +1,87 @@
+<div id="sample" class="jsy" data-jsy-appearance="light">
+  <form class="jsy-stack" action="#uploads-heading" data-uploads aria-labelledby="uploads-heading">
+    <h3 id="uploads-heading" tabindex="-1">Add to the library</h3>
+    <label class="jsy-drop-area">
+      <input type="file" name="media" multiple accept="image/*,video/*" aria-describedby="uploads-rules">
+      <!-- glyph Upload large -->
+      <strong>Choose pictures or films</strong>
+      <span id="uploads-rules">Or drop them here. Up to 200 MB each.</span>
+    </label>
+    <button type="submit" class="jsy-button jsy-button--primary" data-plain>Send files</button>
+    <section class="jsy-stack jsy-stack--tight" aria-label="Files on their way" data-queue>
+      <div class="jsy-upload-summary">
+        <div class="jsy-upload-summary__text">
+          <strong data-count>1 of 4 uploaded</strong>
+          <small data-left>1 file needs you</small>
+        </div>
+        <button type="button" class="jsy-button" data-all hidden>Cancel all</button>
+        <progress class="jsy-progress" max="100" value="57" aria-label="All files"></progress>
+      </div>
+      <ul class="jsy-upload-list">
+      <li class="jsy-upload" data-jsy-state="done" data-size="4800000" data-sent="4800000">
+        <span class="jsy-upload__preview"><img src="./images/north-basin.svg" alt=""></span>
+        <div class="jsy-upload__text">
+          <bdi class="jsy-upload__name">north-basin-morning.svg</bdi>
+          <progress class="jsy-progress" max="100" value="0" aria-label="north-basin-morning.svg" hidden></progress>
+          <span class="jsy-upload__detail"><span class="jsy-status jsy-status--positive">Uploaded · 4.8 MB</span></span>
+        </div>
+        <div class="jsy-upload__actions">
+          <button type="button" class="jsy-button" data-again hidden>Try again</button>
+          <button type="button" class="jsy-button jsy-button--icon jsy-button--quiet" data-drop hidden><!-- glyph Close --></button>
+        </div>
+      </li>
+      <li class="jsy-upload" data-jsy-state="sending" data-size="62000000" data-sent="38400000">
+        <span class="jsy-upload__preview"><img src="./films/outer-pier.png" alt=""></span>
+        <div class="jsy-upload__text">
+          <bdi class="jsy-upload__name">outer-pier-walk.webm</bdi>
+          <progress class="jsy-progress" max="100" value="62" aria-label="outer-pier-walk.webm"></progress>
+          <span class="jsy-upload__detail">38.4 of 62.0 MB · 5.8 MB/s · 5 seconds left</span>
+        </div>
+        <div class="jsy-upload__actions">
+          <button type="button" class="jsy-button" data-again hidden>Try again</button>
+          <button type="button" class="jsy-button jsy-button--icon jsy-button--quiet" data-drop hidden><!-- glyph Close --></button>
+        </div>
+      </li>
+      <li class="jsy-upload" data-jsy-state="waiting" data-size="6200000" data-sent="0">
+        <span class="jsy-upload__preview"><img src="./images/south-quay.svg" alt=""></span>
+        <div class="jsy-upload__text">
+          <bdi class="jsy-upload__name">south-quay-roofs.svg</bdi>
+          <progress class="jsy-progress" max="100" value="0" aria-label="south-quay-roofs.svg" hidden></progress>
+          <span class="jsy-upload__detail"><span class="jsy-status jsy-status--waiting">Waiting · 6.2 MB</span></span>
+        </div>
+        <div class="jsy-upload__actions">
+          <button type="button" class="jsy-button" data-again hidden>Try again</button>
+          <button type="button" class="jsy-button jsy-button--icon jsy-button--quiet" data-drop hidden><!-- glyph Close --></button>
+        </div>
+      </li>
+      <li class="jsy-upload" data-jsy-state="failed" data-size="8100000" data-sent="3300000">
+        <span class="jsy-upload__preview"><img src="./images/western-inlet.svg" alt=""></span>
+        <div class="jsy-upload__text">
+          <bdi class="jsy-upload__name">western-inlet-paddler.svg</bdi>
+          <progress class="jsy-progress" max="100" value="0" aria-label="western-inlet-paddler.svg" hidden></progress>
+          <span class="jsy-upload__detail"><span class="jsy-status jsy-status--negative">The connection broke at 41%. The rest can follow</span></span>
+        </div>
+        <div class="jsy-upload__actions">
+          <button type="button" class="jsy-button" data-again hidden>Try again</button>
+          <button type="button" class="jsy-button jsy-button--icon jsy-button--quiet" data-drop hidden><!-- glyph Close --></button>
+        </div>
+      </li>
+      </ul>
+    </section>
+    <output class="jsy-sr-only"></output>
+    <template>
+      <li class="jsy-upload" data-jsy-state="waiting" data-size="0" data-sent="0">
+        <span class="jsy-upload__preview"><!-- glyph Image --></span>
+        <div class="jsy-upload__text">
+          <bdi class="jsy-upload__name"></bdi>
+          <progress class="jsy-progress" max="100" value="0" aria-label="File" hidden></progress>
+          <span class="jsy-upload__detail"><span class="jsy-status jsy-status--waiting"></span></span>
+        </div>
+        <div class="jsy-upload__actions">
+          <button type="button" class="jsy-button" data-again hidden>Try again</button>
+          <button type="button" class="jsy-button jsy-button--icon jsy-button--quiet" data-drop hidden><!-- glyph Close --></button>
+        </div>
+      </li>
+    </template>
+  </form>
+</div>

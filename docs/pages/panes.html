@@ -1,0 +1,57 @@
+<div class="guide-intro">
+  <p>Put a list, the work itself and its notes beside each other. Each pane scrolls alone, so the place in one is never lost in another. On a phone the three follow each other in one page.</p>
+</div>
+<div class="jsy-manual__examples">
+  <template data-example="One pane at the end" data-note="Without a menu the notes stand beside the work as soon as both fit." data-quick data-wide>
+    <div class="jsy-shell jsy-shell--framed">
+      <header class="jsy-shell__header"><strong class="jsy-shell__title">Morning report</strong></header>
+      <div class="jsy-shell__body">
+        <div class="jsy-shell__content">
+          <p>Four of six stations reported on time. The water rose to 2.41 m at Harbour entrance.</p>
+        </div>
+        <aside class="jsy-shell__aside" aria-label="Notes" style="--jsy-aside-size:16em">
+          <p>Check the battery at East channel before noon.</p>
+        </aside>
+      </div>
+    </div>
+  </template>
+  <template data-example="Three panes in one window" data-note="Scroll the pictures: the list stays and marks the picture you look at. Then make the example narrow. Below 64em the notes move under the pictures, below 44em everything is one page." data-wide data-full>
+    <!-- example -->
+  </template>
+</div>
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>One pane at the end.</strong> Add <code>.jsy-shell__aside</code> after the content of a <a href="./shells.html">shell</a>.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Three panes in one window.</strong> <code>.jsy-shell--window</code> makes the shell as high as its window. The menu, the content and the second pane then scroll on their own. The example needs no script.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-shell--window</code></td><td>Add to <code>.jsy-shell</code> on an application that fills its window. In a window lower than 30rem the page scrolls as a whole.</td></tr>
+      <tr><td><code>--jsy-shell-height</code></td><td>Set another height, such as <code>40rem</code> for a workspace inside a page. The default is <code>100dvh</code>.</td></tr>
+      <tr><td><code>.jsy-shell__aside</code></td><td>The second pane, for notes or properties. Place it after the content and give it a name.</td></tr>
+      <tr><td><code>--jsy-aside-size</code></td><td>Set its width on the pane. The default is 20em.</td></tr>
+      <tr><td><code>--jsy-sidebar-size</code></td><td>Set the width of the first pane on the sidebar. The default is 14em.</td></tr>
+    </tbody>
+  </table>
+  <h2>Where the panes stand</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Width of the shell</th><th>Menu, content and notes</th></tr></thead>
+    <tbody>
+      <tr><td>From 64em</td><td>Three columns</td></tr>
+      <tr><td>From 44em</td><td>The menu beside the content, the notes below the content</td></tr>
+      <tr><td>Below 44em</td><td>One column that scrolls with the page. The menu closes with one press</td></tr>
+    </tbody>
+  </table>
+  <p>The widths are in em, so large text moves the panes below each other earlier.</p>
+  <h2>What your page does</h2>
+  <ul>
+    <li>Give the content and the notes <code>tabindex="0"</code> when they hold no link or button. The arrow keys then scroll them.</li>
+    <li>Leave out a pane with <code>hidden</code>. The others take its place.</li>
+    <li>For a list whose details open and close, use the <a href="./panel-layout.html">side panel</a> with <code>.jsy-panel-layout--fill</code> inside the content.</li>
+  </ul>
+  <a href="./panel-layout.html">Open details beside a list →</a>
+</article>

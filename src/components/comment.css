@@ -1,0 +1,228 @@
+@import "../layers.css";
+
+@layer jsy.components {
+  :where(.jsy .jsy-comments) {
+    --_jsy-comment-indent: calc(2.5rem * var(--jsy-scale) + var(--jsy-gap-inline));
+    container: jsy-comments / inline-size;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--jsy-gap);
+    min-inline-size: 0;
+  }
+  :where(.jsy :is(.jsy-comments__list, .jsy-comment__replies)) {
+    margin: 0;
+    padding: 0;
+    list-style-type: "";
+  }
+  :where(.jsy .jsy-comments__list > li) {
+    margin: 0;
+    padding-block: var(--jsy-gap);
+    border-block-start: 1px solid var(--jsy-color-border);
+  }
+  /* In a long list the browser draws only the comments near the window. Search in the page and
+     links to a comment still work. */
+  :where(.jsy .jsy-comments__list) {
+    --_jsy-comment-drawing: visible;
+  }
+  :where(.jsy .jsy-comments__list:has(> li:nth-child(20))) {
+    --_jsy-comment-drawing: auto;
+  }
+  :where(.jsy .jsy-comments__list > li) {
+    content-visibility: var(--_jsy-comment-drawing);
+    contain-intrinsic-block-size: auto 10rem;
+    overflow-clip-margin: 1rem;
+  }
+
+  :where(.jsy .jsy-comment) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    column-gap: var(--jsy-gap-inline);
+    row-gap: 0;
+    align-items: center;
+    min-inline-size: 0;
+    scroll-margin-block: var(--jsy-gap);
+  }
+  /* The comment that a link leads to. */
+  :where(.jsy .jsy-comment:target) {
+    border-radius: var(--jsy-radius-small);
+    background-color: var(--jsy-color-action-soft);
+    box-shadow: 0 0 0 0.5rem var(--jsy-color-action-soft);
+    outline: var(--jsy-line-state) solid var(--jsy-color-action);
+    outline-offset: 0.5rem;
+  }
+  :where(.jsy .jsy-comment > *) {
+    grid-column: 2 / -1;
+  }
+  :where(.jsy .jsy-comment > .jsy-avatar) {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  :where(.jsy .jsy-comment > .jsy-composer) {
+    margin-block: 0.25rem 0.5rem;
+  }
+  :where(.jsy .jsy-comment__head) {
+    grid-column: 2;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 0.5rem;
+    margin: 0;
+    min-inline-size: 0;
+    color: var(--jsy-color-text-muted);
+    font-size: var(--jsy-type-small);
+    line-height: var(--jsy-line-height-small);
+  }
+  :where(.jsy .jsy-comment__name) {
+    color: var(--jsy-color-text);
+    font-size: var(--jsy-type-body);
+    font-weight: 600;
+    line-height: var(--jsy-line-height-body);
+  }
+  /* The time leads to this one comment. */
+  :where(.jsy a.jsy-comment__time) {
+    display: inline-block;
+    padding-block: max(0px, (1.5rem - 1lh) / 2);
+    color: inherit;
+    text-decoration: none;
+  }
+  @media (hover: hover) {
+    :where(.jsy a.jsy-comment__time:hover) {
+      color: var(--jsy-color-text);
+      text-decoration: underline;
+    }
+  }
+  :where(.jsy .jsy-comment__more) {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  :where(.jsy .jsy-comment__text) {
+    max-inline-size: var(--jsy-content-measure);
+    margin: 0;
+    overflow-wrap: anywhere;
+    text-wrap: pretty;
+  }
+  :where(.jsy .jsy-comment__actions) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 0.25rem;
+    font-size: var(--jsy-type-small);
+  }
+  /* High contrast gives a quiet button a frame. It keeps a distance to the words above it. */
+  @media (forced-colors: active) {
+    :where(.jsy .jsy-comment__actions) {
+      margin-block-start: 0.25rem;
+    }
+  }
+  /* A quiet button brings its own distance to the text above. A filled one needs it. */
+  :where(.jsy .jsy-comment__actions:has(> .jsy-button:first-child:not(.jsy-button--quiet))) {
+    margin-block-start: 0.5rem;
+  }
+  :where(.jsy .jsy-comment__actions:not(:has(> :not([hidden])))) {
+    display: none;
+  }
+  /* One level of answers. A longer exchange stays on this level. */
+  :where(.jsy .jsy-comment__thread) {
+    margin-inline-start: var(--_jsy-comment-indent);
+  }
+  :where(.jsy .jsy-comment__replies > li) {
+    margin: 0;
+    padding-block: 0.5rem;
+  }
+  :where(.jsy .jsy-comment__replies > li:last-child) {
+    padding-block-end: 0;
+  }
+  /* A narrow column gives the words its whole width. */
+  @container jsy-comments (inline-size < 34em) {
+    :where(.jsy .jsy-comment > :not(.jsy-avatar, .jsy-comment__head, .jsy-comment__more)) {
+      grid-column: 1 / -1;
+    }
+    :where(.jsy .jsy-comment__thread) {
+      margin-inline-start: 0;
+    }
+    :where(.jsy .jsy-comment__replies) {
+      padding-inline-start: var(--jsy-gap);
+      border-inline-start: 2px solid var(--jsy-color-border);
+    }
+  }
+
+  /* A field that grows with the words, with its buttons inside the same frame. */
+  :where(.jsy .jsy-composer) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+    margin: 0;
+    min-inline-size: 0;
+  }
+  :where(.jsy .jsy-composer__frame) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    border: 1px solid var(--jsy-color-border-strong);
+    border-radius: var(--jsy-radius-panel);
+    background-color: var(--jsy-color-raised);
+  }
+  :where(.jsy .jsy-composer__frame:is(:hover, :focus-within)) {
+    border-color: var(--jsy-color-text-muted);
+  }
+  :where(.jsy .jsy-composer__frame:has(> :focus-visible)) {
+    outline: var(--jsy-focus-width) solid var(--jsy-color-focus);
+    outline-offset: 0;
+  }
+  :where(.jsy textarea.jsy-composer__text) {
+    inline-size: 100%;
+    min-block-size: calc(var(--jsy-composer-lines, 2) * 1lh + 1.25rem);
+    max-block-size: calc(14lh + 1.25rem);
+    padding: 0.625rem 0.875rem;
+    border: 0;
+    outline: none;
+    background: none;
+    color: var(--jsy-color-text);
+    line-height: var(--jsy-line-height-body);
+    resize: none;
+    field-sizing: content;
+  }
+  :where(.jsy .jsy-composer__text)::placeholder {
+    color: var(--jsy-color-text-muted);
+    opacity: 1;
+  }
+  :where(.jsy .jsy-composer__text[readonly]) {
+    color: var(--jsy-color-text-muted);
+  }
+  :where(.jsy .jsy-composer__foot) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: end;
+    gap: 0.5rem;
+    padding-block: 0 0.375rem;
+    padding-inline: 0.875rem 0.375rem;
+  }
+  :where(.jsy .jsy-composer__count) {
+    margin-inline-end: auto;
+    color: var(--jsy-color-text-muted);
+    font-size: var(--jsy-type-small);
+    line-height: var(--jsy-line-height-small);
+    font-variant-numeric: tabular-nums;
+  }
+  :where(.jsy .jsy-composer[data-jsy-over] .jsy-composer__count) {
+    color: var(--jsy-color-negative);
+    font-weight: 600;
+  }
+  :where(.jsy .jsy-composer[data-jsy-over] > .jsy-composer__frame) {
+    border-color: var(--jsy-color-negative);
+  }
+  @media (forced-colors: active) {
+    :where(.jsy .jsy-comment:target) {
+      outline: 2px solid Highlight;
+    }
+  }
+  @media print {
+    :where(.jsy .jsy-comments__list > li) {
+      break-inside: avoid;
+      content-visibility: visible;
+    }
+    :where(.jsy :is(.jsy-comment__actions, .jsy-comment__more, .jsy-composer)) {
+      display: none;
+    }
+  }
+}

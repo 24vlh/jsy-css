@@ -1,0 +1,23 @@
+/* The type specimen of this page. */
+.specimen {
+  container-type: inline-size;
+}
+.specimen .letters {
+  color: var(--jsy-color-action);
+  font-size: min(14em, 32cqi);
+  line-height: 1;
+  letter-spacing: -0.06em;
+}
+.specimen .alphabet {
+  max-inline-size: none;
+  font-size: var(--jsy-type-heading);
+}
+.specimen .lead {
+  font-size: var(--jsy-type-lead);
+}
+.specimen:has([value="600"]:checked) :is(.letters, .alphabet) {
+  font-weight: 600;
+}
+.specimen:has([value="700"]:checked) :is(.letters, .alphabet) {
+  font-weight: 700;
+}

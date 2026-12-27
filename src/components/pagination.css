@@ -1,0 +1,86 @@
+@import "../layers.css";
+
+@layer jsy.components {
+  :where(.jsy .jsy-pagination) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem;
+    font-variant-numeric: tabular-nums;
+  }
+  :where(.jsy .jsy-pagination__page) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: var(--jsy-control-target);
+    min-block-size: var(--jsy-control-target);
+    padding: 0.25em 0.5em;
+    border-radius: var(--jsy-radius-default);
+    border: 1px solid transparent;
+    color: var(--jsy-color-text);
+    background: transparent;
+  }
+  :where(.jsy .jsy-pagination__page:is(:any-link, :enabled):hover) {
+    background-color: var(--jsy-color-hover);
+    box-shadow: inset 0 0 0 var(--jsy-line-state) var(--jsy-color-action);
+    color: var(--jsy-color-text);
+  }
+  :where(.jsy .jsy-pagination__page[aria-current="page"]) {
+    border-color: var(--jsy-color-action);
+    background: var(--jsy-color-action-soft);
+    box-shadow: inset 0 0 0 1px var(--jsy-color-action);
+    font-weight: 600;
+  }
+  :where(.jsy .jsy-pagination__page:disabled) {
+    color: var(--jsy-color-disabled);
+    border: 1px var(--jsy-line-disabled) var(--jsy-color-disabled-border);
+  }
+  /* Of many pages only the first, the last and the neighbours of the current one have a number. */
+  :where(.jsy .jsy-pagination__gap) {
+    min-inline-size: 1.5em;
+    color: var(--jsy-color-text-muted);
+    text-align: center;
+  }
+  :where(.jsy .jsy-pagination:has(> .jsy-pagination__position)) {
+    container: jsy-pagination / inline-size;
+    inline-size: 100%;
+  }
+  @media print {
+    :where(.jsy .jsy-pagination) {
+      display: none;
+    }
+  }
+  @media (forced-colors: active) {
+    :where(.jsy .jsy-pagination__page[aria-current="page"]) {
+      border: 2px solid Highlight;
+      text-decoration: underline double;
+    }
+  }
+}
+
+@layer jsy.joins {
+  :where(.jsy .jsy-pagination__position) {
+    display: none;
+    flex: 1;
+    text-align: center;
+  }
+  /* A phone says it in words. The two buttons keep their places. */
+  @container jsy-pagination (inline-size < 30em) {
+    :where(.jsy :is(.jsy-pagination__page, .jsy-pagination__gap)) {
+      display: none;
+    }
+    :where(.jsy .jsy-pagination__position) {
+      display: block;
+    }
+  }
+  /* With large text the words take a line of their own above the buttons. */
+  @container jsy-pagination (inline-size < 18em) {
+    :where(.jsy .jsy-pagination__position) {
+      order: -1;
+      flex-basis: 100%;
+    }
+    :where(:where(.jsy .jsy-pagination > *):is(.jsy-pagination__position ~ *)) {
+      margin-inline-start: auto;
+    }
+  }
+}

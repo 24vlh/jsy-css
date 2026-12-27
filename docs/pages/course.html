@@ -1,0 +1,60 @@
+<div class="guide-intro">
+  <p>Show what a course contains, how long each lesson takes and where to go on. A returning member finds the next lesson at once.</p>
+</div>
+<div class="jsy-manual__examples">
+  <template data-example="The lessons of one module" data-note="A tick, a filled ring and an empty ring. The words beside them say the same." data-quick>
+    <ol class="jsy-course__lessons">
+      <li><a class="jsy-course__lesson" href="./video.html" data-jsy-state="done"><span class="jsy-course__name">What a gauge measures<small>Done</small></span><small>4 min</small></a></li>
+      <li><a class="jsy-course__lesson" href="./figures.html" aria-current="step"><span class="jsy-course__name">Read a mark on the quay<small>Continue here</small></span><small>5 min</small></a></li>
+      <li><a class="jsy-course__lesson" href="./single-choice.html"><span class="jsy-course__name">Try three marks yourself<small>Not started</small></span><small>4 min</small></a></li>
+    </ol>
+  </template>
+  <template data-example="Not open yet" data-note="Say what opens the lesson. It is text and no link, so nobody runs into a closed door.">
+    <ol class="jsy-course__lessons">
+      <li><span class="jsy-course__lesson" data-jsy-state="locked"><span class="jsy-course__name">Open coast and sheltered bay<small>Opens after module 2</small></span><small>6 min</small></span></li>
+      <li><span class="jsy-course__lesson" data-jsy-state="locked"><span class="jsy-course__name">Night readings<small>Opens on 12 January</small></span><small>9 min</small></span></li>
+    </ol>
+  </template>
+  <template data-example="A course with three modules" data-note="Open a module to see its lessons. Mark the current lesson as done: the next one takes its place, and the last module opens when the second is complete." data-wide data-full>
+    <!-- example -->
+  </template>
+</div>
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>The lessons of one module.</strong> Use the list alone when a course has only a few lessons.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>A course with three modules.</strong> Each module is an ordinary <a href="./disclosures.html">disclosure</a>. Open the one with the current lesson and leave the others closed.</p>
+  <!-- implementation -->
+  <h2>The states of a lesson</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>State</th><th>In the HTML</th><th>Words beside the name</th></tr></thead>
+    <tbody>
+      <tr><td>Not started</td><td>A link</td><td>Not started</td></tr>
+      <tr><td>Current</td><td>A link with <code>aria-current="step"</code>, once in the course</td><td>Continue here</td></tr>
+      <tr><td>Done</td><td>A link with <code>data-jsy-state="done"</code></td><td>Done</td></tr>
+      <tr><td>Locked</td><td>A <code>span</code> with <code>data-jsy-state="locked"</code></td><td>What opens it</td></tr>
+    </tbody>
+  </table>
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-course</code></td><td>Hold the header and the modules.</td></tr>
+      <tr><td><code>.jsy-course__header</code></td><td>Hold the name, the total progress and the link to the next lesson.</td></tr>
+      <tr><td><code>.jsy-course__module</code></td><td>Use on a <code>span</code> inside <code>summary</code>. The name comes first and the number of finished lessons in <code>small</code>.</td></tr>
+      <tr><td><code>.jsy-course__lessons</code></td><td>Use on the ordered list of lessons. It also works without a module.</td></tr>
+      <tr><td><code>.jsy-course__lesson</code></td><td>Use on the link, or on a <code>span</code> while the lesson is locked. The whole row is the target.</td></tr>
+      <tr><td><code>.jsy-course__name</code></td><td>Hold the name and the state in <code>small</code>. The kind and the duration follow in another <code>small</code>.</td></tr>
+    </tbody>
+  </table>
+  <h2>What your page does</h2>
+  <ul>
+    <li>Save the state of each lesson for the member and send the finished page. The outline works without a script.</li>
+    <li>Repeat the number of finished lessons in words beside the progress bar.</li>
+    <li>Name the next lesson on the main button, so the first press is the right one.</li>
+    <li>Turn a locked lesson into a link when it opens. Announce the change in an <code>output</code>.</li>
+  </ul>
+  <p>Save <a href="./example-course.js" download>example-course.js</a> beside the HTML to try the change of states. Nothing is stored, and a reload starts again.</p>
+  <a href="./playlist.html">Play the films of a course in a row →</a>
+</article>

@@ -1,0 +1,85 @@
+<div class="guide-intro">
+  <p>Keep a list and the details of one item in view together. Use this when an item is always chosen. When the details open only on request, use a <a href="./panel-layout.html">list with side panel</a>.</p>
+</div>
+<div class="jsy-manual__examples">
+  <template data-example="Browse a two-pane reference" data-note="Follow a heading from the left pane. When the space is narrow the detail pane moves below the list." data-quick data-wide>
+    <div class="jsy-panel-layout jsy-panel-layout--split">
+      <div class="jsy-panel-layout__panes">
+        <nav class="jsy-panel-layout__list" aria-label="Storage topics">
+          <ul class="jsy-collection">
+            <li class="jsy-collection__row"><a class="jsy-collection__item" href="#used-space">Used space</a></li>
+            <li class="jsy-collection__row"><a class="jsy-collection__item" href="#free-space">Free space</a></li>
+          </ul>
+        </nav>
+        <div class="jsy-panel-layout__detail jsy-stack">
+          <section id="used-space" tabindex="-1"><h3>Used space</h3><p>24 GB of documents and images.</p></section>
+          <section id="free-space" tabindex="-1"><h3>Free space</h3><p>8 GB available for new files.</p></section>
+        </div>
+      </div>
+    </div>
+  </template>
+  <template data-example="An exact share" data-note="Move the slider one step at a time or drag the line. Both show the same width. Usual width takes your change back." data-script="list-width" data-wide>
+    <div class="jsy-panel-layout jsy-panel-layout--split">
+      <div class="jsy-panel-layout__share" hidden>
+        <label for="readings-share">Width of the list</label>
+        <input type="range" class="jsy-range" id="readings-share" aria-controls="reading-list">
+        <span data-share aria-hidden="true"></span>
+        <button type="button" class="jsy-button jsy-button--quiet">Usual width</button>
+      </div>
+      <div class="jsy-panel-layout__panes">
+        <nav class="jsy-panel-layout__list" aria-label="Readings" id="reading-list">
+          <ul class="jsy-collection">
+            <li class="jsy-collection__row"><a class="jsy-collection__item" href="#reading-harbour" aria-current="true">Harbour entrance</a></li>
+            <li class="jsy-collection__row"><a class="jsy-collection__item" href="./records.html">All readings</a></li>
+          </ul>
+        </nav>
+        <!-- biome-ignore lint/a11y/useSemanticElements: A reader moves this one with the keys. A rule holds no value. -->
+        <div class="jsy-panel-layout__divider" role="separator" tabindex="0" aria-label="Width of the list" aria-orientation="vertical" aria-controls="reading-list" aria-valuemin="28" aria-valuemax="60" aria-valuenow="36" hidden></div>
+        <div class="jsy-panel-layout__detail jsy-stack">
+          <section id="reading-harbour" tabindex="-1"><h3>Harbour entrance</h3><p>2.41 m at 08:00, 12 cm above the forecast.</p></section>
+        </div>
+      </div>
+    </div>
+  </template>
+  <template data-example="Single inspector" data-note="When the selection never changes, present just the properties without a list." data-wide>
+    <dl class="jsy-facts">
+      <div><dt>Recorded</dt><dd>12:30</dd></div>
+      <div><dt>Water level</dt><dd>1.8 m</dd></div>
+    </dl>
+  </template>
+  <template data-example="Choose an item and read its details" data-note="Choose an environment to read its properties. Search for a name. When nothing matches, the old properties disappear. Make the example narrow and the details follow the list." data-wide data-full>
+    <!-- example -->
+  </template>
+</div>
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Browse a two-pane reference.</strong> Place the list and details side by side in <code>.jsy-panel-layout__panes</code>. Use unique fragment targets to make the links work in both the wide and stacked layouts.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Choose an item and read its details.</strong> Keep the list before the details in reading order. In a narrow space, move the focus to the details and offer a way back to the list.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-panel-layout</code></td><td>Scope a list and what is shown beside it.</td></tr>
+      <tr><td><code>.jsy-panel-layout--split</code></td><td>Add to <code>.jsy-panel-layout</code> to keep the details in view beside a longer list. Longer than the window, they scroll on their own. In a narrow space they follow the list. In a dialog or an application that fills its window they move with the list.</td></tr>
+      <tr><td><code>.jsy-panel-layout__divider</code></td><td>Place between the list and the details when the reader may change their widths. It needs a script. Leave it <code>hidden</code> until the script runs.</td></tr>
+      <tr><td><code>.jsy-panel-layout__share</code></td><td>Place above the panes when the exact share matters. It holds a label, a <code>.jsy-range</code>, the number in <code>data-share</code> and a button back to the usual width. Leave it out where dragging is enough.</td></tr>
+      <tr><td><code>--jsy-list-width</code></td><td>Set the width of the list on <code>.jsy-panel-layout__panes</code> when there is a divider. The default is 36%.</td></tr>
+      <tr><td><code>.jsy-panel-layout__detail</code></td><td>Place the selected record’s content in the detail region.</td></tr>
+      <tr><td><code>.jsy-panel-layout__list</code></td><td>Contain the selectable records.</td></tr>
+      <tr><td><code>.jsy-panel-layout__panes</code></td><td>Place the list and the details beside each other from 42em.</td></tr>
+    </tbody>
+  </table>
+  <h2>Keep a selection in context</h2>
+  <p>Place <code>.jsy-panel-layout__list</code> and <code>.jsy-panel-layout__detail</code> inside <code>.jsy-panel-layout__panes</code> within a <code>.jsy-panel-layout</code> container. Use a <a href="./collection.html">collection</a> for the list and give each link a name. Without scripts each link leads to a visible properties section.</p>
+  <p>When another item is shown, set <code>scrollTop</code> of the details to 0, so that it begins with its title. Give the details <code>tabindex="0"</code> when they hold no link or button. The arrow keys then scroll them.</p>
+  <p>Save <a href="./example-list-details.js" download>example-list-details.js</a> beside the HTML to filter the list, show one selection and change the width of the list. This example keeps the selected item when it matches the filter. Otherwise the first match becomes current. No match hides the old properties.</p>
+  <p>The list takes 36% of the width. Below 42em of available space the details follow it. Follow a link to the details and use Back to list to return.</p>
+  <h2>Let the reader change the width</h2>
+  <p>The divider is a separator that can be focused. Drag it, or use the arrow keys, Home and End. One press goes to the next width, for a reader who cannot drag. Enter or a double click returns to the usual width, and Escape ends a drag without a change. Set the smallest, the largest and the usual width with <code>aria-valuemin</code>, <code>aria-valuemax</code> and <code>aria-valuenow</code>.</p>
+  <p>Keep the chosen width and use it when the page opens again. The example stores it in the browser. In a narrow space the divider is gone and the choice stays for a wide window.</p>
+  <p>Where the exact share matters, add <code>.jsy-panel-layout__share</code>. Give its slider the same <code>aria-controls</code> as the divider. The script then takes the limits from the divider and keeps both in step, also with several layouts on one page or one inside the other. In a narrow space it is gone together with the divider.</p>
+  <a href="./desktop.html">Open the desktop manager →</a>
+</article>

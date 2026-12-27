@@ -1,0 +1,116 @@
+@import "../layers.css";
+
+@layer jsy.components {
+  :where(.jsy .jsy-story, .jsy .jsy-story__copy) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--jsy-gap-inline);
+    align-content: start;
+    min-inline-size: 0;
+  }
+  :where(.jsy .jsy-story__copy > *) {
+    margin: 0;
+    min-inline-size: 0;
+  }
+  :where(.jsy .jsy-story__title) {
+    font-size: var(--jsy-type-heading);
+    line-height: var(--jsy-line-height-heading);
+  }
+  :where(.jsy .jsy-story__title a) {
+    color: var(--jsy-color-text);
+    text-decoration: underline;
+    text-decoration-color: var(--jsy-color-action);
+    text-underline-offset: 0.15em;
+  }
+  :where(.jsy .jsy-story__title a:hover) {
+    color: var(--jsy-color-action-hover);
+    text-decoration-thickness: 0.12em;
+  }
+  :where(.jsy .jsy-story__meta) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25em var(--jsy-gap-inline);
+    padding: 0;
+    margin: 0;
+    list-style-type: "";
+    font-size: var(--jsy-type-small);
+    color: var(--jsy-color-text-muted);
+    line-height: 1.45;
+  }
+  :where(.jsy .jsy-story__meta > li) {
+    min-inline-size: 0;
+    margin: 0;
+  }
+  :where(.jsy .jsy-story__meta > li + li) {
+    border-inline-start: 1px solid var(--jsy-color-border-strong);
+    padding-inline-start: var(--jsy-gap-inline);
+  }
+  :where(.jsy .jsy-story--lead) {
+    gap: var(--jsy-gap);
+  }
+  :where(.jsy .jsy-story--lead .jsy-story__title) {
+    font-size: var(--jsy-type-title);
+    line-height: var(--jsy-line-height-title);
+  }
+  /* A summary with no illustration uses the entire row. */
+  :where(.jsy .jsy-story--row) {
+    display: flex;
+    flex-flow: row wrap;
+    align-items: center;
+    gap: var(--jsy-gap);
+  }
+  :where(.jsy .jsy-story--row > .jsy-story__media) {
+    flex: 1 1 12em;
+    min-inline-size: 0;
+  }
+  :where(.jsy .jsy-story--row > .jsy-story__copy) {
+    flex: 3 1 23em;
+  }
+  /* The link of the title covers the whole story. Other links and buttons lie above it. */
+  :where(.jsy .jsy-story:has(.jsy-story__open)) {
+    position: relative;
+    isolation: isolate;
+  }
+  :where(.jsy .jsy-story__open)::after {
+    content: "";
+    position: absolute;
+    inset: calc(-1 * var(--jsy-gap-inline) / 2);
+    border-radius: var(--jsy-radius-default);
+  }
+  :where(.jsy .jsy-story__open:focus-visible)::after {
+    outline: var(--jsy-focus-width) solid var(--jsy-color-focus);
+  }
+  :where(.jsy .jsy-story:has(.jsy-story__open)) {
+    --_jsy-story-place: relative;
+    --_jsy-story-level: 1;
+  }
+  @media (hover: hover) {
+    :where(.jsy .jsy-story__open:hover)::after {
+      background-color: var(--jsy-color-hover);
+      box-shadow: inset 0 0 0 var(--jsy-line-state) var(--jsy-color-action);
+    }
+  }
+  :where(.jsy .jsy-story__open:active)::after {
+    background-color: var(--jsy-color-pressed);
+  }
+  @media print {
+    :where(.jsy .jsy-story) {
+      break-inside: avoid;
+    }
+  }
+}
+
+/* The whole story is one link. Whatever else a person can press in it lies above that link. */
+@layer jsy.layout {
+  :where(.jsy .jsy-story :is(a, button):not(.jsy-story__open)) {
+    position: var(--_jsy-story-place, revert-layer);
+    z-index: var(--_jsy-story-level, revert-layer);
+  }
+}
+
+@layer jsy.joins {
+  :where(.jsy .jsy-story__open:focus-visible) {
+    outline: none;
+  }
+}

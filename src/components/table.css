@@ -1,0 +1,381 @@
+@import "../layers.css";
+
+@layer jsy.components {
+  /* The scroll region contains wide comparisons, even inside a narrow grid cell. */
+  :where(.jsy .jsy-table-scroll) {
+    container: jsy-table / inline-size;
+    display: grid;
+    align-content: start;
+    isolation: isolate;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    overflow: auto;
+    overscroll-behavior-inline: contain;
+    /* Reveal the entire focused action when only its edge was visible. */
+    scroll-padding-inline: min(6em, 30%);
+    /* The lines between the rows are enough. */
+    border: 1px solid var(--jsy-color-frame);
+  }
+  /* A soft edge says that more columns follow on that side. It lies in the cell of the table. */
+  :where(.jsy .jsy-table-scroll > table) {
+    grid-area: 1 / 1;
+  }
+  :where(.jsy .jsy-table-scroll)::before,
+  :where(.jsy .jsy-table-scroll)::after {
+    content: "";
+    grid-area: 1 / 1;
+    position: sticky;
+    z-index: 3;
+    inline-size: 1.5rem;
+    pointer-events: none;
+    background: linear-gradient(
+      to right,
+      transparent,
+      color-mix(in srgb, var(--jsy-color-text) calc(1.25 * var(--jsy-state-pressed)), transparent)
+    );
+    border-inline-end: var(--jsy-line-state) dashed var(--jsy-color-text);
+    opacity: 0;
+    transition: opacity var(--jsy-motion-duration) var(--jsy-motion-easing);
+  }
+  :where(.jsy .jsy-table-scroll)::before {
+    inset-inline-start: 0;
+    justify-self: start;
+  }
+  :where(.jsy .jsy-table-scroll)::after {
+    inset-inline-end: 0;
+    justify-self: end;
+  }
+  :where(.jsy .jsy-table-scroll:dir(ltr))::before,
+  :where(.jsy .jsy-table-scroll:dir(rtl))::after {
+    scale: -1 1;
+  }
+  /* The line of a pinned column says it already. */
+  :where(.jsy .jsy-table-scroll:has(> .jsy-table--pinned))::before {
+    display: none;
+  }
+  @supports (container-type: scroll-state) {
+    :where(.jsy .jsy-table-scroll) {
+      container-type: inline-size scroll-state;
+    }
+    @container jsy-table scroll-state(scrollable: inline-start) {
+      :where(.jsy .jsy-table-scroll)::before {
+        opacity: 1;
+      }
+    }
+    @container jsy-table scroll-state(scrollable: inline-end) {
+      :where(.jsy .jsy-table-scroll)::after {
+        opacity: 1;
+      }
+    }
+  }
+  /* Without that question the scroll position itself draws the edge. */
+  @supports (animation-timeline: scroll()) and (not (container-type: scroll-state)) {
+    :where(.jsy .jsy-table-scroll)::before,
+    :where(.jsy .jsy-table-scroll)::after {
+      animation: jsy-table-edge linear both;
+      animation-timeline: scroll(nearest inline);
+      animation-range: 0 3rem;
+    }
+    :where(.jsy .jsy-table-scroll)::after {
+      animation-direction: reverse;
+      animation-range: calc(100% - 3rem) 100%;
+    }
+  }
+  @keyframes jsy-table-edge {
+    to {
+      opacity: 1;
+    }
+  }
+  :where(.jsy table.jsy-table) {
+    inline-size: 100%;
+    min-inline-size: var(--jsy-table-min, auto);
+    border-collapse: separate;
+    border-spacing: 0;
+    font: inherit;
+    text-align: start;
+    color: var(--jsy-color-text);
+    background: var(--jsy-color-ground);
+  }
+  :where(.jsy .jsy-table > caption) {
+    text-align: start;
+    padding: var(--jsy-row-padding) var(--jsy-gap);
+    font-weight: 600;
+  }
+  :where(.jsy .jsy-table-scroll > .jsy-table > caption) {
+    position: sticky;
+    inset-inline-start: 0;
+    z-index: 4;
+    /* One pixel less, because a frame of 500.4 pixels would round to a table that scrolls. */
+    inline-size: calc(100cqi - 1px);
+    background: var(--jsy-color-ground);
+  }
+  :where(.jsy .jsy-table > :is(thead, tbody, tfoot) > tr > :is(th, td)) {
+    padding: var(--jsy-row-padding) var(--jsy-gap);
+    text-align: start;
+    vertical-align: middle;
+    border-block-end: 1px solid var(--jsy-color-border);
+    background: inherit;
+  }
+  /* In a scroll area a word stays whole and the table scrolls instead. */
+  :where(.jsy .jsy-table-scroll > .jsy-table > :is(thead, tbody, tfoot) > tr > :is(th, td)) {
+    overflow-wrap: break-word;
+  }
+  :where(.jsy .jsy-table > :is(thead, tfoot) > tr) {
+    background: var(--jsy-color-ground);
+    font-weight: 600;
+  }
+  :where(.jsy .jsy-table > thead > tr > th) {
+    color: var(--jsy-color-text-muted);
+    font-size: var(--jsy-type-small);
+    line-height: var(--jsy-line-height-small);
+  }
+  :where(.jsy .jsy-table > tbody > tr) {
+    background: var(--jsy-color-ground);
+  }
+  /* Opaque, because a pinned cell covers the cells that scroll below it. */
+  :where(.jsy .jsy-table > tbody > tr:is(:hover, :focus-within)) {
+    background: color-mix(
+      in srgb,
+      var(--jsy-color-text) var(--jsy-state-hover),
+      var(--jsy-color-ground)
+    );
+  }
+  /* A ticked row and the open one have the colour, and in high contrast a frame. The open row also has the bar. */
+  :where(
+    .jsy
+      .jsy-table
+      > tbody
+      > tr:is(:has(> .jsy-selection__cell :checked), [aria-current]:not([aria-current="false"]))
+  ) {
+    background: var(--jsy-color-action-soft);
+    /* The place of the bar and of the frame. */
+    position: relative;
+  }
+  :where(.jsy .jsy-table > tbody > tr:has(> .jsy-selection__cell :checked):hover) {
+    background: color-mix(
+      in srgb,
+      var(--jsy-color-text) var(--jsy-state-hover),
+      var(--jsy-color-action-soft)
+    );
+  }
+  /* The frame lies above the cells, because a cell that stays in view would cover its part of it. */
+  :where(
+    .jsy
+      .jsy-table
+      > tbody
+      > tr:is(:has(> .jsy-selection__cell :checked), [aria-current]:not([aria-current="false"]))
+  )::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border: var(--jsy-line-state) solid var(--jsy-color-action);
+    pointer-events: none;
+  }
+  :where(
+    .jsy .jsy-table > tbody > tr[aria-current]:not([aria-current="false"]) > :first-child
+  )::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    inline-size: var(--jsy-line-selected);
+    border-radius: calc(var(--jsy-line-selected) / 2);
+    background-color: var(--jsy-color-action);
+  }
+  :where(.jsy .jsy-table > :last-child > tr:last-child > :is(th, td)) {
+    border-block-end: 0;
+  }
+  :where(.jsy .jsy-table > :is(thead, tbody, tfoot) > tr > th) {
+    font-weight: 600;
+  }
+  :where(.jsy .jsy-table__number) {
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+  }
+  /* 12.4 / 50 is one value. Only the words of a heading may wrap. */
+  :where(.jsy .jsy-table td.jsy-table__number) {
+    white-space: nowrap;
+  }
+  :where(.jsy .jsy-table__sort) {
+    overflow-wrap: normal;
+    min-block-size: var(--jsy-control-target);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5em;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    font: inherit;
+    text-align: inherit;
+    color: inherit;
+  }
+  :where(.jsy .jsy-table__sort:hover, .jsy .jsy-table th[aria-sort] > .jsy-table__sort) {
+    color: var(--jsy-color-action);
+    text-decoration: underline;
+    text-underline-offset: 0.22em;
+  }
+  :where(.jsy .jsy-table th:has(> .jsy-table__sort:not([hidden]))) {
+    padding-block: 0.25rem;
+  }
+
+  /* Leave room for complete header words before scrolling the comparison. */
+  @container jsy-table (inline-size < 30em) {
+    :where(
+      .jsy .jsy-table > caption,
+      .jsy .jsy-table > :is(thead, tbody, tfoot) > tr > :is(th, td)
+    ) {
+      padding-inline: var(--jsy-gap-inline);
+    }
+  }
+  :where(.jsy .jsy-table--actions > tbody > tr > :is(th, td)) {
+    padding-block: calc(var(--jsy-row-padding) / 2);
+  }
+
+  /* Keep a short screen free of competing vertical scroll areas. */
+  @media (height >= 36rem) {
+    :where(.jsy .jsy-table-scroll--sticky) {
+      max-block-size: var(--jsy-table-height, 16em);
+      scroll-padding-block-start: 5em;
+      scroll-padding-block-end: 2em;
+    }
+    :where(.jsy .jsy-table-scroll--sticky > .jsy-table > thead) {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 2;
+    }
+  }
+
+  /* Keep the label within the viewport even when the row can no longer be pinned. A column of tick boxes
+     can stand before it. */
+  :where(.jsy .jsy-table--pinned) {
+    table-layout: fixed;
+  }
+  :where(.jsy .jsy-table--pinned:has(> thead > tr > .jsy-selection__cell:first-child)) {
+    --_jsy-table-ticks: calc(var(--jsy-control-target) + 0.5rem);
+  }
+  :where(.jsy .jsy-table--pinned > thead > tr > th:nth-child(1 of :not(.jsy-selection__cell))) {
+    inline-size: min(12em, 90cqi);
+  }
+  @container jsy-table (inline-size >= 32em) {
+    :where(
+      .jsy
+        .jsy-table--pinned
+        > :is(thead, tbody, tfoot)
+        > tr
+        > th:nth-child(1 of :not(.jsy-selection__cell))
+    ) {
+      position: sticky;
+      inset-inline-start: var(--_jsy-table-ticks, 0px);
+      z-index: 1;
+      border-inline-end: 1px solid var(--jsy-color-border-strong);
+    }
+    :where(
+      .jsy
+        .jsy-table--pinned
+        tr
+        > :not(:first-child, th:nth-child(1 of :not(.jsy-selection__cell)))
+        :focus
+    ) {
+      scroll-margin-inline-start: calc(13em + var(--_jsy-table-ticks, 0px));
+    }
+  }
+  /* Opt in for records that still make sense one at a time. Repeat the
+     column names in the cells so the visible labels can wrap independently. */
+  :where(.jsy .jsy-table__label) {
+    display: none;
+  }
+  @container jsy-table (inline-size < 34em) {
+    :where(.jsy .jsy-table--stacked > thead) {
+      position: absolute;
+      clip-path: inset(50%);
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+    }
+    :where(.jsy .jsy-table--stacked > tbody > tr) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.375em;
+      padding: var(--jsy-gap-inline);
+    }
+    :where(:where(.jsy .jsy-table--stacked > tbody > tr):is(tr:not([hidden]) ~ tr)) {
+      border-block-start: 1px solid var(--jsy-color-border);
+    }
+    :where(.jsy .jsy-table-scroll > .jsy-table--stacked > tbody > tr > :is(th, td)) {
+      overflow-wrap: anywhere;
+      white-space: normal;
+    }
+    :where(.jsy .jsy-table--stacked > tbody > tr > :is(th, td)) {
+      padding: 0;
+      min-inline-size: 0;
+      border-block-end: 0;
+    }
+    :where(.jsy .jsy-table--stacked > tbody > tr > td) {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.125em var(--jsy-gap-inline);
+      justify-content: space-between;
+    }
+    :where(.jsy .jsy-table--stacked .jsy-table__label) {
+      display: inline;
+      font-size: var(--jsy-type-small);
+      line-height: var(--jsy-line-height-small);
+      color: var(--jsy-color-text-muted);
+    }
+  }
+  @media (forced-colors: active) {
+    :where(
+      .jsy
+        .jsy-table
+        > tbody
+        > tr:is(:has(> .jsy-selection__cell :checked), [aria-current]:not([aria-current="false"]))
+    )::after {
+      border: 2px solid Highlight;
+    }
+    :where(
+      .jsy .jsy-table > tbody > tr[aria-current]:not([aria-current="false"]) > :first-child
+    )::before {
+      background-color: Highlight;
+    }
+    :where(.jsy .jsy-table-scroll)::before,
+    :where(.jsy .jsy-table-scroll)::after {
+      border-inline-end: 3px dashed CanvasText;
+    }
+  }
+  /* Paper shows the whole table. */
+  @media print {
+    :where(.jsy .jsy-table-scroll) {
+      max-block-size: none;
+      overflow: visible;
+      border: 0;
+    }
+    :where(.jsy .jsy-table--pinned) {
+      table-layout: auto;
+    }
+    :where(.jsy .jsy-table-scroll)::before,
+    :where(.jsy .jsy-table-scroll)::after {
+      content: none;
+    }
+    :where(.jsy table.jsy-table) {
+      min-inline-size: 0;
+    }
+    :where(.jsy .jsy-table-scroll > .jsy-table > :is(thead, tbody, tfoot) > tr > :is(th, td)) {
+      overflow-wrap: anywhere;
+      white-space: normal;
+    }
+    :where(.jsy .jsy-table > thead, .jsy .jsy-table--pinned tr > th) {
+      position: static;
+    }
+  }
+}
+
+@layer jsy.joins {
+  @media print {
+    :where(.jsy .jsy-table .jsy-status) {
+      overflow-wrap: break-word;
+    }
+  }
+}

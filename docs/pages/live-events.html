@@ -1,0 +1,69 @@
+<div class="guide-intro">
+  <p>An event is planned, starts soon, runs, ends and stays as a recording. In each of these moments people see the time in their own zone and the one thing to do.</p>
+</div>
+<div class="jsy-manual__examples">
+  <template data-example="Five labels" data-note="The same five moments in small. The words say it, the colour only helps." data-quick>
+    <div class="jsy-cluster">
+      <span class="jsy-live-label" data-jsy-state="planned">Saturday, 09:00</span>
+      <span class="jsy-live-label" data-jsy-state="soon">Starts in 9 minutes</span>
+      <span class="jsy-live-label" data-jsy-state="live">Live</span>
+      <span class="jsy-live-label" data-jsy-state="ended">Ended</span>
+      <span class="jsy-live-label" data-jsy-state="recording">Recording</span>
+    </div>
+  </template>
+  <template data-example="In the words of a card" data-note="The picture stays free. The label begins the line that also says who is there.">
+    <article class="jsy-card">
+      <div class="jsy-card__media jsy-media"><img src="./images/east-channel.svg" alt="" width="1800" height="830" loading="lazy"></div>
+      <div class="jsy-card__body"><h3 class="jsy-card__title"><a class="jsy-link" href="./east-channel.html">Fast water below the bridge</a></h3><p class="jsy-card__meta"><span class="jsy-live-label" data-jsy-state="live">Live</span>340 watch now</p></div>
+    </article>
+  </template>
+  <template data-example="One event from plan to recording" data-note="Preview the five moments. The countdown runs, and Add to calendar gives you a file that every calendar opens. The event is invented." data-wide data-full>
+    <!-- example -->
+  </template>
+</div>
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Five labels.</strong> Set the moment in <code>data-jsy-state</code> and say it in words.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>One event from plan to recording.</strong> Write every moment into the page and name it in <code>data-jsy-for</code>. Your script changes one attribute, <code>data-jsy-state</code>.</p>
+  <!-- implementation -->
+  <h2>The moments</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>data-jsy-state</th><th>When</th><th>The one thing to do</th></tr></thead>
+    <tbody>
+      <tr><td><code>planned</code></td><td>Until 15 minutes before the start</td><td>Add to calendar</td></tr>
+      <tr><td><code>soon</code></td><td>The last 15 minutes</td><td>Open the page and wait there</td></tr>
+      <tr><td><code>live</code></td><td>While it runs</td><td>Watch now</td></tr>
+      <tr><td><code>ended</code></td><td>After the end, until the recording is ready</td><td>See the next events</td></tr>
+      <tr><td><code>recording</code></td><td>From then on</td><td>Watch the recording</td></tr>
+    </tbody>
+  </table>
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-live</code></td><td>The event. Set <code>data-jsy-state</code> on it.</td></tr>
+      <tr><td><code>.jsy-live__layout</code></td><td>Picture and words. They stand side by side from 44rem.</td></tr>
+      <tr><td><code>.jsy-live__picture</code></td><td>Hold one picture. Choose the visible part with <code>--jsy-media-position</code>.</td></tr>
+      <tr><td><code>.jsy-live__body</code></td><td>Hold everything beside the picture.</td></tr>
+      <tr><td><code>.jsy-live__head</code></td><td>The label and the number of viewers.</td></tr>
+      <tr><td><code>.jsy-live__title</code></td><td>The heading.</td></tr>
+      <tr><td><code>.jsy-live__when</code></td><td>A <code>time</code> in the zone of the reader and a <code>small</code> with the zone and the hour at the place.</td></tr>
+      <tr><td><code>.jsy-live__countdown</code></td><td>The time until the start, with <code>role="timer"</code>. A screen reader reads it on demand, not every second.</td></tr>
+      <tr><td><code>.jsy-live__unit</code></td><td>One number with its word.</td></tr>
+      <tr><td><code>.jsy-live__actions</code></td><td>One main button and at most one link.</td></tr>
+      <tr><td><code>.jsy-live-label</code></td><td>The moment in one or two words. It has its own <code>data-jsy-state</code>.</td></tr>
+    </tbody>
+  </table>
+  <h2>What your page does</h2>
+  <p>Save <a href="./example-live-events.js" download>example-live-events.js</a> beside the HTML to try it.</p>
+  <ul>
+    <li>Send the start as UTC in <code>datetime</code> and write the zone into the text. The script changes the text to the zone of the reader.</li>
+    <li>Let your server decide when an event is live. The clock of a device can be wrong and events start late.</li>
+    <li>Announce a new moment once in an <code>output</code>. Never announce the seconds or the viewers.</li>
+    <li>Keep the focus where it is when the moment changes. If the focused button leaves, move the focus to the new one.</li>
+    <li>Offer the calendar entry as a file. It needs no outside service.</li>
+  </ul>
+  <a href="./embeds.html">Show the stream from another site →</a>
+</article>

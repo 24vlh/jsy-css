@@ -1,0 +1,62 @@
+<body id="sample" class="jsy" data-jsy-appearance="light" style="--jsy-container-max:73rem">
+  <a class="jsy-sr-only" href="#round">Skip to round</a>
+  <header class="jsy-masthead">
+    <div class="jsy-wrap jsy-masthead__bar">
+      <a class="jsy-link jsy-link--action jsy-cluster" href="./panel.html"><!-- glyph Panel -->Control panel</a>
+      <div class="jsy-masthead__menu" id="rounds-menu" popover>
+        <div class="jsy-masthead__head">
+          <span class="jsy-masthead__title" id="rounds-menu-title">Examples</span>
+          <button class="jsy-button jsy-button--quiet jsy-button--icon" type="button" popovertarget="rounds-menu" popovertargetaction="hide" aria-label="Close menu" autofocus><!-- glyph Close --></button>
+        </div>
+        <nav class="jsy-masthead__links" aria-label="Examples">
+          <a href="./reorder.html">Reorder items</a>
+          <a href="./date-time.html">Date and time</a>
+          <a href="./index.html">JSY CSS</a>
+        </nav>
+      </div>
+      <div class="jsy-masthead__tools">
+        <button class="jsy-button jsy-button--quiet jsy-button--icon jsy-masthead__toggle" type="button" popovertarget="rounds-menu" aria-label="Menu"><!-- glyph Menu --></button>
+      </div>
+    </div>
+  </header>
+  <main id="round" tabindex="-1" class="jsy-wrap jsy-stack jsy-section--tight">
+    <div class="jsy-cluster">
+      <h1>Station rounds</h1>
+      <span class="jsy-badge jsy-badge--subtle">Simulation</span>
+    </div>
+    <p>Set the visit order and departure for a round of six stations. The preview stays on this page. No visits are scheduled.</p>
+    <noscript>Enable scripts to change the order and preview the round.</noscript>
+    <div class="jsy-grid jsy-grid--top" style="--jsy-column-min:27em">
+      <section class="jsy-stack">
+        <h2>Visit order</h2>
+        <!-- visit order -->
+      </section>
+      <div class="jsy-stack">
+        <section class="jsy-box jsy-stack">
+          <h2>Departure</h2>
+          <!-- departure -->
+        </section>
+        <section class="jsy-toast-region" aria-label="Round notifications">
+          <div class="jsy-toast-region__stack">
+            <div class="jsy-notice jsy-notice--success" id="ready" hidden>
+              <div class="jsy-notice__content">
+                <strong class="jsy-notice__title">Preview ready</strong>
+                <p class="jsy-notice__message"></p>
+                <div class="jsy-notice__actions">
+                  <a class="jsy-link jsy-link--action" href="#round-summary">Review round</a>
+                  <button type="button" class="jsy-button" data-dismiss hidden>Dismiss</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <span class="jsy-sr-only" role="status" aria-atomic="true"></span>
+        </section>
+        <section class="jsy-stack" data-preview hidden>
+          <h2 id="round-summary" tabindex="-1">Round preview</h2>
+          <strong></strong>
+          <ol></ol>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>

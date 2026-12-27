@@ -1,0 +1,81 @@
+<div class="guide-intro">
+  <p>Let readers investigate a change over time and check the values behind the line. Use a single metric if only the latest value matters.</p>
+</div>
+<div class="jsy-manual__examples">
+  <template data-example="Compare two series" data-note="Use a shared scale. Repeat the solid and dashed strokes in the key so the series remain distinct without colour. Use .jsy-trend__line--comparison alongside .jsy-trend__line for the second line." data-wide data-quick>
+    <figure class="jsy-trend jsy-stack">
+      <figcaption class="jsy-cluster">
+        <strong>Water level in metres</strong>
+        <span><svg class="jsy-trend__key" viewBox="0 0 28 16" aria-hidden="true"><path class="jsy-trend__line" d="M2 8H24"/></svg> North basin, solid</span>
+        <span><svg class="jsy-trend__key" viewBox="0 0 28 16" aria-hidden="true"><path class="jsy-trend__line jsy-trend__line--comparison" d="M2 8H24"/></svg> East channel, dashed</span>
+      </figcaption>
+      <div class="jsy-chart__plot" aria-hidden="true">
+        <div class="jsy-chart__scale"><span>4</span><span>2</span><span>0</span></div>
+        <svg class="jsy-trend__chart" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <path class="jsy-trend__line" d="M0 75L50 50L100 25"/>
+          <path class="jsy-trend__line jsy-trend__line--comparison" d="M0 25L50 25L100 50"/>
+        </svg>
+        <div class="jsy-chart__labels"><span>06:00</span><span>07:00</span><span>08:00</span></div>
+      </div>
+      <p>At 06:00, 07:00 and 08:00 the north basin measured 1, 2 and 3 metres. The east channel measured 3, 3 and 2 metres.</p>
+    </figure>
+  </template>
+  <template data-example="A line as wide as its box" data-note="The last value and its range stand in words. The line only shows how it got there, so it needs no scale. Two readings are missing at midday, and the line has a gap there." data-wide>
+    <figure class="jsy-trend jsy-stack jsy-stack--tight">
+      <figcaption>
+        North basin, last 24 hours
+        <div class="jsy-text-title">1.6 m</div>
+        <small>Lowest 0.4 m at 03:00 · Highest 2.7 m at 09:00</small>
+      </figcaption>
+      <svg class="jsy-sparkline jsy-sparkline--wide" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <path class="jsy-trend__area" d="M0 63.333L4.167 73.333L8.333 83.333L12.5 86.667L16.667 80L20.833 66.667L25 46.667L29.167 26.667L33.333 13.333L37.5 10L41.667 20L45.833 36.667V100H0Z"/><path class="jsy-trend__line" d="M0 63.333L4.167 73.333L8.333 83.333L12.5 86.667L16.667 80L20.833 66.667L25 46.667L29.167 26.667L33.333 13.333L37.5 10L41.667 20L45.833 36.667"/>
+        <path class="jsy-trend__area" d="M58.333 70L62.5 76.667L66.667 73.333L70.833 60L75 43.333L79.167 30L83.333 20L87.5 23.333L91.667 33.333L95.833 40L100 46.667V100H58.333Z"/><path class="jsy-trend__line" d="M58.333 70L62.5 76.667L66.667 73.333L70.833 60L75 43.333L79.167 30L83.333 20L87.5 23.333L91.667 33.333L95.833 40L100 46.667"/>
+        <path class="jsy-trend__end" d="M100 46.667h.01"/>
+      </svg>
+    </figure>
+  </template>
+  <template data-example="Values without a graph" data-note="For two readings the table alone may answer the question. Keep units in the column heading." data-wide>
+    <table class="jsy-table">
+      <caption>Morning water levels</caption>
+      <thead><tr><th scope="col">Time</th><th class="jsy-table__number" scope="col">Height (m)</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">06:00</th><td class="jsy-table__number">2.4</td></tr>
+        <tr><th scope="row">08:00</th><td class="jsy-table__number">1.8</td></tr>
+      </tbody>
+    </table>
+  </template>
+  <template data-example="Explore a time series" data-note="Select a point on the chart, move the slider with the arrow keys or choose Show peak. Inspect 09:20 to see a missing sample. Expand All readings for the complete table." data-wide data-full>
+    <!-- example -->
+  </template>
+</div>
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Compare two series.</strong> Place both paths on the same scale. In a 100-unit SVG the grid lines here mark 4, 2 and 0 metres, so a height of 3 metres uses y=25. Add a dashed stroke to the second path and repeat it in the legend. Include the readings as text.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Explore a time series.</strong> Give the series a period, unit and accessible summary. Pair the graph with the underlying values and keep gaps where measurements are missing.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-trend</code></td><td>Group a trend graphic, its description and exact values.</td></tr>
+      <tr><td><code>.jsy-trend__area</code></td><td>Fill the region below a data series.</td></tr>
+      <tr><td><code>.jsy-trend__chart</code></td><td>Position the chart in the plot area.</td></tr>
+      <tr><td><code>.jsy-trend__cursor</code></td><td>Draw a thin vertical SVG <code>line</code> at the selected time. Update <code>x1</code> and <code>x2</code> together as the reader moves the slider, including across gaps.</td></tr>
+      <tr><td><code>.jsy-trend__point</code></td><td>Use an SVG <code>circle</code> at a measured value. Move <code>cx</code> and <code>cy</code> with the selection. Hide the point for a missing reading and keep the time cursor visible.</td></tr>
+      <tr><td><code>.jsy-trend__key</code></td><td>Show a legend that identifies each series in words.</td></tr>
+      <tr><td><code>.jsy-trend__line</code></td><td>Draw the primary series as a continuous line between known points.</td></tr>
+      <tr><td><code>.jsy-trend__line--comparison</code></td><td>Distinguish the comparison series with a dash pattern.</td></tr>
+      <tr><td><code>.jsy-trend__end</code></td><td>Mark the last value, or a single value between two gaps, with a dot. Write a path that starts there and is almost without length, such as <code>d="M100 40h.01"</code>. It stays round when the picture is stretched.</td></tr>
+      <tr><td><code>.jsy-sparkline</code></td><td>Place a small line beside a written value. Use one SVG with <code>viewBox="0 0 100 100"</code> and <code>preserveAspectRatio="none"</code>. The line keeps its thickness.</td></tr>
+      <tr><td><code>.jsy-sparkline--wide</code></td><td>Fill the width of a card, a metric or the free part of a row. It is 3rem high. Set <code>--jsy-sparkline-height</code> for another height.</td></tr>
+    </tbody>
+  </table>
+  <h2>Keep the numbers available</h2>
+  <p>The scale, its lines and the labels below the plot come from the <a href="./charts.html">chart part</a>. Each label of the scale draws its own line, so nothing has to be positioned.</p>
+  <p>Use <code>.jsy-sparkline</code> beside a short summary and <code>.jsy-trend</code> for a labelled figure. The SVGs repeat the text and table, so they are hidden from assistive technology. Keep units, local time and range labels outside the SVG so text can resize.</p>
+  <p>The host plots the values. Here samples are ten minutes apart. A gap breaks the line and the shaded area. The mean includes only observed values. If an entire period is missing, show a <a href="./data-states.html">no data message</a>.</p>
+  <p>Save <a href="./example-trends.js" download>example-trends.js</a> beside the HTML to inspect samples. It reads the table, marks one row current and updates the slider’s spoken value. The chart and table work offline without the script.</p>
+  <a href="./history.html">Trace an event through the logs →</a>
+</article>

@@ -1,0 +1,151 @@
+<div class="guide-intro">
+  <p>Several parts look right for the same job. Start with what the reader wants to do and take the first line that fits.</p>
+</div>
+<div class="jsy-manual__examples">
+  <template data-example="One of three" data-note="Up to four short answers: show them all in one row. One press is enough and nobody has to open a list." data-quick>
+    <fieldset class="jsy-choices">
+      <legend>Period</legend>
+      <div class="jsy-segmented">
+        <label><input type="radio" name="choose-period" value="day" checked>Day</label>
+        <label><input type="radio" name="choose-period" value="week">Week</label>
+        <label><input type="radio" name="choose-period" value="month">Month</label>
+      </div>
+    </fieldset>
+  </template>
+  <template data-example="One of six" data-note="More answers, or long ones: a list that opens. From about 15 on, let the reader type, as on the page Searchable selection.">
+    <label class="jsy-field"><span class="jsy-field__label">Station</span>
+      <select class="jsy-select">
+        <option>North basin</option><option>Harbour entrance</option><option>South quay</option>
+        <option>Outer pier</option><option>Western inlet</option><option>East channel</option>
+      </select>
+    </label>
+  </template>
+  <template data-example="Say what happened" data-note="The four differ in how much they interrupt. Use the quietest that still reaches the reader in time." data-wide data-full>
+    <!-- example -->
+  </template>
+</div>
+<article class="jsy-manual__body">
+  <h2>Ask for something</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>The reader wants to</th><th>Use</th><th>Better not</th></tr></thead>
+    <tbody>
+      <tr><td>Turn one thing on, at once</td><td><a href="./switches.html">Switch</a></td><td>A checkbox, which waits for Save</td></tr>
+      <tr><td>Say yes to something in a form</td><td><a href="./choices.html">Checkbox</a></td><td>A switch</td></tr>
+      <tr><td>Pick one of up to four short answers</td><td><a href="./segmented.html">Segmented choice</a>, or a select in a bar with little room</td><td>A list that hides them</td></tr>
+      <tr><td>Pick one answer that needs a sentence</td><td><a href="./choices.html">Radio cards</a></td><td>A segmented choice</td></tr>
+      <tr><td>Pick from 5 to 15</td><td><a href="./fields.html">Select</a></td><td>A search field</td></tr>
+      <tr><td>Pick from many</td><td><a href="./searchable-selection.html">Searchable selection</a></td><td>A select</td></tr>
+      <tr><td>Give several values</td><td><a href="./tag-field.html">Tag field</a></td><td>One text field with commas</td></tr>
+      <tr><td>Answer the same question for many rows</td><td><a href="./choice-table.html">Choice table</a></td><td>A page for each row</td></tr>
+      <tr><td>Pick a day or a period</td><td><a href="./calendar.html">Calendar</a> beside a date field</td><td>Three lists for day, month and year</td></tr>
+      <tr><td>Give a number</td><td><a href="./quantities.html">Quantity</a>, or a range when near enough is enough</td><td>A range for an exact value</td></tr>
+      <tr><td>Change how the application works</td><td><a href="./settings.html">Settings</a>, one row for each</td><td>A form of 40 fields</td></tr>
+      <tr><td>Leave an address or a code</td><td><a href="./short-forms.html">Short form</a> in its place on the page</td><td>A dialog on arrival</td></tr>
+    </tbody>
+  </table>
+  <h2>Begin with a whole page</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>You build</th><th>Start from</th><th>It shows</th></tr></thead>
+    <tbody>
+      <tr><td>A public website</td><td><a href="./site.html">Home page</a>, <a href="./journal.html">article</a></td><td>A header with menus, a cover, reading and what comes next</td></tr>
+      <tr><td>A series and its films</td><td><a href="./series.html">Series</a>, <a href="./film.html">one film</a></td><td>Where somebody stopped, the player, its text and comments</td></tr>
+      <tr><td>A page for a device or a product</td><td><a href="./products.html">Equipment</a></td><td>Pictures, facts and a comparison</td></tr>
+      <tr><td>A place for members</td><td><a href="./member.html">Home of a member</a>, <a href="./account.html">account</a></td><td>What is new, what waits and every setting of a person</td></tr>
+      <tr><td>A list that a team works through</td><td><a href="./desk.html">Report desk</a></td><td>Finding stations, choosing many and a form beside the list</td></tr>
+      <tr><td>A list with one entry open beside it</td><td><a href="./inspection.html">Inspection</a></td><td>The details stay in view, and the reader sets their width</td></tr>
+      <tr><td>A long text</td><td><a href="./document.html">Document</a>, <a href="./articles.html">article</a></td><td>A table of contents, how far somebody has read and what comes next</td></tr>
+      <tr><td>An editorial office</td><td><a href="./publishing.html">Plan</a>, <a href="./writing.html">editor</a>, <a href="./moderation.html">comments to check</a></td><td>Who has an article now, on which day it appears and a queue that empties</td></tr>
+      <tr><td>A program for a computer</td><td><a href="./desktop.html">Desktop application</a></td><td>A window with a menu, a list and one main action</td></tr>
+      <tr><td>The control panel of a device</td><td><a href="./panel.html">Control panel</a></td><td>What needs attention first, then readings and settings</td></tr>
+    </tbody>
+  </table>
+  <h2>Open something more</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>The reader wants to</th><th>Use</th><th>Better not</th></tr></thead>
+    <tbody>
+      <tr><td>Read a detail and stay in the text</td><td><a href="./disclosures.html">Disclosure</a></td><td>A dialog</td></tr>
+      <tr><td>See a short note about one control</td><td><a href="./popovers.html">Popover</a>. A <a href="./tooltips.html">hint</a> only names an icon.</td><td>A hint with a link or button in it</td></tr>
+      <tr><td>Find an action that is needed now and then</td><td><a href="./menus.html">Menu</a></td><td>The most used action in a menu</td></tr>
+      <tr><td>Look at one row and keep the list</td><td><a href="./list-details.html">List and details</a>, or a <a href="./drawers.html">side panel</a></td><td>A new page for each row</td></tr>
+      <tr><td>Decide or fill in a few fields</td><td><a href="./dialogs.html">Dialog</a></td><td>A dialog above a dialog</td></tr>
+      <tr><td>Do something that cannot be undone</td><td><a href="./confirmation.html">Confirmation</a> that names what is lost</td><td>A question before every step</td></tr>
+      <tr><td>Do a long task</td><td>A page with <a href="./guided-forms.html">steps</a></td><td>A dialog that scrolls</td></tr>
+      <tr><td>Switch between views of the same thing</td><td><a href="./tabs.html">Tabs</a></td><td>Tabs that lead to other pages. Use <a href="./navigation.html">navigation</a>.</td></tr>
+      <tr><td>See a list, the work and its notes together</td><td><a href="./panes.html">Panes</a></td><td>Three windows</td></tr>
+    </tbody>
+  </table>
+  <h2>Show many things</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>The reader wants to</th><th>Use</th><th>Better not</th></tr></thead>
+    <tbody>
+      <tr><td>Compare values across rows</td><td><a href="./tables.html">Table</a></td><td>Cards</td></tr>
+      <tr><td>Act on one item after the other</td><td><a href="./records.html">Rows</a></td><td>A table with one column of text</td></tr>
+      <tr><td>Act on many at once</td><td><a href="./table-selection.html">Table selection</a> with its bar</td><td>The same action on every row</td></tr>
+      <tr><td>Choose among hundreds of pictures</td><td><a href="./media-library.html">Media library</a></td><td>A table of file names</td></tr>
+      <tr><td>Go through a set, one picture after the other</td><td><a href="./picture-strip.html">Picture strip</a></td><td>A gallery that closes after each</td></tr>
+      <tr><td>See where something is on a screen</td><td><a href="./picture-spots.html">Picture with places</a></td><td>Arrows drawn into the file</td></tr>
+      <tr><td>Choose by a picture</td><td><a href="./cards.html">Cards</a></td><td>A carousel as the only way</td></tr>
+      <tr><td>Know what happened when</td><td><a href="./history.html">History</a></td><td>A table sorted by date</td></tr>
+      <tr><td>Know who changed what</td><td><a href="./activity-log.html">Activity log</a></td><td>A line that only says Changed</td></tr>
+      <tr><td>Catch up after a while away</td><td><a href="./inbox.html">Notifications</a></td><td>Messages that disappear</td></tr>
+      <tr><td>See at a glance what a plan or a choice holds</td><td><a href="./small-text.html#points">Points</a> with check marks</td><td>One long sentence</td></tr>
+      <tr><td>Follow instructions one by one</td><td><a href="./progress.html#instructions">Steps with numbers</a></td><td>Numbers typed into the headings</td></tr>
+      <tr><td>Read one number</td><td><a href="./metrics.html">Metric</a></td><td>A chart</td></tr>
+      <tr><td>See how something changed</td><td><a href="./trends.html">Trend</a></td><td>A table of 200 values</td></tr>
+      <tr><td>Compare amounts, or parts of a whole</td><td><a href="./charts.html">Chart</a></td><td>A round chart with ten parts</td></tr>
+      <tr><td>See whether the last weeks went well</td><td><a href="./days.html">Strip of days</a></td><td>A log</td></tr>
+    </tbody>
+  </table>
+  <h2>Tell a story</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>The reader wants to</th><th>Use</th><th>Better not</th></tr></thead>
+    <tbody>
+      <tr><td>Find a passage in a long text</td><td><a href="./document.html">Table of contents</a></td><td>Tabs that cut the text into pieces</td></tr>
+      <tr><td>Check where a statement comes from</td><td><a href="./reading.html">Footnotes and references</a></td><td>A bare link in the middle of a sentence</td></tr>
+      <tr><td>Understand a picture</td><td><a href="./figures.html">Figure with its words</a></td><td>Words inside the picture</td></tr>
+      <tr><td>Know what to read next</td><td><a href="./related.html">Related reading</a></td><td>A row of the newest pages</td></tr>
+    </tbody>
+  </table>
+  <h2>Say what happened</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>It concerns</th><th>Use</th><th>Better not</th></tr></thead>
+    <tbody>
+      <tr><td>The whole system, now</td><td><a href="./health.html">Health</a>, once at the top of the page</td><td>A notice on every page</td></tr>
+      <tr><td>Everybody who opens the application, for some days</td><td>The <a href="./shells.html">banner</a> above the header</td><td>A dialog on arrival</td></tr>
+      <tr><td>One part of the page, until somebody acts</td><td><a href="./notices.html">Notice</a> beside that part</td><td>A message that disappears</td></tr>
+      <tr><td>One thing in a list</td><td><a href="./status.html">Status</a> in its row</td><td>A notice that names the row</td></tr>
+      <tr><td>What the reader just did</td><td><a href="./notifications.html">Message</a> with Undo</td><td>A dialog with one button</td></tr>
+      <tr><td>One field</td><td>The <a href="./fields.html">correction</a> below it</td><td>A list of errors alone</td></tr>
+    </tbody>
+  </table>
+  <h2>Find something</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>The reader wants to</th><th>Use</th><th>Better not</th></tr></thead>
+    <tbody>
+      <tr><td>Go to a page or run a command by name</td><td><a href="./search.html">Search and commands</a></td><td>A menu with four levels</td></tr>
+      <tr><td>Judge what a search found</td><td><a href="./search-results.html">Search results</a></td><td>Titles without the words around the match</td></tr>
+      <tr><td>Narrow a long list step by step</td><td><a href="./filters.html">Filters</a> with the number of results</td><td>A search form on a page of its own</td></tr>
+      <tr><td>See more of a list and keep the place</td><td><a href="./load-more.html">Load more</a></td><td>A list that grows before the footer is reached</td></tr>
+      <tr><td>Return to an exact place in a long list</td><td><a href="./records.html">Pages with numbers</a></td><td>Load more</td></tr>
+    </tbody>
+  </table>
+  <h2>Let someone wait</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>It takes</th><th>Use</th><th>Better not</th></tr></thead>
+    <tbody>
+      <tr><td>Less than a third of a second</td><td>Nothing</td><td>A flash of something that turns</td></tr>
+      <tr><td>A moment, after a press</td><td>The <a href="./buttons.html">busy button</a> itself</td><td>A layer above the page</td></tr>
+      <tr><td>A moment, for a part of the page</td><td><a href="./data-states.html">Data states</a> with its placeholder</td><td>An empty page</td></tr>
+      <tr><td>Longer, with a known end</td><td><a href="./progress.html">Progress bar</a> with numbers</td><td>A bar that guesses</td></tr>
+      <tr><td>Several files, each with its own time</td><td><a href="./uploads.html">Upload queue</a></td><td>One bar for all of them</td></tr>
+      <tr><td>Minutes, in several steps</td><td><a href="./progress.html">Steps of a task</a></td><td>A dialog that nobody can close</td></tr>
+    </tbody>
+  </table>
+  <h2>Quick implementation</h2>
+  <p><strong>One of three.</strong> Give all buttons of the group the same name.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Say what happened.</strong> Every message says what happened and what the reader can do next.</p>
+  <!-- implementation -->
+  <a href="./colour.html">Choose colour roles →</a>
+</article>

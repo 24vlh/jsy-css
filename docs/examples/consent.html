@@ -1,0 +1,46 @@
+<!-- biome-ignore-all lint/a11y/useAriaPropsForRole: Native checkbox switches expose their live checked state. A static aria-checked would become stale. -->
+<div id="sample" class="jsy jsy-stack" data-jsy-appearance="light" data-consent>
+  <article class="jsy-stack">
+    <h3>A day at South quay</h3>
+    <p>The gauge at South quay stands beside the old crane. Twice a day the water climbs to the second ring, and twice it falls back to the stones. You can read all of this whatever you answer below.</p>
+    <div class="jsy-gate" data-purpose="films" data-jsy-state="waiting">
+      <div class="jsy-state__message" data-jsy-for="waiting">
+        <span class="jsy-state__sign"><!-- glyph Film --></span>
+        <h4>This film waits for your permission</h4>
+        <p>It comes from Harbour Films. That site learns your address when the film loads.</p>
+        <div class="jsy-state__actions"><button type="button" class="jsy-button" data-allow hidden>Allow films</button><a class="jsy-link jsy-link--action" href="./frame-player.html">Watch it there</a></div>
+      </div>
+      <template>
+        <div class="jsy-media"><iframe src="./frame-player.html" title="A day at South quay, player of Harbour Films"></iframe></div>
+      </template>
+    </div>
+    <p>The visitors on the quay rarely notice the second tide, because it comes after dinner. The station does. It writes one line every fifteen minutes and has not missed one since the spring.</p>
+    <footer class="jsy-cluster">
+      <button type="button" class="jsy-button jsy-button--quiet" data-reopen hidden><!-- glyph Shield -->Privacy choices</button>
+      <output class="jsy-text-muted"></output>
+    </footer>
+  </article>
+  <section class="jsy-consent jsy-motion" aria-labelledby="consent-title">
+    <form class="jsy-consent__layout" action="#sample">
+      <div class="jsy-consent__text">
+        <h3 class="jsy-consent__title" id="consent-title" tabindex="-1">May we count visits and load films?</h3>
+        <p>Both send something about you to others. The site works the same if you refuse.</p>
+      </div>
+      <div class="jsy-consent__answers">
+        <button type="submit" class="jsy-button" name="answer" value="none">Refuse all</button>
+        <button type="submit" class="jsy-button" name="answer" value="all">Accept all</button>
+      </div>
+      <details class="jsy-disclosure jsy-consent__choices">
+        <summary>Choose for each purpose</summary>
+        <div class="jsy-disclosure__body">
+          <fieldset class="jsy-consent__purposes" aria-label="Purposes">
+            <label class="jsy-switch jsy-consent__purpose"><input type="checkbox" role="switch" checked disabled><span><strong>Needed</strong><small>Keeps you signed in and remembers this answer. Always on.</small></span></label>
+            <label class="jsy-switch jsy-consent__purpose"><input type="checkbox" role="switch" name="purpose" value="films"><span><strong>Films</strong><small>Loads films from Harbour Films, which learns your address.</small></span></label>
+            <label class="jsy-switch jsy-consent__purpose"><input type="checkbox" role="switch" name="purpose" value="statistics"><span><strong>Statistics</strong><small>Counts visits for 30 days, without your name.</small></span></label>
+          </fieldset>
+          <button type="submit" class="jsy-button" name="answer" value="chosen">Save my choice</button>
+        </div>
+      </details>
+    </form>
+  </section>
+</div>

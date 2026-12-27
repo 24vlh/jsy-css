@@ -1,0 +1,50 @@
+<div id="sample" class="jsy jsy-stack" data-jsy-appearance="light">
+  <label class="jsy-field jsy-measure" data-preview="letter" hidden><span class="jsy-field__label">Preview an answer</span>
+    <select class="jsy-select">
+      <option value="sent">Check your mail</option>
+      <option value="already">Already on the list</option>
+      <option value="done">Done at once</option>
+      <option value="failed">Not sent</option>
+    </select>
+  </label>
+  <section class="jsy-box jsy-grid jsy-grid--middle" aria-labelledby="letter-heading" style="--jsy-column-min:22em">
+    <div class="jsy-stack jsy-stack--tight">
+      <h3 id="letter-heading">The harbour letter</h3>
+      <p>One letter a month: the highest tide, the best picture and what the stations have learned.</p>
+    </div>
+    <div class="jsy-short-form" id="letter" data-short-form>
+      <form class="jsy-short-form__form" action="#sample" aria-labelledby="letter-heading">
+        <div class="jsy-short-form__row">
+          <label class="jsy-field"><span class="jsy-field__label">Email address</span>
+            <input type="email" class="jsy-text-input" name="address" autocomplete="email" required aria-describedby="letter-note letter-error">
+          </label>
+          <button type="submit" class="jsy-button jsy-button--primary">Subscribe</button>
+        </div>
+        <p class="jsy-short-form__note" id="letter-note">Only for the letter. Every letter has a link to stop it.</p>
+        <p class="jsy-field__error" id="letter-error" hidden></p>
+      </form>
+      <!-- biome-ignore lint/a11y/useSemanticElements: The answer is a message, not a group of fields. -->
+      <div class="jsy-short-form__answer" data-answer="sent" role="group" aria-labelledby="letter-sent" tabindex="-1" inert>
+        <span class="jsy-state__sign jsy-state__sign--action"><!-- glyph Mail --></span>
+        <h4 id="letter-sent">Check your mail</h4>
+        <p>We sent a link to <strong data-address>your address</strong>. Open it and the letter is yours.</p>
+        <div class="jsy-cluster"><button type="button" class="jsy-button" data-again>Use another address</button></div>
+      </div>
+      <!-- biome-ignore lint/a11y/useSemanticElements: The answer is a message, not a group of fields. -->
+      <div class="jsy-short-form__answer" data-answer="already" role="group" aria-labelledby="letter-already" tabindex="-1" inert>
+        <span class="jsy-state__sign"><!-- glyph Bookmark --></span>
+        <h4 id="letter-already">You already get the letter</h4>
+        <p>The next one leaves on 1 June. Nothing was changed.</p>
+        <div class="jsy-cluster"><button type="button" class="jsy-button" data-again>Use another address</button></div>
+      </div>
+      <!-- biome-ignore lint/a11y/useSemanticElements: The answer is a message, not a group of fields. -->
+      <div class="jsy-short-form__answer" data-answer="done" role="group" aria-labelledby="letter-done" tabindex="-1" inert>
+        <span class="jsy-state__sign jsy-state__sign--action"><!-- glyph Check --></span>
+        <h4 id="letter-done">You are on the list</h4>
+        <p>The first letter arrives on 1 June. Until then there is the last one to read.</p>
+        <div class="jsy-cluster"><a class="jsy-button" href="./journal.html">Read the May letter</a></div>
+      </div>
+      <output class="jsy-sr-only"></output>
+    </div>
+  </section>
+</div>

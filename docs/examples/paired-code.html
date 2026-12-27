@@ -1,0 +1,40 @@
+<div data-code-files>
+  <figure class="jsy-code">
+    <figcaption class="jsy-code__header">
+      <strong>Check the mean</strong>
+      <form class="jsy-code__tools" hidden>
+        <label class="jsy-field">
+          <span class="jsy-sr-only">Source file</span>
+          <select class="jsy-select"></select>
+        </label>
+        <button type="button" class="jsy-button" data-wrap aria-pressed="true">Wrap lines</button>
+        <button type="button" class="jsy-button" data-copy>Copy code</button>
+        <button type="button" class="jsy-button" aria-haspopup="dialog" data-preview hidden>Full preview</button>
+        <output></output>
+      </form>
+    </figcaption>
+    <div>
+      <strong class="jsy-code__filename">readings.js</strong>
+      <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: Keyboard users can scroll unwrapped lines. -->
+      <pre class="jsy-code__source" dir="ltr" tabindex="0"><code>export const heights = <!-- heights -->;</code></pre>
+    </div>
+    <div>
+      <strong class="jsy-code__filename">mean.js</strong>
+      <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: Keyboard users can scroll unwrapped lines. -->
+      <pre class="jsy-code__source" dir="ltr" tabindex="0"><code>import { heights } from "./readings.js";
+
+const samples = heights.filter((height) =&gt; height !== null);
+const total = samples.reduce((sum, height) =&gt; sum + height, 0);
+const mean = samples.length ? total / samples.length : null;
+
+console.log(mean === null ? "No readings" : mean.toFixed(1));</code></pre>
+    </div>
+  </figure>
+  <dialog class="jsy-dialog jsy-dialog--full" aria-label="Source preview">
+    <div class="jsy-dialog__header">
+      <strong>Source preview</strong>
+      <button type="button" class="jsy-button" data-close>Close</button>
+    </div>
+    <div class="jsy-dialog__body"></div>
+  </dialog>
+</div>

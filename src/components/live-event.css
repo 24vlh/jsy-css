@@ -1,0 +1,211 @@
+@import "../layers.css";
+
+@layer jsy.components {
+  /* When something happens and what a visitor can do about it right now. */
+  :where(.jsy .jsy-live) {
+    container: jsy-live / inline-size;
+    min-inline-size: 0;
+    border: 1px solid var(--jsy-color-frame);
+    border-radius: var(--jsy-radius-panel);
+    background-color: var(--jsy-color-group);
+    --jsy-color-ground: var(--jsy-color-group);
+  }
+  :where(.jsy .jsy-live > *) {
+    --jsy-color-group: var(--jsy-color-canvas);
+  }
+  @container style(--jsy-color-group: var(--jsy-color-canvas)) {
+    :where(.jsy .jsy-live > *) {
+      --jsy-color-group: var(--jsy-color-surface-soft);
+    }
+  }
+  :where(.jsy .jsy-live__layout) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :where(.jsy .jsy-live__picture) {
+    position: relative;
+    min-inline-size: 0;
+    margin: 0;
+  }
+  :where(.jsy .jsy-live__body) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--jsy-gap-inline);
+    align-content: center;
+    min-inline-size: 0;
+    padding: var(--jsy-inset);
+  }
+  :where(.jsy .jsy-live__body > *) {
+    margin: 0;
+  }
+  :where(.jsy .jsy-live__head) {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.25rem var(--jsy-gap-inline);
+    min-block-size: 1.75rem;
+    color: var(--jsy-color-text-muted);
+    font-size: var(--jsy-type-small);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--jsy-line-height-small);
+  }
+  :where(.jsy .jsy-live__title) {
+    font-size: var(--jsy-type-heading);
+    line-height: var(--jsy-line-height-heading);
+  }
+  /* The hour of the reader first, the hour of the place in small below it. */
+  :where(.jsy .jsy-live__when) {
+    display: grid;
+    gap: 0.125rem;
+  }
+  :where(.jsy .jsy-live__when > small) {
+    color: var(--jsy-color-text-muted);
+  }
+  :where(.jsy .jsy-live__countdown) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  :where(.jsy .jsy-live__unit) {
+    display: grid;
+    justify-items: center;
+    min-inline-size: 4.25em;
+    padding: 0.5rem 0.625rem;
+    border: 1px solid var(--jsy-color-border);
+    border-radius: var(--jsy-radius-default);
+    color: var(--jsy-color-text-muted);
+    font-size: var(--jsy-type-small);
+    line-height: var(--jsy-line-height-small);
+  }
+  :where(.jsy .jsy-live__unit > strong) {
+    color: var(--jsy-color-text);
+    font-size: var(--jsy-type-heading);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--jsy-line-height-heading);
+  }
+  :where(.jsy .jsy-live__actions) {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--jsy-gap-inline);
+  }
+  @container jsy-live (inline-size >= 44rem) {
+    :where(.jsy .jsy-live__layout) {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    }
+  }
+
+  /* The same five states as a small label, for the words of a card or a list. */
+  :where(.jsy .jsy-live-label) {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    max-inline-size: 100%;
+    padding: 0.125rem 0.5rem;
+    border: 1px solid var(--jsy-color-border-strong);
+    border-radius: var(--jsy-radius-small);
+    background-color: var(--jsy-color-raised);
+    color: var(--jsy-color-text);
+    font-size: var(--jsy-type-small);
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    line-height: var(--jsy-line-height-small);
+  }
+  :where(.jsy .jsy-live-label[data-jsy-state="soon"]) {
+    border-color: var(--jsy-color-action);
+    background-color: var(--jsy-color-action-soft);
+  }
+  :where(.jsy .jsy-live-label[data-jsy-state="live"]) {
+    border-color: transparent;
+    background-color: var(--jsy-color-action);
+    color: var(--jsy-color-on-action);
+    print-color-adjust: exact;
+  }
+  :where(.jsy .jsy-live-label[data-jsy-state="live"])::before {
+    content: "";
+    flex: none;
+    border: 0.29em solid currentColor;
+    border-radius: 50%;
+    animation: jsy-live-breathe 1.6s ease-in-out 3;
+  }
+  :where(.jsy .jsy-live-label[data-jsy-state="ended"]) {
+    border-color: var(--jsy-color-border);
+    background-color: var(--jsy-color-surface);
+    color: var(--jsy-color-text-muted);
+  }
+  :where(.jsy .jsy-live-label[data-jsy-state="recording"])::before {
+    content: "";
+    flex: none;
+    inline-size: 0.5em;
+    block-size: 0.6em;
+    background-color: currentColor;
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+    forced-color-adjust: none;
+  }
+  /* A few breaths, then it rests. */
+  @keyframes jsy-live-breathe {
+    50% {
+      opacity: 0.35;
+    }
+  }
+  @media (forced-colors: active) {
+    :where(.jsy .jsy-live-label) {
+      border-color: CanvasText;
+      background-color: Canvas;
+      color: CanvasText;
+    }
+  }
+}
+
+@layer jsy.joins {
+  :where(
+    :where(
+        .jsy .jsy-live__picture,
+        .jsy .jsy-live__picture > :is(picture, .jsy-media),
+        .jsy .jsy-live__picture > .jsy-media > picture
+      )
+      > :is(img, .jsy-media)
+  ) {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    aspect-ratio: var(--jsy-media-ratio, 2 / 1);
+    border-start-start-radius: calc(var(--jsy-radius-panel) - 1px);
+    border-start-end-radius: calc(var(--jsy-radius-panel) - 1px);
+    object-fit: cover;
+    object-position: var(--jsy-media-position, center);
+  }
+  /* Show what belongs to the state of the event. */
+  :where(
+    .jsy .jsy-live[data-jsy-state="planned"] :where([data-jsy-for]:not([data-jsy-for~="planned"]))
+  ),
+  :where(.jsy .jsy-live[data-jsy-state="soon"] :where([data-jsy-for]:not([data-jsy-for~="soon"]))),
+  :where(.jsy .jsy-live[data-jsy-state="live"] :where([data-jsy-for]:not([data-jsy-for~="live"]))),
+  :where(
+    .jsy .jsy-live[data-jsy-state="ended"] :where([data-jsy-for]:not([data-jsy-for~="ended"]))
+  ),
+  :where(
+    .jsy
+      .jsy-live[data-jsy-state="recording"]
+      :where([data-jsy-for]:not([data-jsy-for~="recording"]))
+  ) {
+    display: none;
+  }
+  @container jsy-live (inline-size >= 44rem) {
+    :where(
+      :where(
+          .jsy .jsy-live__picture,
+          .jsy .jsy-live__picture > :is(picture, .jsy-media),
+          .jsy .jsy-live__picture > .jsy-media > picture
+        )
+        > :is(img, .jsy-media)
+    ) {
+      position: absolute;
+      inset: 0;
+      aspect-ratio: auto;
+      border-radius: calc(var(--jsy-radius-panel) - 1px);
+      border-start-end-radius: 0;
+      border-end-end-radius: 0;
+    }
+  }
+}

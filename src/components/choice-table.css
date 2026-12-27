@@ -1,0 +1,174 @@
+@import "../layers.css";
+
+@layer jsy.components {
+  /* Many choices of the same kind: what against for whom. */
+  :where(.jsy .jsy-choice-table) {
+    container: jsy-choice-table / inline-size;
+    min-inline-size: 0;
+  }
+  /* The names stay in view in both directions while the choices scroll. */
+  :where(.jsy .jsy-choice-table__scroll) {
+    isolation: isolate;
+    max-block-size: var(--jsy-choice-table-height, min(36rem, 80dvh));
+    overflow: auto;
+    overscroll-behavior-inline: contain;
+    scroll-padding-block: calc(var(--jsy-control-target) + 1rem) 1rem;
+    scroll-padding-inline: 15em 1rem;
+    border: 1px solid var(--jsy-color-frame);
+    border-block-color: var(--jsy-color-border);
+    background-color: var(--jsy-color-ground);
+  }
+  :where(.jsy .jsy-choice-table table) {
+    inline-size: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    text-align: start;
+  }
+  :where(.jsy .jsy-choice-table :is(th, td)) {
+    padding: var(--jsy-row-padding) var(--jsy-gap);
+    border-block-end: 1px solid var(--jsy-color-border);
+    background-color: var(--jsy-color-ground);
+    font-weight: 400;
+    text-align: start;
+  }
+  :where(.jsy .jsy-choice-table tbody:last-child > tr:last-child > *) {
+    border-block-end: 0;
+  }
+  :where(.jsy .jsy-choice-table small) {
+    display: block;
+    color: var(--jsy-color-text-muted);
+    font-weight: 400;
+  }
+  :where(.jsy .jsy-choice-table thead th) {
+    position: sticky;
+    z-index: 2;
+    inset-block-start: 0;
+    min-inline-size: 6em;
+    font-weight: 600;
+    text-align: center;
+    vertical-align: bottom;
+  }
+  :where(.jsy .jsy-choice-table tr > :first-child) {
+    position: sticky;
+    z-index: 1;
+    inset-inline-start: 0;
+    min-inline-size: 13em;
+    text-align: start;
+  }
+  :where(.jsy .jsy-choice-table thead th:first-child) {
+    z-index: 3;
+  }
+  :where(.jsy .jsy-choice-table tbody > tr > [scope="rowgroup"]) {
+    padding-block: 0.375rem;
+    background-color: var(--jsy-color-surface-soft);
+    color: var(--jsy-color-text-muted);
+    font-size: var(--jsy-type-small);
+    font-weight: 600;
+    line-height: var(--jsy-line-height-small);
+  }
+  :where(.jsy .jsy-choice-table td) {
+    position: relative;
+    padding: 0;
+    text-align: center;
+  }
+  :where(.jsy .jsy-choice-table__cell) {
+    display: grid;
+    place-items: center;
+    min-block-size: var(--jsy-control-target);
+    cursor: pointer;
+  }
+  /* The whole cell takes the press. */
+  :where(.jsy .jsy-choice-table__cell)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  :where(.jsy .jsy-choice-table__cell:has(:disabled)) {
+    color: var(--jsy-color-disabled);
+    cursor: not-allowed;
+  }
+  @media (hover: hover) {
+    :where(.jsy .jsy-choice-table tbody > tr:hover > :not([scope="rowgroup"])) {
+      background-color: color-mix(
+        in srgb,
+        var(--jsy-color-text) var(--jsy-state-hover),
+        var(--jsy-color-ground)
+      );
+    }
+    :where(.jsy .jsy-choice-table__cell:has(:enabled):hover)::after {
+      background-color: var(--jsy-color-hover);
+      box-shadow: inset 0 0 0 var(--jsy-line-state) var(--jsy-color-action);
+    }
+  }
+  :where(.jsy .jsy-choice-table__cell:has(:enabled):active)::after {
+    background-color: var(--jsy-color-pressed);
+  }
+  /* The heading of the column says it. Below 36em each choice carries its own word. */
+  @container jsy-choice-table (inline-size >= 36em) {
+    :where(.jsy .jsy-choice-table__label) {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+  @container jsy-choice-table (inline-size < 36em) {
+    :where(.jsy .jsy-choice-table__scroll) {
+      max-block-size: none;
+      overflow: clip;
+    }
+    :where(.jsy .jsy-choice-table :is(table, tbody)) {
+      display: block;
+    }
+    :where(.jsy .jsy-choice-table thead) {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    :where(.jsy .jsy-choice-table tbody > tr) {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 8em), 1fr));
+      padding: var(--jsy-row-padding) var(--jsy-gap);
+      border-block-end: 1px solid var(--jsy-color-border);
+    }
+    :where(.jsy .jsy-choice-table tbody:last-child > tr:last-child) {
+      border-block-end: 0;
+    }
+    :where(.jsy .jsy-choice-table tbody > tr:has(> [scope="rowgroup"])) {
+      display: block;
+      padding: 0;
+    }
+    :where(.jsy .jsy-choice-table tbody > tr > [scope="rowgroup"]) {
+      display: block;
+      border-block-end: 0;
+    }
+    :where(.jsy .jsy-choice-table tbody > tr > :not([scope="rowgroup"])) {
+      display: block;
+      min-inline-size: 0;
+      padding: 0;
+      border-block-end: 0;
+      background: none;
+      text-align: start;
+    }
+    :where(.jsy .jsy-choice-table tbody > tr > [scope="row"]) {
+      grid-column: 1 / -1;
+      position: static;
+      font-weight: 600;
+    }
+    :where(.jsy .jsy-choice-table__cell) {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+  }
+  @media print {
+    :where(.jsy .jsy-choice-table__scroll) {
+      max-block-size: none;
+      overflow: visible;
+    }
+  }
+}

@@ -1,0 +1,85 @@
+<div class="guide-intro">
+  <p>The start of every page: whose site this is, its sections and the few tools that people look for at the top.</p>
+</div>
+<div class="jsy-manual__examples">
+  <template data-example="A name and a few links" data-note="A small site needs no menu. On a phone the links wrap below the name." data-quick data-wide>
+    <header class="jsy-masthead">
+      <div class="jsy-wrap jsy-masthead__bar">
+        <a class="jsy-identity" href="./site.html">Coastal field notes</a>
+        <nav class="jsy-masthead__links" aria-label="Main">
+          <a href="./journal.html" aria-current="page">Journal</a>
+          <a href="./coast.html">Places</a>
+          <a href="./gallery.html">Gallery</a>
+        </nav>
+      </div>
+    </header>
+  </template>
+  <template data-example="Before someone signs in" data-note="The account slot holds a plain link. One filled button says what the site would like people to do." data-wide>
+    <header class="jsy-masthead">
+      <div class="jsy-wrap jsy-masthead__bar">
+        <a class="jsy-identity" href="./site.html">Harbour office</a>
+        <div class="jsy-masthead__tools">
+          <a class="jsy-button jsy-button--quiet jsy-button--icon" href="./contents.html"><!-- glyph Search --><span class="jsy-sr-only">Search</span></a>
+          <a class="jsy-button jsy-button--quiet" href="./fields.html">Sign in</a>
+          <a class="jsy-button jsy-button--primary jsy-masthead__action" href="./guided-forms.html">Join</a>
+        </div>
+      </div>
+    </header>
+  </template>
+  <template data-example="A header that stays in reach" data-note="Scroll the small page down and the header makes room for reading. Scroll up a little and it returns. The text never jumps." data-wide>
+    <div class="jsy-media" style="--jsy-media-ratio:8/5"><iframe src="./frame-long-page.html" title="A long page with a header that stays in reach" loading="lazy"></iframe></div>
+    <a class="jsy-link" href="./frame-long-page.html">Open the page by itself</a>
+  </template>
+  <template data-example="Header of a publication" data-note="Open Guides, then Stations. Search takes over the row and Cancel gives it back. Narrow the window or enlarge the text and everything moves into one menu." data-wide data-full>
+    <!-- example -->
+  </template>
+</div>
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>A name and a few links.</strong> Three or four links need no script and no menu. Mark the current page with <code>aria-current="page"</code>.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Header of a publication.</strong> Everything opens and closes without a script. The menu, the search and the small menus are native popovers, and each section with a submenu is a native <code>details</code>.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-masthead</code></td><td>The <code>header</code> of a website. Its own width decides about the menu, never the window.</td></tr>
+      <tr><td><code>.jsy-masthead--sticky</code></td><td>Keep the header at the top of the window. Make it a direct child of the <code>.jsy</code> page, so headings and controls keep clear of it. Set <code>--jsy-masthead-top</code> if something else already stands there. In a window lower than 30rem it scrolls away.</td></tr>
+      <tr><td><code>data-jsy-away</code></td><td>Add it with the value <code>false</code> to a sticky header that may hide. The script sets <code>true</code> while someone scrolls down. A focused control or an open section always brings it back.</td></tr>
+      <tr><td><code>.jsy-masthead__bar</code></td><td>The row. Put <code>.jsy-wrap</code> on it too, so it lines up with the page.</td></tr>
+      <tr><td><code>.jsy-masthead__menu</code></td><td>A <code>popover</code> around sections and settings. With 62em of room it opens up into the row. Below that it is a page of its own.</td></tr>
+      <tr><td><code>.jsy-masthead__head</code></td><td>First in the menu: its title and Close. Shows only while the menu covers the page.</td></tr>
+      <tr><td><code>.jsy-masthead__title</code></td><td>The title in that row. It names the menu for a screen reader, so give it an ID.</td></tr>
+      <tr><td><code>.jsy-masthead__links</code></td><td>The <code>nav</code> with links and <code>details</code>. Give every <code>details</code> the same <code>name</code> and only one stays open.</td></tr>
+      <tr><td><code>.jsy-masthead__panel</code></td><td>The submenu inside <code>details</code>. Fill it with <code>.jsy-link-groups</code>.</td></tr>
+      <tr><td><code>.jsy-masthead__feature</code></td><td>One picture with a link beside the groups. Shows only in the wide row. Set <code>--jsy-media-position</code> to choose the visible part.</td></tr>
+      <tr><td><code>.jsy-masthead__settings</code></td><td>Language and appearance. In the menu both show at once.</td></tr>
+      <tr><td><code>.jsy-masthead__setting</code></td><td>One button with its <code>.jsy-popover</code>.</td></tr>
+      <tr><td><code>.jsy-masthead__label</code></td><td>A small title inside such a popover.</td></tr>
+      <tr><td><code>.jsy-masthead__tools</code></td><td>The end of the row: search, account, one main button and Menu.</td></tr>
+      <tr><td><code>.jsy-masthead__account</code></td><td>The person who is signed in. Below 26em only the menu shows it.</td></tr>
+      <tr><td><code>.jsy-masthead__action</code></td><td>The one main button. Below 36em only the menu shows it.</td></tr>
+      <tr><td><code>.jsy-masthead__toggle</code></td><td>The button that opens the menu. Leaves when everything fits into the row.</td></tr>
+      <tr><td><code>.jsy-masthead__foot</code></td><td>Last in the menu: the account and the main button again, for small screens.</td></tr>
+      <tr><td><code>.jsy-masthead__search</code></td><td>A <code>search</code> popover with a form. It covers the row, takes the focus and gives the row back.</td></tr>
+      <tr><td><code>.jsy-identity</code></td><td>The name of the site as a link to its first page.</td></tr>
+      <tr><td><code>.jsy-identity__mark</code></td><td>A mark before the name. Set <code>--jsy-mark-width</code> for a wide one.</td></tr>
+    </tbody>
+  </table>
+  <h2>What the browser does</h2>
+  <p>The menu closes with Escape and returns the focus to its button. One open section closes the other. The search field takes the focus and Enter opens the page in <code>action</code>. Escape closes the search too, but some browsers clear its words first. All of this works without a script.</p>
+  <h2>What your page does</h2>
+  <p>Save <a href="./example-masthead.js" download>example-masthead.js</a> beside the HTML for the rest.</p>
+  <ul>
+    <li>While the menu covers the page, everything else is <code>inert</code>. Tab and a screen reader stay in the menu.</li>
+    <li>Escape, a press elsewhere or leaving with Tab closes an open section in the row.</li>
+    <li>If the row gets narrower or wider, the focus moves to a control that is still there.</li>
+    <li>The appearance changes at once. Your site also stores the answer and applies it before the first picture.</li>
+    <li>Mark the current page inside a submenu with <code>aria-current="page"</code>. Its section gets the line by itself. Use <code>aria-current="true"</code> on the section link of a page that has no link here.</li>
+    <li>Languages are links to the same page in another language, each with <code>hreflang</code> and <code>lang</code>.</li>
+    <li>If your site has a search over pages and commands, open that dialog with the same button.</li>
+  </ul>
+  <a href="./site-menu.html">Offer a full-screen directory →</a>
+</article>

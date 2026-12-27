@@ -1,0 +1,242 @@
+<div class="guide-intro">
+  <p>Use a button to run a command, submit a form or change what’s on screen.</p>
+</div>
+<div class="jsy-manual__examples">
+  <template data-example="Primary and secondary actions" data-note="Preview opens the draft. Details shows its file information. Press Escape to dismiss either panel." data-quick>
+      <div class="jsy-cluster">
+        <button type="button" class="jsy-button jsy-button--primary"
+                popovertarget="preview">Preview</button>
+        <button type="button" class="jsy-button"
+                popovertarget="metadata">Details</button>
+      </div>
+      <div id="preview" class="jsy-popover" popover>
+        <strong>Across the inlet</strong>
+        <p>At first light, the ferry slips past the old stone pier.</p>
+      </div>
+      <div id="metadata" class="jsy-popover" popover>
+        Across the inlet · Draft · 11 words
+      </div>
+  </template>
+  <template data-example="A neutral main button beside a picture" data-note="The picture brings the colour, so the button stays black on a light page and white on a dark one. These are two pages. Each has one main button." data-wide>
+      <div class="jsy-grid">
+        <section class="jsy jsy-box jsy-stack" data-jsy-appearance="light" aria-label="Gallery on a light page">
+          <div class="jsy-media"><img src="./images/outer-pier.svg" alt="A lamp lights the hut at the end of a wooden pier." width="1800" height="830"></div>
+          <strong class="jsy-text-action">Evening at the outer pier</strong>
+          <div class="jsy-cluster">
+            <a class="jsy-button jsy-button--primary jsy-button--neutral" href="./gallery.html">Open the gallery</a>
+            <a class="jsy-button" href="./outer-pier.html">See the place</a>
+          </div>
+        </section>
+        <section class="jsy jsy-box jsy-stack" data-jsy-appearance="dark" aria-label="Gallery on a dark page">
+          <div class="jsy-media"><img src="./images/outer-pier.svg" alt="A lamp lights the hut at the end of a wooden pier." width="1800" height="830"></div>
+          <strong class="jsy-text-action">Evening at the outer pier</strong>
+          <div class="jsy-cluster">
+            <a class="jsy-button jsy-button--primary jsy-button--neutral" href="./gallery.html">Open the gallery</a>
+            <a class="jsy-button" href="./outer-pier.html">See the place</a>
+          </div>
+        </section>
+      </div>
+  </template>
+  <template data-example="A neutral main button in a film and its essay" data-note="Title, still and text lead. The button starts the film and brings no colour of its own." data-wide>
+      <div class="jsy-grid">
+        <section class="jsy jsy-box jsy-stack" data-jsy-appearance="light" aria-label="Film on a light page">
+          <div class="jsy-media"><img src="./films/outer-pier.png" alt="The tide curve above the pier at noon." width="960" height="540"></div>
+          <p class="jsy-prose__meta">Film and essay · 16 seconds</p>
+          <strong class="jsy-text-action">The long noon</strong>
+          <p>At noon the water at the pier seems to wait. The essay asks why.</p>
+          <div class="jsy-cluster">
+            <a class="jsy-button jsy-button--primary jsy-button--neutral" href="./theatre.html"><!-- glyph Play --> Watch the film</a>
+            <a class="jsy-link" href="./essay.html">Read the essay</a>
+          </div>
+        </section>
+        <section class="jsy jsy-box jsy-stack" data-jsy-appearance="dark" aria-label="Film on a dark page">
+          <div class="jsy-media"><img src="./films/outer-pier.png" alt="The tide curve above the pier at noon." width="960" height="540"></div>
+          <p class="jsy-prose__meta">Film and essay · 16 seconds</p>
+          <strong class="jsy-text-action">The long noon</strong>
+          <p>At noon the water at the pier seems to wait. The essay asks why.</p>
+          <div class="jsy-cluster">
+            <a class="jsy-button jsy-button--primary jsy-button--neutral" href="./theatre.html"><!-- glyph Play --> Watch the film</a>
+            <a class="jsy-link" href="./essay.html">Read the essay</a>
+          </div>
+        </section>
+      </div>
+  </template>
+  <template data-example="A neutral main button in a section with its own colour" data-note="The section has a main colour and a background of its own. The link follows them and the button doesn’t." data-wide>
+      <div class="jsy-grid">
+        <section class="jsy jsy-box jsy-stack" data-jsy-appearance="light" data-jsy-theme="custom" style="--jsy-theme-action:light-dark(#0b6e4f, #7fd8b4);--jsy-theme-on-action:light-dark(#ffffff, #1d1e1c);--jsy-color-group:light-dark(#dcefe6, #12352a)" aria-label="Walk on a light page">
+          <strong class="jsy-text-action">Members walk the pier</strong>
+          <p>Six places on Saturday, with the people who made the film.</p>
+          <div class="jsy-cluster">
+            <a class="jsy-button jsy-button--primary jsy-button--neutral" href="./membership.html">Join the walk</a>
+            <a class="jsy-link" href="./route.html">See the route</a>
+          </div>
+        </section>
+        <section class="jsy jsy-box jsy-stack" data-jsy-appearance="dark" data-jsy-theme="custom" style="--jsy-theme-action:light-dark(#0b6e4f, #7fd8b4);--jsy-theme-on-action:light-dark(#ffffff, #1d1e1c);--jsy-color-group:light-dark(#dcefe6, #12352a)" aria-label="Walk on a dark page">
+          <strong class="jsy-text-action">Members walk the pier</strong>
+          <p>Six places on Saturday, with the people who made the film.</p>
+          <div class="jsy-cluster">
+            <a class="jsy-button jsy-button--primary jsy-button--neutral" href="./membership.html">Join the walk</a>
+            <a class="jsy-link" href="./route.html">See the route</a>
+          </div>
+        </section>
+      </div>
+  </template>
+  <template data-example="A button on a picture" data-note="In the first corner the button stands on a sheet, as everywhere. In the second one it lets the picture through." data-wide>
+      <div class="jsy-grid">
+        <figure>
+          <div class="jsy-media"><img src="./images/outer-pier.svg" alt="A lamp lights the hut at the end of a wooden pier." width="1800" height="830"><span class="jsy-on-picture"><button type="button" class="jsy-button"><!-- glyph Bookmark --> Keep</button></span></div>
+          <figcaption>The ordinary button</figcaption>
+        </figure>
+        <figure>
+          <div class="jsy-media"><img src="./images/outer-pier.svg" alt="A lamp lights the hut at the end of a wooden pier." width="1800" height="830"><span class="jsy-on-picture jsy-buttons-glass"><button type="button" class="jsy-button"><!-- glyph Bookmark --> Keep</button></span></div>
+          <figcaption>A see-through ground</figcaption>
+        </figure>
+      </div>
+  </template>
+  <template data-example="Buttons on a coloured section" data-note="Three sections with the same colour. The class stands on the section, so its buttons need none. The main button keeps its own ground." data-wide>
+      <div class="jsy jsy-grid" data-jsy-theme="custom" style="--jsy-theme-action:light-dark(#0b6e4f, #7fd8b4);--jsy-theme-on-action:light-dark(#ffffff, #1d1e1c);--jsy-color-group:light-dark(#dcefe6, #12352a)">
+        <section class="jsy-box jsy-stack" aria-label="The ordinary button">
+          <strong class="jsy-text-action">The ordinary button</strong>
+          <p>Six places on Saturday, with the people who made the film.</p>
+          <div class="jsy-cluster">
+            <a class="jsy-button jsy-button--primary jsy-button--neutral" href="./membership.html">Join the walk</a>
+            <a class="jsy-button" href="./route.html">See the route</a>
+          </div>
+        </section>
+        <section class="jsy-box jsy-stack jsy-buttons-soft" aria-label="A soft ground">
+          <strong class="jsy-text-action">A soft ground</strong>
+          <p>Six places on Saturday, with the people who made the film.</p>
+          <div class="jsy-cluster">
+            <a class="jsy-button jsy-button--primary jsy-button--neutral" href="./membership.html">Join the walk</a>
+            <a class="jsy-button" href="./route.html">See the route</a>
+          </div>
+        </section>
+        <section class="jsy-box jsy-stack jsy-buttons-line" aria-label="A line and no ground">
+          <strong class="jsy-text-action">A line and no ground</strong>
+          <p>Six places on Saturday, with the people who made the film.</p>
+          <div class="jsy-cluster">
+            <a class="jsy-button jsy-button--primary jsy-button--neutral" href="./membership.html">Join the walk</a>
+            <a class="jsy-button" href="./route.html">See the route</a>
+          </div>
+        </section>
+      </div>
+  </template>
+  <template data-example="Icon and label" data-note="The playlist symbol reinforces the action. The square help button gets its name from an accessible label.">
+      <div class="jsy-cluster">
+        <button type="button" class="jsy-button"
+                popovertarget="chapters">
+          <!-- glyph Playlist --> View chapters
+        </button>
+        <button type="button" aria-label="About chapters"
+                class="jsy-button jsy-button--icon jsy-button--quiet"
+                popovertarget="help">
+          <!-- glyph Help -->
+        </button>
+      </div>
+      <div class="jsy-popover" id="chapters" popover>
+        <strong>Chapters</strong>
+        <ol><li>Departure · 0:00</li><li>The crossing · 2:30</li></ol>
+      </div>
+      <div class="jsy-popover" id="help" popover>
+        Chapter times are measured from the start of the film.
+      </div>
+  </template>
+  <template data-example="Discard unsaved changes" data-note="Change the title, then discard your edits. The form restores its original value without sending a request.">
+      <form class="jsy-stack">
+        <label class="jsy-field">
+          <span class="jsy-field__label">Report title</span>
+          <input class="jsy-text-input" value="Morning readings">
+        </label>
+        <div>
+          <button type="reset" class="jsy-button jsy-button--negative">
+            Discard title edits
+          </button>
+        </div>
+      </form>
+  </template>
+  <template data-example="Busy and disabled states" data-note="Prepare a sample export, then save the CSV. During the simulated wait, neither command can run again." data-script="export" data-full>
+      <div class="jsy-stack" data-export>
+        <strong>Daily readings · CSV</strong>
+        <output>3 readings ready to export</output>
+        <div class="jsy-cluster">
+          <button type="button" class="jsy-button jsy-button--primary"
+                  disabled>Prepare file</button>
+          <!-- biome-ignore lint/a11y: the download URL exists only after preparation -->
+          <a class="jsy-button" role="link" aria-disabled="true">Download</a>
+        </div>
+        <noscript>Preparing the export requires JavaScript.</noscript>
+      </div>
+  </template>
+  <template data-example="Report toolbar" data-note="Preview the report or inspect the reporting stations. The controls wrap when space runs out." data-wide>
+    <!-- example -->
+  </template>
+</div>
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Primary and secondary actions.</strong> Give Preview the primary style and leave Details outlined. Each button opens its own panel using the browser’s built-in popover behaviour.</p>
+  <!-- quick -->
+  <p><strong>Try it.</strong> Press Enter on Preview, then Escape to dismiss it. Choose Details to see the file information. Each <code>popovertarget</code> must match a unique panel <code>id</code>.</p>
+  <p>Keep <code>type="button"</code> for local commands inside a form. To send a form, use <code>type="submit"</code> and set the form’s <code>action</code> to your endpoint. To take someone to another page, use a <a class="jsy-link" href="./links.html">navigation link</a>.</p>
+  <p>For selective loading, replace <code>all.css</code> with <code>foundation.css</code>, <code>components/button.css</code> and <code>components/popover.css</code>, in that order. Add <code>components/icon.css</code> for SVG icons.</p>
+  <h2>Full implementation</h2>
+  <p><strong>Prepare a CSV export.</strong> Start with an unavailable download. The Prepare file button becomes available when the script loads. It blocks repeat requests until the file is ready.</p>
+  <!-- implementation -->
+  <h3>Connect the action</h3>
+  <p>The <code>data-export</code> container gives each export its own button, status and download link. The script sets <code>aria-busy</code> during preparation, then assigns the CSV address and filename to the link. The CSS controls the appearance of each state.</p>
+  <p><strong>Check the result.</strong> Open <code>index.html</code>, choose Prepare file and wait for “Ready to download”. Download should save <code>readings.csv</code> with a header and three readings. Choose Prepare again to see the old download become unavailable.</p>
+  <p>For a real export, replace the timer and sample CSV with your data request. If it fails, leave the download unavailable, show the error in the output and enable another attempt.</p>
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class</th><th>When to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-button</code></td><td>Base class. An action beside the main one, such as Details. In light it is white with a pale line, in dark it has a soft fill. A strong line would say that something is typed or chosen. High contrast draws a frame. Works on a button or an anchor with a destination.</td></tr>
+      <tr><td><code>.jsy-button--primary</code></td><td>Fill the one button that the person came for. A page has one, and so has a dialog. In a header that stands on every page, use the second button. It takes the colour of the app.</td></tr>
+      <tr><td><code>.jsy-button--neutral</code></td><td>Give the main button black in light and white in dark instead of the colour of the app. Use it together with <code>.jsy-button--primary</code>. The other buttons have no colour of the app, so it changes nothing there.</td></tr>
+      <tr><td><code>.jsy-button--quiet</code></td><td>Transparent background and border. Use for a secondary command such as Help. It gets a field under the pointer. On a phone or tablet, words without a sign take the action colour, so people see that they can press them. In a cluster and in the actions of a card, its words begin at the edge of the text when it starts a line, and its field reaches out to the side.</td></tr>
+      <tr><td><code>.jsy-button--negative</code></td><td>Filled red. Use it only for the last step that deletes or discards something, and name what will be lost.</td></tr>
+      <tr><td><code>.jsy-buttons-solid</code></td><td>Lay a full ground with a line behind the words of a second button. It looks the same on every picture. Works on a button and on the place around it, like the next three.</td></tr>
+      <tr><td><code>.jsy-buttons-glass</code></td><td>Lay a ground with a line behind the words that lets a quarter of the picture through. Somebody who asks for more contrast or less transparency gets a full one.</td></tr>
+      <tr><td><code>.jsy-buttons-soft</code></td><td>Lay a share of the text colour behind the words, without a line. The colour of the place stays visible.</td></tr>
+      <tr><td><code>.jsy-buttons-line</code></td><td>Lay nothing behind the words and draw a line in their colour.</td></tr>
+      <tr><td><code>.jsy-button--icon</code></td><td>Square control. Combine with one emphasis class. Give the button an <code>aria-label</code> and hide decorative SVG with <code>aria-hidden="true"</code>.</td></tr>
+      <tr><td><code>.jsy-button--stacked</code></td><td>Put a large icon above the words, for a few main choices.</td></tr>
+      <tr><td><code>.jsy-button--start</code></td><td>Line up the words of buttons that stand below each other.</td></tr>
+    </tbody>
+  </table>
+  <h2>Choose what lies behind the words</h2>
+  <p>The ordinary button is made for a page. On a picture, on a coloured section or in a header with a colour of its own, one class says what lies behind the words. Put it on one button, or once on the place around it. It changes the second button and nothing about its weight. Main and red buttons have a ground of their own and keep it.</p>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Where the button stands</th><th>What fits</th></tr></thead>
+    <tbody>
+      <tr><td>On a page, a card or a sheet</td><td>The ordinary button. It needs no class.</td></tr>
+      <tr><td>On a film, on a busy picture, or on one that nobody knows beforehand</td><td>A solid ground.</td></tr>
+      <tr><td>On a calm picture that should stay whole</td><td>A see-through ground.</td></tr>
+      <tr><td>On a coloured section or a message</td><td>A soft ground. A scene, a message and a coloured invitation choose it by themselves, and a class on them changes it.</td></tr>
+      <tr><td>On a coloured section or header, when no second field should lie on its colour</td><td>A line alone.</td></tr>
+    </tbody>
+  </table>
+  <p>In light the ordinary button and a solid ground look almost the same on a picture. In dark the ordinary one lets the picture through, and its words get hard to read. So choose a ground for every button on a picture, also when light looks right without one.</p>
+  <p>A soft ground and a line alone need a place where ordinary words can be read, so neither belongs straight on a picture. The same is true of a quiet button. It has nothing behind its words until the pointer comes.</p>
+  <p>A cover and the header of a website stand on the colour of the page, so their buttons stay ordinary. If you give one a colour, put the class on it. A dialog, a popover and a part with its own light or dark begin anew.</p>
+  <h2>Choose the colour of the main button</h2>
+  <p>How much a button weighs and which colour it has are two choices. Either way a page has one main button, and a neutral one beside a coloured one would make two.</p>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Colour</th><th>When it fits</th></tr></thead>
+    <tbody>
+      <tr><td>The colour of the app</td><td>In an application and on most pages. People learn that this colour means the next step, in links and chosen items too.</td></tr>
+      <tr><td>Neutral</td><td>Where something else brings the colour: a photograph, a film, a product or a section with a colour of its own. Also for a site that is black and white by design.</td></tr>
+    </tbody>
+  </table>
+  <p>Decide once for a whole site or for one kind of page, such as every film page. A button that changes its colour from page to page looks like a different one.</p>
+  <p>The neutral button follows only the light or dark of the place where it stands. The main colour, the background and the text colour of its section don’t reach it. A thin line in the opposite colour surrounds it. You see the line only on something as dark or as light as the button, such as a night photograph. The best place is still beside the picture, where the words of the page are.</p>
+  <h2>State and interaction</h2>
+  <p>Use <code>type="button"</code> for a command, <code>submit</code> for a form submission and <code>reset</code> to restore every field in a form. A button without a type can submit its form unexpectedly.</p>
+  <h3>Prevent duplicate submissions</h3>
+  <p>During a request set <code>disabled</code> and <code>aria-busy="true"</code>, then change the label to the active verb. Busy adds the progress indicator. Only disabled prevents native activation. Restore the label and clear both attributes on success or failure. Announce the result near the form.</p>
+  <h3>Keep a command in the tab order</h3>
+  <p>Use <code>aria-disabled="true"</code> when someone needs to focus the button to discover why it is unavailable. Explain the reason with <code>aria-describedby</code>. Your application must guard activation, including keyboard activation.</p>
+  <h3>Toggle a setting</h3>
+  <p>Set <code>aria-pressed="false"</code> initially. On each successful change, reflect the new value with <code>true</code> or <code>false</code>. Keep the same label, such as “Pin report”, in both states. Omit the attribute for one-time actions.</p>
+  <h3>Group commands</h3>
+  <p>Use <code>.jsy-cluster</code> for wrapping controls. Set <code>data-jsy-density="compact"</code> on the nearest <code>.jsy</code> container for a denser desktop toolbar. Tab moves through enabled buttons in source order. Both Enter and Space activate a focused button.</p>
+</article>

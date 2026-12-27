@@ -1,0 +1,90 @@
+<div class="guide-intro">
+  <p>Files take time, and some of them fail. Each one shows how far it is, and every problem comes with a way out.</p>
+</div>
+<div class="jsy-manual__examples">
+  <template data-example="One file on its way" data-note="A picture, the name, the progress and one way to stop. The numbers keep their width, so nothing trembles." data-quick>
+    <ul class="jsy-upload-list">
+      <li class="jsy-upload" data-jsy-state="sending">
+        <span class="jsy-upload__preview"><img src="./images/north-basin.svg" alt=""></span>
+        <div class="jsy-upload__text">
+          <bdi class="jsy-upload__name">north-basin.svg</bdi>
+          <progress class="jsy-progress" max="100" value="62" aria-label="north-basin.svg"></progress>
+          <span class="jsy-upload__detail">3.0 of 4.8 MB · 1.2 MB/s · 2 seconds left</span>
+        </div>
+        <div class="jsy-upload__actions"><button type="button" class="jsy-button jsy-button--icon jsy-button--quiet" aria-label="Cancel north-basin.svg"><!-- glyph Close --></button></div>
+      </li>
+    </ul>
+  </template>
+  <template data-example="A problem and its way out" data-note="Say what happened and offer what helps. A broken connection can be tried again. A file that is too large can only go.">
+    <ul class="jsy-upload-list">
+      <li class="jsy-upload" data-jsy-state="failed">
+        <span class="jsy-upload__preview"><!-- glyph Film --></span>
+        <div class="jsy-upload__text">
+          <bdi class="jsy-upload__name">storm-night.webm</bdi>
+          <span class="jsy-upload__detail"><span class="jsy-status jsy-status--negative">The connection broke at 80%. The rest can follow</span></span>
+        </div>
+        <div class="jsy-upload__actions">
+          <button type="button" class="jsy-button">Try again</button>
+          <button type="button" class="jsy-button jsy-button--icon jsy-button--quiet" aria-label="Remove storm-night.webm"><!-- glyph Close --></button>
+        </div>
+      </li>
+      <li class="jsy-upload" data-jsy-state="refused">
+        <span class="jsy-upload__preview"><!-- glyph Film --></span>
+        <div class="jsy-upload__text">
+          <bdi class="jsy-upload__name">whole-season.webm</bdi>
+          <span class="jsy-upload__detail"><span class="jsy-status jsy-status--negative">812 MB is too large. Choose a file of up to 200 MB</span></span>
+        </div>
+        <div class="jsy-upload__actions"><button type="button" class="jsy-button jsy-button--icon jsy-button--quiet" aria-label="Remove whole-season.webm"><!-- glyph Close --></button></div>
+      </li>
+    </ul>
+  </template>
+  <template data-example="A queue" data-note="Two files travel at a time. Cancel one, try a broken one again or add your own. The transfer is simulated and nothing leaves this page." data-wide data-full>
+    <!-- example -->
+  </template>
+</div>
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>One file on its way.</strong> The state of a file stands in <code>data-jsy-state</code>. Its words stand in the detail line.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>A queue.</strong> The <a href="./files.html">drop area</a> is a native file field. It takes a click, a key press and files that are dropped. Below it stands one summary and one row for each file.</p>
+  <!-- implementation -->
+  <h2>The states of a file</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>data-jsy-state</th><th>What people see</th><th>What they can do</th></tr></thead>
+    <tbody>
+      <tr><td><code>waiting</code></td><td>Waiting, and the size</td><td>Cancel</td></tr>
+      <tr><td><code>sending</code></td><td>Progress, speed and the time that is left</td><td>Cancel</td></tr>
+      <tr><td><code>done</code></td><td>Uploaded</td><td>Take it off the list</td></tr>
+      <tr><td><code>failed</code></td><td>What happened and how far it was</td><td>Try again or remove</td></tr>
+      <tr><td><code>cancelled</code></td><td>Cancelled, and how far it was</td><td>Try again or remove</td></tr>
+      <tr><td><code>refused</code></td><td>What does not fit and which limit counts</td><td>Remove</td></tr>
+    </tbody>
+  </table>
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-upload-summary</code></td><td>Show all files together: words, one button and one progress bar.</td></tr>
+      <tr><td><code>.jsy-upload-summary__text</code></td><td>Say how many files are done and how long the rest takes.</td></tr>
+      <tr><td><code>.jsy-upload-list</code></td><td>Hold the files, one below the other.</td></tr>
+      <tr><td><code>.jsy-upload</code></td><td>Show one file. Set <code>data-jsy-state</code>.</td></tr>
+      <tr><td><code>.jsy-upload__preview</code></td><td>Show a small picture of the file, or an icon until there is one.</td></tr>
+      <tr><td><code>.jsy-upload__text</code></td><td>Hold the name, the progress bar and the detail.</td></tr>
+      <tr><td><code>.jsy-upload__name</code></td><td>Show the file name in a <code>bdi</code> element. A long name wraps.</td></tr>
+      <tr><td><code>.jsy-upload__detail</code></td><td>Show the size, the speed and the time that is left, or a <a href="./status.html">status</a> with the reason.</td></tr>
+      <tr><td><code>.jsy-upload__actions</code></td><td>Hold Try again and the button that cancels or removes the file.</td></tr>
+    </tbody>
+  </table>
+  <h2>What your page does</h2>
+  <p>Save <a href="./example-uploads.js" download>example-uploads.js</a> beside the HTML to try the queue. Without it, the field and a button send the files as an ordinary form.</p>
+  <ul>
+    <li>Check the type and the size before the transfer starts. Check them again on the server.</li>
+    <li>Give each button the name of its file, such as <strong>Cancel outer-pier-walk.webm</strong>.</li>
+    <li>Announce a finished or broken file once in an <code>output</code>. Never announce every percent.</li>
+    <li>When a pressed button disappears, move the focus to the next one that helps.</li>
+    <li>Continue a broken transfer where it stopped. If the server cannot do that, say that the file starts again.</li>
+    <li>Warn before someone leaves the page while files are on their way.</li>
+  </ul>
+  <a href="./media-library.html">See what happens with the files next →</a>
+</article>

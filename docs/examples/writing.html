@@ -1,0 +1,54 @@
+<body id="sample" class="jsy" data-jsy-appearance="light">
+  <a class="jsy-sr-only" href="#article-content">Skip to the article</a>
+  <div class="jsy-shell jsy-shell--page" style="--jsy-content-max:84rem">
+    <!-- editorial header -->
+    <div class="jsy-shell__body">
+      <!-- editorial menu -->
+      <main class="jsy-shell__content jsy-stack" id="article-content" tabindex="-1">
+        <div class="jsy-cluster jsy-cluster--between">
+          <div class="jsy-stack jsy-stack--tight">
+            <h1>How to read a tide chart</h1>
+            <span class="jsy-status jsy-status--asked">Draft. Ines asks for a summary</span>
+          </div>
+          <button class="jsy-button jsy-button--primary" type="submit" form="article-details">Send to Ines</button>
+        </div>
+        <!-- use editor -->
+      </main>
+      <aside class="jsy-shell__aside" aria-label="About this article">
+              <form class="jsy-stack" id="article-details" action="./publishing.html">
+                <section class="jsy-stack jsy-stack--tight" aria-labelledby="article-ready">
+                  <h2 id="article-ready">Before it appears</h2>
+                  <ol class="jsy-steps jsy-steps--list">
+                    <li class="jsy-step--positive"><span>Every picture has a description</span></li>
+                    <li class="jsy-step--positive"><span>Tomas checked the numbers</span></li>
+                    <li class="jsy-step--asked" aria-current="step"><span>Write a summary<small>Search results and shared links show it</small></span></li>
+                    <li class="jsy-step--waiting"><span>Ines reads the last version</span></li>
+                  </ol>
+                </section>
+                <label class="jsy-field">
+                  <span class="jsy-field__label">Summary</span>
+                  <textarea class="jsy-textarea jsy-textarea--grow" name="summary" rows="3" maxlength="160" required placeholder="What does the reader know afterwards?"></textarea>
+                  <span class="jsy-field__hint">Up to 160 characters</span>
+                </label>
+                <fieldset class="jsy-choices">
+                  <legend>When does it appear?</legend>
+                  <label class="jsy-choice"><input class="jsy-radio" type="radio" name="when" value="planned" checked> On the day of the plan, 24 March, 09:00</label>
+                  <label class="jsy-choice"><input class="jsy-radio" type="radio" name="when" value="ready"> As soon as Ines agrees</label>
+                </fieldset>
+                <section class="jsy-stack jsy-stack--tight" aria-labelledby="article-people">
+                  <h2 id="article-people">Who works on it</h2>
+                  <div class="jsy-person">
+                    <span class="jsy-avatar jsy-avatar--small" data-jsy-tone="1" aria-hidden="true">NB</span>
+                    <span class="jsy-person__text"><strong class="jsy-person__name">Nadia Berg</strong><span class="jsy-person__detail">Writes</span></span>
+                  </div>
+                  <div class="jsy-person">
+                    <span class="jsy-avatar jsy-avatar--small" data-jsy-tone="3" aria-hidden="true">IR</span>
+                    <span class="jsy-person__text"><strong class="jsy-person__name">Ines Roy</strong><span class="jsy-person__detail">Reads the last version</span></span>
+                  </div>
+                </section>
+                <a class="jsy-link jsy-link--action" href="./changes.html">Earlier versions</a>
+              </form>
+      </aside>
+    </div>
+  </div>
+</body>

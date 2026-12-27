@@ -1,0 +1,132 @@
+@import "../layers.css";
+
+@layer jsy.components {
+  :where(.jsy .jsy-notice) {
+    --_jsy-notice-size: calc(1.25rem * var(--jsy-scale));
+    --_jsy-notice-ink: var(--jsy-color-info);
+    --_jsy-notice-fill: var(--jsy-color-info-soft);
+    --_jsy-notice-sign: var(--jsy-sign-information);
+    display: flex;
+    align-items: flex-start;
+    gap: 0.625rem;
+    min-inline-size: 0;
+    border: var(--jsy-line-state) solid var(--_jsy-notice-ink);
+    padding: 0.75rem 0.875rem;
+    background: var(--_jsy-notice-fill);
+    color: var(--jsy-color-text);
+    border-radius: var(--jsy-radius-default);
+  }
+  :where(.jsy .jsy-notice--success) {
+    --_jsy-notice-ink: var(--jsy-color-positive);
+    --_jsy-notice-fill: var(--jsy-color-positive-soft);
+    --_jsy-notice-sign: var(--jsy-sign-positive);
+  }
+  :where(.jsy .jsy-notice--warning) {
+    --_jsy-notice-ink: var(--jsy-color-warning);
+    --_jsy-notice-fill: var(--jsy-color-warning-soft);
+    --_jsy-notice-sign: var(--jsy-sign-warning);
+  }
+  :where(.jsy .jsy-notice--error) {
+    --_jsy-notice-ink: var(--jsy-color-negative);
+    --_jsy-notice-fill: var(--jsy-color-negative-soft);
+    --_jsy-notice-sign: var(--jsy-sign-negative);
+  }
+  /* The library draws the sign of the message. */
+  :where(.jsy .jsy-notice)::before {
+    content: "";
+    flex: none;
+    inline-size: var(--_jsy-notice-size);
+    block-size: var(--_jsy-notice-size);
+    background-color: var(--_jsy-notice-ink);
+    mask-image: var(--_jsy-notice-sign);
+    mask-position: center;
+    mask-repeat: no-repeat;
+    mask-size: contain;
+    print-color-adjust: exact;
+  }
+  /* A picture of the application's own replaces it. */
+  :where(.jsy .jsy-notice:has(> :is(.jsy-notice__icon, .jsy-icon, .jsy-spinner)))::before {
+    content: none;
+  }
+  :where(.jsy .jsy-notice__icon) {
+    --jsy-icon-size: var(--_jsy-notice-size);
+    color: var(--_jsy-notice-ink);
+    flex: none;
+  }
+  /* The sign shares its line with the first words, also when they are a heading. */
+  :where(.jsy .jsy-notice > :is(.jsy-notice__icon, .jsy-icon, .jsy-spinner):first-child),
+  :where(.jsy .jsy-notice)::before {
+    align-self: baseline;
+    position: relative;
+    inset-block-start: 0.25em;
+    margin-block-start: -0.25em;
+  }
+  :where(.jsy .jsy-notice__content) {
+    align-self: baseline;
+    min-inline-size: 0;
+    flex: 1;
+    overflow-wrap: anywhere;
+  }
+  :where(.jsy .jsy-notice__title) {
+    display: block;
+    font-weight: 600;
+  }
+  :where(.jsy .jsy-notice__message) {
+    margin-block: 0;
+  }
+  :where(.jsy .jsy-notice__actions) {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--jsy-gap-inline);
+  }
+  /* What follows the words keeps its distance to them, also a button that stands there by itself. */
+  :where(
+    .jsy
+      .jsy-notice__content
+      > :not(:first-child, .jsy-notice__title, .jsy-notice__message, p, ul, ol, small)
+  ) {
+    margin-block-start: var(--jsy-gap-inline);
+  }
+  :where(.jsy .jsy-notice__content > :is(ul, ol)) {
+    margin-block: 0.25rem 0;
+  }
+  :where(.jsy .jsy-notice__content > :is(ul, ol) > li + li) {
+    margin-block-start: 0.125rem;
+  }
+  /* A small cross in the top corner, level with the first line. It never makes a message taller. */
+  :where(.jsy .jsy-notice__close) {
+    flex: none;
+    margin-block: calc((1.5em - var(--_jsy-button-size, var(--jsy-control-target))) / 2);
+    margin-inline-end: -0.5rem;
+  }
+  /* The words at the start and the button at the end, where there is room for both. */
+  :where(.jsy .jsy-notice--row) {
+    container: jsy-notice / inline-size;
+  }
+  @container jsy-notice (inline-size >= 34rem) {
+    :where(.jsy .jsy-notice--row > .jsy-notice__content) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      column-gap: var(--jsy-gap);
+      align-items: center;
+    }
+    :where(.jsy .jsy-notice--row > .jsy-notice__content > *) {
+      grid-column: 1;
+    }
+    :where(.jsy .jsy-notice--row > .jsy-notice__content > .jsy-notice__actions) {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      margin: 0;
+    }
+  }
+  @media (forced-colors: active) {
+    :where(.jsy .jsy-notice) {
+      border: 2px solid CanvasText;
+    }
+    :where(.jsy .jsy-notice)::before {
+      forced-color-adjust: none;
+      background-color: CanvasText;
+    }
+  }
+}

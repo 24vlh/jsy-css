@@ -1,0 +1,681 @@
+@import "../layers.css";
+
+@layer jsy.patterns {
+  /* Header, tabs and menu stand on a soft ground without lines between them. The work lies on one
+     sheet with round corners, so everybody sees at once where it begins. */
+  :where(.jsy .jsy-shell, .jsy.jsy-shell) {
+    container: jsy-shell / inline-size;
+    anchor-scope: --jsy-shell-header;
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+    background: var(--jsy-color-surface-soft);
+    color: var(--jsy-color-text);
+  }
+  /* A shell that is narrower than its window ends in the page, not at the edge of the window. */
+  :where(.jsy .jsy-shell.jsy-wrap) {
+    border-radius: var(--jsy-radius-panel);
+  }
+  :where(.jsy .jsy-shell--page, .jsy.jsy-shell--page) {
+    min-block-size: 100dvh;
+  }
+  /* As high as its window. Beside each other the panes scroll alone, below each other the page does. */
+  :where(.jsy .jsy-shell--window, .jsy.jsy-shell--window) {
+    --jsy-sticky-offset: 0px;
+    min-block-size: var(--jsy-shell-height, 100dvh);
+  }
+  @media screen and (width >= 44rem) and (height >= 30rem) {
+    :where(.jsy .jsy-shell--window, .jsy.jsy-shell--window) {
+      block-size: var(--jsy-shell-height, 100dvh);
+      overflow: auto;
+    }
+  }
+  /* An element of an application that holds nothing but one of these pieces leaves the layout to it. */
+  :where(
+    .jsy
+      :not([class]):has(
+        > :is(
+            .jsy-shell__banner,
+            .jsy-shell__sidebar,
+            .jsy-shell__content,
+            .jsy-shell__aside
+          ):only-child
+      )
+  ) {
+    display: contents;
+  }
+  :where(.jsy .jsy-shell--framed) {
+    border: 1px solid var(--jsy-color-border);
+    border-radius: var(--jsy-radius-panel);
+  }
+  /* The sheet and the bars end in the round corners of the frame. */
+  :where(.jsy .jsy-shell--framed:not(.jsy-shell--window)) {
+    overflow: clip;
+  }
+  @container jsy-shell (inline-size < 44em) {
+    /* A frame inside a page is no window. Its row stays at the end of the frame. */
+    :where(.jsy .jsy-shell--framed:not(.jsy-shell--window) .jsy-navigation--bottom) {
+      position: relative;
+    }
+  }
+  :where(.jsy .jsy-shell__header, .jsy .jsy-shell__footer) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--jsy-gap-inline) var(--jsy-gap);
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--jsy-row-padding) var(--jsy-inset);
+  }
+  :where(.jsy .jsy-shell__header) {
+    anchor-name: --jsy-shell-header;
+  }
+  /* The search stands in the middle and gives way first when the line gets short. */
+  :where(
+    .jsy
+      .jsy-shell__header
+      > :is(
+        search,
+        .jsy-search,
+        button.jsy-search__field,
+        :not([class]):has(> :is(.jsy-search, button.jsy-search__field))
+      )
+  ) {
+    flex: 0 1 28rem;
+    min-inline-size: 0;
+  }
+  /* In the line of the header it is a part like the others. */
+  :where(.jsy .jsy-shell__search) {
+    position: static;
+    inset: auto;
+    inline-size: auto;
+    block-size: auto;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    border: 0;
+    background: none;
+    color: inherit;
+  }
+  /* A narrow window has no room for the field. Its sign opens it over the whole line. */
+  :where(.jsy .jsy-shell__search:popover-open) {
+    position: fixed;
+    inset: 0 0 auto;
+    padding: var(--jsy-row-padding) 1rem;
+    background-color: var(--jsy-color-surface-soft);
+  }
+  @supports (top: anchor(top)) {
+    :where(.jsy .jsy-shell__search:popover-open) {
+      display: grid;
+      align-content: center;
+      position-anchor: --jsy-shell-header;
+      inset: anchor(top) anchor(right) anchor(bottom) anchor(left);
+    }
+  }
+  /* The last sign of the field has the full size for a finger. */
+  :where(.jsy .jsy-shell__search .jsy-search__field) {
+    flex-wrap: nowrap;
+    padding-inline-end: 0;
+  }
+  :where(.jsy .jsy-shell__search .jsy-search__clear) {
+    min-inline-size: var(--jsy-control-target);
+    min-block-size: var(--jsy-control-target);
+    margin: -1px;
+  }
+  /* Over the line it also closes the search, so it stays while nothing is typed. */
+  :where(.jsy .jsy-shell__search:popover-open .jsy-search__clear) {
+    display: inline-flex;
+  }
+  :where(
+    :is(.jsy .jsy-shell, .jsy.jsy-shell) > .jsy-navigation--top,
+    :is(.jsy .jsy-shell, .jsy.jsy-shell) > :not([class]) > .jsy-navigation--top
+  ) {
+    flex: none;
+    border-block-end: 0;
+  }
+  :where(.jsy .jsy-shell__title) {
+    min-inline-size: 0;
+    margin: 0;
+    font-size: var(--jsy-type-heading);
+    line-height: var(--jsy-line-height-heading);
+    font-weight: 600;
+  }
+  :where(.jsy .jsy-shell__footer) {
+    color: var(--jsy-color-text-muted);
+  }
+  :where(.jsy .jsy-shell__body) {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+  }
+  :where(.jsy .jsy-shell__content) {
+    flex: 1 0 auto;
+    min-inline-size: 0;
+    border-start-start-radius: var(--jsy-radius-panel);
+    border-start-end-radius: var(--jsy-radius-panel);
+    background-color: var(--jsy-color-canvas);
+    /* A line around the sheet. At the edges of the window it lies outside and stays unseen. */
+    box-shadow: 0 0 0 1px var(--jsy-color-border);
+    padding: var(--jsy-sheet);
+    /* On a very wide screen a row stays short enough to read from its name to its state. */
+    padding-inline-end: max(
+      var(--jsy-sheet),
+      100% -
+      var(--jsy-sheet) -
+      var(--jsy-content-max, 100%)
+    );
+  }
+  /* The parts of a page stand further apart than the lines of one part. */
+  :where(.jsy .jsy-shell__content.jsy-stack > section:not(:first-child)) {
+    margin-block-start: calc(var(--jsy-gap-section) - var(--jsy-gap));
+  }
+  :where(
+    :where(.jsy .jsy-shell__content.jsy-stack > section):has(
+      + :not(section, dialog, script, template, [popover], [hidden])
+    )
+  ) {
+    margin-block-end: calc(var(--jsy-gap-section) - var(--jsy-gap));
+  }
+  /* One task in the middle and nothing beside it, such as signing in. */
+  :where(.jsy .jsy-shell__content--task) {
+    inline-size: min(100%, calc(27.5rem + 2 * var(--jsy-inset)));
+    margin-inline: auto;
+    padding-inline: var(--jsy-inset);
+    padding-block-start: clamp(var(--jsy-inset), 6cqi, 4rem);
+    /* Its card is the sheet. */
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+  :where(.jsy .jsy-shell__sidebar) {
+    min-inline-size: 0;
+    padding: var(--jsy-gap-inline);
+  }
+  /* A second pane at the other side, such as notes or properties. */
+  :where(.jsy .jsy-shell__aside) {
+    min-inline-size: 0;
+    padding: var(--jsy-gap);
+  }
+  :where(.jsy :is(.jsy-shell__aside, .jsy-shell__content--task, .jsy-shell__sidebar)) {
+    --jsy-color-ground: var(--jsy-color-surface-soft);
+  }
+  /* A group on the soft ground is light. */
+  :where(.jsy :is(.jsy-shell__aside, .jsy-shell__content--task, .jsy-shell__sidebar) > *) {
+    --jsy-color-group: var(--jsy-color-canvas);
+  }
+  :where(.jsy .jsy-shell__sidebar > summary) {
+    display: flex;
+    align-items: center;
+    gap: var(--jsy-gap-inline);
+    font-weight: 600;
+    list-style: none;
+    min-block-size: var(--jsy-control-target);
+    padding-inline: var(--jsy-gap-inline);
+  }
+  :where(.jsy .jsy-shell__sidebar > summary)::-webkit-details-marker {
+    display: none;
+  }
+  :where(.jsy .jsy-shell__sidebar > summary)::after {
+    content: "";
+    inline-size: 0.5em;
+    block-size: 0.5em;
+    border-inline-end: 2px solid currentColor;
+    border-block-end: 2px solid currentColor;
+    transform: translateY(-0.125em) rotate(45deg);
+    flex: none;
+  }
+  :where(.jsy .jsy-shell__sidebar > summary:dir(rtl))::after {
+    transform: translateY(-0.125em) rotate(-45deg);
+  }
+  :where(.jsy .jsy-shell__sidebar[open] > summary)::after {
+    rotate: 180deg;
+  }
+  @container jsy-shell (inline-size >= 44em) {
+    :where(.jsy .jsy-shell__body) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: 1fr;
+    }
+    /* Beside a menu the sheet runs to the other edge of the window. */
+    :where(
+      .jsy
+        .jsy-shell__body:has(
+          > .jsy-shell__sidebar:not([hidden]),
+          > :not([class], [hidden]) > .jsy-shell__sidebar:not([hidden])
+        )
+        > .jsy-shell__content,
+      .jsy
+        .jsy-shell__body:has(
+          > .jsy-shell__sidebar:not([hidden]),
+          > :not([class], [hidden]) > .jsy-shell__sidebar:not([hidden])
+        )
+        > :not([class])
+        > .jsy-shell__content
+    ) {
+      border-start-end-radius: 0;
+    }
+    :where(.jsy .jsy-shell__search) {
+      display: block;
+    }
+    /* A menu that opens on top of a narrow window has its own place here. */
+    :where(.jsy .jsy-shell__sidebar[popover]) {
+      display: block;
+      position: static;
+      inset: auto;
+      margin: 0;
+      border: 0;
+      block-size: auto;
+      background: none;
+      color: inherit;
+    }
+    :where(
+      .jsy
+        .jsy-shell__body:has(
+          > .jsy-shell__sidebar:not([hidden]),
+          > :not([class], [hidden]) > .jsy-shell__sidebar:not([hidden])
+        )
+    ) {
+      grid-template-columns: auto minmax(0, 1fr);
+      grid-template-rows: 1fr;
+    }
+    :where(.jsy .jsy-shell__sidebar) {
+      grid-row: 1 / -1;
+      inline-size: var(--jsy-sidebar-size, 14em);
+    }
+    :where(.jsy details.jsy-shell__sidebar:not([open])) {
+      inline-size: 7.5em;
+    }
+    /* With a menu the second pane lies below the content until there is room for three. */
+    :where(
+      .jsy
+        .jsy-shell__body:has(
+          > .jsy-shell__aside:not([hidden]),
+          > :not([class], [hidden]) > .jsy-shell__aside:not([hidden])
+        )
+    ) {
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-rows: minmax(0, 1fr);
+    }
+    :where(
+      .jsy
+        .jsy-shell__body:has(
+          > .jsy-shell__sidebar:not([hidden]),
+          > :not([class], [hidden]) > .jsy-shell__sidebar:not([hidden])
+        ):has(
+          > .jsy-shell__aside:not([hidden]),
+          > :not([class], [hidden]) > .jsy-shell__aside:not([hidden])
+        )
+    ) {
+      grid-template-columns: auto minmax(0, 1fr);
+      grid-template-rows: 1fr auto;
+    }
+    :where(
+      :is(.jsy .jsy-shell--window, .jsy.jsy-shell--window)
+        > .jsy-shell__body:has(
+          > .jsy-shell__sidebar:not([hidden]),
+          > :not([class], [hidden]) > .jsy-shell__sidebar:not([hidden])
+        ):has(
+          > .jsy-shell__aside:not([hidden]),
+          > :not([class], [hidden]) > .jsy-shell__aside:not([hidden])
+        )
+    ) {
+      grid-template-rows: minmax(0, 3fr) minmax(0, 2fr);
+    }
+    :where(.jsy .jsy-shell__aside) {
+      inline-size: var(--jsy-aside-size, 20em);
+    }
+    :where(
+      .jsy
+        .jsy-shell__body:has(
+          > .jsy-shell__sidebar:not([hidden]),
+          > :not([class], [hidden]) > .jsy-shell__sidebar:not([hidden])
+        )
+        > .jsy-shell__aside,
+      .jsy
+        .jsy-shell__body:has(
+          > .jsy-shell__sidebar:not([hidden]),
+          > :not([class], [hidden]) > .jsy-shell__sidebar:not([hidden])
+        )
+        > :not([class])
+        > .jsy-shell__aside
+    ) {
+      inline-size: auto;
+    }
+    :where(.jsy .jsy-shell--window > .jsy-shell__body, .jsy.jsy-shell--window > .jsy-shell__body) {
+      min-block-size: 0;
+    }
+    :where(
+      :is(.jsy .jsy-shell--window, .jsy.jsy-shell--window) > .jsy-shell__body > *,
+      :is(.jsy .jsy-shell--window, .jsy.jsy-shell--window)
+        > .jsy-shell__body
+        > :not([class])
+        > :is(.jsy-shell__sidebar, .jsy-shell__content, .jsy-shell__aside)
+    ) {
+      overflow: auto;
+      overscroll-behavior: contain;
+    }
+    /* The scroll bar keeps its place, so nothing moves aside when a list gets short or long. */
+    :where(
+      :is(.jsy .jsy-shell--window, .jsy.jsy-shell--window) > .jsy-shell__body > .jsy-shell__content,
+      :is(.jsy .jsy-shell--window, .jsy.jsy-shell--window)
+        > .jsy-shell__body
+        > :not([class])
+        > .jsy-shell__content
+    ) {
+      scrollbar-gutter: stable;
+    }
+    /* A bar that stays in view goes to the very edge, past the free space around the content. */
+    :where(
+      :is(.jsy .jsy-shell--window, .jsy.jsy-shell--window)
+        > .jsy-shell__body
+        > .jsy-shell__content:not(.jsy-shell__content--task),
+      :is(.jsy .jsy-shell--window, .jsy.jsy-shell--window)
+        > .jsy-shell__body
+        > :not([class])
+        > .jsy-shell__content:not(.jsy-shell__content--task)
+    ) {
+      --_jsy-free-start: var(--jsy-sheet);
+      --_jsy-free-end: var(--jsy-sheet);
+    }
+  }
+  @container jsy-shell (inline-size >= 64em) {
+    :where(
+      .jsy
+        .jsy-shell__body:has(
+          > .jsy-shell__sidebar:not([hidden]),
+          > :not([class], [hidden]) > .jsy-shell__sidebar:not([hidden])
+        ):has(
+          > .jsy-shell__aside:not([hidden]),
+          > :not([class], [hidden]) > .jsy-shell__aside:not([hidden])
+        )
+    ) {
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      grid-template-rows: minmax(0, 1fr);
+    }
+    :where(
+      .jsy
+        .jsy-shell__body:has(
+          > .jsy-shell__sidebar:not([hidden]),
+          > :not([class], [hidden]) > .jsy-shell__sidebar:not([hidden])
+        )
+        > .jsy-shell__aside,
+      .jsy
+        .jsy-shell__body:has(
+          > .jsy-shell__sidebar:not([hidden]),
+          > :not([class], [hidden]) > .jsy-shell__sidebar:not([hidden])
+        )
+        > :not([class])
+        > .jsy-shell__aside
+    ) {
+      inline-size: var(--jsy-aside-size, 20em);
+    }
+    :where(
+      .jsy
+        .jsy-shell__body:has(
+          > .jsy-shell__aside:not([hidden]),
+          > :not([class], [hidden]) > .jsy-shell__aside:not([hidden])
+        )
+        .jsy-shell__content
+    ) {
+      border-start-end-radius: var(--jsy-radius-panel);
+    }
+  }
+  /* In a page that scrolls as a whole the menu stays in view. */
+  @media screen and (height >= 30rem) {
+    @container jsy-shell (inline-size >= 44em) {
+      :where(.jsy .jsy-shell--page .jsy-shell__sidebar, .jsy.jsy-shell--page .jsy-shell__sidebar) {
+        --_jsy-menu-space: calc(100dvh - var(--jsy-sticky-offset, 0px));
+        position: sticky;
+        inset-block-start: var(--jsy-sticky-offset, 0px);
+        align-self: start;
+        min-block-size: min(100%, var(--_jsy-menu-space));
+        max-block-size: var(--_jsy-menu-space);
+        overflow: auto;
+      }
+    }
+  }
+  /* Something the whole application waits for, such as a lost connection. It stays at the top. */
+  :where(.jsy .jsy-shell__banner) {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: var(--jsy-layer-sticky);
+  }
+  /* Nothing that stays in view or takes the focus may lie below the banner. An empty one may stay in
+     the page for a screen reader and takes no room. */
+  :where(
+    :is(.jsy .jsy-shell, .jsy.jsy-shell):has(
+      > .jsy-shell__banner:not([hidden], :empty),
+      > :not([class], [hidden]) > .jsy-shell__banner:not([hidden], :empty)
+    ):not(.jsy-shell--window)
+  ) {
+    --jsy-sticky-offset: 4.5rem;
+  }
+  /* The base styles read this. */
+  :where(
+    :is(.jsy .jsy-shell, .jsy.jsy-shell):has(
+      > .jsy-shell__banner:not([hidden], :empty),
+      > :not([class], [hidden]) > .jsy-shell__banner:not([hidden], :empty)
+    )
+  ) {
+    --_jsy-room-banner: calc(var(--jsy-sticky-offset) + 1.5rem);
+  }
+  :where(.jsy .jsy-shell__banner) {
+    --_jsy-room-banner: initial;
+  }
+  :where(.jsy .jsy-shell__banner > .jsy-notice) {
+    border-radius: 0;
+    padding-inline: var(--jsy-inset);
+  }
+  /* A narrow window begins with the work: one line with the name, the search and the signs above it
+     and the menu at the lower edge, where the thumb is. */
+  @container jsy-shell (inline-size < 44em) {
+    :where(.jsy .jsy-shell__content) {
+      --jsy-sheet: 1rem;
+    }
+    :where(.jsy .jsy-shell__header) {
+      gap: 0.25rem 0.5rem;
+      padding-inline: 1rem 0.5rem;
+    }
+    :where(.jsy .jsy-shell__header > .jsy-cluster) {
+      gap: 0.25rem;
+    }
+    :where(.jsy .jsy-shell__title) {
+      font-size: var(--jsy-type-lead);
+      line-height: var(--jsy-line-height-lead);
+    }
+    /* What somebody typed stays in view, so nobody wonders why a list is short. */
+    :where(
+      .jsy .jsy-shell__search:not(:popover-open):has(.jsy-search__input:not(:placeholder-shown))
+    ) {
+      display: block;
+      flex: 1 1 var(--jsy-control-target);
+    }
+    /* A button with the look of the field opens the search in a dialog. Here its sign is enough. */
+    :where(.jsy .jsy-shell__header button.jsy-search__field) {
+      position: relative;
+      flex: none;
+      justify-content: center;
+      inline-size: var(--jsy-control-target);
+      padding-inline: 0;
+      border-color: transparent;
+      background: none;
+      color: inherit;
+    }
+    :where(.jsy .jsy-shell__header > :not(.jsy-cluster):has(> button.jsy-search__field)) {
+      flex: none;
+    }
+    :where(.jsy .jsy-shell__header button.jsy-search__field > svg) {
+      color: inherit;
+    }
+    /* Up to five pages stand at the lower edge. A longer menu needs more room: give it a button. */
+    :where(
+      .jsy
+        .jsy-shell__sidebar:not([popover], details:not([open])):has(> .jsy-navigation):not(
+          :has(> .jsy-navigation > :nth-child(6), > :not(summary, .jsy-navigation))
+        )
+    ) {
+      position: var(--_jsy-menu-position, sticky);
+      z-index: var(--jsy-layer-bar);
+      inset-block-end: 0;
+      order: 1;
+      padding: 0.25rem max(0.25rem, env(safe-area-inset-right))
+        max(0.25rem, env(safe-area-inset-bottom)) max(0.25rem, env(safe-area-inset-left));
+      border-block-start: 1px solid var(--jsy-color-border);
+      background-color: var(--jsy-color-surface-soft);
+    }
+    :where(.jsy .jsy-shell--framed:not(.jsy-shell--window) .jsy-shell__sidebar:not([popover])) {
+      position: relative;
+    }
+    /* The button in the header opens it. The browser closes it with Escape and a press beside it. */
+    :where(.jsy .jsy-shell__sidebar[popover]:popover-open) {
+      position: fixed;
+      inset: 0 0 0 auto;
+      margin: 0;
+      inline-size: min(20rem, 100% - 3rem);
+      max-block-size: none;
+      block-size: 100dvh;
+      padding: 0.75rem;
+      border: 0;
+      border-inline-start: 1px solid var(--jsy-color-border);
+      background-color: var(--jsy-color-raised);
+      color: inherit;
+      overflow: auto;
+      overscroll-behavior: contain;
+      box-shadow: var(--jsy-shadow-overlay);
+    }
+    :where(.jsy .jsy-shell__sidebar[popover])::backdrop {
+      background-color: var(--jsy-color-backdrop);
+    }
+    /* It stands where the button that opened the menu was, also after scrolling a long menu. */
+    :where(.jsy .jsy-shell__sidebar[popover] > .jsy-shell__close) {
+      --_jsy-fill: var(--jsy-color-raised);
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 1;
+      display: flex;
+      inline-size: fit-content;
+      margin-inline-start: auto;
+    }
+    :where(.jsy .jsy-shell__sidebar[popover] .jsy-navigation) {
+      flex-direction: column;
+      flex-wrap: nowrap;
+    }
+    :where(.jsy .jsy-shell__sidebar[popover] .jsy-navigation__item) {
+      flex: none;
+      flex-direction: row;
+      justify-content: start;
+      gap: var(--jsy-gap-inline);
+      padding: 0.4em var(--jsy-gap-inline);
+      font-size: inherit;
+      line-height: inherit;
+      text-align: start;
+    }
+    :where(.jsy .jsy-button:has(> .jsy-shell__label)) {
+      padding-inline: 0.375em;
+    }
+    :where(.jsy .jsy-shell--page .jsy-side-panel, .jsy.jsy-shell--page .jsy-side-panel) {
+      min-block-size: 100dvh;
+    }
+    :where(.jsy .jsy-shell__content:has(.jsy-panel-layout .jsy-side-panel:not([hidden]))) {
+      padding: 0;
+    }
+  }
+  /* The system paints no shadows there, so the sheet gets a border. */
+  @media (forced-colors: active) {
+    :where(.jsy .jsy-shell__content:not(.jsy-shell__content--task)) {
+      border: 1px solid CanvasText;
+    }
+  }
+  /* Paper needs the work, not the way around the application. */
+  @media print {
+    :where(.jsy .jsy-shell__content) {
+      box-shadow: none;
+      padding: 0;
+    }
+    :where(.jsy .jsy-shell__sidebar, .jsy .jsy-shell__header ~ .jsy-navigation--top) {
+      display: none;
+    }
+    :where(.jsy .jsy-shell__banner) {
+      position: static;
+    }
+    :where(.jsy .jsy-shell__body) {
+      display: block;
+    }
+  }
+}
+
+@layer jsy.joins {
+  /* The buttons that open and close the menu and the search, only where these are folded. The one
+     that makes the menu small, only where the menu stands beside the work. */
+  @container jsy-shell (inline-size >= 44em) {
+    :where(.jsy :is(.jsy-shell__menu, .jsy-shell__find, .jsy-shell__close)) {
+      display: none;
+    }
+  }
+  @container jsy-shell (inline-size < 44em) {
+    /* At the lower edge the menu is always open, so it needs no word to open it. */
+    :where(
+      .jsy
+        details.jsy-shell__sidebar[open]:has(> .jsy-navigation):not(
+          :has(> .jsy-navigation > :nth-child(6), > :not(summary, .jsy-navigation))
+        )
+    ) {
+      --_jsy-sidebar-word: none;
+    }
+    :where(.jsy details.jsy-shell__sidebar > summary) {
+      display: var(--_jsy-sidebar-word, revert-layer);
+    }
+    :where(.jsy .jsy-shell__rail, .jsy .jsy-shell__header .jsy-search__shortcut) {
+      display: none;
+    }
+    /* The field itself is in view while it holds something. */
+    :where(
+      .jsy
+        .jsy-shell__header:has(
+          .jsy-shell__search:not(:popover-open) .jsy-search__input:not(:placeholder-shown)
+        )
+        .jsy-shell__find
+    ) {
+      display: none;
+    }
+    /* The sign says enough. Screen readers still get the name. */
+    :where(
+      .jsy .jsy-shell__label,
+      .jsy .jsy-shell__header button.jsy-search__field > .jsy-search__words
+    ) {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    /* An open side panel is the whole page. Its Back button leads to the list. A banner stays. */
+    :where(
+      .jsy
+        :is(.jsy-shell__header, .jsy-navigation--top, .jsy-navigation--bottom):has(
+          ~ * .jsy-panel-layout .jsy-side-panel:not([hidden])
+        )
+    ),
+    :where(
+      .jsy
+        :not([class]):has(~ * .jsy-panel-layout .jsy-side-panel:not([hidden]))
+        > :is(.jsy-shell__header, .jsy-navigation--top, .jsy-navigation--bottom):only-child
+    ),
+    :where(
+      :is(.jsy, .jsy *):has(.jsy-panel-layout .jsy-side-panel:not([hidden])) > .jsy-shell__footer
+    ),
+    :where(
+      :is(.jsy, .jsy *):has(.jsy-panel-layout .jsy-side-panel:not([hidden]))
+        > :not([class])
+        > .jsy-shell__footer:only-child
+    ) {
+      display: none;
+    }
+    :where(
+      .jsy .jsy-shell__body:has(.jsy-panel-layout .jsy-side-panel:not([hidden])) .jsy-shell__sidebar
+    ) {
+      display: none;
+    }
+  }
+}

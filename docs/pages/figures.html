@@ -1,0 +1,104 @@
+<div class="guide-intro">
+  <p>Pair an image with its explanation, frame a detail or let readers inspect the original.</p>
+</div>
+<div class="jsy-manual__examples">
+  <template data-example="Illustration with credit" data-note="The original proportions keep the whole scene in view. The credit stays with the illustration.">
+      <figure class="jsy-figure">
+        <div class="jsy-media">
+          <img src="./images/south-quay.svg" width="1800" height="830"
+               alt="A fishing boat sits off a row of red roofs.">
+        </div>
+        <figcaption class="jsy-figure__caption">
+          <strong>Last boat home</strong>
+          <span class="jsy-figure__credit">
+            <cite>Coastal studies</cite> · Plate 3
+          </span>
+        </figcaption>
+      </figure>
+  </template>
+  <template data-example="A chart with a takeaway" data-note="The alternative text describes the curve. The caption explains how to use the data.">
+      <figure class="jsy-figure">
+        <div class="jsy-media">
+          <img src="./images/day-curve.svg" width="1200" height="600"
+               alt="Two metres at 06:00, a dip at noon, then three metres at 18:00.">
+        </div>
+        <figcaption class="jsy-figure__caption">
+          <strong>Daily water levels</strong>
+          Allow an extra metre for the evening peak.
+        </figcaption>
+      </figure>
+  </template>
+  <template data-example="Fit the entire image" data-note="A 4∶3 frame leaves space above and below this wide print. Every feature remains visible." data-quick>
+      <figure class="jsy-figure">
+        <div class="jsy-media" style="--jsy-media-ratio:4 / 3">
+          <img src="./images/north-basin.svg" width="1800" height="830"
+               alt="A striped lighthouse faces the sun across open water.">
+        </div>
+        <figcaption class="jsy-figure__caption">North basin at first light</figcaption>
+      </figure>
+  </template>
+  <template data-example="Crop around a subject" data-note="The same 4∶3 frame fills edge to edge. Moving the focus to 10% keeps the tower on screen." data-full>
+      <figure class="jsy-figure">
+        <div class="jsy-media jsy-media--crop"
+             style="--jsy-media-ratio:4 / 3; --jsy-media-position:10% center">
+          <img src="./images/north-basin.svg" width="1800" height="830"
+               alt="A striped tower on the rocky headland.">
+        </div>
+        <figcaption class="jsy-figure__caption">The lighthouse and its cottage</figcaption>
+      </figure>
+  </template>
+  <template data-example="Image viewer" data-note="Click the print when the zoom cursor appears. Where a corner button is present, only that button opens the viewer. Use the arrow keys to browse and Escape to return." data-wide>
+    <!-- example -->
+  </template>
+</div>
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Fit the entire image.</strong> Place the lighthouse and its caption in one <code>figure</code>. The <code>.jsy-media</code> frame keeps a 4∶3 ratio while the wide illustration stays fully visible.</p>
+  <!-- quick -->
+  <p><strong>Try it.</strong> Narrow the window. Both edges of the illustration should stay visible, with space above and below. Remove <code>--jsy-media-ratio</code> to use the image’s natural proportions.</p>
+  <p>For your own image, update <code>src</code>, <code>width</code> and <code>height</code>. Use the original dimensions so the browser can reserve space as the file loads. Describe the relevant detail in <code>alt</code> and put context or credit in <code>figcaption</code>. Use <code>alt=""</code> for decorative images.</p>
+  <p>For selective loading, replace <code>all.css</code> with <code>foundation.css</code> followed by <code>components/figure.css</code>.</p>
+  <h2>Full implementation</h2>
+  <p><strong>Keep the subject in a thumbnail.</strong> The illustration is more than twice as wide as it is tall. A centred 4∶3 crop cuts into the headland. Shift the crop towards the left to keep the lighthouse in view.</p>
+  <!-- implementation -->
+  <h3>Adapt the frame</h3>
+  <p>Replace the image path, dimensions and text. Keep the original file dimensions on the image. Set the desired frame ratio and focal point on the surrounding <code>.jsy-media</code> element. No JavaScript is needed.</p>
+  <p><strong>Check the result.</strong> Resize the page. The frame should keep its shape while the lighthouse stays visible. Remove <code>jsy-media--crop</code> to compare the uncropped print in the same frame.</p>
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class</th><th>Where it goes</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-figure</code></td><td>On the figure. Groups the media and caption in one column.</td></tr>
+      <tr><td><code>.jsy-figure__caption</code></td><td>On the caption. Stacks the title, explanation and credit.</td></tr>
+      <tr><td><code>.jsy-figure__credit</code></td><td>On the source line. Use <code>cite</code> for the work’s title.</td></tr>
+      <tr><td><code>.jsy-media</code></td><td>On the frame. Scales its direct child to the available width. Can be used alone when no caption is needed.</td></tr>
+      <tr><td><code>.jsy-media--crop</code></td><td>Add to the frame for an image or picture. Fills a fixed ratio by clipping the overflow. Keep diagrams and charts whole.</td></tr>
+      <tr><td><code>.jsy-media--inset</code></td><td>Leave space around a chart or a drawing.</td></tr>
+      <tr><td><code>.jsy-drawing</code></td><td>Add to an SVG in the page itself, so it fills its frame.</td></tr>
+      <tr><td><code>.jsy-drawing--picture</code></td><td>Keep the colours of an SVG picture, also in high contrast.</td></tr>
+      <tr><td><code>.jsy-media__expand</code></td><td>On a named link inside the frame, immediately after the image. Point <code>href</code> at the full-size file.</td></tr>
+    </tbody>
+  </table>
+  <h2>Set the frame and focus</h2>
+  <p>Set <code>--jsy-media-ratio</code> on the frame or the surrounding grid. It defaults to the original proportions. A fixed value such as <code>4 / 3</code> fits the entire image within that shape. Add the crop class for a full-bleed thumbnail.</p>
+  <p><code>--jsy-media-position</code> accepts a CSS position and defaults to <code>center</code>. Set it per image. The first percentage aligns the horizontal focal point and the second controls the vertical position.</p>
+  <h2>Choose how to enlarge an image</h2>
+  <p>Load <code>components/icon.css</code>. Give the link a specific name such as “Enlarge North basin”. Set the following attributes on that link. The image viewer example includes both SVG symbols.</p>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Setting</th><th>On a device with a mouse</th></tr></thead>
+    <tbody>
+      <tr><td><code>data-jsy-expand="false"</code></td><td>Default when omitted. A zoom cursor covers the entire image. Click anywhere on it to enlarge.</td></tr>
+      <tr><td><code>data-jsy-expand="true"</code></td><td>Reveal a corner button on hover or keyboard focus. Only the button opens the image.</td></tr>
+      <tr><td><code>data-jsy-expand="always"</code></td><td>Keep the button visible and the normal cursor over the image.</td></tr>
+      <tr><td><code>data-jsy-expand-icon="magnifier"</code></td><td>Show the magnifier in place of the default diagonal arrows. Include the <code>data-magnifier</code> and <code>data-arrows</code> groups in the SVG.</td></tr>
+    </tbody>
+  </table>
+  <p>Touch-first devices always get a visible corner button. Check that the name makes sense with a screen reader and that Enter opens a focused link.</p>
+  <h2>Build the image viewer</h2>
+  <ol>
+    <li>Start with the image viewer’s Code dialog. Keep the <code>.jsy-gallery</code> list and its <code>dialog.jsy-viewer</code> together inside one <code>data-images</code> container. Give each collection its own dialog.</li>
+    <li>For a selective build add <code>patterns/gallery.css</code>, <code>components/dialog.css</code> and <code>components/button.css</code>. Replace each thumbnail, destination, description and caption.</li>
+    <li>Save <a class="jsy-link" href="./example-images.js" download>example-images.js</a> beside your page and load it with <code>defer</code>. Without the script, each link opens the original print.</li>
+  </ol>
+  <p>Test Previous and Next, the arrow keys, Full detail and Escape. Focus should return to the image link you opened. For a larger collection, see the <a class="jsy-link" href="./images.html">six-print gallery</a>.</p>
+</article>

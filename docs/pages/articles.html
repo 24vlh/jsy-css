@@ -1,0 +1,109 @@
+<div class="guide-intro">
+  <p>Present a whole issue in a consistent order so readers can choose by subject or time available.</p>
+</div>
+<div class="jsy-manual__examples">
+  <template data-example="Text entry" data-note="Keep the title actionable even when no thumbnail or author image is available." data-quick data-wide>
+    <article class="jsy-story">
+      <div class="jsy-story__copy">
+        <h3 class="jsy-story__title"><a href="./essay.html">At the water’s edge</a></h3>
+        <p>See how a small boat can change the apparent scale of a bay.</p>
+      </div>
+    </article>
+  </template>
+  <template data-example="The whole story opens" data-note="Press the picture, the words or the title. All lead to the same page." data-wide>
+    <article class="jsy-story jsy-story--row">
+      <div class="jsy-story__media jsy-media"><img src="./images/western-inlet.svg" width="1800" height="830" alt=""></div>
+      <div class="jsy-story__copy">
+        <h3 class="jsy-story__title"><a class="jsy-story__open" href="./essay.html">Twenty minutes behind the sea</a></h3>
+        <p>High water needs its time to find the way into the inlet.</p>
+      </div>
+    </article>
+  </template>
+  <template data-example="What I read" data-note="Sort by day. An unfinished text says how much is left and goes on where the reader stopped. Each entry and the whole history can be removed." data-wide>
+    <section class="jsy-stack" aria-labelledby="read-title">
+      <div class="jsy-cluster jsy-cluster--between">
+        <h3 id="read-title">What I read</h3>
+        <div class="jsy-cluster"><button class="jsy-button jsy-button--quiet" type="button">Pause history</button><button class="jsy-button jsy-button--quiet" type="button">Clear history</button></div>
+      </div>
+      <h4>Today</h4>
+      <div class="jsy-article-list">
+        <article class="jsy-story jsy-story--row">
+          <div class="jsy-story__media jsy-media"><img src="./images/western-inlet.svg" width="1800" height="830" alt=""></div>
+          <div class="jsy-story__copy">
+            <h5 class="jsy-story__title"><a href="./essay.html">Twenty minutes behind the sea</a></h5>
+            <progress class="jsy-progress" aria-label="Read of Twenty minutes behind the sea" value="60" max="100">60 %</progress>
+            <ul class="jsy-story__meta"><li>4 minutes left</li></ul>
+            <div class="jsy-cluster"><a class="jsy-button" href="./essay.html">Continue</a><button class="jsy-button jsy-button--quiet" type="button" aria-label="Remove Twenty minutes behind the sea from the history">Remove</button></div>
+          </div>
+        </article>
+      </div>
+      <h4>Yesterday</h4>
+      <div class="jsy-article-list">
+        <article class="jsy-story jsy-story--row">
+          <div class="jsy-story__media jsy-media"><img src="./images/south-quay.svg" width="1800" height="830" alt=""></div>
+          <div class="jsy-story__copy">
+            <h5 class="jsy-story__title"><a href="./film.html">Two unequal tides</a></h5>
+            <ul class="jsy-story__meta"><li>Film</li><li>Seen to the end</li></ul>
+            <div class="jsy-cluster"><button class="jsy-button jsy-button--quiet" type="button" aria-label="Remove Two unequal tides from the history">Remove</button></div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </template>
+  <template data-example="My collections" data-note="A collection holds texts, films and places together. It says how much is in it and who can see it." data-wide>
+    <section class="jsy-stack" aria-labelledby="collections-title">
+      <div class="jsy-cluster jsy-cluster--between">
+        <h3 id="collections-title">My collections</h3>
+        <button class="jsy-button" type="button">New collection</button>
+      </div>
+      <div class="jsy-article-list jsy-article-list--grid">
+        <article class="jsy-story">
+          <div class="jsy-story__media jsy-media"><img src="./images/outer-pier.svg" width="1800" height="830" alt=""></div>
+          <div class="jsy-story__copy">
+            <h4 class="jsy-story__title"><a class="jsy-story__open" href="./gallery.html">Storms on the pier</a></h4>
+            <ul class="jsy-story__meta"><li>7 texts and 2 films</li><li>Only you</li></ul>
+          </div>
+        </article>
+        <article class="jsy-story">
+          <div class="jsy-story__media jsy-media"><img src="./images/north-basin.svg" width="1800" height="830" alt=""></div>
+          <div class="jsy-story__copy">
+            <h4 class="jsy-story__title"><a class="jsy-story__open" href="./gallery.html">First visit to the basin</a></h4>
+            <ul class="jsy-story__meta"><li>3 texts and 1 place</li><li>Anyone with the link</li></ul>
+          </div>
+        </article>
+      </div>
+    </section>
+  </template>
+  <template data-example="Browse the latest stories" data-note="Scan the titles and compare the time or material each story involves. Try the complete issue to see the list in context." data-wide data-full>
+    <!-- example -->
+  </template>
+</div>
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Text entry.</strong> Keep the title actionable even when no thumbnail or author image is available.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Browse the latest stories.</strong> Put each headline in its own link. Group the summary and publication date with that headline so each entry makes sense in isolation.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-article-list</code></td><td>Arrange related story entries in reading order.</td></tr>
+      <tr><td><code>.jsy-story</code></td><td>Group the headline, supporting text and optional image for a story.</td></tr>
+      <tr><td><code>.jsy-story--row</code></td><td>Place the image beside the text where space allows.</td></tr>
+      <tr><td><code>.jsy-story__copy</code></td><td>Group the title, summary and metadata.</td></tr>
+      <tr><td><code>.jsy-story__media</code></td><td>Reserve an area for the illustration.</td></tr>
+      <tr><td><code>.jsy-story__meta</code></td><td>Show the publication date or reading time.</td></tr>
+      <tr><td><code>.jsy-story__title</code></td><td>Identify the linked headline within the story.</td></tr>
+      <tr><td><code>.jsy-story__open</code></td><td>Use on the link in the title when the whole story should open it. Leave it out when people should be able to select the summary.</td></tr>
+      <tr><td><code>.jsy-article-list--grid</code></td><td>Place short stories in columns. Hide a story with <code>hidden</code> when a filter leaves it out. The others then keep their width.</td></tr>
+      <tr><td><code>--jsy-article-column</code></td><td>Set the least width of a column. The default is 17em.</td></tr>
+    </tbody>
+  </table>
+  <h2>Let readers keep and find again</h2>
+  <p>A reading history belongs to the reader. Say that it is kept, let them pause it, remove one entry and clear all of it. Keep the place in an unfinished text, so Continue opens it there. A collection shows its size and who can see it. Your page stores both, the library gives them their look.</p>
+  <h2>Keep one destination per title</h2>
+  <p>Use a list of articles. Each title is a heading with its own link. The summary and metadata remain selectable. A date goes in <code>time</code> with a machine-readable <code>datetime</code>. The sample dates belong to a fictional issue.</p>
+  <p>Add <code>.jsy-story--row</code> for a thumbnail beside the summary. When the two no longer fit, the image moves above the text. Omit the media wrapper or the metadata list when the story has none. The <a href="./featured.html">featured selection</a> includes text-only stories.</p>
+</article>

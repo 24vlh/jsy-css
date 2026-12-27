@@ -1,0 +1,43 @@
+@layer jsy.base {
+  /* What every page needs on paper. A part adds only what is special about it. */
+  @media print {
+    :where(.jsy) {
+      --jsy-color-canvas: white;
+      --jsy-color-text: black;
+      background-color: transparent;
+    }
+    :where(html:has(> body.jsy)) {
+      background: white;
+    }
+    /* A heading stays with its text. A picture, a quotation and a row are never cut in two. */
+    :where(.jsy :is(h1, h2, h3, h4, h5, h6, caption, figcaption, summary, dt)) {
+      break-after: avoid;
+    }
+    :where(.jsy :is(img, svg, video, canvas, figure, blockquote, tr, dl > div)) {
+      break-inside: avoid;
+    }
+    :where(.jsy :is(img, video)) {
+      max-block-size: 22cm;
+    }
+    :where(.jsy p) {
+      orphans: 2;
+      widows: 2;
+    }
+    /* A long table repeats its headings on every sheet. */
+    :where(.jsy thead) {
+      display: table-header-group;
+    }
+    /* Paper cannot scroll. */
+    :where(.jsy pre) {
+      overflow: visible;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    /* Nobody can follow a link on paper, so a text names the address. */
+    :where(.jsy .jsy-reading a[href^="http"])::after {
+      content: " (" attr(href) ")";
+      overflow-wrap: anywhere;
+      font-size: 0.875em;
+    }
+  }
+}

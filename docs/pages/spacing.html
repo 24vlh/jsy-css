@@ -1,0 +1,51 @@
+<div class="guide-intro">
+  <p>Fit more controls into a workspace while keeping room for longer labels and touch targets.</p>
+</div>
+<div class="jsy-manual__examples">
+  <template data-example="Between controls" data-note="Use a cluster when short items should wrap together as available space changes." data-quick>
+    <div class="jsy-cluster">
+      <a class="jsy-button" href="./tables.html">Tables</a>
+      <a class="jsy-button" href="./metrics.html">Metrics</a>
+    </div>
+  </template>
+  <template data-example="Around content" data-note="Give a group an inset. Its inner stack manages the distance between text blocks.">
+    <div class="jsy-stack jsy-box">
+      <strong>Current shift</strong>
+      <p>Two reports need review.</p>
+    </div>
+  </template>
+  <template data-example="Compare compact and regular controls" data-note="Switch between regular and compact density. The first row follows your choice. The second keeps regular spacing. Increasing text size leaves both rows free to grow." data-wide data-full>
+    <!-- example -->
+  </template>
+</div>
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Between controls.</strong> Use a cluster when short items should wrap together as available space changes.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Compare compact and regular controls.</strong> Use the spacing tokens on a shared surface. Override density for one group when that group needs a different control height.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy</code></td><td>Set on the body or a parent region to scope JSY typography, colours and spacing.</td></tr>
+      <tr><td><code>.jsy-stack</code></td><td>Arrange direct children vertically with the shared block gap.</td></tr>
+      <tr><td><code>.jsy-cluster</code></td><td>Let short controls or labels wrap together with an inline gap.</td></tr>
+      <tr><td><code>data-jsy-density</code></td><td>Use regular or compact on a surface to change spacing and control sizes together.</td></tr>
+    </tbody>
+  </table>
+  <h2>Choose a spacing role</h2>
+  <p>These regular and compact values scale with the document root. Apply the density to a surface so related controls change together.</p>
+  <dl>
+    <dt>Inline gap</dt><dd><code>--jsy-gap-inline</code> · 0.75rem / 0.5rem</dd>
+    <dt>Grid or stack gap</dt><dd><code>--jsy-gap</code> · 1rem / 0.75rem</dd>
+    <dt>Panel inset</dt><dd><code>--jsy-inset</code> · 1.5rem / 1rem</dd>
+    <dt>Row padding</dt><dd><code>--jsy-row-padding</code> · 0.75rem / 0.5rem</dd>
+    <dt>Row height</dt><dd><code>--jsy-row-height</code> · 4rem / 3.25rem</dd>
+    <dt>Control height</dt><dd><code>--jsy-control-height</code> · 2.75rem / 2.25rem</dd>
+  </dl>
+  <p>Use <code>--jsy-control-target</code> as a minimum size. Compact controls retain at least 44px when a coarse pointer is available. Keep room for wrapping labels.</p>
+  <p>The default radius is 0.375rem. Use <code>--jsy-radius-small</code> (0.25rem) inside a control and <code>--jsy-radius-panel</code> (0.625rem) for panels and dialogs. Only menus and hints float. Give them <code>--jsy-shadow-overlay</code> and a border that stays when shadows disappear. Panels and cards have no shadow. What lies on a <a href="./scene.html">picture</a> takes <code>--jsy-shadow-raised</code>, which is <code>none</code> until your theme sets it.</p>
+  <a href="./layout.html">Compose a layout →</a>
+</article>

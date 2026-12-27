@@ -1,0 +1,50 @@
+<div class="guide-intro">
+  <p>What people see and where the keyboard goes while one page makes place for the next. Slow answers show a thin line, quick ones show nothing.</p>
+</div>
+<div class="jsy-manual__examples">
+  <template data-example="One area loads" data-note="The line runs along the top edge of the area and takes no space. The old content stays readable." data-quick>
+    <section class="jsy-card" aria-label="Readings" aria-busy="true">
+      <span class="jsy-page-progress jsy-page-progress--area" aria-hidden="true"></span>
+      <div class="jsy-card__body">
+        <h3 class="jsy-card__title">North basin</h3>
+        <p>The water stands at 1.6 m and still rises. New readings are on their way.</p>
+      </div>
+    </section>
+  </template>
+  <template data-example="A skip link" data-note="Press Tab in this example. The first stop jumps over everything that is the same on each page.">
+    <a class="jsy-skip jsy-sr-only jsy-button" href="#skip-target">Skip to the reading</a>
+    <p>Harbour office, stations, reports and settings</p>
+    <h3 id="skip-target" tabindex="-1">The water rises until noon</h3>
+  </template>
+  <template data-example="Open a page and come back" data-note="Choose a note. After a moment the line appears, then the new title has the focus. Go back and you are at the same link. A timer plays the wait and no server is asked." data-wide data-full>
+    <!-- example -->
+  </template>
+</div>
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>One area loads.</strong> Put the line first in the area and set <code>aria-busy="true"</code> on the area itself. Remove both when the answer is there.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Open a page and come back.</strong> The line shows after 300ms and has no percentage, because nobody knows how long a page takes. Set <code>hidden</code> when the page is there. The line then runs to its end and fades.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-page-progress</code></td><td>A thin line at the top of the window. Use it once per page with <code>role="progressbar"</code> and a name, and keep it <code>hidden</code> until a page change starts.</td></tr>
+      <tr><td><code>.jsy-page-progress--area</code></td><td>The same line at the top edge of one area.</td></tr>
+      <tr><td><code>--jsy-state-delay</code></td><td>How long the line waits before it shows, 300ms by default.</td></tr>
+      <tr><td><code>.jsy-skip</code></td><td>A link before everything else that jumps to the content. It shows when it has the focus. Combine it with <code>.jsy-sr-only</code> and <code>.jsy-button</code>.</td></tr>
+    </tbody>
+  </table>
+  <h2>What your page does</h2>
+  <p>Save <a href="./example-page-changes.js" download>example-page-changes.js</a> beside the HTML to try it. Without a script the links open ordinary pages and the browser does all of this by itself. An application with a router has to do it.</p>
+  <ul>
+    <li>Change the title of the document, then move the focus to the main heading of the new page. Give the heading <code>tabindex="-1"</code>.</li>
+    <li>Start a new page at its top. Going back restores the height and the link that people came from.</li>
+    <li>Add an entry to the history, so the Back button of the browser works.</li>
+    <li>If a page fails, stay where people are, say it there and offer Try again.</li>
+    <li>If somebody chooses another link while the first one loads, forget the first answer.</li>
+  </ul>
+  <a href="./motion.html">Move softly between pages →</a>
+</article>

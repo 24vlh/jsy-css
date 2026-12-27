@@ -1,0 +1,204 @@
+@import "../layers.css";
+
+@layer jsy.components {
+  :where(.jsy .jsy-steps) {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0;
+    padding: 0;
+    list-style-type: "";
+    gap: var(--jsy-gap-inline);
+    font-weight: 600;
+  }
+  :where(.jsy .jsy-steps > li) {
+    display: flex;
+    flex: 1 1 6em;
+    align-items: center;
+    gap: 0.5em;
+    padding-block: var(--jsy-row-padding);
+    margin: 0;
+    min-inline-size: 0;
+    border-block-end: var(--jsy-line-selected) solid var(--jsy-color-border);
+    color: var(--jsy-color-text-muted);
+  }
+  :where(.jsy .jsy-steps__number) {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    min-inline-size: 1.75em;
+    block-size: 1.75em;
+    border-radius: 1em;
+    border: 1px solid currentColor;
+    font-variant-numeric: tabular-nums;
+  }
+  /* The line fills up to the current step. */
+  :where(:where(.jsy .jsy-steps:not(.jsy-steps--list) > li):has(~ [aria-current="step"])) {
+    color: var(--jsy-color-text);
+    border-color: var(--jsy-color-action);
+  }
+  :where(.jsy .jsy-steps > li[aria-current="step"]) {
+    color: var(--jsy-color-text);
+    border-color: var(--jsy-color-action);
+  }
+  :where(.jsy .jsy-steps > li[aria-current="step"] > .jsy-steps__number) {
+    background: var(--jsy-color-action);
+    color: var(--jsy-color-on-action);
+    border-color: transparent;
+    print-color-adjust: exact;
+  }
+  :where(.jsy .jsy-steps--compact > li) {
+    flex: 0 1 auto;
+    padding-block: 0.125em;
+    border-block-end-width: 2px;
+    gap: 0.25em;
+  }
+  :where(.jsy .jsy-steps--compact .jsy-steps__number) {
+    min-inline-size: 1.5em;
+    block-size: 1.5em;
+  }
+  /* Steps below each other, each with its own state. The sign comes first and the words second. */
+  :where(.jsy .jsy-steps--list) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+    font-weight: 400;
+  }
+  /* What follows belongs to all steps, so it stands further away than the next step. */
+  :where(:where(.jsy .jsy-stack > *):is(.jsy-steps--list + *)) {
+    margin-block-start: calc(var(--jsy-gap-section) - var(--jsy-gap));
+  }
+  :where(.jsy .jsy-steps--list > li) {
+    --jsy-icon-size: calc(1.25rem * var(--jsy-scale));
+    display: grid;
+    grid-template-columns: calc(1.5rem * var(--jsy-scale)) minmax(0, 1fr);
+    /* The sign or number shares its line with whatever comes first: words, a heading or a card. */
+    align-items: baseline;
+    gap: 0 0.5rem;
+    padding: 0;
+    border: 0;
+    color: var(--jsy-color-text);
+    --_jsy-sign: var(--jsy-color-text-muted);
+  }
+  :where(.jsy .jsy-steps--list > li > *) {
+    grid-column: 2;
+    min-inline-size: 0;
+  }
+  /* The sign is drawn from the state. A number, spinner or icon of the page takes its place. */
+  :where(
+    .jsy .jsy-steps--list > li > :is(.jsy-icon, .jsy-spinner, .jsy-steps__number):first-child
+  ) {
+    grid-column: 1;
+    justify-self: center;
+    color: var(--_jsy-sign);
+  }
+  :where(.jsy .jsy-steps--list > li > .jsy-steps__number) {
+    min-inline-size: calc(1.5rem * var(--jsy-scale));
+    block-size: calc(1.5rem * var(--jsy-scale));
+    margin: 0;
+    font-size: var(--jsy-type-small);
+    font-weight: 600;
+  }
+  :where(.jsy .jsy-steps--list > [class*="jsy-step--"])::before {
+    content: "";
+    grid-column: 1;
+    justify-self: center;
+    inline-size: var(--jsy-icon-size);
+    block-size: var(--jsy-icon-size);
+    background-color: var(--_jsy-sign);
+    mask-image: var(--_jsy-sign-picture);
+    mask-position: center;
+    mask-repeat: no-repeat;
+    mask-size: contain;
+    print-color-adjust: exact;
+  }
+  /* A picture has no letters to line up, so it reaches as far below the line as an icon in a text. */
+  :where(.jsy .jsy-steps--list > li > :is(.jsy-icon, .jsy-spinner):first-child),
+  :where(.jsy .jsy-steps--list > [class*="jsy-step--"])::before {
+    position: relative;
+    inset-block-start: 0.25em;
+    margin-block-start: -0.25em;
+  }
+  :where(
+    .jsy .jsy-steps--list > li:has(> :is(.jsy-icon, .jsy-spinner, .jsy-steps__number):first-child)
+  )::before {
+    content: none;
+  }
+  :where(.jsy .jsy-steps--list > li > .jsy-progress) {
+    margin-block: 0.375rem;
+  }
+  :where(.jsy .jsy-steps--list small) {
+    display: block;
+    color: var(--jsy-color-text-muted);
+    font-weight: 400;
+  }
+  :where(
+    .jsy
+      .jsy-steps--list
+      > :is(
+        [aria-current="step"],
+        .jsy-step--running,
+        .jsy-step--asked,
+        .jsy-step--warning,
+        .jsy-step--negative
+      )
+  ) {
+    font-weight: 600;
+  }
+  :where(.jsy .jsy-steps--list > .jsy-step--positive) {
+    --_jsy-sign: var(--jsy-color-positive);
+    --_jsy-sign-picture: var(--jsy-sign-positive);
+  }
+  :where(.jsy .jsy-steps--list > .jsy-step--warning) {
+    --_jsy-sign: var(--jsy-color-warning);
+    --_jsy-sign-picture: var(--jsy-sign-warning);
+  }
+  :where(.jsy .jsy-steps--list > .jsy-step--negative) {
+    --_jsy-sign: var(--jsy-color-negative);
+    --_jsy-sign-picture: var(--jsy-sign-negative);
+  }
+  :where(.jsy .jsy-steps--list > .jsy-step--asked) {
+    --_jsy-sign: var(--jsy-color-action);
+    --_jsy-sign-picture: var(--jsy-sign-asked);
+  }
+  :where(.jsy .jsy-steps--list > .jsy-step--waiting) {
+    --_jsy-sign-picture: var(--jsy-sign-waiting);
+    color: var(--jsy-color-text-muted);
+  }
+  :where(.jsy .jsy-steps--list > .jsy-step--none) {
+    --_jsy-sign-picture: var(--jsy-sign-none);
+    color: var(--jsy-color-text-muted);
+  }
+  :where(.jsy .jsy-steps--list > .jsy-step--running) {
+    --_jsy-sign: var(--jsy-color-action);
+  }
+  :where(.jsy .jsy-steps--list > .jsy-step--running)::before {
+    border: calc(var(--jsy-icon-size) * 0.14) solid var(--jsy-color-ring);
+    border-block-start-color: var(--_jsy-sign);
+    border-radius: 50%;
+    background: none;
+    mask: none;
+    animation: jsy-step-turn 0.9s linear infinite;
+  }
+  @keyframes jsy-step-turn {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+  @media (forced-colors: active) {
+    :where(.jsy .jsy-steps > li[aria-current="step"] > .jsy-steps__number) {
+      background: Canvas;
+      color: CanvasText;
+      border-color: Highlight;
+    }
+    :where(.jsy .jsy-steps--list > [class*="jsy-step--"])::before {
+      forced-color-adjust: none;
+      background-color: CanvasText;
+    }
+    :where(.jsy .jsy-steps--list > .jsy-step--running)::before {
+      border-color: GrayText;
+      border-block-start-color: CanvasText;
+      background: none;
+      animation: none;
+    }
+  }
+}

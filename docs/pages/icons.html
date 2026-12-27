@@ -1,0 +1,145 @@
+<div class="guide-intro">
+  <p>Every icon is a clear line with a soft fill. Filter the drawings by group, then open one to try sizes and controls and copy its SVG or HTML.</p>
+</div>
+<div class="jsy-manual__examples">
+  <template data-example="One drawing, six looks" data-note="The same three Desktop drawings appear in each class. Compare the drive face, the clock and the return arrow. Then try the Workstation class with the SaaS group in the catalogue." data-wide>
+    <div class="jsy jsy-grid jsy-grid--short" data-jsy-appearance="light">
+      <div class="jsy-stack jsy-stack--tight">
+        <strong>Standard</strong>
+        <div class="jsy-cluster jsy-text-action">
+          <!-- glyph Backup large -->
+          <!-- glyph Restore large -->
+          <!-- glyph Folder large -->
+        </div>
+      </div>
+      <div class="jsy-stack jsy-stack--tight">
+        <strong>SaaS</strong>
+        <div class="jsy-cluster jsy-text-action">
+          <!-- example icon Backup saas -->
+          <!-- example icon Restore saas -->
+          <!-- example icon Folder saas -->
+        </div>
+      </div>
+      <div class="jsy-stack jsy-stack--tight">
+        <strong>Desktop</strong>
+        <div class="jsy-cluster jsy-text-action">
+          <!-- example icon Backup desktop -->
+          <!-- example icon Restore desktop -->
+          <!-- example icon Folder desktop -->
+        </div>
+      </div>
+      <div class="jsy-stack jsy-stack--tight">
+        <strong>Workstation</strong>
+        <div class="jsy-cluster jsy-text-action">
+          <!-- example icon Backup workstation -->
+          <!-- example icon Restore workstation -->
+          <!-- example icon Folder workstation -->
+        </div>
+      </div>
+      <div class="jsy-stack jsy-stack--tight">
+        <strong>Website</strong>
+        <div class="jsy-cluster jsy-text-action">
+          <!-- example icon Backup website -->
+          <!-- example icon Restore website -->
+          <!-- example icon Folder website -->
+        </div>
+      </div>
+      <div class="jsy-stack jsy-stack--tight">
+        <strong>Social</strong>
+        <div class="jsy-cluster jsy-text-action">
+          <!-- example icon Backup social -->
+          <!-- example icon Restore social -->
+          <!-- example icon Folder social -->
+        </div>
+      </div>
+    </div>
+  </template>
+  <template data-example="Size and status" data-note="Compare the same PDF at three sizes. The file type stays the same when the result changes." data-anchor="sizes" data-quick>
+    <!-- demo icon-sizes -->
+  </template>
+  <template data-example="Labelled tools" data-note="Open Files or Inspect. Large targets carry a visible name. The small folder link has an accessible name.">
+    <!-- demo icon-tools -->
+  </template>
+  <template data-example="Session and media controls" data-note="The triangle starts a session and the square ends it. The round Play symbol and paired Pause bars belong to the media player." data-wide>
+    <div class="jsy jsy-grid" data-jsy-appearance="light" style="--jsy-column-min:16em">
+      <div class="jsy-stack jsy-stack--tight">
+        <strong>Session</strong>
+        <div class="jsy-cluster">
+          <span><!-- glyph Start --> Start</span>
+          <span><!-- glyph Stop --> Stop</span>
+          <span><!-- glyph Restart --> Restart</span>
+        </div>
+      </div>
+      <div class="jsy-stack jsy-stack--tight">
+        <strong>Media player</strong>
+        <div class="jsy-cluster">
+          <span><!-- glyph Play --> Play</span>
+          <span><!-- glyph Pause --> Pause</span>
+          <span><!-- glyph Full screen --> Full screen</span>
+        </div>
+      </div>
+    </div>
+  </template>
+  <template data-example="Browse and copy SVG icons" data-note="Choose an icon to see its size, try different labels and button styles, and copy the SVG or a complete control." data-wide data-full>
+    <!-- example -->
+  </template>
+</div>
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Size and status.</strong> Compare the same PDF at three sizes. The file type stays the same when the result changes.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Browse and copy SVG icons.</strong> Keep the original viewBox and paths when copying an icon. Use the surrounding text for its colour and give a button its own accessible name.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-icon</code></td><td>Use on an inline SVG with a 24-unit viewBox. The default size is 1.3125em. This is the look of every JSY application and needs no other class.</td></tr>
+      <tr><td><code>.jsy-icon--compact</code></td><td>Use a 0.75em mark alongside a label.</td></tr>
+      <tr><td><code>.jsy-icon--large</code></td><td>Use a 2.625em symbol for prominent tools.</td></tr>
+      <tr><td><code>.jsy-icon--solid</code></td><td>Fill the shape with the current text colour.</td></tr>
+      <tr><td><code>.jsy-icon--directional</code></td><td>Add it to an arrow for back or next. The arrow turns round in a right-to-left page. The arrows of this guide have it already.</td></tr>
+      <tr><td><code>.jsy-button--icon</code></td><td>Reserve a square target for an icon. Supply the action name on the button.</td></tr>
+      <tr><td><code>.jsy-icon__surface</code></td><td>Apply to the second path. It fills a part of the drawing softly in the current text colour. High contrast leaves it out. The visual classes below are for a page with a character of its own.</td></tr>
+      <tr><td><code>.jsy-icon--saas</code></td><td>Fine lines with a light tint for repeated actions in rows and forms.</td></tr>
+      <tr><td><code>.jsy-icon--desktop</code></td><td>Shaded faces and squared endpoints for application toolbars and launchers.</td></tr>
+      <tr><td><code>.jsy-icon--workstation</code></td><td>Unshaded lines and bevelled corners in compact technical controls.</td></tr>
+      <tr><td><code>.jsy-icon--website</code></td><td>Rounded strokes and a soft fill for editorial links and calls to action.</td></tr>
+      <tr><td><code>.jsy-icon--social</code></td><td>Strong strokes and high fill for frequently used reactions and sharing actions.</td></tr>
+    </tbody>
+  </table>
+  <h2>Choose an icon group</h2>
+  <p>The group supplies the available actions. Every group works with every visual class. For example, an administration table can use the Desktop group’s <code>backup</code> action with or without the SaaS class. Switching the class leaves the symbol ID unchanged.</p>
+  <p>For one drawing, copy its SVG from the catalogue. For a toolbar or a whole application, choose a group below. Each download also ships in the package’s <code>icons/</code> folder. Shared icons use the same name and drawing in every group.</p>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Group</th><th>Use it for</th><th>Download</th></tr></thead>
+    <tbody>
+      <tr><td>Core</td><td>Documents, navigation, common tools and status</td><td><a href="./icons/core.svg" download aria-label="Core SVG sprite">SVG</a> · <a href="./icons/core.json" download aria-label="Core JSON data">JSON</a></td></tr>
+      <tr><td>Desktop</td><td>Back up, restore, clone and manage drives</td><td><a href="./icons/desktop.svg" download aria-label="Desktop SVG sprite">SVG</a> · <a href="./icons/desktop.json" download aria-label="Desktop JSON data">JSON</a></td></tr>
+      <tr><td>Website</td><td>Read articles, browse galleries and play media</td><td><a href="./icons/website.svg" download aria-label="Website SVG sprite">SVG</a> · <a href="./icons/website.json" download aria-label="Website JSON data">JSON</a></td></tr>
+      <tr><td>SaaS</td><td>Manage users, billing and reports</td><td><a href="./icons/saas.svg" download aria-label="SaaS SVG sprite">SVG</a> · <a href="./icons/saas.json" download aria-label="SaaS JSON data">JSON</a></td></tr>
+      <tr><td>Social</td><td>Follow, reply and share</td><td><a href="./icons/social.svg" download aria-label="Social SVG sprite">SVG</a> · <a href="./icons/social.json" download aria-label="Social JSON data">JSON</a></td></tr>
+    </tbody>
+  </table>
+  <h3>Reuse a symbol in HTML</h3>
+  <p>Serve <code>icons/desktop.svg</code> from the same origin as your page. A page that you open from disk cannot use it, so copy the SVG code of the icon there. The part after <code>#</code> selects a drawing. The clock identifies a saved point in time. Use <code>#backup</code> for a drive, <code>#fileBackup</code> for a file archive and the curved return arrow <code>#restore</code> to recover one. Reserve <code>#download</code> and <code>#upload</code> for transfers. Give each button a visible label or an accessible name with a tooltip on hover and focus.</p>
+  <pre><code>&lt;svg class="jsy-icon" viewBox="0 0 24 24" aria-hidden="true"&gt;
+  &lt;use href="./icons/desktop.svg#backup"&gt;&lt;/use&gt;
+&lt;/svg&gt;
+Back up</code></pre>
+  <h3>Import one icon with a build tool</h3>
+  <p>Each group also has a script file with one name for each icon, such as <code>backupIcon</code>. Your application then holds only the icons that it imports. TypeScript knows the names.</p>
+  <pre><code>import { backupIcon } from "@24vlh/jsy-css/icons/desktop.js";
+
+path.setAttribute("d", backupIcon.d);
+fill.setAttribute("d", backupIcon.surface);</code></pre>
+  <p>Draw <code>d</code> in the first path. Draw <code>surface</code> in a second path with <code>class="jsy-icon__surface"</code>. Add <code>jsy-icon--solid</code> to the SVG when <code>solid</code> is true. The same data comes as JSON for other languages.</p>
+  <h2>Use an icon in your page</h2>
+  <p>Load <code>foundation.css</code> and <code>components/icon.css</code> or use <code>all.css</code>. Paste the SVG inside a <code>.jsy</code> surface. Keep <code>viewBox="0 0 24 24"</code> and the paths. No icon font or remote sprite is required.</p>
+  <p>Use <code>.jsy-icon</code> at 1.3125em, <code>.jsy-icon--compact</code> at 0.75em or <code>.jsy-icon--large</code> at 2.625em. Prefer simple shapes in tight spaces. Keep <code>.jsy-icon--solid</code> on Start, Stop, Play, Pause and Contrast. It fills the main shape while leaving the openings transparent.</p>
+  <p>Keep <code>aria-hidden="true"</code> beside a label. Name an icon-only action on its button or link. For a meaningful standalone image, remove <code>aria-hidden</code> and give the SVG <code>role="img"</code> and a name.</p>
+  <p>Use <strong>Sidebar</strong> in Navigation for a button that shows or hides a side pane. Keep its divider visible in both states. Pair it with a label such as Show list and set <code>aria-expanded</code> and <code>aria-controls</code> on the button.</p>
+  <p>The interactive catalogue uses the <a href="./example-icons.js" download>optional catalogue script</a>, button, field, dialog, segmented control, code and manual styles. Without it, open Code to get the labelled drawings. Replace the tool links with your own destinations.</p>
+  <a href="./inspection.html">Inspect a sample document →</a>
+</article>

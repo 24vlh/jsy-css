@@ -1,0 +1,80 @@
+<div class="guide-intro">
+  <p>A film or a map from another site. People see a picture first, and nothing leaves your page before they ask for it.</p>
+</div>
+<div class="jsy-manual__examples">
+  <template data-example="Without a script" data-note="The picture is a link. It opens the film on the other site, and people know that before they press." data-quick>
+    <figure class="jsy-embed">
+      <div class="jsy-embed__frame">
+        <a class="jsy-poster" href="./frame-player.html">
+          <img src="./films/outer-pier.png" alt="" width="960" height="540" loading="lazy">
+          <span class="jsy-poster__play"><!-- glyph Play --></span>
+          <span class="jsy-sr-only">Watch A long tide at Outer pier on Harbour Films</span>
+        </a>
+      </div>
+      <figcaption>
+        <strong class="jsy-embed__title">A long tide at Outer pier</strong>
+        <p class="jsy-embed__source">Opens on Harbour Films.</p>
+      </figcaption>
+    </figure>
+  </template>
+  <template data-example="The player did not start" data-note="Say what may have happened and offer the other way. The message has room in the frame, also on a phone.">
+    <figure class="jsy-embed" data-jsy-state="blocked">
+      <div class="jsy-embed__frame">
+        <div class="jsy-state__message" data-jsy-for="blocked">
+          <span class="jsy-state__sign jsy-state__sign--warning"><!-- glyph Warning --></span>
+          <h3>The map did not load</h3>
+          <p>A filter in your browser or your network may block it.</p>
+          <div class="jsy-state__actions"><a class="jsy-link jsy-link--action" href="./coast.html">Read the list of places</a></div>
+        </div>
+      </div>
+      <figcaption><strong class="jsy-embed__title">Map of the harbour</strong></figcaption>
+    </figure>
+  </template>
+  <template data-example="A film from another site" data-note="Press Play and the player loads in place of the picture. Preview the other states above the film. A small local page plays the part of Harbour Films, so nothing leaves this guide." data-wide data-full>
+    <!-- example -->
+  </template>
+</div>
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Without a script.</strong> Keep the picture on your own server. A picture from the other site would already tell it who reads your page.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>A film from another site.</strong> Name the state in <code>data-jsy-state</code> and add the <code>iframe</code> to the frame after the press. The picture stays until the player is ready.</p>
+  <!-- implementation -->
+  <h2>The states</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>data-jsy-state</th><th>When</th><th>What people see</th></tr></thead>
+    <tbody>
+      <tr><td><code>poster</code></td><td>Nobody has asked for the film</td><td>The picture with a play sign</td></tr>
+      <tr><td><code>loading</code></td><td>After the press, or with a stored consent</td><td>The picture with a spinner</td></tr>
+      <tr><td><code>playing</code></td><td>The player says that it is ready</td><td>The player</td></tr>
+      <tr><td><code>blocked</code></td><td>The player says nothing for eight seconds</td><td>What may block it, Try again and the link</td></tr>
+      <tr><td><code>missing</code></td><td>The player says that the film is gone</td><td>That it is gone, and something else to watch</td></tr>
+    </tbody>
+  </table>
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-embed</code></td><td>The <code>figure</code> around frame and caption. Set <code>data-jsy-state</code> on it.</td></tr>
+      <tr><td><code>.jsy-embed__frame</code></td><td>The area of the player, 16 by 9. Change the shape with <code>--jsy-media-ratio</code>. It grows when a message needs more height.</td></tr>
+      <tr><td><code>.jsy-embed__wait</code></td><td>Put it on the spinner beside the play sign. It shows only while the player loads.</td></tr>
+      <tr><td><code>.jsy-embed__title</code></td><td>The name of the film or the map.</td></tr>
+      <tr><td><code>.jsy-embed__source</code></td><td>How long it takes, who sends it, what that site learns, and the link to it.</td></tr>
+      <tr><td><code>data-jsy-for</code></td><td>Put <code>blocked</code> or <code>missing</code> on a <code>.jsy-state__message</code> inside the frame.</td></tr>
+      <tr><td><code>.jsy-poster</code></td><td>The picture as one large control. The <a href="./playlist.html">playlist</a> uses it too.</td></tr>
+      <tr><td><code>.jsy-poster__play</code></td><td>The round sign in the middle.</td></tr>
+    </tbody>
+  </table>
+  <h2>What your page does</h2>
+  <p>Save <a href="./example-embeds.js" download>example-embeds.js</a> beside the HTML to try it.</p>
+  <ul>
+    <li>Create the <code>iframe</code> only after a press or a stored consent. Never put its address into <code>src</code> before, not even with <code>loading="lazy"</code>.</li>
+    <li>With a stored consent the player loads by itself but never starts by itself.</li>
+    <li>Use the address of the film site that sets the fewest cookies, and send only your domain with <code>referrerpolicy</code>.</li>
+    <li>Give the <code>iframe</code> a <code>title</code> with the name of the film. Move the focus into the player after a press.</li>
+    <li>Allow the film site in your content security policy, otherwise the browser blocks it.</li>
+    <li>Ask once for all films with the <a href="./consent.html">consent notice</a>.</li>
+  </ul>
+  <a href="./video.html">Play a film from your own site →</a>
+</article>

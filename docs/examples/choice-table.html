@@ -1,0 +1,98 @@
+<div id="sample" class="jsy" data-jsy-appearance="light">
+  <form class="jsy-stack" action="#sample" data-choices aria-labelledby="roles-heading">
+    <h3 id="roles-heading">Roles and rights</h3>
+    <div class="jsy-choice-table">
+      <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: A keyboard stop lets readers scroll the table with the arrow keys. -->
+      <section class="jsy-choice-table__scroll" aria-labelledby="roles-heading" tabindex="0">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">What somebody may do</th>
+            <th scope="col" id="role-watch">Watch <small>Reads along</small></th>
+            <th scope="col" id="role-editor">Editor <small>Writes</small></th>
+            <th scope="col" id="role-lead">Lead <small>Runs the desk</small></th>
+            <th scope="col" id="role-owner">Owner <small>Always has everything</small></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="rowgroup" colspan="5">Stations</th></tr>
+          <tr>
+            <th scope="row"><span id="right-see">See all readings</span> <small>Also of stations that are late</small></th>
+            <td><label class="jsy-choice-table__cell"><input type="checkbox" class="jsy-checkbox" name="see" value="watch" aria-labelledby="right-see role-watch" checked><span class="jsy-choice-table__label">Watch</span></label></td>
+            <td><label class="jsy-choice-table__cell"><input type="checkbox" class="jsy-checkbox" name="see" value="editor" aria-labelledby="right-see role-editor" checked><span class="jsy-choice-table__label">Editor</span></label></td>
+            <td><label class="jsy-choice-table__cell"><input type="checkbox" class="jsy-checkbox" name="see" value="lead" aria-labelledby="right-see role-lead" checked><span class="jsy-choice-table__label">Lead</span></label></td>
+            <td><label class="jsy-choice-table__cell"><input type="checkbox" class="jsy-checkbox" name="see" value="owner" aria-labelledby="right-see role-owner" checked disabled><span class="jsy-choice-table__label">Owner</span></label></td>
+          </tr>
+          <tr>
+            <th scope="row"><span id="right-interval">Change the interval</span> <small>Between 5 and 60 minutes</small></th>
+            <td><label class="jsy-choice-table__cell"><input type="checkbox" class="jsy-checkbox" name="interval" value="watch" aria-labelledby="right-interval role-watch"><span class="jsy-choice-table__label">Watch</span></label></td>
+            <td><label class="jsy-choice-table__cell"><input type="checkbox" class="jsy-checkbox" name="interval" value="editor" aria-labelledby="right-interval role-editor"><span class="jsy-choice-table__label">Editor</span></label></td>
+            <td><label class="jsy-choice-table__cell"><input type="checkbox" class="jsy-checkbox" name="interval" value="lead" aria-labelledby="right-interval role-lead" checked><span class="jsy-choice-table__label">Lead</span></label></td>
+            <td><label class="jsy-choice-table__cell"><input type="checkbox" class="jsy-checkbox" name="interval" value="owner" aria-labelledby="right-interval role-owner" checked disabled><span class="jsy-choice-table__label">Owner</span></label></td>
+          </tr>
+          <tr>
+            <th scope="row"><span id="right-restart">Restart a station</span> <small>The station is silent for a minute</small></th>
+            <td><label class="jsy-choice-table__cell"><input type="checkbox" class="jsy-checkbox" name="restart" value="watch" aria-labelledby="right-restart role-watch"><span class="jsy-choice-table__label">Watch</span></label></td>
+            <td><label class="jsy-choice-table__cell"><input type="checkbox" class="jsy-checkbox" name="restart" value="editor" aria-labelledby="right-restart role-editor"><span class="jsy-choice-table__label">Editor</span></label></td>
+            <td><label class="jsy-choice-table__cell"><input type="checkbox" class="jsy-checkbox" name="restart" value="lead" aria-labelledby="right-restart role-lead" checked><span class="jsy-choice-table__label">Lead</span></label></td>
+            <td><label class="jsy-choice-table__cell"><input type="checkbox" class="jsy-checkbox" name="restart" value="owner" aria-labelledby="right-restart role-owner" checked disabled><span class="jsy-choice-table__label">Owner</span></label></td>
+          </tr>
+        </tbody>
+        <tbody>
+          <tr><th scope="rowgroup" colspan="5">Articles</th></tr>
+          <tr>
+            <th scope="row"><span id="right-write">Write and correct</span> <small>Own articles and those of others</small></th>
+            <td><label class="jsy-choice-table__cell"><input type="checkbox" class="jsy-checkbox" name="write" value="watch" aria-labelledby="right-write role-watch"><span class="jsy-choice-table__label">Watch</span></label></td>
+            <td><label class="jsy-choice-table__cell"><input type="checkbox" class="jsy-checkbox" name="write" value="editor" aria-labelledby="right-write role-editor" checked><span class="jsy-choice-table__label">Editor</span></label></td>
+            <td><label class="jsy-choice-table__cell"><input type="checkbox" class="jsy-checkbox" name="write" value="lead" aria-labelledby="right-write role-lead" checked><span class="jsy-choice-table__label">Lead</span></label></td>
+            <td><label class="jsy-choice-table__cell"><input type="checkbox" class="jsy-checkbox" name="write" value="owner" aria-labelledby="right-write role-owner" checked disabled><span class="jsy-choice-table__label">Owner</span></label></td>
+          </tr>
+          <tr>
+            <th scope="row"><span id="right-publish">Publish</span> <small>Everybody can read it at once</small></th>
+            <td><label class="jsy-choice-table__cell"><input type="checkbox" class="jsy-checkbox" name="publish" value="watch" aria-labelledby="right-publish role-watch"><span class="jsy-choice-table__label">Watch</span></label></td>
+            <td><label class="jsy-choice-table__cell"><input type="checkbox" class="jsy-checkbox" name="publish" value="editor" aria-labelledby="right-publish role-editor"><span class="jsy-choice-table__label">Editor</span></label></td>
+            <td><label class="jsy-choice-table__cell"><input type="checkbox" class="jsy-checkbox" name="publish" value="lead" aria-labelledby="right-publish role-lead" checked><span class="jsy-choice-table__label">Lead</span></label></td>
+            <td><label class="jsy-choice-table__cell"><input type="checkbox" class="jsy-checkbox" name="publish" value="owner" aria-labelledby="right-publish role-owner" checked disabled><span class="jsy-choice-table__label">Owner</span></label></td>
+          </tr>
+          <tr>
+            <th scope="row"><span id="right-remove">Remove a comment</span> <small>Leaves one line in its place</small></th>
+            <td><label class="jsy-choice-table__cell"><input type="checkbox" class="jsy-checkbox" name="remove" value="watch" aria-labelledby="right-remove role-watch"><span class="jsy-choice-table__label">Watch</span></label></td>
+            <td><label class="jsy-choice-table__cell"><input type="checkbox" class="jsy-checkbox" name="remove" value="editor" aria-labelledby="right-remove role-editor" checked><span class="jsy-choice-table__label">Editor</span></label></td>
+            <td><label class="jsy-choice-table__cell"><input type="checkbox" class="jsy-checkbox" name="remove" value="lead" aria-labelledby="right-remove role-lead" checked><span class="jsy-choice-table__label">Lead</span></label></td>
+            <td><label class="jsy-choice-table__cell"><input type="checkbox" class="jsy-checkbox" name="remove" value="owner" aria-labelledby="right-remove role-owner" checked disabled><span class="jsy-choice-table__label">Owner</span></label></td>
+          </tr>
+        </tbody>
+        <tbody>
+          <tr><th scope="rowgroup" colspan="5">People</th></tr>
+          <tr>
+            <th scope="row"><span id="right-invite">Invite somebody</span> <small>By email, for one role</small></th>
+            <td><label class="jsy-choice-table__cell"><input type="checkbox" class="jsy-checkbox" name="invite" value="watch" aria-labelledby="right-invite role-watch"><span class="jsy-choice-table__label">Watch</span></label></td>
+            <td><label class="jsy-choice-table__cell"><input type="checkbox" class="jsy-checkbox" name="invite" value="editor" aria-labelledby="right-invite role-editor"><span class="jsy-choice-table__label">Editor</span></label></td>
+            <td><label class="jsy-choice-table__cell"><input type="checkbox" class="jsy-checkbox" name="invite" value="lead" aria-labelledby="right-invite role-lead" checked><span class="jsy-choice-table__label">Lead</span></label></td>
+            <td><label class="jsy-choice-table__cell"><input type="checkbox" class="jsy-checkbox" name="invite" value="owner" aria-labelledby="right-invite role-owner" checked disabled><span class="jsy-choice-table__label">Owner</span></label></td>
+          </tr>
+          <tr>
+            <th scope="row"><span id="right-roles">Change a role</span> <small>Never their own</small></th>
+            <td><label class="jsy-choice-table__cell"><input type="checkbox" class="jsy-checkbox" name="roles" value="watch" aria-labelledby="right-roles role-watch"><span class="jsy-choice-table__label">Watch</span></label></td>
+            <td><label class="jsy-choice-table__cell"><input type="checkbox" class="jsy-checkbox" name="roles" value="editor" aria-labelledby="right-roles role-editor"><span class="jsy-choice-table__label">Editor</span></label></td>
+            <td><label class="jsy-choice-table__cell"><input type="checkbox" class="jsy-checkbox" name="roles" value="lead" aria-labelledby="right-roles role-lead"><span class="jsy-choice-table__label">Lead</span></label></td>
+            <td><label class="jsy-choice-table__cell"><input type="checkbox" class="jsy-checkbox" name="roles" value="owner" aria-labelledby="right-roles role-owner" checked disabled><span class="jsy-choice-table__label">Owner</span></label></td>
+          </tr>
+          <tr>
+            <th scope="row"><span id="right-key">Take away a key</span> <small>Works at once on every device</small></th>
+            <td><label class="jsy-choice-table__cell"><input type="checkbox" class="jsy-checkbox" name="key" value="watch" aria-labelledby="right-key role-watch"><span class="jsy-choice-table__label">Watch</span></label></td>
+            <td><label class="jsy-choice-table__cell"><input type="checkbox" class="jsy-checkbox" name="key" value="editor" aria-labelledby="right-key role-editor"><span class="jsy-choice-table__label">Editor</span></label></td>
+            <td><label class="jsy-choice-table__cell"><input type="checkbox" class="jsy-checkbox" name="key" value="lead" aria-labelledby="right-key role-lead" checked><span class="jsy-choice-table__label">Lead</span></label></td>
+            <td><label class="jsy-choice-table__cell"><input type="checkbox" class="jsy-checkbox" name="key" value="owner" aria-labelledby="right-key role-owner" checked disabled><span class="jsy-choice-table__label">Owner</span></label></td>
+          </tr>
+        </tbody>
+      </table>
+      </section>
+    </div>
+    <div class="jsy-cluster">
+      <button type="submit" class="jsy-button jsy-button--primary">Save the rights</button>
+      <button type="reset" class="jsy-button">Undo the changes</button>
+      <output class="jsy-text-muted"></output>
+    </div>
+  </form>
+</div>

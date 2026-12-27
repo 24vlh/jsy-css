@@ -1,0 +1,43 @@
+<div class="guide-intro">
+  <p>Try the native player and the interactive transcript. Starting either film pauses the other. Press Play again to pick up where you left off.</p>
+</div>
+<div class="jsy-manual__examples" data-playback-group>
+  <template data-example="Native player" data-note="Use native controls and a transcript when readers only need to watch or read. The caption track travels with the HTML." data-quick data-wide>
+    <!-- native clip -->
+  </template>
+  <template data-example="Watch a clip with its transcript" data-note="Play the chart with or without sound. Open Transcript and choose a time to jump to a crest. Use Simulate load failure to try the retry action." data-wide data-full>
+    <!-- example -->
+  </template>
+</div>
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Native player.</strong> Use native controls and a transcript when readers only need to watch or read. The caption track travels with the HTML.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Watch a clip with its transcript.</strong> Give the player a title and reserve its dimensions. Include captions and a transcript with labelled times so the information survives playback failure.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-video</code></td><td>Group the player with its heading and accessible alternatives.</td></tr>
+      <tr><td><code>.jsy-video__cue</code></td><td>Present one caption or transcript passage. While the film plays, set <code>aria-current="true"</code> on the passage of this moment and remove it from the others.</td></tr>
+      <tr><td><code>.jsy-video__description</code></td><td>Provide a short summary of the clip.</td></tr>
+      <tr><td><code>.jsy-video__duration</code></td><td>Show the time commitment before playback.</td></tr>
+      <tr><td><code>.jsy-video__heading</code></td><td>Group the title and running time.</td></tr>
+      <tr><td><code>.jsy-video__state</code></td><td>Report the player state in words.</td></tr>
+      <tr><td><code>.jsy-video__time</code></td><td>Align the cue time with the corresponding passage.</td></tr>
+      <tr><td><code>.jsy-video__title</code></td><td>Identify the film with a visible heading.</td></tr>
+      <tr><td><code>.jsy-video__transcript</code></td><td>Keep the transcript accessible alongside the player.</td></tr>
+      <tr><td><code>.jsy-media</code></td><td>Reserve the media frame and preserve the original proportions by default.</td></tr>
+    </tbody>
+  </table>
+  <h2>Play one film at a time</h2>
+  <p>To link the two examples, put both players inside one <code>&lt;div data-playback-group&gt;</code>. Save <a href="./playback.js" download>playback.js</a> beside the page and load it once with <code>&lt;script defer src="./playback.js"&gt;&lt;/script&gt;</code>.</p>
+  <p>The script listens for the native <code>play</code> event during capture because it does not bubble. It calls <code>pause()</code> on the previous player without changing its position. Seeking in a paused film leaves the playing film alone. Use separate groups for independent playback.</p>
+  <h2>Make the lesson work without sound</h2>
+  <p>The moving marker represents one fictional day. A chime marks each high point. Select English captions in the browser’s video controls or read the same cues below the player.</p>
+  <p>Place a <code>video</code> with <code>controls</code>, <code>playsinline</code> and the recording’s dimensions inside <code>.jsy-media</code>. Keep the poster at the same aspect ratio. The browser handles playback, volume, seeking, captions and full screen where available.</p>
+  <p>The short WebVTT track travels inside the markup. Save <a href="./example-video.js" download>example-video.js</a> beside the HTML for time buttons, status and retry. Remove the simulation button in a product.</p>
+  <p>Compare the <a href="./article.html#watch">article</a> with the <a href="./playlist.html">three-part playlist</a>.</p>
+</article>

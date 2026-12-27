@@ -1,0 +1,127 @@
+<div class="guide-intro">
+  <p>Show how much work remains when there is a reliable total. Use a short activity message for a brief wait.</p>
+</div>
+<div class="jsy-manual__examples">
+  <template data-example="Known total" data-note="Provide a maximum and a current value. Include the same numbers in text." data-quick>
+    <label for="draft-count">Drafts ready · 3 of 8</label>
+    <progress class="jsy-progress" id="draft-count" value="3" max="8">3 of 8</progress>
+  </template>
+  <template data-example="Unknown total" data-note="Leave out the value until the application has a reliable count. A short piece passes along the bar. With less movement it rests in the middle.">
+    <label for="finding-files">Finding files</label>
+    <progress class="jsy-progress" id="finding-files">Finding files</progress>
+  </template>
+  <template data-example="Placeholder" data-note="Reserve space for a value while it loads. Hide the decorative shape from assistive technology." data-wide>
+    <span>Loading the latest reading</span>
+    <span class="jsy-skeleton jsy-skeleton--short" aria-hidden="true"></span>
+  </template>
+  <template data-example="Steps of one task" data-note="Each step says in words how it went. Only the running step has a bar. A step that was not reached keeps its place in the list." data-wide>
+    <ol class="jsy-steps jsy-steps--list" aria-label="Copy the readings">
+      <li class="jsy-step--positive"><span>Stop the recorder</span><small>Done at 10:31</small></li>
+      <li class="jsy-step--running" aria-current="step"><span id="copy-step">Copy the readings</span><progress class="jsy-progress" aria-labelledby="copy-step" value="62" max="100">62 %</progress><small>62 %, about 2 minutes left</small></li>
+      <li class="jsy-step--waiting"><span>Check the copy</span><small>Waiting</small></li>
+      <li class="jsy-step--waiting"><span>Start the recorder</span><small>Waiting</small></li>
+    </ol>
+  </template>
+  <template data-example="A step that failed" data-note="Say what happened, what stayed as it was and which steps were not reached." data-wide>
+    <ol class="jsy-steps jsy-steps--list" aria-label="Copy the readings to the archive">
+      <li class="jsy-step--positive"><span>Stop the recorder</span><small>Done at 10:31</small></li>
+      <li class="jsy-step--negative"><span>Copy the readings</span><small>The archive is full. Nothing was removed.</small></li>
+      <li class="jsy-step--none"><span>Check the copy</span><small>Not reached</small></li>
+    </ol>
+  </template>
+  <template data-example="Steps to follow" data-note="A number takes the place of the sign and stands on the line of whatever comes first in the step." data-anchor="instructions" data-wide>
+    <ol class="jsy-steps jsy-steps--list" aria-label="Connect a new recorder">
+      <li>
+        <span class="jsy-steps__number">1</span>
+        <div class="jsy-stack jsy-stack--tight">
+          <h3>Switch the recorder on</h3>
+          <p>Its lamp blinks until it finds the station.</p>
+        </div>
+      </li>
+      <li>
+        <span class="jsy-steps__number">2</span>
+        <div class="jsy-stack jsy-stack--tight">
+          <h3>Give it a name</h3>
+          <div class="jsy-copy"><code class="jsy-copy__value">gauge name <span class="jsy-whole">--station</span> harbour <span class="jsy-whole">--recorder</span> north</code></div>
+        </div>
+      </li>
+      <li>
+        <span class="jsy-steps__number">3</span>
+        <span>Wait for the first reading. It arrives within ten minutes.</span>
+      </li>
+    </ol>
+  </template>
+  <template data-example="A whole in parts" data-note="The bar shows the proportions, the words say the numbers. Leave out a part that is zero. Read more than four parts in a chart." data-wide>
+    <div class="jsy-tally">
+      <strong>30 readings to check</strong>
+      <div class="jsy-tally__bar" aria-hidden="true">
+        <span data-jsy-tone="positive" style="--jsy-tally-part:18"></span>
+        <span data-jsy-tone="warning" style="--jsy-tally-part:4"></span>
+        <span data-jsy-tone="negative" style="--jsy-tally-part:1"></span>
+        <span data-jsy-tone="none" style="--jsy-tally-part:7"></span>
+      </div>
+      <ul class="jsy-tally__words">
+        <li data-jsy-tone="positive">18 accepted</li>
+        <li data-jsy-tone="warning">4 with a question</li>
+        <li data-jsy-tone="negative">1 rejected</li>
+        <li data-jsy-tone="none">7 open</li>
+      </ul>
+    </div>
+    <div class="jsy-cluster jsy-cluster--between">
+      <strong>Outer pier</strong>
+      <div class="jsy-tally jsy-tally--row">
+        <div class="jsy-tally__bar" aria-hidden="true">
+          <span data-jsy-tone="positive" style="--jsy-tally-part:5"></span>
+          <span data-jsy-tone="none" style="--jsy-tally-part:1"></span>
+        </div>
+        <span>5 of 6 accepted</span>
+      </div>
+    </div>
+  </template>
+  <template data-example="Track a batch of reports" data-note="The first example has a known total. The second shows work with no reliable estimate. The last reserves space for content. These are sample states and start no background work." data-wide data-full>
+    <!-- example -->
+  </template>
+</div>
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Known total.</strong> Provide a maximum and a current value. Include the same numbers in text.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Track a batch of reports.</strong> Pair a progress element with a visible label. Supply a maximum only when the total is known and announce the final outcome.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-progress</code></td><td>Use on a progress element. Omit value while the completed amount is unknown.</td></tr>
+      <tr><td><code>.jsy-spinner</code></td><td>Show ongoing activity alongside a text status.</td></tr>
+      <tr><td><code>.jsy-spinner--large</code></td><td>Add to <code>.jsy-spinner</code> for a larger ring beside a prominent status message.</td></tr>
+      <tr><td><code>.jsy-spinner--inherit</code></td><td>Use inside a coloured button to match its text. Keep a visible action label and hide a decorative ring with <code>aria-hidden="true"</code>.</td></tr>
+      <tr><td><code>.jsy-progress--paused</code></td><td>Let a bar without a total rest while work is paused.</td></tr>
+      <tr><td><code>.jsy-spinner--paused</code></td><td>Stop the indicator while work is paused.</td></tr>
+      <tr><td><code>.jsy-skeleton</code></td><td>Reserve space for content while it loads. Hide the placeholder from assistive technology.</td></tr>
+      <tr><td><code>.jsy-skeleton--block</code></td><td>Represent a larger rectangular region.</td></tr>
+      <tr><td><code>.jsy-skeleton--circle</code></td><td>Reserve space for a circular image.</td></tr>
+      <tr><td><code>.jsy-skeleton--short</code></td><td>Make the last line of a text shorter than the others.</td></tr>
+      <tr><td><code>.jsy-tally</code></td><td>Join a bar in parts with the same numbers in words.</td></tr>
+      <tr><td><code>.jsy-tally__bar</code></td><td>Hold one empty <code>span</code> for each part. <code>--jsy-tally-part</code> is its number, <code>data-jsy-tone</code> its meaning: <code>positive</code>, <code>warning</code>, <code>negative</code> or <code>none</code>. Without a tone it has the theme colour. Hide the bar from assistive technology.</td></tr>
+      <tr><td><code>.jsy-tally__words</code></td><td>List the numbers with the same tones.</td></tr>
+      <tr><td><code>.jsy-tally--row</code></td><td>Put a short bar and its words in one line, for a list or a toolbar. <code>--jsy-tally-size</code> sets the length of the bar.</td></tr>
+      <tr><td><code>.jsy-steps--list</code></td><td>Add to an ordered <code>.jsy-steps</code> list to put the steps below each other. Put the words in a <code>span</code>. A bar and a note in <code>small</code> can follow. A step that holds more puts it all in one <code>.jsy-stack</code>.</td></tr>
+      <tr><td><code>.jsy-step--positive</code></td><td>Mark a step that is done. The stylesheet draws the sign of each state.</td></tr>
+      <tr><td><code>.jsy-step--running</code></td><td>Mark the step that is at work, together with <code>aria-current="step"</code>.</td></tr>
+      <tr><td><code>.jsy-step--warning</code></td><td>Mark a step that needs attention.</td></tr>
+      <tr><td><code>.jsy-step--negative</code></td><td>Mark the step that failed.</td></tr>
+      <tr><td><code>.jsy-step--asked</code></td><td>Mark a step that goes on only after an answer.</td></tr>
+      <tr><td><code>.jsy-step--waiting</code></td><td>Mark a step whose turn comes later.</td></tr>
+      <tr><td><code>.jsy-step--none</code></td><td>Mark a step that was not reached.</td></tr>
+      <tr><td><code>.jsy-steps__number</code></td><td>Put first in a step to show its number. It stands on the line of what follows, also when that is a heading or a card. An icon or <code>.jsy-spinner</code> in that place also replaces the drawn sign.</td></tr>
+    </tbody>
+  </table>
+  <h2>Show what you can measure</h2>
+  <p>Give <code>progress.jsy-progress</code> a visible label, a positive <code>max</code> and the current <code>value</code>. Zero means no work completed. Omit <code>value</code> when the total is unknown. Add <code>.jsy-progress--paused</code> to let that bar rest. Show the count in text and announce meaningful updates.</p>
+  <p>Use <code>.jsy-spinner</code> alongside a description. Add <code>.jsy-spinner--large</code> for a larger ring, <code>.jsy-spinner--inherit</code> for the surrounding colour or <code>.jsy-spinner--paused</code> to stop rotation.</p>
+  <p>Use <code>.jsy-skeleton</code> for a line or add the <code>--circle</code> or <code>--block</code> modifier. Pulsing is optional with <code>.jsy-skeleton--pulse</code>. Hide these shapes from assistive technology. Mark the region being updated busy only while the host is replacing its contents.</p>
+  <p>Save <a href="./example-progress.js" download>example-progress.js</a> beside the HTML to advance the sample and pause the indicators. Reduced motion stops both animations automatically.</p>
+  <a href="./notices.html">Explain an outcome with a notice →</a>
+</article>

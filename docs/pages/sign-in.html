@@ -1,0 +1,93 @@
+<div class="guide-intro">
+  <p>Let people in quickly and tell them what to do when it does not work. Never tell anybody whether an account exists.</p>
+</div>
+<div class="jsy-manual__examples">
+  <template data-example="A one-time code" data-note="One field that looks like six places. Paste “246 810” and the space disappears. A phone offers the code from its message." data-quick data-script="sign-in">
+    <div class="jsy-field">
+      <label class="jsy-field__label" for="quick-code">Code</label>
+      <div class="jsy-one-time-code"><input id="quick-code" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]+" aria-describedby="quick-code-hint" data-code></div>
+      <span class="jsy-field__hint" id="quick-code-hint">Six numbers from the message on your phone.</span>
+    </div>
+  </template>
+  <template data-example="A new password" data-note="Each rule ticks off while you type. Press the button early and the open rules say so." data-script="sign-in">
+    <form class="jsy-sign-in__step" action="#content" data-new-word>
+      <div class="jsy-field">
+        <label class="jsy-field__label" for="new-word">New password</label>
+        <div class="jsy-field__group">
+          <input type="password" class="jsy-text-input" id="new-word" name="word" autocomplete="new-password" minlength="12" required aria-describedby="new-word-rules">
+          <button type="button" class="jsy-button jsy-button--quiet jsy-button--icon" aria-label="Show password" hidden data-show-password><!-- glyph Eye --><!-- glyph Eye off --></button>
+        </div>
+        <ul class="jsy-rules" id="new-word-rules">
+          <li data-rule="length">12 characters or more</li>
+          <li data-rule="name">Not your name, here Ines Roy</li>
+          <li data-rule="known">Not one that everybody tries first</li>
+        </ul>
+      </div>
+      <div class="jsy-cluster">
+        <button type="submit" class="jsy-button jsy-button--primary">Save the password</button>
+        <span class="jsy-status jsy-status--positive" role="status" data-done hidden>Saved</span>
+      </div>
+      <output class="jsy-sr-only"></output>
+    </form>
+  </template>
+  <template data-example="Codes for the day the phone is gone" data-note="Shown once, right after they were made. The page goes on when somebody says that the codes are in a safe place. The browser asks for the tick without a script." data-anchor="recovery">
+    <form class="jsy-sign-in__step" action="#content">
+      <p>Each of these six codes lets you in once. Print them, or write them down and keep them away from your phone.</p>
+      <figure class="jsy-code">
+        <figcaption class="jsy-code__filename">Codes of 12 May</figcaption>
+        <pre class="jsy-code__source"><code>H7K2-9QPM
+W3RD-51TX
+B8NV-6CJE
+K4SG-7YLA
+P2ZF-83HU
+D9MX-4WQB</code></pre>
+      </figure>
+      <label class="jsy-choice"><input class="jsy-checkbox" type="checkbox" required><span>I have kept them</span></label>
+      <div class="jsy-cluster"><button class="jsy-button jsy-button--primary" type="submit">Go on</button></div>
+    </form>
+  </template>
+  <template data-example="Sign in with a passkey or a password" data-note="Type any address and any password. The code in this preview is 246 810. The answers are simulated and nothing that you type leaves this page." data-wide data-full>
+    <!-- example -->
+  </template>
+</div>
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>A one-time code.</strong> It is one native field, so pasting, filling in and correcting work as everywhere else.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Sign in with a passkey or a password.</strong> The passkey comes first, because it is one press. The password stays for everybody else.</p>
+  <!-- implementation -->
+  <h2>What to say</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>What happened</th><th>What people read</th></tr></thead>
+    <tbody>
+      <tr><td>The address is unknown, or the password is wrong</td><td>The same words in both cases, and a link by email as another way</td></tr>
+      <tr><td>Too many attempts</td><td>How long to wait, and what works right away</td></tr>
+      <tr><td>The device asks for a finger or a face</td><td>That the page waits, and a way to stop</td></tr>
+      <tr><td>Somebody stopped the device</td><td>That nothing was sent. It is no error</td></tr>
+      <tr><td>The passkey was removed</td><td>Another way in, and how to make a new one</td></tr>
+      <tr><td>The browser has no passkeys</td><td>The password at once, without a button that cannot work</td></tr>
+      <tr><td>The code is wrong</td><td>To look at the newest message. The numbers are marked, so typing replaces them</td></tr>
+    </tbody>
+  </table>
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-sign-in</code></td><td>One narrow panel in the middle of its area.</td></tr>
+      <tr><td><code>.jsy-sign-in__step</code></td><td>A <code>form</code> or a message. Show one at a time with <code>hidden</code>. Set <code>data-jsy-arrived</code> on the one that follows, and it moves in.</td></tr>
+      <tr><td><code>.jsy-rules</code></td><td>The list of rules below the field. Name it in <code>aria-describedby</code> of the field. Set <code>data-jsy-rule="met"</code> on a rule that is met and <code>data-jsy-rule="open"</code> on one that was still open when somebody pressed the button.</td></tr>
+      <tr><td><code>.jsy-one-time-code</code></td><td>Hold one <code>input</code> and draw the places. <code>--jsy-code-length</code> sets how many there are, six by default.</td></tr>
+    </tbody>
+  </table>
+  <h2>What your page does</h2>
+  <p>Save <a href="./example-sign-in.js" download>example-sign-in.js</a> beside the HTML to try every answer. Without a script the form is an ordinary one with an address and a password.</p>
+  <ul>
+    <li>Keep the words in <code>autocomplete</code>. Password managers, phones and passkeys depend on them.</li>
+    <li>Give the code field no <code>maxlength</code>. It would cut a pasted code with a space in it.</li>
+    <li>Take the same time for a known and an unknown address.</li>
+    <li>Ask for length instead of special characters. Compare with a list of passwords that were stolen elsewhere.</li>
+    <li>Move the focus to the heading of the next step, or to the message when something went wrong.</li>
+  </ul>
+  <a href="./choice-table.html">Decide what a member may do →</a>
+</article>

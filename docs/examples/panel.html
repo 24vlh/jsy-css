@@ -1,0 +1,142 @@
+<body id="sample" class="jsy" data-jsy-appearance="light">
+  <a class="jsy-sr-only" href="#gateway">Skip to device status</a>
+  <div class="jsy-shell jsy-shell--page" style="--jsy-content-max:90rem">
+    <header class="jsy-shell__header">
+      <strong class="jsy-cluster"><!-- glyph Panel -->Control panel</strong>
+      <div class="jsy-cluster">
+        <button class="jsy-button jsy-button--quiet jsy-button--icon jsy-shell__menu" type="button" popovertarget="panel-menu" aria-label="Menu"><!-- glyph Menu --></button>
+      </div>
+    </header>
+    <div class="jsy-shell__body">
+      <div class="jsy-shell__sidebar" id="panel-menu" style="--jsy-sidebar-size:8em" popover>
+        <button class="jsy-button jsy-button--quiet jsy-button--icon jsy-shell__close" type="button" popovertarget="panel-menu" popovertargetaction="hide" aria-label="Close menu"><!-- glyph Close --></button>
+        <nav class="jsy-navigation jsy-navigation--rail" aria-label="Reports">
+          <a class="jsy-navigation__item" href="#gateway"><!-- glyph Device -->Gateway</a>
+          <a class="jsy-navigation__item" href="#stations-title"><!-- glyph Grid -->Stations</a>
+          <a class="jsy-navigation__item" href="#height-trend"><!-- glyph Trend -->Trend</a>
+          <a class="jsy-navigation__item" href="#report-history"><!-- glyph Run history -->History</a>
+          <a class="jsy-navigation__item" href="#schedule"><!-- glyph Calendar -->Schedule</a>
+          <a class="jsy-navigation__item" href="#reports"><!-- glyph Folder -->Archive</a>
+          <a class="jsy-navigation__item" href="#activity"><!-- glyph Activity -->Activity</a>
+          <a class="jsy-navigation__item" href="#live-log"><!-- glyph Terminal -->Live log</a>
+          <a class="jsy-navigation__item" href="./rounds.html"><!-- glyph Checklist -->Rounds</a>
+          <a class="jsy-navigation__item" href="./desk.html"><!-- glyph Report -->Report desk</a>
+          <a class="jsy-navigation__item" href="./gallery.html"><!-- glyph Launcher -->Gallery</a>
+          <a class="jsy-navigation__item" href="./article.html"><!-- glyph File -->Article</a>
+        </nav>
+      </div>
+      <main class="jsy-shell__content">
+        <h1 class="jsy-sr-only">Control panel</h1>
+        <!-- gateway -->
+        <div class="jsy-stack jsy-section--tight" id="station-console">
+        <div class="jsy-cluster jsy-cluster--between">
+          <h2 id="stations-title" tabindex="-1">Station status</h2>
+          <button class="jsy-button" type="button" commandfor="report-guide" command="show-modal" aria-haspopup="dialog">Reading guide</button>
+        </div>
+        <dialog class="jsy-dialog jsy-dialog--drawer jsy-dialog--compact" id="report-guide" aria-labelledby="guide-title">
+          <header class="jsy-dialog__header">
+            <h2 class="jsy-dialog__title" id="guide-title">Reading guide</h2>
+            <form method="dialog"><button class="jsy-button" type="submit">Close guide</button></form>
+          </header>
+          <div class="jsy-dialog__body jsy-stack">
+            <span class="jsy-status jsy-status--positive">Online</span>
+            <p>The station has a current reading for this report.</p>
+            <span class="jsy-status jsy-status--warning">Delayed</span>
+            <p>The reported height is from an earlier interval. Expand the station to check the time.</p>
+            <h3>Reading a curve</h3>
+            <p>Each chart plots water height in metres over time at one station.</p>
+          </div>
+          <footer class="jsy-dialog__footer"><a class="jsy-button jsy-button--primary" href="./gallery.html">Browse charts</a></footer>
+        </dialog>
+        <div class="jsy-cluster">
+          <span class="jsy-status" id="station-connection">Gateway 01 · Recorded report</span>
+          <span class="jsy-status jsy-status--warning">Degraded service</span>
+          <small>Sample report at 10:30 local time</small>
+          <a href="#schedule" class="jsy-link">North basin interval · <span data-plan-value>10 min</span><small data-plan-pending hidden></small></a>
+        </div>
+        <section class="jsy jsy-stack" data-jsy-density="compact" aria-label="Station reports">
+          <div class="jsy-grid" style="--jsy-column-min:12em">
+            <dl class="jsy-metric"><dt>Stations</dt><dd>6</dd></dl>
+            <dl class="jsy-metric jsy-metric--positive"><dt>Online</dt><dd>4</dd></dl>
+            <dl class="jsy-metric jsy-metric--warning"><dt>Delayed</dt><dd>2</dd></dl>
+          </div>
+          <label for="received">Current reports received · 4 of 6</label>
+          <progress id="received" class="jsy-progress" value="4" max="6">4 of 6</progress>
+          <div class="jsy-notice jsy-notice--warning">
+            <div class="jsy-notice__content">
+              <strong class="jsy-notice__title">Two readings are late</strong>
+              <p class="jsy-notice__message">Check the last report times at Harbour entrance and East channel before using their readings.</p>
+              <div class="jsy-notice__actions">
+                <button type="button" class="jsy-button" popovertarget="report-times">Check times</button>
+              </div>
+              <section class="jsy-popover" popover id="report-times" aria-labelledby="times-title">
+                <h3 id="times-title">Last reports</h3>
+                <p>Harbour entrance · 09:50<br>East channel · 09:45</p>
+                <button class="jsy-button" type="button" popovertarget="report-times" popovertargetaction="hide">Close times</button>
+              </section>
+            </div>
+          </div>
+          <form id="station-filters" class="jsy-stack" aria-label="Filter reports">
+            <div class="jsy-cluster jsy-cluster--top">
+              <div class="jsy-grow jsy-measure" hidden data-station-search>
+                <!-- station picker -->
+              </div>
+              <!-- report status -->
+            </div>
+            <div class="jsy-cluster">
+              <button class="jsy-button" type="reset">Clear filters</button>
+              <output data-matches hidden></output>
+            </div>
+          </form>
+          <label class="jsy-choice">
+            <input class="jsy-checkbox" id="compare" type="checkbox"> Compare in a table
+          </label>
+          <div class="stations jsy-accordion">
+            <!-- station details -->
+          </div>
+          <div class="comparison jsy-stack">
+            <h2 id="comparison-title">Latest readings</h2>
+            <small>Times are local to the stations. On narrow screens, scroll across for report ages and charts.</small>
+            <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: A keyboard stop lets readers scroll the table with the arrow keys. -->
+            <section class="jsy-table-scroll" tabindex="0" aria-labelledby="comparison-title">
+              <!-- station comparison -->
+            </section>
+          </div>
+        </section>
+        <section class="jsy jsy-stack" data-jsy-density="compact" aria-label="Station monitoring">
+          <h2 id="height-trend" tabindex="-1">Two-hour trend</h2>
+          <!-- station trend -->
+          <a class="jsy-link jsy-link--action" href="#stations-title">Back to stations</a>
+          <h2 id="report-history" tabindex="-1">Report history</h2>
+          <!-- report history -->
+          <a class="jsy-link jsy-link--action" href="#stations-title">Back to stations</a>
+          <!-- live feed -->
+          <h2 id="schedule" tabindex="-1">Report schedule</h2>
+          <!-- schedule plan -->
+          <div class="jsy-cluster">
+            <a class="jsy-link jsy-link--action" href="#stations-title">Back to stations</a>
+            <a class="jsy-link jsy-link--action" href="#activity">View activity</a>
+          </div>
+          <h2 id="reports" tabindex="-1">Report archive</h2>
+          <!-- report explorer -->
+          <div class="jsy-cluster">
+            <a class="jsy-link jsy-link--action" href="#stations-title">Back to stations</a>
+            <a class="jsy-link jsy-link--action" href="#activity">View activity</a>
+          </div>
+          <section class="jsy-stack" id="activity" tabindex="-1">
+            <h2>Session activity</h2>
+            <!-- session activity -->
+          </section>
+          <a class="jsy-link jsy-link--action" href="#stations-title">Back to stations</a>
+        </section>
+        </div>
+      </main>
+    </div>
+    <footer class="jsy-shell__footer">
+      <nav class="jsy-cluster" aria-label="Examples">
+        <a class="jsy-link jsy-link--action" href="./desktop.html">Desktop manager</a>
+        <a class="jsy-link jsy-link--action" href="./index.html">JSY CSS</a>
+      </nav>
+    </footer>
+  </div>
+</body>

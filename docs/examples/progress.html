@@ -1,0 +1,34 @@
+<div id="sample" class="jsy jsy-stack" data-jsy-appearance="light">
+  <section class="jsy-box jsy-stack">
+    <div class="jsy-cluster jsy-cluster--between">
+      <label for="processed"><strong>Station reports</strong></label>
+      <span role="status" id="processed-count">4 of 6 ready</span>
+    </div>
+    <progress class="jsy-progress" id="processed" value="4" max="6">4 of 6</progress>
+    <form class="jsy-cluster" aria-label="Progress demonstration" hidden>
+      <button class="jsy-button jsy-button--primary" type="button" aria-controls="processed">Complete next report</button>
+      <button class="jsy-button" type="button" id="start-over">Start over</button>
+    </form>
+  </section>
+  <div class="jsy-grid">
+    <section class="jsy-box jsy-stack">
+      <h3>Unknown total</h3>
+      <label class="jsy-cluster" for="pending"><span class="jsy-spinner jsy-spinner--paused" aria-hidden="true"></span> Finding stations</label>
+      <progress class="jsy-progress jsy-progress--paused" id="pending">Finding stations</progress>
+    </section>
+    <section class="jsy-box jsy-stack">
+      <h3>Loading a summary</h3>
+      <div class="jsy-cluster" aria-hidden="true">
+        <span class="jsy-skeleton jsy-skeleton--circle"></span>
+        <div class="jsy-stack jsy-stack--tight jsy-grow">
+          <span class="jsy-skeleton jsy-skeleton--short" id="summary-line"></span>
+          <span class="jsy-skeleton"></span>
+        </div>
+      </div>
+      <span class="jsy-skeleton jsy-skeleton--block" aria-hidden="true"></span>
+    </section>
+  </div>
+  <div class="jsy-cluster">
+    <button id="pause-indicators" class="jsy-button" type="button" hidden>Pause indicators</button>
+  </div>
+</div>

@@ -1,0 +1,89 @@
+<div class="guide-intro">
+  <p>Data arrives late, not at all or empty. One area shows what is true right now and the one thing to do next.</p>
+</div>
+<div class="jsy-manual__examples">
+  <template data-example="Nothing here yet" data-note="Say why it is empty and offer the first step. A new user meets this before anything else." data-quick>
+    <div class="jsy-state__message">
+      <span class="jsy-state__sign jsy-state__sign--action"><!-- glyph Folder --></span>
+      <h3>No reports yet</h3>
+      <p>A report collects the readings of one station and one day.</p>
+      <div class="jsy-state__actions"><button type="button" class="jsy-button jsy-button--primary">Create a report</button></div>
+    </div>
+  </template>
+  <template data-example="In a card or a side panel" data-note="Where there is little height the sign stands beside the words.">
+    <div class="jsy-card">
+      <div class="jsy-state__message jsy-state__message--row">
+        <span class="jsy-state__sign jsy-state__sign--negative"><!-- glyph Error --></span>
+        <h3>The forecast did not load</h3>
+        <p>The rest of the page is up to date.</p>
+        <div class="jsy-state__actions"><button type="button" class="jsy-button">Try again</button></div>
+      </div>
+    </div>
+  </template>
+  <template data-example="The shape of what will come" data-note="Choose the shape that is closest to the content, so nothing jumps when it arrives. One empty element draws each of them." data-wide>
+    <div class="jsy-grid">
+      <span class="jsy-skeleton jsy-skeleton--rows jsy-skeleton--pulse" aria-hidden="true"></span>
+      <span class="jsy-skeleton jsy-skeleton--card jsy-skeleton--pulse" aria-hidden="true"></span>
+      <span class="jsy-skeleton jsy-skeleton--article jsy-skeleton--pulse" aria-hidden="true"></span>
+      <span class="jsy-skeleton jsy-skeleton--table jsy-skeleton--pulse" aria-hidden="true"></span>
+    </div>
+  </template>
+  <template data-example="Nine states of one table" data-note="Preview each state. The first loading shows a placeholder. A refresh keeps the old readings and draws a thin line above them. The states are simulated and no server is asked." data-wide data-full>
+    <!-- example -->
+  </template>
+</div>
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Nothing here yet.</strong> Use the message alone where a page only has to say that a list is empty.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Nine states of one table.</strong> Put every state inside <code>.jsy-state</code> and name it in <code>data-jsy-for</code>. Your script changes one attribute, <code>data-jsy-state</code>, and the right part shows.</p>
+  <!-- implementation -->
+  <h2>The states</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>data-jsy-state</th><th>When</th><th>What people see</th></tr></thead>
+    <tbody>
+      <tr><td><code>loading</code></td><td>The first request runs</td><td>A placeholder, after a short wait</td></tr>
+      <tr><td><code>ready</code></td><td>The data is current</td><td>The data</td></tr>
+      <tr><td><code>refreshing</code></td><td>A new request runs and old data is there</td><td>The old data and a thin moving line</td></tr>
+      <tr><td><code>stale</code></td><td>The refresh failed and old data is there</td><td>The old data and how old it is</td></tr>
+      <tr><td><code>empty</code></td><td>There is nothing yet</td><td>Why, and the first step</td></tr>
+      <tr><td><code>no-match</code></td><td>A filter or a search leaves nothing</td><td>The filter that is set, and how to clear it</td></tr>
+      <tr><td><code>failed</code></td><td>The first request failed</td><td>What failed, and Try again</td></tr>
+      <tr><td><code>offline</code></td><td>The device has no connection</td><td>That it continues by itself</td></tr>
+      <tr><td><code>no-access</code></td><td>The person may not see this</td><td>Who can help</td></tr>
+    </tbody>
+  </table>
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-state</code></td><td>The area whose content depends on data. Set <code>data-jsy-state</code> on it and <code>data-jsy-for</code> on each direct child. A child can name several states.</td></tr>
+      <tr><td><code>.jsy-state__wait</code></td><td>Hold the placeholders. It appears after 300ms, so a quick answer never flashes. Change the wait with <code>--jsy-state-delay</code>.</td></tr>
+      <tr><td><code>.jsy-state__message</code></td><td>Hold a sign, a heading, one sentence and one action. Works alone too. Set <code>--jsy-state-height</code> on the area to the height of the usual content, so the page does not jump.</td></tr>
+      <tr><td><code>.jsy-state__message--row</code></td><td>Put the sign beside the words in a card or a side panel.</td></tr>
+      <tr><td><code>.jsy-state__sign</code></td><td>Hold one icon in a circle.</td></tr>
+      <tr><td><code>.jsy-state__sign--action</code></td><td>Invite to a first step.</td></tr>
+      <tr><td><code>.jsy-state__sign--warning</code></td><td>Mark a condition that ends by itself or with a little help.</td></tr>
+      <tr><td><code>.jsy-state__sign--negative</code></td><td>Mark a failure.</td></tr>
+      <tr><td><code>.jsy-state__actions</code></td><td>Hold the next step. One button is enough in nearly every case.</td></tr>
+      <tr><td><code>.jsy-skeleton</code></td><td>Reserve the space of one line. Hide every placeholder from assistive technology.</td></tr>
+      <tr><td><code>.jsy-skeleton--rows</code></td><td>Draw a list with pictures. <code>--jsy-skeleton-count</code> sets the number of rows, four by default.</td></tr>
+      <tr><td><code>.jsy-skeleton--table</code></td><td>Draw the lines of a table, five by default.</td></tr>
+      <tr><td><code>.jsy-skeleton--card</code></td><td>Draw a picture with three lines. Put several in a <code>.jsy-grid</code>.</td></tr>
+      <tr><td><code>.jsy-skeleton--article</code></td><td>Draw a heading with a paragraph.</td></tr>
+      <tr><td><code>.jsy-skeleton--pulse</code></td><td>Let the placeholder breathe when motion is welcome.</td></tr>
+      <tr><td><code>.jsy-spinner</code></td><td>Show a short wait inside a button or beside a word.</td></tr>
+    </tbody>
+  </table>
+  <h2>What your page does</h2>
+  <p>Save <a href="./example-data-states.js" download>example-data-states.js</a> beside the HTML to try the states. Without the script the table is ready.</p>
+  <ul>
+    <li>Set <code>aria-busy="true"</code> on the area while a request runs.</li>
+    <li>Announce the change in an <code>output</code> outside the area. The area itself is no live region, otherwise a whole table is read out.</li>
+    <li>If the pressed button disappears, move the focus to the area. Never leave it on nothing.</li>
+    <li>Ignore an answer that arrives after a newer request.</li>
+    <li>Leave a missing reading in its cell as <strong>Not reported</strong>. It is neither a zero nor a failure.</li>
+  </ul>
+  <a href="./responsive-images.html">Load pictures the same way →</a>
+</article>

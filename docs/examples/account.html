@@ -1,0 +1,108 @@
+<!-- biome-ignore-all lint/a11y/useAriaPropsForRole: Native checkbox switches expose their live checked state. A static aria-checked would become stale. -->
+<body id="sample" class="jsy" data-jsy-appearance="light">
+  <a class="jsy-sr-only" href="#account-content">Skip to your account</a>
+  <div class="jsy-shell jsy-shell--page" style="--jsy-content-max:52rem">
+    <!-- editorial header -->
+    <div class="jsy-shell__body">
+      <!-- editorial menu -->
+      <main class="jsy-shell__content jsy-stack jsy-stack--sections" id="account-content" tabindex="-1">
+        <header class="jsy-stack">
+        <h1>Your account</h1>
+        <div class="jsy-person">
+          <span class="jsy-avatar jsy-avatar--large" data-jsy-tone="1" aria-hidden="true">NB<img src="./images/north-basin.svg" width="1800" height="830" alt=""></span>
+          <span class="jsy-person__text">
+            <strong class="jsy-person__name">Nadia Berg</strong>
+            <span class="jsy-person__detail">Editor since May 2024 · 31 articles</span>
+          </span>
+          <span class="jsy-person__end"><a class="jsy-button" href="./uploads.html">Change picture</a></span>
+        </div>
+        </header>
+        <form class="jsy-stack jsy-stack--sections" aria-label="Profile and messages" autocomplete="off" data-settings>
+          <section class="jsy-stack jsy-stack--tight" aria-labelledby="account-profile">
+            <h2 id="account-profile">Profile</h2>
+            <div class="jsy-settings">
+              <div class="jsy-setting">
+                <div class="jsy-setting__text">
+                  <label class="jsy-setting__title" for="account-name">Name</label>
+                  <span class="jsy-setting__hint" id="account-name-hint">Stands below your articles and comments.</span>
+                </div>
+                <div class="jsy-setting__control"><input class="jsy-text-input" id="account-name" name="name" value="Nadia Berg" required maxlength="60" aria-describedby="account-name-hint"></div>
+              </div>
+              <a class="jsy-setting" href="./short-forms.html">
+                <span class="jsy-setting__text">
+                  <span class="jsy-setting__title">Mail address</span>
+                  <span class="jsy-setting__hint">Only the desk sees it. A new one works after you confirm it.</span>
+                </span>
+                <span class="jsy-setting__control">n…@fieldnotes.example <!-- glyph Arrow right --></span>
+              </a>
+            </div>
+          </section>
+          <section class="jsy-stack jsy-stack--tight" aria-labelledby="account-messages">
+            <h2 id="account-messages">Messages to you</h2>
+            <div class="jsy-settings">
+              <label class="jsy-setting">
+                <span class="jsy-setting__text">
+                  <span class="jsy-setting__title" id="account-replies">Replies to your comments</span>
+                  <span class="jsy-setting__hint" id="account-replies-hint">One mail a day with everything, never one for each reply.</span>
+                </span>
+                <span class="jsy-switch"><input type="checkbox" role="switch" name="replies" checked aria-labelledby="account-replies" aria-describedby="account-replies-hint"></span>
+              </label>
+              <label class="jsy-setting">
+                <span class="jsy-setting__text">
+                  <span class="jsy-setting__title" id="account-review">An article waits for your answer</span>
+                  <span class="jsy-setting__hint" id="account-review-hint">At once, because a day of the plan depends on it.</span>
+                </span>
+                <span class="jsy-switch"><input type="checkbox" role="switch" name="review" checked aria-labelledby="account-review" aria-describedby="account-review-hint"></span>
+              </label>
+              <div class="jsy-setting">
+                <div class="jsy-setting__text"><label class="jsy-setting__title" for="account-letter">Letter of the desk</label></div>
+                <div class="jsy-setting__control">
+                  <select class="jsy-select jsy-select--fit" id="account-letter" name="letter">
+                    <option selected>Every month</option>
+                    <option>Every week</option>
+                    <option>Never</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </section>
+          <output class="jsy-field__hint">All changes saved</output>
+          <div class="jsy-toolbar jsy-toolbar--sticky-end" data-save-bar>
+            <strong data-changes>Changes apply after you save them</strong>
+            <div class="jsy-cluster jsy-toolbar__end">
+              <button class="jsy-button" type="reset">Discard</button>
+              <button class="jsy-button jsy-button--primary" type="submit">Save changes</button>
+            </div>
+          </div>
+        </form>
+        <section class="jsy-stack jsy-stack--tight" aria-labelledby="account-sign-in">
+          <h2 id="account-sign-in">Signing in</h2>
+          <ul class="jsy-settings" aria-labelledby="account-sign-in">
+            <li class="jsy-setting">
+              <!-- glyph Fingerprint -->
+              <div class="jsy-setting__text">
+                <strong class="jsy-setting__title">Passkey on Nadia’s phone</strong>
+                <span class="jsy-setting__hint">Added on 3 May 2025 · Used today</span>
+              </div>
+              <div class="jsy-setting__control"><a class="jsy-button jsy-button--quiet" href="./confirmation.html" aria-label="Remove the passkey on Nadia’s phone">Remove</a></div>
+            </li>
+            <li class="jsy-setting">
+              <!-- glyph Laptop -->
+              <div class="jsy-setting__text">
+                <strong class="jsy-setting__title">Laptop in the harbour office</strong>
+                <span class="jsy-setting__hint">Signed in for 12 days</span>
+              </div>
+              <div class="jsy-setting__control"><a class="jsy-button jsy-button--quiet" href="./sign-in.html" aria-label="Sign out the laptop in the harbour office">Sign out</a></div>
+            </li>
+          </ul>
+          <div><a class="jsy-button" href="./sign-in.html"><!-- glyph Add -->Add a passkey</a></div>
+        </section>
+        <section class="jsy-stack jsy-stack--tight" aria-labelledby="account-leave">
+          <h2 id="account-leave">Leave the desk</h2>
+          <p>Your articles stay with your name. Your comments, drafts and messages are deleted after 30 days. Until then you can come back.</p>
+          <div><a class="jsy-button" href="./confirmation.html">Close the account</a></div>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>

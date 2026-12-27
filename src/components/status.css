@@ -1,0 +1,278 @@
+@import "../layers.css";
+
+@layer jsy.components {
+  :where(.jsy :is(.jsy-status, .jsy-badge)) {
+    display: inline-flex;
+    /* The words give the baseline, so a state stands level with the text beside it. */
+    align-items: baseline;
+    gap: 0.45em;
+    max-inline-size: 100%;
+    min-inline-size: 0;
+    /* A state is read at a glance. Its words stay whole and the text beside it gives way. */
+    overflow-wrap: break-word;
+    font-size: var(--jsy-type-small);
+    font-weight: 600;
+    line-height: var(--jsy-line-height-small);
+    color: var(--jsy-color-text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  /* The words stay in the text colour. Only a problem takes the colour of its sign. */
+  :where(.jsy .jsy-status) {
+    --jsy-icon-size: calc(1.125rem * var(--jsy-scale));
+    --_jsy-sign: var(--jsy-color-text-muted);
+    gap: 0.5rem;
+    color: var(--jsy-color-text);
+    font-weight: 400;
+  }
+  /* A sign has no letters to line up. It reaches as far below the first line as an icon in a text. */
+  :where(
+    .jsy :is(.jsy-status, .jsy-badge) > :is(.jsy-icon, .jsy-spinner, svg):not(.jsy-icon--compact)
+  ) {
+    position: relative;
+    inset-block-start: 0.25em;
+    margin-block-start: -0.25em;
+  }
+  :where(.jsy .jsy-status > :is(.jsy-icon, .jsy-spinner)) {
+    flex: none;
+    color: var(--_jsy-sign);
+  }
+  /* The library draws the sign of a state. Words without a state have none. */
+  :where(
+    .jsy
+      :is(
+        .jsy-status--positive,
+        .jsy-status--warning,
+        .jsy-status--negative,
+        .jsy-status--asked,
+        .jsy-status--waiting,
+        .jsy-status--none,
+        .jsy-status--running
+      )
+  )::before {
+    content: "";
+    flex: none;
+    position: relative;
+    inset-block-start: 0.25em;
+    margin-block-start: -0.25em;
+    inline-size: var(--jsy-icon-size);
+    block-size: var(--jsy-icon-size);
+    background-color: var(--_jsy-sign);
+    mask-image: var(--_jsy-sign-picture);
+    mask-position: center;
+    mask-repeat: no-repeat;
+    mask-size: contain;
+    print-color-adjust: exact;
+  }
+  :where(.jsy .jsy-status--positive) {
+    --_jsy-sign-picture: var(--jsy-sign-positive);
+  }
+  :where(.jsy .jsy-status--warning) {
+    --_jsy-sign-picture: var(--jsy-sign-warning);
+  }
+  :where(.jsy .jsy-status--negative) {
+    --_jsy-sign-picture: var(--jsy-sign-negative);
+  }
+  :where(.jsy .jsy-status--waiting) {
+    --_jsy-sign-picture: var(--jsy-sign-waiting);
+  }
+  /* Somebody has to answer. Nothing goes on by itself, so it is no waiting. */
+  :where(.jsy .jsy-status--asked) {
+    --_jsy-sign: var(--jsy-color-action);
+    --_jsy-sign-picture: var(--jsy-sign-asked);
+  }
+  :where(.jsy .jsy-status--none) {
+    --_jsy-sign-picture: var(--jsy-sign-none);
+  }
+  :where(.jsy .jsy-status--running) {
+    --_jsy-sign: var(--jsy-color-action);
+  }
+  :where(.jsy .jsy-status--running)::before {
+    border: calc(var(--jsy-icon-size) * 0.14) solid var(--jsy-color-ring);
+    border-block-start-color: var(--_jsy-sign);
+    border-radius: 50%;
+    background: none;
+    mask: none;
+    animation: jsy-status-turn 0.9s linear infinite;
+  }
+  @keyframes jsy-status-turn {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+  /* A picture of the application's own replaces the sign. */
+  :where(.jsy .jsy-status:has(> :is(.jsy-icon, .jsy-spinner)))::before {
+    content: none;
+  }
+  :where(.jsy .jsy-badge) {
+    padding: 0.125em 0.6em;
+    border-radius: var(--jsy-radius-default);
+    border: 1px solid transparent;
+    background: var(--jsy-color-action);
+    color: var(--jsy-color-on-action);
+    print-color-adjust: exact;
+  }
+  /* A strong frame means that something can be typed or chosen. A label has only a thin line. */
+  :where(.jsy .jsy-badge--outlined) {
+    border-color: var(--jsy-color-border);
+    background: transparent;
+    color: var(--jsy-color-text);
+  }
+  :where(.jsy .jsy-badge--subtle) {
+    background: var(--jsy-color-surface);
+    color: var(--jsy-color-text-muted);
+  }
+  /* A quiet background is no longer visible in high contrast. A line takes its place. */
+  :where(
+    .jsy :is(.jsy-badge--subtle, .jsy-badge--positive, .jsy-badge--warning, .jsy-badge--negative)
+  ) {
+    box-shadow: inset 0 0 0 min(1px, var(--jsy-line-state)) currentColor;
+  }
+  :where(.jsy .jsy-badge--positive) {
+    background: var(--jsy-color-positive-soft);
+  }
+  :where(.jsy .jsy-badge--warning) {
+    background: var(--jsy-color-warning-soft);
+  }
+  :where(.jsy .jsy-badge--negative) {
+    background: var(--jsy-color-negative-soft);
+  }
+  :where(.jsy :is(.jsy-status--positive, .jsy-badge--positive)) {
+    --_jsy-sign: var(--jsy-color-positive);
+  }
+  :where(.jsy :is(.jsy-status--warning, .jsy-badge--warning)) {
+    --_jsy-sign: var(--jsy-color-warning);
+  }
+  :where(.jsy :is(.jsy-status--negative, .jsy-badge--negative)) {
+    --_jsy-sign: var(--jsy-color-negative);
+  }
+  :where(
+    .jsy
+      :is(
+        .jsy-status--warning,
+        .jsy-status--negative,
+        .jsy-badge--positive,
+        .jsy-badge--warning,
+        .jsy-badge--negative
+      )
+  ) {
+    color: var(--_jsy-sign);
+  }
+  /* How everything is doing, once at the top of a page: a large sign, one sentence and what to do. */
+  :where(.jsy .jsy-health) {
+    --jsy-icon-size: calc(1.5rem * var(--jsy-scale));
+    --_jsy-sign: var(--jsy-color-text-muted);
+    --_jsy-disc: var(--jsy-color-surface);
+    container: jsy-health / inline-size;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 0.875rem;
+    align-items: start;
+    min-inline-size: 0;
+  }
+  :where(.jsy .jsy-health__sign > .jsy-icon) {
+    stroke-width: 1.5;
+  }
+  :where(.jsy .jsy-health__sign) {
+    flex: none;
+    display: grid;
+    place-items: center;
+    inline-size: calc(2.75rem * var(--jsy-scale));
+    block-size: calc(2.75rem * var(--jsy-scale));
+    border-radius: 50%;
+    background-color: var(--_jsy-disc);
+    color: var(--_jsy-sign);
+  }
+  /* An empty sign shows the state of the whole. An icon or spinner of the page takes its place. */
+  :where(.jsy .jsy-health__sign:not(:has(*)))::before {
+    content: "";
+    inline-size: var(--jsy-icon-size);
+    block-size: var(--jsy-icon-size);
+    background-color: var(--_jsy-sign);
+    mask-image: var(--_jsy-sign-picture, var(--jsy-sign-none));
+    mask-position: center;
+    mask-repeat: no-repeat;
+    mask-size: contain;
+    print-color-adjust: exact;
+  }
+  :where(.jsy .jsy-health__text) {
+    flex: 1 1 calc(100% - 4rem * var(--jsy-scale));
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+  :where(.jsy .jsy-health__text > *) {
+    margin: 0;
+  }
+  :where(.jsy .jsy-health__text > :is(h1, h2, h3, h4)) {
+    font-size: var(--jsy-type-heading);
+    line-height: var(--jsy-line-height-heading);
+  }
+  :where(.jsy .jsy-health__text > p) {
+    color: var(--jsy-color-text-muted);
+  }
+  :where(.jsy .jsy-health > .jsy-button) {
+    flex: 1 1 100%;
+  }
+  @container jsy-health (inline-size >= 34em) {
+    :where(.jsy .jsy-health__text) {
+      flex-basis: 0;
+    }
+    :where(.jsy .jsy-health > .jsy-button) {
+      flex: none;
+    }
+  }
+  :where(.jsy .jsy-health--positive) {
+    --_jsy-sign: var(--jsy-color-positive);
+    --_jsy-disc: var(--jsy-color-positive-soft);
+    --_jsy-sign-picture: var(--jsy-sign-positive);
+  }
+  :where(.jsy .jsy-health--warning) {
+    --_jsy-sign: var(--jsy-color-warning);
+    --_jsy-disc: var(--jsy-color-warning-soft);
+    --_jsy-sign-picture: var(--jsy-sign-warning);
+  }
+  :where(.jsy .jsy-health--negative) {
+    --_jsy-sign: var(--jsy-color-negative);
+    --_jsy-disc: var(--jsy-color-negative-soft);
+    --_jsy-sign-picture: var(--jsy-sign-negative);
+  }
+  :where(.jsy .jsy-health--asked) {
+    --_jsy-sign: var(--jsy-color-action);
+    --_jsy-disc: var(--jsy-color-action-soft);
+    --_jsy-sign-picture: var(--jsy-sign-asked);
+  }
+  :where(.jsy .jsy-health--waiting) {
+    --_jsy-sign-picture: var(--jsy-sign-waiting);
+  }
+  :where(.jsy .jsy-health--running) {
+    --_jsy-sign: var(--jsy-color-action);
+    --_jsy-disc: var(--jsy-color-action-soft);
+  }
+  :where(.jsy .jsy-health--running > .jsy-health__sign:not(:has(*)))::before {
+    border: calc(var(--jsy-icon-size) * 0.14) solid var(--jsy-color-ring);
+    border-block-start-color: var(--_jsy-sign);
+    border-radius: 50%;
+    background: none;
+    mask: none;
+    animation: jsy-status-turn 0.9s linear infinite;
+  }
+  @media (forced-colors: active) {
+    :where(.jsy .jsy-health__sign) {
+      border: 1px solid CanvasText;
+    }
+    :where(.jsy :is(.jsy-status, .jsy-health__sign))::before {
+      forced-color-adjust: none;
+      background-color: CanvasText;
+    }
+    :where(.jsy :is(.jsy-status--running, .jsy-health--running > .jsy-health__sign))::before {
+      border-color: GrayText;
+      border-block-start-color: CanvasText;
+      background: none;
+      animation: none;
+    }
+    :where(.jsy .jsy-badge) {
+      background: Canvas;
+      color: CanvasText;
+      border-color: CanvasText;
+    }
+  }
+}

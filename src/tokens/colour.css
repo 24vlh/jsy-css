@@ -1,0 +1,312 @@
+@layer jsy.tokens {
+  /* Only the outer surface supplies defaults. A nested surface can change one axis. */
+  :where(.jsy:not(.jsy *), .jsy[data-jsy-theme="rust"]) {
+    --jsy-theme-action: light-dark(#a93e11, #fea587);
+    --jsy-theme-on-action: light-dark(#fff, #2a140c);
+  }
+  :where(.jsy[data-jsy-theme="blue"]) {
+    --jsy-theme-action: light-dark(#2163a5, #8cbffa);
+    --jsy-theme-on-action: light-dark(#fff, #0c1b2d);
+  }
+  :where(.jsy[data-jsy-theme="green"]) {
+    --jsy-theme-action: light-dark(#587502, #a2bf51);
+    --jsy-theme-on-action: light-dark(#fff, #161d05);
+  }
+  :where(.jsy[data-jsy-theme="teal"]) {
+    --jsy-theme-action: light-dark(#006b7b, #7dc6d5);
+    --jsy-theme-on-action: light-dark(#fff, #001f25);
+  }
+  :where(.jsy[data-jsy-theme="indigo"]) {
+    --jsy-theme-action: light-dark(#5852bf, #b1b6fe);
+    --jsy-theme-on-action: light-dark(#fff, #17182d);
+  }
+  :where(.jsy[data-jsy-theme="violet"]) {
+    --jsy-theme-action: light-dark(#8840ae, #dda6ff);
+    --jsy-theme-on-action: light-dark(#fff, #211528);
+  }
+  :where(.jsy[data-jsy-theme="slate"]) {
+    --jsy-theme-action: light-dark(#546272, #b0bdcb);
+    --jsy-theme-on-action: light-dark(#fff, #0b1c2c);
+  }
+
+  :where(.jsy:not(.jsy *), .jsy[data-jsy-appearance]) {
+    color-scheme: light dark;
+    --jsy-color-canvas: light-dark(#fff, #1b1c1a);
+    --jsy-color-surface: light-dark(#edeeeb, #2e2f2d);
+    --jsy-color-surface-soft: light-dark(#f6f7f5, #121311);
+    --jsy-color-raised: light-dark(#fff, #252624);
+    --jsy-color-text: light-dark(#1d1e1c, #f2f4f1);
+    --jsy-color-text-muted: light-dark(#575856, #babbb8);
+    --jsy-color-border: light-dark(#d8dad7, #434442);
+    --jsy-color-border-strong: light-dark(#7f817e, #858784);
+    --jsy-color-focus: light-dark(#1d1e1c, #f2f4f1);
+    --jsy-color-info: light-dark(#1c5991, #94c8ff);
+    --jsy-color-info-soft: light-dark(#e7f2fe, #1c2f44);
+    --jsy-color-positive: light-dark(#006437, #87d4a3);
+    --jsy-color-positive-soft: light-dark(#e6f5ea, #1a3424);
+    --jsy-color-warning: light-dark(#7a5000, #ebbb79);
+    --jsy-color-warning-soft: light-dark(#faefe1, #3b2a12);
+    --jsy-color-negative: light-dark(#a5002c, #fe707a);
+    --jsy-color-negative-soft: light-dark(#feecec, #422426);
+    --jsy-color-on-negative: light-dark(#fff, #2a0f0e);
+    /* A main button without the colour of the app. A pair of its own, so no other colour of a section reaches it. */
+    --jsy-color-neutral: light-dark(#1d1e1c, #f2f4f1);
+    --jsy-color-on-neutral: light-dark(#fff, #1b1c1a);
+    /* A match that a search found inside a text. */
+    --jsy-color-paper: #fff;
+    --jsy-color-on-paper: #1d1e1c;
+    --jsy-color-mark: light-dark(#ffe9a6, #63501a);
+    --jsy-color-on-mark: var(--jsy-color-text);
+    /* Series of a chart, always in this order. Neighbours stay apart for colour-blind people. */
+    --jsy-color-data-1: light-dark(#2a6fb8, #4f94e0);
+    --jsy-color-data-2: light-dark(#d0561b, #dd6a33);
+    --jsy-color-data-3: light-dark(#00897b, #1a9e8e);
+    --jsy-color-data-4: light-dark(#9a7000, #b98614);
+    --jsy-color-data-5: light-dark(#7d55d0, #a273e0);
+    --jsy-color-data-6: light-dark(#cc3f78, #da5a8e);
+    --jsy-color-backdrop: light-dark(rgb(20 24 22 / 45%), rgb(0 0 0 / 60%));
+    /* Share of the text colour under the pointer and while pressed. */
+    --jsy-state-hover: 6%;
+    --jsy-state-pressed: 12%;
+    /* Translucent, so one value works on every background. */
+    --jsy-color-hover: color-mix(
+      in srgb,
+      var(--jsy-color-text) var(--jsy-state-hover),
+      transparent
+    );
+    --jsy-color-pressed: color-mix(
+      in srgb,
+      var(--jsy-color-text) var(--jsy-state-pressed),
+      transparent
+    );
+    /* A second button. In light it is as light as a field, with a line that stays paler than the one of a
+       field and stronger than one that only separates. In dark it is a soft field of the text colour with
+       1.3 to 1 against what lies below. With less than either it looks like bold text. */
+    --jsy-state-button: 14%;
+    --jsy-state-button-hover: 20%;
+    --jsy-state-button-pressed: 26%;
+    --jsy-state-button-off: 6%;
+    --jsy-color-button: light-dark(
+      var(--jsy-color-raised),
+      color-mix(in srgb, var(--jsy-color-text) var(--jsy-state-button), transparent)
+    );
+    --jsy-color-button-hover: light-dark(
+      color-mix(in srgb, var(--jsy-color-text) var(--jsy-state-hover), var(--jsy-color-raised)),
+      color-mix(in srgb, var(--jsy-color-text) var(--jsy-state-button-hover), transparent)
+    );
+    --jsy-color-button-pressed: light-dark(
+      color-mix(in srgb, var(--jsy-color-text) var(--jsy-state-pressed), var(--jsy-color-raised)),
+      color-mix(in srgb, var(--jsy-color-text) var(--jsy-state-button-pressed), transparent)
+    );
+    --jsy-color-button-line: light-dark(#a9aca8, transparent);
+    --jsy-color-button-off: color-mix(
+      in srgb,
+      var(--jsy-color-text) var(--jsy-state-button-off),
+      transparent
+    );
+    /* A group stands out by its ground: soft on the sheet, light on everything soft and soft again on
+       what is light. Each part that paints it gives its content the other one. It asks for its own
+       colour with a style query. A browser without them leaves the third one light. */
+    --jsy-color-group: var(--jsy-color-surface-soft);
+    /* What a part stands on. A table paints it, because its fixed cells cover the ones below. */
+    --jsy-color-ground: var(--jsy-color-canvas);
+    /* What has a fill needs no frame. High contrast has no fills and shows the frame instead. */
+    --jsy-color-frame: transparent;
+    --jsy-color-frame-off: transparent;
+    --jsy-color-disabled: var(--jsy-color-text-muted);
+    --jsy-color-disabled-border: var(--jsy-color-border);
+    --jsy-color-track: var(--jsy-color-border);
+    /* What waits: the ring behind a spinner's moving part and the shape of content that still loads. */
+    --jsy-color-ring: var(--jsy-color-border);
+    --jsy-line-disabled: solid;
+    /* High contrast has no soft colours. It outlines the hovered or chosen item. */
+    --jsy-line-state: 0px;
+    --_jsy-contrast-action: initial;
+    --_jsy-contrast-label: initial;
+    --_jsy-contrast-soft: initial;
+  }
+
+  :where(.jsy[data-jsy-appearance="light"]) {
+    color-scheme: light;
+  }
+
+  :where(.jsy[data-jsy-appearance="dark"]) {
+    color-scheme: dark;
+  }
+
+  :where(.jsy[data-jsy-appearance="contrast"]) {
+    color-scheme: dark;
+    --jsy-color-canvas: black;
+    --jsy-color-surface: black;
+    --jsy-color-surface-soft: black;
+    --jsy-color-raised: black;
+    --jsy-color-text: white;
+    --jsy-color-text-muted: white;
+    --jsy-color-border: white;
+    --jsy-color-border-strong: white;
+    --jsy-color-focus: white;
+    --jsy-color-info: #65e9ff;
+    --jsy-color-info-soft: black;
+    --jsy-color-positive: #89ffd0;
+    --jsy-color-positive-soft: black;
+    --jsy-color-warning: #ff0;
+    --jsy-color-warning-soft: black;
+    --jsy-color-negative: #ffacba;
+    --jsy-color-negative-soft: black;
+    --jsy-color-on-negative: black;
+    --jsy-color-neutral: white;
+    --jsy-color-on-neutral: black;
+    --jsy-color-mark: #ff0;
+    --jsy-color-on-mark: black;
+    --jsy-color-data-1: #6fd3ff;
+    --jsy-color-data-2: #ffb26b;
+    --jsy-color-data-3: #63f0c9;
+    --jsy-color-data-4: #ffe45c;
+    --jsy-color-data-5: #cdb4ff;
+    --jsy-color-data-6: #ff9cc8;
+    --jsy-state-hover: 0%;
+    --jsy-state-pressed: 0%;
+    --jsy-state-button: 0%;
+    --jsy-state-button-hover: 0%;
+    --jsy-state-button-pressed: 0%;
+    --jsy-state-button-off: 0%;
+    --jsy-color-frame: white;
+    --jsy-color-frame-off: #a8a8a8;
+    --jsy-color-button-line: white;
+    --jsy-color-disabled: #a8a8a8;
+    --jsy-color-disabled-border: #a8a8a8;
+    --jsy-color-track: black;
+    --jsy-color-ring: #6b6b6b;
+    --jsy-line-disabled: dashed;
+    --jsy-line-state: 2px;
+    --_jsy-contrast-action: #ff0;
+    --_jsy-contrast-label: black;
+    --_jsy-contrast-soft: black;
+  }
+
+  /* Resolve pairs at the surface that owns them, including theme changes inside contrast. */
+  :where(.jsy:not(.jsy *), .jsy[data-jsy-theme], .jsy[data-jsy-appearance]) {
+    --jsy-color-action: var(--_jsy-contrast-action, var(--jsy-theme-action));
+    --jsy-color-on-action: var(--_jsy-contrast-label, var(--jsy-theme-on-action));
+    --jsy-color-action-hover: color-mix(
+      in srgb,
+      light-dark(black, white) calc(2 * var(--jsy-state-hover)),
+      var(--jsy-color-action)
+    );
+    --jsy-color-action-pressed: color-mix(
+      in srgb,
+      light-dark(black, white) calc(2 * var(--jsy-state-pressed)),
+      var(--jsy-color-action)
+    );
+    --jsy-color-action-soft: var(
+      --_jsy-contrast-soft,
+      light-dark(
+        color-mix(in srgb, var(--jsy-color-action) 10%, var(--jsy-color-canvas)),
+        color-mix(in srgb, var(--jsy-color-action) 16%, var(--jsy-color-canvas))
+      )
+    );
+    /* The current page in a menu. Translucent, because a menu stands on the ground or on a sheet. */
+    --jsy-color-chosen: var(
+      --_jsy-contrast-soft,
+      light-dark(
+        color-mix(in srgb, var(--jsy-color-action) 14%, transparent),
+        color-mix(in srgb, var(--jsy-color-action) 22%, transparent)
+      )
+    );
+  }
+
+  /* The browser reads the colour of its own scroll bar from the root element. */
+  :where(html:has(> body.jsy)) {
+    color-scheme: light dark;
+  }
+  :where(html:has(> body.jsy[data-jsy-appearance="light"])) {
+    color-scheme: light;
+  }
+  :where(html:has(> body.jsy:is([data-jsy-appearance="dark"], [data-jsy-appearance="contrast"]))) {
+    color-scheme: dark;
+  }
+
+  /* Someone who asks the system for more contrast gets stronger lines and secondary text. */
+  @media (prefers-contrast: more) and (forced-colors: none) {
+    :where(.jsy:not([data-jsy-appearance="contrast"], [data-jsy-appearance="contrast"] *)) {
+      --jsy-color-text-muted: var(--jsy-color-text);
+      --jsy-color-border: light-dark(#7f817e, #858784);
+      --jsy-color-border-strong: var(--jsy-color-text);
+      --jsy-color-frame: var(--jsy-color-text);
+      --jsy-color-frame-off: var(--jsy-color-border);
+      --jsy-color-button-line: var(--jsy-color-text);
+      --jsy-line-disabled: dashed;
+    }
+  }
+
+  /* Paper is white, whatever the screen shows. */
+  @media print {
+    :where(.jsy, .jsy[data-jsy-appearance]) {
+      color-scheme: light;
+    }
+    :where(.jsy[data-jsy-appearance="contrast"]) {
+      --jsy-color-canvas: white;
+      --jsy-color-surface: white;
+      --jsy-color-surface-soft: white;
+      --jsy-color-raised: white;
+      --jsy-color-text: black;
+      --jsy-color-text-muted: black;
+      --jsy-color-border: black;
+      --jsy-color-border-strong: black;
+      --jsy-color-frame: black;
+      --jsy-color-frame-off: black;
+      --jsy-color-button-line: black;
+      --jsy-color-info: black;
+      --jsy-color-info-soft: white;
+      --jsy-color-positive: black;
+      --jsy-color-positive-soft: white;
+      --jsy-color-warning: black;
+      --jsy-color-warning-soft: white;
+      --jsy-color-negative: black;
+      --jsy-color-negative-soft: white;
+      --jsy-color-on-negative: white;
+      --jsy-color-neutral: black;
+      --jsy-color-on-neutral: white;
+      --jsy-color-track: white;
+      --_jsy-contrast-action: black;
+      --_jsy-contrast-label: white;
+      --_jsy-contrast-soft: white;
+    }
+  }
+
+  @media (forced-colors: active) {
+    :where(.jsy) {
+      --jsy-color-mark: Mark;
+      --jsy-color-on-mark: MarkText;
+      --jsy-color-canvas: Canvas;
+      --jsy-color-surface: Canvas;
+      --jsy-color-surface-soft: Canvas;
+      --jsy-color-raised: Canvas;
+      --jsy-color-text: CanvasText;
+      --jsy-color-text-muted: CanvasText;
+      --jsy-color-border: CanvasText;
+      --jsy-color-border-strong: ButtonText;
+      --jsy-color-focus: Highlight;
+      --jsy-state-hover: 0%;
+      --jsy-state-pressed: 0%;
+      --jsy-state-button: 0%;
+      --jsy-state-button-hover: 0%;
+      --jsy-state-button-pressed: 0%;
+      --jsy-state-button-off: 0%;
+      --jsy-color-frame: ButtonText;
+      --jsy-color-frame-off: GrayText;
+      --jsy-color-button-line: ButtonText;
+      --jsy-color-chosen: Canvas;
+      --jsy-color-disabled: GrayText;
+      --jsy-color-disabled-border: GrayText;
+      --jsy-line-disabled: dashed;
+      --jsy-color-action: LinkText;
+      --jsy-color-action-hover: LinkText;
+      --jsy-color-action-pressed: LinkText;
+      --jsy-color-on-action: Canvas;
+      --jsy-color-action-soft: Canvas;
+      --jsy-color-neutral: CanvasText;
+      --jsy-color-on-neutral: Canvas;
+    }
+  }
+}

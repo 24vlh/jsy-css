@@ -1,0 +1,53 @@
+<form class="jsy-stack" data-report aria-label="Prepare a report" autocomplete="off" novalidate>
+  <ol class="jsy-steps" aria-label="Report progress" hidden>
+    <li><span class="jsy-steps__number">1</span>Details</li>
+    <li><span class="jsy-steps__number">2</span>Format</li>
+    <li><span class="jsy-steps__number">3</span>Review</li>
+  </ol>
+  <p data-scope role="status" hidden></p>
+  <section class="jsy-stack" data-step>
+    <h3 tabindex="-1">Report details</h3>
+    <label class="jsy-field">
+      <span class="jsy-field__label">Report title</span>
+      <input class="jsy-text-input" name="heading" maxlength="80" required aria-describedby="title-error">
+    </label>
+    <p class="jsy-field__error" id="title-error" role="alert"></p>
+  </section>
+  <section class="jsy-stack" data-step>
+    <h3 tabindex="-1">Choose a format</h3>
+    <label class="jsy-field">
+      <span class="jsy-field__label">Report format</span>
+      <select class="jsy-select" name="format" aria-describedby="format-error" required>
+        <option value="">Choose a format</option>
+        <option value="summary">Water levels only</option>
+        <option value="detail">Water levels, times and status</option>
+      </select>
+    </label>
+    <p class="jsy-field__error" id="format-error" role="alert"></p>
+    <label class="jsy-choice" hidden>
+      <input class="jsy-checkbox" type="checkbox" name="interrupt">Simulate an interrupted review
+    </label>
+  </section>
+  <section class="jsy-stack" data-step hidden>
+    <h3 tabindex="-1">Review report</h3>
+    <div class="jsy-stack" data-preview>
+      <strong></strong>
+      <span></span>
+      <ul></ul>
+    </div>
+    <div class="jsy-cluster" data-edits>
+      <button type="button" class="jsy-button" data-edit-title>Edit title</button>
+      <button type="button" class="jsy-button" data-edit-format>Edit format</button>
+    </div>
+  </section>
+  <div class="jsy-stack" data-recovery hidden>
+    <p role="alert">Review interrupted. Your title, format and stations are still here.</p>
+    <div><button type="button" class="jsy-button" data-retry-review>Retry review</button></div>
+  </div>
+  <div class="jsy-cluster">
+    <button class="jsy-button" type="button" data-back hidden>Back</button>
+    <button class="jsy-button jsy-button--primary" type="submit" disabled hidden>Continue</button>
+    <button class="jsy-button jsy-button--quiet" type="reset">Start over</button>
+  </div>
+  <noscript>Use the fields to draft a report. Enable scripts for validation and review.</noscript>
+</form>

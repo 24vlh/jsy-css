@@ -1,0 +1,237 @@
+<!-- biome-ignore-all lint/a11y/useSemanticElements: The options are links and buttons in named groups. No native list has both. -->
+<div id="sample" class="jsy jsy-stack" data-jsy-appearance="light">
+  <h3>Harbour library</h3>
+  <search><form class="jsy-search" action="./search-results.html">
+    <div class="jsy-search__field">
+      <!-- glyph Search -->
+      <label class="jsy-sr-only" for="find">Search the harbour library</label>
+      <input class="jsy-search__input" id="find" name="q" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Stations, articles, films and people">
+      <button type="button" class="jsy-button jsy-button--quiet jsy-button--icon jsy-search__clear" aria-label="Clear the search" data-clear hidden><!-- glyph Close --></button>
+      <button type="submit" class="jsy-button" data-submit>Search</button>
+    </div>
+    <div class="jsy-search__panel" id="find-panel" hidden>
+      <div class="jsy-state jsy-search__results" data-jsy-state="ready" aria-busy="false" tabindex="-1">
+        <div class="jsy-state__wait" data-jsy-for="loading">
+          <span class="jsy-skeleton jsy-skeleton--rows jsy-skeleton--pulse" aria-hidden="true"></span>
+        </div>
+        <div class="jsy-search__list" id="find-list" role="listbox" aria-label="Suggestions" data-jsy-for="ready refreshing">
+          <div role="group" aria-labelledby="find-recent" data-start>
+            <div class="jsy-search__heading" id="find-recent">Recent searches</div>
+            <button class="jsy-search__option" role="option" aria-selected="false" tabindex="-1" type="button" data-query="tide chart">
+              <!-- glyph Recovery -->
+              <span class="jsy-search__words"><span class="jsy-search__title">tide chart</span></span>
+            </button>
+            <button class="jsy-search__option" role="option" aria-selected="false" tabindex="-1" type="button" data-query="south quay">
+              <!-- glyph Recovery -->
+              <span class="jsy-search__words"><span class="jsy-search__title">south quay</span></span>
+            </button>
+          </div>
+          <div role="group" aria-labelledby="find-pages" data-start>
+            <div class="jsy-search__heading" id="find-pages">Pages</div>
+            <a class="jsy-search__option" role="option" aria-selected="false" tabindex="-1" href="./desk.html">
+              <!-- glyph Report -->
+              <span class="jsy-search__words"><span class="jsy-search__title">Report desk</span><span class="jsy-search__detail">Prepare the morning report</span></span>
+            </a>
+            <a class="jsy-search__option" role="option" aria-selected="false" tabindex="-1" href="./gallery.html">
+              <!-- glyph Trend -->
+              <span class="jsy-search__words"><span class="jsy-search__title">Water level charts</span><span class="jsy-search__detail">Six stations, last 24 hours</span></span>
+            </a>
+          </div>
+          <div role="group" aria-labelledby="find-stations" hidden>
+            <div class="jsy-search__heading" id="find-stations">Stations</div>
+            <a class="jsy-search__option" role="option" aria-selected="false" tabindex="-1" href="./north-basin.html" data-words="station gauge">
+              <span class="jsy-search__picture"><img src="./images/north-basin.svg" width="1800" height="830" loading="lazy" alt=""></span>
+              <span class="jsy-search__words"><span class="jsy-search__title">North basin</span><span class="jsy-search__detail">Online · 1.6 m at 10:30</span></span>
+            </a>
+            <a class="jsy-search__option" role="option" aria-selected="false" tabindex="-1" href="./harbour-entrance.html" data-words="station gauge">
+              <span class="jsy-search__picture"><img src="./images/harbour-entrance.svg" width="1800" height="830" loading="lazy" alt=""></span>
+              <span class="jsy-search__words"><span class="jsy-search__title">Harbour entrance</span><span class="jsy-search__detail">Delayed · 1.2 m at 09:50</span></span>
+            </a>
+            <a class="jsy-search__option" role="option" aria-selected="false" tabindex="-1" href="./south-quay.html" data-words="station gauge">
+              <span class="jsy-search__picture"><img src="./images/south-quay.svg" width="1800" height="830" loading="lazy" alt=""></span>
+              <span class="jsy-search__words"><span class="jsy-search__title">South quay</span><span class="jsy-search__detail">Online · 2.1 m at 10:29</span></span>
+            </a>
+            <a class="jsy-search__option" role="option" aria-selected="false" tabindex="-1" href="./outer-pier.html" data-words="station gauge">
+              <span class="jsy-search__picture"><img src="./images/outer-pier.svg" width="1800" height="830" loading="lazy" alt=""></span>
+              <span class="jsy-search__words"><span class="jsy-search__title">Outer pier</span><span class="jsy-search__detail">Online · 2.9 m at 10:30</span></span>
+            </a>
+            <a class="jsy-search__option" role="option" aria-selected="false" tabindex="-1" href="./western-inlet.html" data-words="station gauge">
+              <span class="jsy-search__picture"><img src="./images/western-inlet.svg" width="1800" height="830" loading="lazy" alt=""></span>
+              <span class="jsy-search__words"><span class="jsy-search__title">Western inlet</span><span class="jsy-search__detail">Online · 1.7 m at 10:28</span></span>
+            </a>
+            <a class="jsy-search__option" role="option" aria-selected="false" tabindex="-1" href="./east-channel.html" data-words="station gauge">
+              <span class="jsy-search__picture"><img src="./images/east-channel.svg" width="1800" height="830" loading="lazy" alt=""></span>
+              <span class="jsy-search__words"><span class="jsy-search__title">East channel</span><span class="jsy-search__detail">Delayed · 1.4 m at 09:45</span></span>
+            </a>
+          </div>
+          <div role="group" aria-labelledby="find-reading" hidden>
+            <div class="jsy-search__heading" id="find-reading">Articles and films</div>
+            <a class="jsy-search__option" role="option" aria-selected="false" tabindex="-1" href="./article.html">
+              <!-- glyph Report -->
+              <span class="jsy-search__words"><span class="jsy-search__title">How to read a tide chart</span><span class="jsy-search__detail">Article · 6 minutes</span></span>
+            </a>
+            <a class="jsy-search__option" role="option" aria-selected="false" tabindex="-1" href="./essay.html">
+              <!-- glyph Report -->
+              <span class="jsy-search__words"><span class="jsy-search__title">How big is the bay?</span><span class="jsy-search__detail">Essay with drawings · 9 minutes</span></span>
+            </a>
+            <a class="jsy-search__option" role="option" aria-selected="false" tabindex="-1" href="./technical.html" data-words="build make">
+              <!-- glyph Report -->
+              <span class="jsy-search__words"><span class="jsy-search__title">Draw your own tide curve</span><span class="jsy-search__detail">Guide · 12 minutes</span></span>
+            </a>
+            <a class="jsy-search__option" role="option" aria-selected="false" tabindex="-1" href="./theatre.html" data-words="video spring">
+              <!-- glyph Film -->
+              <span class="jsy-search__words"><span class="jsy-search__title">Spring tide at South quay</span><span class="jsy-search__detail">Film · 12 seconds</span></span>
+            </a>
+            <a class="jsy-search__option" role="option" aria-selected="false" tabindex="-1" href="./practice.html" data-words="quiz questions">
+              <!-- glyph Checklist -->
+              <span class="jsy-search__words"><span class="jsy-search__title">Practise with a tide chart</span><span class="jsy-search__detail">Five questions</span></span>
+            </a>
+          </div>
+          <div role="group" aria-labelledby="find-people" hidden>
+            <div class="jsy-search__heading" id="find-people">People</div>
+            <a class="jsy-search__option" role="option" aria-selected="false" tabindex="-1" href="./people.html">
+              <span class="jsy-avatar jsy-avatar--small" data-jsy-tone="1" aria-hidden="true">NB</span>
+              <span class="jsy-search__words"><span class="jsy-search__title">Nadia Berg</span><span class="jsy-search__detail">Harbour lead</span></span>
+            </a>
+            <a class="jsy-search__option" role="option" aria-selected="false" tabindex="-1" href="./people.html">
+              <span class="jsy-avatar jsy-avatar--small" data-jsy-tone="2" aria-hidden="true">TL</span>
+              <span class="jsy-search__words"><span class="jsy-search__title">Tomas Lind</span><span class="jsy-search__detail">Instruments</span></span>
+            </a>
+            <a class="jsy-search__option" role="option" aria-selected="false" tabindex="-1" href="./people.html">
+              <span class="jsy-avatar jsy-avatar--small" data-jsy-tone="3" aria-hidden="true">IR</span>
+              <span class="jsy-search__words"><span class="jsy-search__title">Ines Roy</span><span class="jsy-search__detail">Tide reader</span></span>
+            </a>
+          </div>
+        </div>
+        <div class="jsy-state__message jsy-state__message--row" data-jsy-for="no-match">
+          <span class="jsy-state__sign"><!-- glyph Search --></span>
+          <strong>Nothing found for “<span data-said></span>”</strong>
+          <p>Try fewer letters, or start from a list.</p>
+          <div class="jsy-state__actions"><a class="jsy-button" href="./coast.html">Show all six stations</a></div>
+        </div>
+        <div class="jsy-state__message jsy-state__message--row" data-jsy-for="failed">
+          <span class="jsy-state__sign jsy-state__sign--negative"><!-- glyph Error --></span>
+          <strong>The search did not answer</strong>
+          <p>Your words are still in the field.</p>
+          <div class="jsy-state__actions"><button type="button" class="jsy-button" data-retry>Try again</button></div>
+        </div>
+      </div>
+      <div class="jsy-search__footer">
+        <button type="button" class="jsy-button jsy-button--quiet" data-forget>Clear recent searches</button>
+        <button type="submit" class="jsy-button jsy-button--quiet" data-all hidden><span>All results for “<span data-said></span>”</span></button>
+        <span class="jsy-search__keys" aria-hidden="true"><kbd class="jsy-key">↑</kbd><kbd class="jsy-key">↓</kbd><span>Choose</span><kbd class="jsy-key">Enter</kbd><span>Open</span></span>
+      </div>
+    </div>
+    <output class="jsy-sr-only"></output>
+  </form></search>
+  <div class="jsy-measure" data-extra hidden>
+    <button type="button" class="jsy-search__field" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K" data-open="go">
+      <!-- glyph Search -->
+      <span class="jsy-search__words">Go to a page or do something</span>
+      <span class="jsy-search__shortcut jsy-keys"><kbd class="jsy-key">Ctrl</kbd><kbd class="jsy-key">K</kbd></span>
+    </button>
+  </div>
+  <p><output data-done></output></p>
+  <label class="jsy-field jsy-measure" data-extra hidden><span class="jsy-field__label">Next answer</span>
+    <select class="jsy-select" name="answer">
+      <option value="quick">Arrives at once</option>
+      <option value="slow">Takes two seconds</option>
+      <option value="fail">Does not arrive</option>
+    </select>
+  </label>
+  <dialog class="jsy-dialog jsy-search-dialog" id="go" aria-label="Go to or do">
+    <form class="jsy-search" data-limit="9" action="./search-results.html">
+      <div class="jsy-search__field">
+        <!-- glyph Search -->
+        <label class="jsy-sr-only" for="go-find">Find a page or a command</label>
+        <input class="jsy-search__input" id="go-find" name="q" type="text" inputmode="search" enterkeyhint="go" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Where to, or what to do?">
+        <button type="button" class="jsy-button jsy-button--quiet jsy-button--icon jsy-search__clear" aria-label="Clear the search" data-clear hidden><!-- glyph Close --></button>
+        <button type="button" class="jsy-button jsy-button--quiet" data-close>Close</button>
+      </div>
+      <div class="jsy-search__panel">
+        <div class="jsy-state jsy-search__results" data-jsy-state="ready" tabindex="-1">
+          <div class="jsy-search__list" id="go-list" role="listbox" aria-label="Pages and commands" data-jsy-for="ready refreshing">
+            <div role="group" aria-labelledby="go-pages" data-start>
+              <div class="jsy-search__heading" id="go-pages">Go to</div>
+              <a class="jsy-search__option" role="option" aria-selected="false" tabindex="-1" href="./panel.html">
+                <!-- glyph Panel -->
+                <span class="jsy-search__words"><span class="jsy-search__title">Control panel</span></span>
+              </a>
+              <a class="jsy-search__option" role="option" aria-selected="false" tabindex="-1" href="./desk.html">
+                <!-- glyph Report -->
+                <span class="jsy-search__words"><span class="jsy-search__title">Report desk</span></span>
+              </a>
+              <a class="jsy-search__option" role="option" aria-selected="false" tabindex="-1" href="./gallery.html" data-words="water level graph">
+                <!-- glyph Trend -->
+                <span class="jsy-search__words"><span class="jsy-search__title">Charts</span></span>
+              </a>
+              <a class="jsy-search__option" role="option" aria-selected="false" tabindex="-1" href="./journal.html" data-words="articles reading">
+                <!-- glyph Contents -->
+                <span class="jsy-search__words"><span class="jsy-search__title">Coastal journal</span></span>
+              </a>
+            </div>
+            <div role="group" aria-labelledby="go-commands" data-start>
+              <div class="jsy-search__heading" id="go-commands">Do</div>
+              <button class="jsy-search__option" role="option" aria-selected="false" tabindex="-1" type="button" data-run="report" aria-keyshortcuts="Alt+N" data-words="create add">
+                <!-- glyph Add -->
+                <span class="jsy-search__words"><span class="jsy-search__title">Start a new report</span></span>
+                <span class="jsy-search__end jsy-keys"><kbd class="jsy-key">Alt</kbd><kbd class="jsy-key">N</kbd></span>
+              </button>
+              <button class="jsy-search__option" role="option" aria-selected="false" tabindex="-1" type="button" data-run="light" aria-keyshortcuts="Alt+L" data-words="dark appearance theme night">
+                <!-- glyph Contrast -->
+                <span class="jsy-search__words"><span class="jsy-search__title">Switch between light and dark</span></span>
+                <span class="jsy-search__end jsy-keys"><kbd class="jsy-key">Alt</kbd><kbd class="jsy-key">L</kbd></span>
+              </button>
+              <button class="jsy-search__option" role="option" aria-selected="false" tabindex="-1" type="button" data-run="copy" aria-keyshortcuts="Alt+C" data-words="share address url">
+                <!-- glyph Copy -->
+                <span class="jsy-search__words"><span class="jsy-search__title">Copy the link to this page</span></span>
+                <span class="jsy-search__end jsy-keys"><kbd class="jsy-key">Alt</kbd><kbd class="jsy-key">C</kbd></span>
+              </button>
+              <button class="jsy-search__option" role="option" aria-selected="false" tabindex="-1" type="button" data-run="quiet" data-words="mute silence notifications">
+                <!-- glyph Pause -->
+                <span class="jsy-search__words"><span class="jsy-search__title">Pause alerts for one hour</span></span>
+              </button>
+            </div>
+            <div role="group" aria-labelledby="go-stations" hidden>
+              <div class="jsy-search__heading" id="go-stations">Stations</div>
+              <a class="jsy-search__option" role="option" aria-selected="false" tabindex="-1" href="./north-basin.html" data-words="station gauge">
+                <span class="jsy-search__picture"><img src="./images/north-basin.svg" width="1800" height="830" loading="lazy" alt=""></span>
+                <span class="jsy-search__words"><span class="jsy-search__title">North basin</span><span class="jsy-search__detail">Online · 1.6 m at 10:30</span></span>
+              </a>
+              <a class="jsy-search__option" role="option" aria-selected="false" tabindex="-1" href="./harbour-entrance.html" data-words="station gauge">
+                <span class="jsy-search__picture"><img src="./images/harbour-entrance.svg" width="1800" height="830" loading="lazy" alt=""></span>
+                <span class="jsy-search__words"><span class="jsy-search__title">Harbour entrance</span><span class="jsy-search__detail">Delayed · 1.2 m at 09:50</span></span>
+              </a>
+              <a class="jsy-search__option" role="option" aria-selected="false" tabindex="-1" href="./south-quay.html" data-words="station gauge">
+                <span class="jsy-search__picture"><img src="./images/south-quay.svg" width="1800" height="830" loading="lazy" alt=""></span>
+                <span class="jsy-search__words"><span class="jsy-search__title">South quay</span><span class="jsy-search__detail">Online · 2.1 m at 10:29</span></span>
+              </a>
+              <a class="jsy-search__option" role="option" aria-selected="false" tabindex="-1" href="./outer-pier.html" data-words="station gauge">
+                <span class="jsy-search__picture"><img src="./images/outer-pier.svg" width="1800" height="830" loading="lazy" alt=""></span>
+                <span class="jsy-search__words"><span class="jsy-search__title">Outer pier</span><span class="jsy-search__detail">Online · 2.9 m at 10:30</span></span>
+              </a>
+              <a class="jsy-search__option" role="option" aria-selected="false" tabindex="-1" href="./western-inlet.html" data-words="station gauge">
+                <span class="jsy-search__picture"><img src="./images/western-inlet.svg" width="1800" height="830" loading="lazy" alt=""></span>
+                <span class="jsy-search__words"><span class="jsy-search__title">Western inlet</span><span class="jsy-search__detail">Online · 1.7 m at 10:28</span></span>
+              </a>
+              <a class="jsy-search__option" role="option" aria-selected="false" tabindex="-1" href="./east-channel.html" data-words="station gauge">
+                <span class="jsy-search__picture"><img src="./images/east-channel.svg" width="1800" height="830" loading="lazy" alt=""></span>
+                <span class="jsy-search__words"><span class="jsy-search__title">East channel</span><span class="jsy-search__detail">Delayed · 1.4 m at 09:45</span></span>
+              </a>
+            </div>
+          </div>
+          <div class="jsy-state__message" data-jsy-for="no-match">
+            <span class="jsy-state__sign"><!-- glyph Search --></span>
+            <strong>No page or command for “<span data-said></span>”</strong>
+            <p>The library may know more.</p>
+            <div class="jsy-state__actions"><button type="submit" class="jsy-button">Search the library</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="jsy-search__footer">
+        <output></output>
+        <span class="jsy-search__keys" aria-hidden="true"><kbd class="jsy-key">↑</kbd><kbd class="jsy-key">↓</kbd><span>Choose</span><kbd class="jsy-key">Enter</kbd><span>Open</span><kbd class="jsy-key">Esc</kbd><span>Close</span></span>
+      </div>
+    </form>
+  </dialog>
+</div>

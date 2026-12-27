@@ -1,0 +1,61 @@
+@import "../layers.css";
+
+@layer jsy.components {
+  /* A thin line at the top of the window while the next page is on its way. */
+  :where(.jsy .jsy-page-progress) {
+    position: fixed;
+    z-index: var(--jsy-layer-toast);
+    inset-block-start: 0;
+    inset-inline: 0;
+    block-size: 3px;
+    pointer-events: none;
+    /* A page that answers quickly never shows it. */
+    animation: jsy-page-progress-appear var(--jsy-motion-duration) var(--jsy-state-delay, 300ms)
+      backwards;
+    transition:
+      opacity var(--jsy-motion-duration-panel) var(--jsy-motion-leave),
+      display var(--jsy-motion-duration-panel);
+    transition-behavior: allow-discrete;
+  }
+  /* It runs fast at first and then slower, because nobody knows how long the page takes. */
+  :where(.jsy .jsy-page-progress)::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-block-start: 3px solid var(--jsy-color-action);
+    transform-origin: left;
+    animation: jsy-page-progress-run 12s cubic-bezier(0.05, 0.7, 0.2, 1)
+      var(--jsy-state-delay, 300ms) both;
+    transition: scale var(--jsy-motion-duration) var(--jsy-motion-enter);
+  }
+  :where(.jsy .jsy-page-progress:dir(rtl))::before {
+    transform-origin: right;
+  }
+  /* The page is there. The line reaches the end and fades. */
+  :where(.jsy .jsy-page-progress[hidden]) {
+    opacity: 0;
+  }
+  :where(.jsy .jsy-page-progress[hidden])::before {
+    animation: none;
+  }
+  /* The top edge of one area instead of the window. It takes no space and spares the corners. */
+  :where(.jsy .jsy-page-progress--area) {
+    position: sticky;
+    flex: none;
+    display: block;
+    margin: 0 var(--jsy-radius-panel) -3px;
+  }
+  @keyframes jsy-page-progress-appear {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes jsy-page-progress-run {
+    from {
+      scale: 0.05 1;
+    }
+    to {
+      scale: 0.95 1;
+    }
+  }
+}

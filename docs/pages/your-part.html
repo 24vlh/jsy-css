@@ -1,0 +1,73 @@
+<div class="guide-intro">
+  <p>The stylesheet draws and the browser opens, closes and checks. Everything that needs to know your people, your data or your server is yours.</p>
+</div>
+<div class="jsy-manual__examples">
+  <template data-example="An answer that only your server knows" data-note="The browser can check the form of an address. Whether somebody has it already is for your server. Put the answer below the field and lead the focus there." data-quick>
+    <div class="jsy-field">
+      <label class="jsy-field__label" for="part-name">Name of the station</label>
+      <input class="jsy-text-input" id="part-name" value="North basin" aria-invalid="true" aria-describedby="part-name-error">
+      <span class="jsy-field__error" id="part-name-error">Another station has this name. Add the side of the harbour.</span>
+    </div>
+  </template>
+  <template data-example="Four moments of one button" data-note="Your application changes the words and one attribute. The look follows by itself." data-wide data-full>
+    <!-- example -->
+  </template>
+</div>
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>An answer that only your server knows.</strong> Set <code>aria-invalid</code> and connect the message with <code>aria-describedby</code>.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Four moments of one button.</strong> Set <code>aria-busy="true"</code> while a request runs and ignore a second press. Say the result in words beside the button.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>aria-busy</code></td><td>Set it to <code>true</code> on the button while its request runs, and remove it with the answer. The button shows a turning ring by itself.</td></tr>
+      <tr><td><code>.jsy-field__error</code></td><td>Hold the reason of a refusal below its field.</td></tr>
+      <tr><td><code>.jsy-status--negative</code></td><td>Say that something failed, beside the button that tries again.</td></tr>
+      <tr><td><code>.jsy-status--positive</code></td><td>Say that it worked, with the time if that helps.</td></tr>
+    </tbody>
+  </table>
+  <h2>Who does what</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Subject</th><th>JSY CSS and the browser</th><th>Your application</th></tr></thead>
+    <tbody>
+      <tr><td>Look</td><td>Colours, sizes, distances and every state of a part</td><td>Choose the colour of the application. Keep what a person chose for appearance, density and text size, and set it on <code>.jsy</code> before the page shows</td></tr>
+      <tr><td>Open and close</td><td><a href="./dialogs.html">Dialogs</a>, <a href="./popovers.html">popovers</a>, <a href="./menus.html">menus</a> and <a href="./disclosures.html">disclosures</a> open with an attribute</td><td>Decide when a dialog with changes may close</td></tr>
+      <tr><td>Focus</td><td>The ring, the order of the page and the way back from a dialog</td><td>Lead the focus on when its place leaves the page: after a deleted row, a new page or a refused form</td></tr>
+      <tr><td>Keys</td><td>Everything a native control does</td><td>Arrow keys in tabs, menus, a calendar and lists of options. The scripts of the examples show how, <a href="https://github.com/24vlh/jsy-angular">JSY Angular</a> has them ready</td></tr>
+      <tr><td>Input</td><td>Required fields, length, number and date limits</td><td>Check everything again on the server. A page can be changed by its reader</td></tr>
+      <tr><td>Permission</td><td>A place to say <a href="./data-states.html">who can help</a></td><td>Decide on the server who may see and do what. A hidden button protects nothing</td></tr>
+      <tr><td>Data</td><td>Nine <a href="./data-states.html">states</a>, from loading to no access</td><td>Fetch, retry and say how old the data is. Ignore an answer that comes too late</td></tr>
+      <tr><td>Results</td><td>The look of a <a href="./notifications.html">message</a> and its place above the page</td><td>Say what happened in a region with <code>role="status"</code> that is already on the page. Offer Undo where it is possible</td></tr>
+      <tr><td>Text by other people</td><td>Long words break and code keeps its signs</td><td>Escape it before it enters the page. Never put it in as HTML</td></tr>
+      <tr><td>Words</td><td>Room for longer languages and both directions of reading</td><td>Set <code>lang</code> and <code>dir</code>. Write dates and numbers for the language of the reader</td></tr>
+      <tr><td>Pictures and films</td><td>The frame, its place while loading and the way it fails</td><td>Several sizes, a description for each picture, captions and a transcript for each film</td></tr>
+      <tr><td>Privacy</td><td>The look of the <a href="./consent.html">question</a></td><td>Load nothing from another site before the answer, and keep the answer</td></tr>
+      <tr><td>The page around it</td><td>Nothing</td><td>Title, description, address and sharing picture of every page. The right answer for a page that is gone</td></tr>
+    </tbody>
+  </table>
+  <h2>Keep the look that a person chose</h2>
+  <p>Put this directly after <code>&lt;body class="jsy"&gt;</code>. It runs before the page is drawn, so nobody sees the wrong look first. Your settings page writes the same entry when somebody changes one of them.</p>
+  <pre><code>&lt;script&gt;
+  try {
+    const look = JSON.parse(localStorage.getItem("look") ?? "{}");
+    for (const name of ["appearance", "density", "scale"])
+      if (look[name]) document.body.setAttribute(`data-jsy-${name}`, look[name]);
+  } catch {
+    // Storage is switched off. The page keeps its own look.
+  }
+&lt;/script&gt;</code></pre>
+  <h2>Before other people use it</h2>
+  <ul>
+    <li>Use the whole application once with the keyboard alone.</li>
+    <li>Look at each page at 320 pixels, with text at 200 percent, in dark and in high contrast.</li>
+    <li>Turn the connection off in the middle of a task and see what stays.</li>
+    <li>Read every message without its colour. It has to say what happened and what to do.</li>
+    <li>Let somebody who did not build it finish the most important task. Watch and say nothing.</li>
+  </ul>
+  <h2>Values outside a stylesheet</h2>
+  <p>A chart in a picture, a mail or a program for the desktop cannot read CSS. The package has the numbers of the look as <code>@24vlh/jsy-css/values.json</code>: colours in light, dark and high contrast, the seven theme colours, type, distances, corners and movement. A test keeps them equal to the styles. In a page, read the property itself, for example <code>getComputedStyle(element).getPropertyValue("--jsy-color-action")</code>. It knows the appearance that is set.</p>
+</article>

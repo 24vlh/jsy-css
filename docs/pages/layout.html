@@ -1,0 +1,99 @@
+<div class="guide-intro">
+  <p>Use a grid for the tools and give the data region its own density. Let the columns stack when labels or values need more room.</p>
+  <a href="#desktop">See large tools beside a compact table ↓</a>
+</div>
+<div class="jsy-manual__examples">
+  <template data-example="Reading" data-note="Give the story a comfortable line length. Keep the time and warning together above the text." data-anchor="reading" data-quick>
+    <!-- demo layout-reading -->
+  </template>
+  <template data-example="Media" data-note="Play the illustration or read the transcript. The last measurement stays separate from the film." data-anchor="media">
+    <!-- demo layout-media -->
+  </template>
+  <template data-example="Developer manual" data-note="Put the instruction before the log and explain how to interpret the last line." data-anchor="manual">
+    <!-- demo layout-manual -->
+  </template>
+  <template data-example="Control panel" data-note="Compare a count of zero with an absent reading and an unconfirmed restart. Enlarge the text to stack the facts." data-anchor="panel">
+    <!-- demo layout-panel -->
+  </template>
+  <template data-example="Administration" data-note="Switch density in the top bar to compare the rows. On a narrow screen, scroll the table sideways to see every status." data-anchor="admin" data-wide>
+    <!-- demo layout-admin -->
+  </template>
+  <template data-example="Two columns of unequal width" data-note="The report takes more room than the facts beside it. When both no longer fit, the facts go below and keep the same distance." data-anchor="columns" data-wide>
+    <div class="jsy-cluster jsy-cluster--top jsy-cluster--sections">
+      <section class="jsy-stack jsy-grow" style="--jsy-grow:26em">
+        <h3>South quay in the morning</h3>
+        <p>The water rose from 0.8 to 2.4 metres between 06:00 and 11:40. The gauge sent a reading every ten minutes and none is missing.</p>
+        <p>At 09:20 the wind turned to the west. The next three readings lie a little above the curve of the day before.</p>
+      </section>
+      <section class="jsy-stack jsy-stack--tight jsy-grow" style="--jsy-grow:14em">
+        <h3>The station</h3>
+        <dl class="jsy-facts">
+          <div><dt>Gauge</dt><dd>South quay 2</dd></div>
+          <div><dt>Last checked</dt><dd>4 May 2026</dd></div>
+        </dl>
+      </section>
+    </div>
+  </template>
+  <template data-example="Desktop tools and compact data" data-note="Follow one reading from a field note to a desktop tool. In each layout, find the source, see how old the reading is and open Check reading to decide whether you can use it." data-wide data-full>
+    <!-- example -->
+  </template>
+</div>
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Reading.</strong> Give the story a comfortable line length. Keep the time and warning together above the text.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Desktop tools and compact data.</strong> Use a grid for the tools and give the data region its own density. Let the columns stack when labels or values need more room.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy</code></td><td>Set on the body or a parent region to scope JSY typography, colours and spacing.</td></tr>
+      <tr><td><code>.jsy-wrap</code></td><td>Centre a page within the maximum content width and add fluid side gutters.</td></tr>
+      <tr><td><code>--jsy-container-max</code></td><td>Set the greatest width of the page on <code>.jsy</code>, so the header and every <code>.jsy-wrap</code> keep one edge. The default is 82.5rem. An article needs about 60rem.</td></tr>
+      <tr><td><code>--jsy-gutter</code></td><td>Set the distance from the edge of the window on <code>.jsy</code>. It grows from 1rem to 3rem by itself.</td></tr>
+      <tr><td><code>.jsy-section</code></td><td>Use on a page section to add <code>--jsy-section-space</code> above and below its contents. Nest <code>.jsy-wrap</code> inside for aligned gutters and a full-width background.</td></tr>
+      <tr><td><code>.jsy-section--tight</code></td><td>Use the smaller inset above and below, for a page header or a part of an application.</td></tr>
+      <tr><td><code>.jsy-section--divided</code></td><td>Draw a line above the section.</td></tr>
+      <tr><td><code>.jsy-band</code></td><td>Draw a quiet strip across the page. Nest <code>.jsy-wrap</code> inside to line up its contents.</td></tr>
+      <tr><td><code>.jsy-reading</code></td><td>Limit a passage to 66ch and give its lines extra breathing room.</td></tr>
+      <tr><td><code>.jsy-measure</code></td><td>Keep a form or a short text at 34em. Set <code>--jsy-measure</code> for another width.</td></tr>
+      <tr><td><code>.jsy-center</code></td><td>Centre a part that is narrower than its page.</td></tr>
+      <tr><td><code>.jsy-grid</code></td><td>Fit as many columns as the available width allows. Change --jsy-column-min on the grid to adjust the preferred width.</td></tr>
+      <tr><td><code>.jsy-cluster</code></td><td>Let short controls or labels wrap together with an inline gap.</td></tr>
+      <tr><td><code>.jsy-stack</code></td><td>Arrange direct children vertically with the shared block gap.</td></tr>
+      <tr><td><code>.jsy-stack--tight</code>, <code>.jsy-grid--tight</code> and <code>.jsy-cluster--tight</code></td><td>Use the smaller inline gap for parts that belong together, such as a name and its value. A cluster has this distance from the start.</td></tr>
+      <tr><td><code>.jsy-stack--sections</code>, <code>.jsy-grid--sections</code> and <code>.jsy-cluster--sections</code></td><td>Set the parts of a page apart, each with its own heading: 40 pixels, in a compact density 32. Columns keep this distance when they go below each other. In <code>.jsy-shell__content</code> with <code>.jsy-stack</code> every <code>section</code> keeps this distance by itself.</td></tr>
+      <tr><td><code>.jsy-stack--wide</code>, <code>.jsy-grid--wide</code> and <code>.jsy-cluster--wide</code></td><td>Leave the space of a section between separate parts of a page.</td></tr>
+      <tr><td><code>.jsy-stack--middle</code></td><td>Centre the stack in the height that it gets.</td></tr>
+      <tr><td><code>.jsy-cluster--between</code></td><td>Put the first item at the start and the last at the end, such as a heading and its action.</td></tr>
+      <tr><td><code>.jsy-cluster--top</code> and <code>.jsy-grid--top</code></td><td>Line up the items at the top instead of stretching or centring them.</td></tr>
+      <tr><td><code>.jsy-cluster--bottom</code></td><td>Line up a button with the field beside it, not with the label above that field.</td></tr>
+      <tr><td><code>.jsy-grid--short</code></td><td>Use columns from 9em for short fields and values. Two of them fit beside each other in a side panel.</td></tr>
+      <tr><td><code>.jsy-grid--middle</code></td><td>Centre the items of a row on one line.</td></tr>
+      <tr><td><code>.jsy-grow</code></td><td>Let one item take the free space of a cluster. The others wrap before it gets narrower than 12em. Set <code>--jsy-grow</code> for another width.</td></tr>
+      <tr><td><code>.jsy-box</code></td><td>Set related content apart by its ground, with the shared inset. The ground is soft on a page and light on something soft, such as a side panel. Leave a list without a box, and never put one box into another. Add a stack, grid or cluster to arrange it.</td></tr>
+      <tr><td><code>data-jsy-density</code></td><td>Use regular or compact on a surface to change spacing and control sizes together.</td></tr>
+    </tbody>
+  </table>
+  <h2 id="desktop">Desktop tools and compact data</h2>
+  <p>Change the page density again. The space between columns changes, while the tools keep regular spacing and the history stays compact. At 200% text the columns stack when they need more room.</p>
+
+  <h2>Choose a layout</h2>
+  <dl>
+    <dt><code>.jsy-wrap</code></dt><dd>Centres the content up to 82.5rem wide with a fluid 1–3rem gutter.</dd>
+    <dt><code>.jsy-section</code></dt><dd>Adds 2–5.5rem of fluid block padding.</dd>
+    <dt><code>.jsy-reading</code></dt><dd>Limits long passages to 66ch and increases line spacing.</dd>
+    <dt><code>.jsy-stack</code></dt><dd>Stacks items with a shared vertical gap.</dd>
+    <dt><code>.jsy-cluster</code></dt><dd>Wraps a row of controls or labels when space runs out. Add <code>.jsy-cluster--between</code> to keep a heading and its action at the two ends. Give its parts <code>.jsy-grow</code> with different <code>--jsy-grow</code> for columns of unequal width.</dd>
+    <dt><code>--tight</code>, <code>--sections</code>, <code>--wide</code></dt><dd>Three distances with the same names for a stack, a grid and a cluster.</dd>
+    <dt><code>.jsy-box</code></dt><dd>Frames related content. Use a <a href="./cards.html">card</a> when the area has media, a title and its own action.</dd>
+    <dt><code>.jsy-grid</code></dt><dd>Fits columns with a preferred minimum of 18em, or 9em with <code>.jsy-grid--short</code>. Set <code>--jsy-column-min</code> on the grid to change it. Use <code>18rem</code> to keep the threshold tied to the document root.</dd>
+  </dl>
+  <h2>Build the examples</h2>
+  <p>Start with <code>foundation.css</code>. Each Code dialog lists the components for that example. The desktop uses <code>status.css</code>, <code>disclosure.css</code>, <code>icon.css</code> and <code>table.css</code> from <code>components/</code>. You can replace the foundation and component links with <code>all.css</code>. Optional <code>fonts.css</code> needs <code>assets/fonts/</code>.</p>
+  <p>Put <code>data-jsy-density="compact"</code> on a nested <code>.jsy</code> around the table. Give the tools a separate <code>.jsy</code> with <code>data-jsy-density="regular"</code>. Both inherit text size, theme and appearance. Stacks, clusters and grids replace their direct children’s block margins with gaps.</p>
+  <p>Use Tab to reach a summary and Space to open it. Keep the status in words, even when colour is available. The application decides when a sample expires and how to verify an interrupted operation.</p>
+  <a href="./accessibility.html">Check accessibility →</a>
+</article>

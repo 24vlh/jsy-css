@@ -1,0 +1,131 @@
+@import "../layers.css";
+
+@layer jsy.components {
+  :where(.jsy .jsy-tabs) {
+    min-inline-size: 0;
+  }
+  /* One row on every screen. When it is too long it scrolls sideways. */
+  :where(.jsy .jsy-tabs__list) {
+    display: flex;
+    align-items: stretch;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: thin;
+    border-block-end: 1px solid var(--jsy-color-border);
+  }
+  :where(.jsy button.jsy-tabs__tab) {
+    position: relative;
+    display: inline-flex;
+    flex: none;
+    max-inline-size: 100%;
+    align-items: center;
+    gap: 0.5rem;
+    --jsy-icon-size: 1.125em;
+    min-block-size: calc(var(--jsy-control-target) + 0.5rem);
+    border: 0;
+    border-start-start-radius: var(--jsy-radius-default);
+    border-start-end-radius: var(--jsy-radius-default);
+    background: transparent;
+    color: var(--jsy-color-text-muted);
+    padding: 0.375em var(--_jsy-tab-side, 0.75rem);
+    text-align: start;
+    font-weight: 600;
+    line-height: 1.375;
+  }
+  /* A count or another short addition after the name. */
+  :where(.jsy .jsy-tabs__tab > small) {
+    color: var(--jsy-color-text-muted);
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+  }
+  /* The scrolling row would cut off a ring outside the tab. */
+  :where(.jsy .jsy-tabs__tab:focus-visible) {
+    outline-offset: calc(-1 * var(--jsy-focus-width));
+  }
+  @media (hover: hover) {
+    :where(.jsy .jsy-tabs__tab:enabled:hover) {
+      color: var(--jsy-color-text);
+      background-color: var(--jsy-color-hover);
+      box-shadow: inset 0 0 0 var(--jsy-line-state) var(--jsy-color-action);
+    }
+  }
+  :where(.jsy .jsy-tabs__tab:enabled:active) {
+    color: var(--jsy-color-text);
+    background-color: var(--jsy-color-pressed);
+    box-shadow: inset 0 0 0 var(--jsy-line-state) var(--jsy-color-action);
+  }
+  :where(.jsy .jsy-tabs__tab[aria-selected="true"]) {
+    color: var(--jsy-color-text);
+  }
+  :where(.jsy .jsy-tabs__tab[aria-selected="true"])::after {
+    content: "";
+    position: absolute;
+    inset-inline: var(--_jsy-tab-side, 0.75rem);
+    inset-block-end: 0;
+    block-size: var(--jsy-line-selected);
+    border-radius: calc(var(--jsy-line-selected) / 2);
+    background-color: var(--jsy-color-action);
+  }
+  :where(.jsy .jsy-tabs__tab:disabled) {
+    color: var(--jsy-color-disabled);
+    font-weight: 400;
+  }
+  /* A phone has room for five short tabs. Where a finger scrolls, a bar would only lie on the line
+     of the chosen one. A tab that is cut off shows that more follow. */
+  @media (width < 30rem) {
+    :where(.jsy .jsy-tabs__list:not([aria-orientation="vertical"])) {
+      --_jsy-tab-side: 0.5rem;
+    }
+  }
+  @media (pointer: coarse) {
+    :where(.jsy .jsy-tabs__list) {
+      scrollbar-width: none;
+    }
+  }
+  :where(.jsy .jsy-tabs__panel) {
+    min-inline-size: 0;
+    padding-block: var(--jsy-inset);
+  }
+  :where(.jsy .jsy-tabs__panel:focus-visible) {
+    outline-offset: calc(-1 * (var(--jsy-focus-width) + var(--jsy-focus-offset)));
+  }
+  /* A tall tab list stays vertical when the panel wraps below it. */
+  :where(.jsy .jsy-tabs:has(> .jsy-tabs__list[aria-orientation="vertical"]:not([hidden]))) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--jsy-inset);
+  }
+  :where(.jsy .jsy-tabs__list[aria-orientation="vertical"]) {
+    flex: 1 1 10em;
+    flex-direction: column;
+    overflow: visible;
+    min-inline-size: 0;
+    border-block-end: 0;
+  }
+  :where(.jsy .jsy-tabs__list[aria-orientation="vertical"] > .jsy-tabs__tab) {
+    border-radius: var(--jsy-radius-default);
+  }
+  /* Below each other they read as a menu, so the chosen one looks like the page of a menu. */
+  :where(.jsy .jsy-tabs__list[aria-orientation="vertical"] > [aria-selected="true"]) {
+    background-color: var(--jsy-color-chosen);
+    box-shadow: inset 0 0 0 var(--jsy-line-state) var(--jsy-color-action);
+  }
+  :where(.jsy .jsy-tabs__list[aria-orientation="vertical"] > [aria-selected="true"])::after {
+    content: none;
+  }
+  :where(.jsy .jsy-tabs__list[aria-orientation="vertical"] ~ .jsy-tabs__panel) {
+    flex: 3 1 18em;
+    padding: 0;
+  }
+  @media (forced-colors: active) {
+    :where(.jsy .jsy-tabs__tab[aria-selected="true"]) {
+      text-decoration: underline double;
+    }
+    :where(.jsy .jsy-tabs__tab[aria-selected="true"])::after {
+      background-color: Highlight;
+    }
+    :where(.jsy .jsy-tabs__tab:disabled) {
+      color: GrayText;
+    }
+  }
+}

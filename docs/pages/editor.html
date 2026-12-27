@@ -1,0 +1,75 @@
+<div class="guide-intro">
+  <p>Write in Markdown with tools, shortcuts and a preview. The text stays plain, so it can be copied, compared and moved.</p>
+</div>
+<div class="jsy-manual__examples">
+  <template data-example="A place to write" data-note="Without tools the editor is a field that grows, with its state below it. It suits a short note." data-quick>
+    <form class="jsy-editor" action="./editor.html">
+      <div class="jsy-editor__panes">
+        <textarea class="jsy-editor__text" name="note" rows="6" aria-label="Note for the next round" placeholder="What should the next team know?"></textarea>
+      </div>
+      <div class="jsy-editor__footer">
+        <span class="jsy-editor__count">Everybody on the round can read it</span>
+        <button type="submit" class="jsy-button">Save</button>
+      </div>
+    </form>
+  </template>
+  <template data-example="Four states of saving" data-note="Only a problem takes a colour. The words say what is true now, and Try again stands beside them.">
+    <div class="jsy-stack jsy-stack--tight">
+      <span class="jsy-status">Changed, not saved yet</span>
+      <span class="jsy-status jsy-status--running">Saving</span>
+      <span class="jsy-status jsy-status--positive">Saved</span>
+      <span class="jsy-status jsy-status--negative">Not saved. Your text is still here</span>
+    </div>
+  </template>
+  <template data-example="Write an article" data-note="Try Ctrl B on a word, or press Enter at the end of a list. Undo takes back every step. Saving is simulated. Use the switch to see it fail." data-wide data-full>
+    <!-- example -->
+  </template>
+</div>
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>A place to write.</strong> Put a text area between the parts of the editor. It grows with the text and scrolls when it reaches its greatest height.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Write an article.</strong> The tools only write characters into the field. The preview stands beside the text where both have room, otherwise it takes its place.</p>
+  <!-- implementation -->
+  <h2>Keyboard</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Key</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td>Ctrl B, Ctrl I</td><td>Bold and italic, on and off</td></tr>
+      <tr><td>Ctrl K</td><td>Insert a link</td></tr>
+      <tr><td>Ctrl Shift 7, Ctrl Shift 8</td><td>Numbered list and list</td></tr>
+      <tr><td>Enter in a list or a quote</td><td>Continue it. On an empty line, end it</td></tr>
+      <tr><td>Paste an address on chosen words</td><td>Turn them into a link</td></tr>
+      <tr><td>Ctrl S</td><td>Save now</td></tr>
+      <tr><td>Escape</td><td>Leave the full window</td></tr>
+      <tr><td>Arrow keys in the tools</td><td>Move to the next tool. The tools are one stop for the Tab key</td></tr>
+    </tbody>
+  </table>
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-editor</code></td><td>Hold the tools, the field and the footer in one frame. Set <code>data-jsy-view="preview"</code> to show the preview. Set <code>popover="manual"</code> and open it to fill the window.</td></tr>
+      <tr><td><code>.jsy-editor__bar</code></td><td>Hold the tools. Use <code>role="toolbar"</code> and give it a name.</td></tr>
+      <tr><td><code>.jsy-editor__end</code></td><td>Move the preview and the full window to the end of the bar.</td></tr>
+      <tr><td><code>.jsy-editor__panes</code></td><td>Hold the field and the preview.</td></tr>
+      <tr><td><code>.jsy-editor__text</code></td><td>Use a <code>textarea</code>. It grows up to 28rem. Change that with <code>--jsy-editor-height</code> on the editor.</td></tr>
+      <tr><td><code>.jsy-editor__preview</code></td><td>Show the finished text. Give the part inside <code>.jsy-prose</code>, as on the real page.</td></tr>
+      <tr><td><code>.jsy-editor__footer</code></td><td>Hold the number of words, the state of saving and the button.</td></tr>
+      <tr><td><code>.jsy-editor__count</code></td><td>Show how long the text is, or a short hint.</td></tr>
+    </tbody>
+  </table>
+  <h2>What your page does</h2>
+  <p>Save <a href="./example-editor.js" download>example-editor.js</a> beside the HTML for the tools and the preview. Without it, the field and its button are an ordinary form.</p>
+  <ul>
+    <li>Insert text with the browser's own command, so that Undo and Redo keep working. In Firefox they begin anew when the editor fills the window or leaves it. The text itself stays.</li>
+    <li>Use one Markdown library for the preview and for the published page. The small one in this example knows only what the tools write.</li>
+    <li>Never put text from a person into the page as HTML. Build elements or clean the result.</li>
+    <li>Save a moment after the last change and when the field loses the focus. Keep the text in the browser when saving fails.</li>
+    <li>Warn before someone leaves with unsaved changes.</li>
+    <li>Let the Tab key leave the field.</li>
+    <li>Make everything around the editor <code>inert</code> while it fills the window.</li>
+  </ul>
+  <a href="./calendar.html">Plan when the text appears →</a>
+</article>

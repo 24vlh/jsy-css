@@ -1,0 +1,137 @@
+@import "../layers.css";
+
+@layer jsy.components {
+  /* Everything that is on its way, in one sentence and one bar. */
+  :where(.jsy .jsy-upload-summary) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem var(--jsy-gap-inline);
+    align-items: center;
+    font-variant-numeric: tabular-nums;
+  }
+  :where(.jsy .jsy-upload-summary__text) {
+    display: grid;
+    flex: 1 1 9em;
+    min-inline-size: 0;
+  }
+  :where(.jsy .jsy-upload-summary__text > small) {
+    color: var(--jsy-color-text-muted);
+  }
+  :where(.jsy .jsy-upload-summary > .jsy-progress) {
+    flex: 1 0 100%;
+  }
+
+  :where(.jsy .jsy-upload-list) {
+    container: jsy-upload / inline-size;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  /* One file: a picture of it, its name, how far it is and what can be done. */
+  :where(.jsy .jsy-upload) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 0.5rem var(--jsy-gap-inline);
+    align-items: center;
+    margin: 0;
+    padding-block: var(--jsy-row-padding);
+    transition:
+      opacity var(--jsy-motion-duration-panel) var(--jsy-motion-enter),
+      translate var(--jsy-motion-duration-panel) var(--jsy-motion-enter);
+  }
+  :where(.jsy .jsy-upload + .jsy-upload) {
+    border-block-start: 1px solid var(--jsy-color-border);
+  }
+  @starting-style {
+    :where(.jsy .jsy-upload) {
+      opacity: 0;
+      translate: 0 var(--jsy-motion-distance);
+    }
+  }
+  :where(.jsy .jsy-upload__preview) {
+    --jsy-icon-size: 1.5rem;
+    display: grid;
+    place-items: center;
+    inline-size: 4rem;
+    aspect-ratio: 4 / 3;
+    overflow: clip;
+    border-radius: var(--jsy-radius-default);
+    background-color: var(--jsy-color-surface);
+    color: var(--jsy-color-text-muted);
+  }
+  :where(.jsy .jsy-upload__text) {
+    display: grid;
+    gap: 0.25rem;
+    min-inline-size: 0;
+  }
+  :where(.jsy .jsy-upload__name) {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+  :where(.jsy .jsy-upload__detail) {
+    color: var(--jsy-color-text-muted);
+    font-size: var(--jsy-type-small);
+    line-height: var(--jsy-line-height-small);
+    font-variant-numeric: tabular-nums;
+  }
+  :where(.jsy .jsy-upload__actions) {
+    display: flex;
+    align-items: center;
+    justify-content: end;
+    gap: 0.25rem;
+  }
+  /* A button with words takes a row of its own when there is little room. */
+  @container jsy-upload (inline-size < 26em) {
+    :where(.jsy .jsy-upload:is([data-jsy-state="failed"], [data-jsy-state="cancelled"])) {
+      grid-template-columns: auto minmax(0, 1fr);
+    }
+    :where(
+      .jsy
+        .jsy-upload:is([data-jsy-state="failed"], [data-jsy-state="cancelled"])
+        > .jsy-upload__actions
+    ) {
+      grid-column: 2;
+      justify-content: start;
+    }
+  }
+  @container jsy-upload (inline-size < 14em) {
+    :where(.jsy .jsy-upload__preview) {
+      display: none;
+    }
+    :where(.jsy .jsy-upload) {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+    :where(.jsy .jsy-upload:is([data-jsy-state="failed"], [data-jsy-state="cancelled"])) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    :where(
+      .jsy
+        .jsy-upload:is([data-jsy-state="failed"], [data-jsy-state="cancelled"])
+        > .jsy-upload__actions
+    ) {
+      grid-column: 1;
+    }
+  }
+  @media (forced-colors: active) {
+    :where(.jsy .jsy-upload__preview) {
+      border: 1px solid CanvasText;
+    }
+  }
+}
+
+@layer jsy.joins {
+  :where(
+    :where(
+        .jsy .jsy-upload__preview,
+        .jsy .jsy-upload__preview > :is(picture, .jsy-media),
+        .jsy .jsy-upload__preview > .jsy-media > picture
+      )
+      > :is(img, .jsy-media)
+  ) {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+}

@@ -1,0 +1,124 @@
+@import "../layers.css";
+
+@layer jsy.components {
+  /* What a search found. The title is the link, the words around the match help to choose. */
+  :where(.jsy .jsy-results) {
+    container: jsy-results / inline-size;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    list-style-type: "";
+  }
+  :where(.jsy .jsy-results > li) {
+    min-inline-size: 0;
+    margin: 0;
+    padding-block: var(--jsy-gap);
+    border-block-start: 1px solid var(--jsy-color-border);
+  }
+  :where(.jsy .jsy-result) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: var(--jsy-inset);
+    row-gap: 0.25rem;
+    min-inline-size: 0;
+  }
+  :where(.jsy .jsy-result > *) {
+    grid-column: 1;
+    max-inline-size: var(--jsy-content-measure);
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+  :where(.jsy :is(.jsy-result__path, .jsy-result__meta)) {
+    color: var(--jsy-color-text-muted);
+    font-size: var(--jsy-type-small);
+    line-height: var(--jsy-line-height-small);
+  }
+  :where(.jsy .jsy-result__title) {
+    font-size: var(--jsy-type-lead);
+    line-height: var(--jsy-line-height-lead);
+    font-weight: 600;
+  }
+  :where(.jsy .jsy-result__title > a:any-link) {
+    color: var(--jsy-color-text);
+    text-decoration: none;
+  }
+  :where(.jsy .jsy-result__title > a:visited) {
+    color: var(--jsy-color-text-muted);
+  }
+  :where(.jsy .jsy-result__title > a:any-link:is(:hover, :focus-visible)) {
+    color: var(--jsy-color-action);
+    text-decoration: underline;
+  }
+  :where(.jsy .jsy-result__excerpt) {
+    text-wrap: pretty;
+  }
+  :where(.jsy .jsy-result__meta) {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.25rem var(--jsy-gap-inline);
+    padding-block-start: 0.25rem;
+  }
+  @container jsy-results (inline-size >= 16em) {
+    :where(.jsy .jsy-result:has(.jsy-result__picture)) {
+      grid-template-columns: minmax(0, 1fr) 5em;
+      grid-template-rows: auto 1fr;
+    }
+    :where(.jsy .jsy-result > :is(.jsy-result__excerpt, .jsy-result__meta)) {
+      grid-column: 1 / -1;
+    }
+  }
+  @container jsy-results (inline-size >= 34em) {
+    :where(.jsy .jsy-result:has(.jsy-result__picture)) {
+      grid-template-columns: minmax(0, 1fr) 11em;
+      grid-template-rows: none;
+    }
+    :where(.jsy .jsy-result > :is(.jsy-result__excerpt, .jsy-result__meta)) {
+      grid-column: 1;
+    }
+  }
+  @media print {
+    :where(.jsy .jsy-results > li) {
+      break-inside: avoid;
+    }
+  }
+}
+
+@layer jsy.joins {
+  /* A picture where it says more than words: beside the title, on a wide page beside everything. */
+  :where(.jsy .jsy-result .jsy-result__picture) {
+    display: none;
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: start;
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--jsy-radius-default);
+    background-color: var(--jsy-color-surface);
+    object-fit: cover;
+  }
+  /* The class can stand on the image or on a .jsy-media around it. */
+  :where(
+    :where(.jsy .jsy-result__picture.jsy-media, .jsy .jsy-result__picture.jsy-media > picture) > img
+  ) {
+    position: absolute;
+    inset: 0;
+    block-size: 100%;
+    aspect-ratio: auto;
+    object-fit: cover;
+  }
+  @container jsy-results (inline-size >= 16em) {
+    :where(.jsy .jsy-result .jsy-result__picture) {
+      display: block;
+    }
+  }
+  @container jsy-results (inline-size >= 34em) {
+    :where(.jsy .jsy-result .jsy-result__picture) {
+      grid-row: 1 / span 4;
+      aspect-ratio: 16 / 9;
+    }
+  }
+}

@@ -1,0 +1,68 @@
+<div class="guide-intro">
+  <p>Narrow a collection with a few questions. Every active filter stays in view and can be taken back alone.</p>
+</div>
+<div class="jsy-manual__examples">
+  <template data-example="One question" data-note="A button opens the answers. The browser closes them after a press outside or with Escape." data-quick>
+    <form class="jsy-filter-bar" aria-label="Filter the notes">
+      <div class="jsy-filter-bar__row">
+        <div class="jsy-filter-bar__group">
+          <button type="button" class="jsy-button" popovertarget="quick-area">Area<!-- glyph Chevron down compact --></button>
+          <div class="jsy-popover jsy-filter-bar__choices" popover id="quick-area">
+            <fieldset class="jsy-choices"><legend>Area</legend>
+              <label class="jsy-choice jsy-filter-bar__choice"><input class="jsy-checkbox" type="checkbox" name="area" value="harbour"><span>Harbour</span><small>8</small></label>
+              <label class="jsy-choice jsy-filter-bar__choice"><input class="jsy-checkbox" type="checkbox" name="area" value="inlet"><span>Inlet</span><small>3</small></label>
+            </fieldset>
+          </div>
+        </div>
+        <button type="submit" class="jsy-button jsy-button--primary">Show results</button>
+      </div>
+    </form>
+  </template>
+  <template data-example="Active filters" data-note="One press takes a filter back. Clear all stands behind the last one.">
+    <fieldset class="jsy-filter-bar__active" aria-label="Filters in use">
+      <button type="button" class="jsy-chip" aria-label="Remove Films">Films</button>
+      <button type="button" class="jsy-chip" aria-label="Remove South quay">South quay</button>
+      <button type="button" class="jsy-button jsy-button--quiet">Clear all</button>
+    </fieldset>
+  </template>
+  <template data-example="Filter a library" data-note="Choose Films and South quay, then look at the numbers of the other answers. On a phone the questions move into a drawer. The address keeps the choice, so you can share or reload it." data-wide data-full>
+    <!-- example -->
+  </template>
+</div>
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>One question.</strong> The popover needs no script. Without one, <strong>Show results</strong> sends the answers in the address.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Filter a library.</strong> The number beside an answer says how many entries it leaves. An answer that leaves nothing cannot be chosen.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-filter-bar</code></td><td>The form with the questions, the active filters, the number of entries and the order.</td></tr>
+      <tr><td><code>.jsy-filter-bar__row</code></td><td>One line of the bar. It wraps when there is little room.</td></tr>
+      <tr><td><code>.jsy-filter-bar__groups</code></td><td>Hold all questions. The script moves this element into the drawer and back.</td></tr>
+      <tr><td><code>.jsy-filter-bar__group</code></td><td>One question: a button and its popover. The button shows the answer, so it looks like a <code>select</code>.</td></tr>
+      <tr><td><code>.jsy-filter-bar__choices</code></td><td>The popover with the answers in a <code>fieldset</code>. In the drawer the answers lie open.</td></tr>
+      <tr><td><code>.jsy-filter-bar__choice</code></td><td>One answer with its number in <code>small</code>. Use it with <code>.jsy-choice</code>.</td></tr>
+      <tr><td><code>.jsy-filter-bar__value</code></td><td>The answer to a single choice, shown on the button.</td></tr>
+      <tr><td><code>.jsy-filter-bar__active</code></td><td>The row of active filters. Each one is a <code>.jsy-chip</code>.</td></tr>
+      <tr><td><code>.jsy-filter-bar__count</code></td><td>The number of entries.</td></tr>
+      <tr><td><code>.jsy-filter-bar__sort</code></td><td>The order, at the end of the same line.</td></tr>
+      <tr><td><code>.jsy-filter-bar__open</code></td><td>The button that opens the drawer. It shows below 38em, and only when it is not <code>hidden</code>.</td></tr>
+      <tr><td><code>.jsy-filter-bar__drawer</code></td><td>The drawer. Use it with <code>.jsy-dialog--drawer</code> and <code>.jsy-dialog--scroll</code>.</td></tr>
+    </tbody>
+  </table>
+  <h2>What your page does</h2>
+  <p>Save <a href="./example-filters.js" download>example-filters.js</a> beside the HTML. Without it the questions open, and the form sends the answers to your server.</p>
+  <ul>
+    <li>Answers to one question add up. Answers to different questions narrow the list.</li>
+    <li>Use checkboxes when several answers make sense and radio buttons when only one does. The first radio button is <strong>Any</strong>.</li>
+    <li>Read the address when the page opens and write it after each change. Leave other parts of the address alone.</li>
+    <li>Say the new number in an <code>output</code>. Keep the focus where the person works.</li>
+    <li>After a chip is gone, move the focus to the next chip. After the last one, move it to the number of entries.</li>
+    <li>When nothing is left, offer to take back the filter that costs the most.</li>
+  </ul>
+  <a href="./table-selection.html">Work on several rows at once →</a>
+</article>

@@ -1,0 +1,129 @@
+@import "../layers.css";
+
+@layer jsy.components {
+  /* Many small pictures in one row or column that scrolls. The chosen one stays in view. */
+  :where(.jsy .jsy-strip) {
+    --_jsy-strip-item: calc(var(--jsy-strip-size, 6.5rem) * min(var(--jsy-scale), 1.5));
+    --_jsy-strip-gap: 0.25rem;
+    --_jsy-strip-line: max(1.375rem, var(--jsy-type-small) * var(--jsy-line-height-small));
+    display: flex;
+    gap: 0.5rem;
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0.375rem;
+    overflow: auto hidden;
+    overscroll-behavior: contain;
+    scroll-padding: 25%;
+    scrollbar-width: thin;
+    list-style-type: "";
+  }
+  /* The browser draws only the pictures near the window, so 300 open as fast as 12. The others keep
+     the height that they will have: the picture, the gap and one line. */
+  :where(.jsy .jsy-strip > li) {
+    flex: none;
+    inline-size: var(--_jsy-strip-item);
+    margin: 0;
+    content-visibility: auto;
+    contain-intrinsic-size: var(--_jsy-strip-item)
+      calc(
+        var(--_jsy-strip-item) /
+        (var(--jsy-media-ratio, 4 / 3)) +
+        var(--_jsy-strip-gap) +
+        var(--_jsy-strip-line)
+      );
+    overflow-clip-margin: 0.375rem;
+  }
+  :where(.jsy .jsy-strip__item) {
+    position: relative;
+    display: grid;
+    gap: var(--_jsy-strip-gap);
+    border-radius: var(--jsy-radius-small);
+    color: var(--jsy-color-text-muted);
+    font-size: var(--jsy-type-small);
+    line-height: var(--jsy-line-height-small);
+    text-decoration: none;
+  }
+  /* The number and the sign of the state stand below the picture, never on it. */
+  :where(.jsy .jsy-strip__line) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.25rem;
+    min-block-size: var(--_jsy-strip-line);
+    padding-inline: 0.125rem;
+    font-variant-numeric: tabular-nums;
+  }
+  @media (hover: hover) {
+    :where(.jsy .jsy-strip__item:hover) {
+      color: var(--jsy-color-text);
+      outline: 1px solid var(--jsy-color-border-strong);
+      outline-offset: 2px;
+    }
+  }
+  :where(.jsy .jsy-strip__item[aria-current]:not([aria-current="false"])) {
+    color: var(--jsy-color-text);
+    font-weight: 600;
+    outline: var(--jsy-line-selected) solid var(--jsy-color-action);
+    outline-offset: 1px;
+  }
+  :where(.jsy .jsy-strip__item:focus-visible) {
+    outline: var(--jsy-focus-width) solid var(--jsy-color-focus);
+    outline-offset: 1px;
+  }
+  /* The chosen picture keeps its line and gets the line of the focus around it. */
+  :where(.jsy .jsy-strip__item[aria-current]:not([aria-current="false"]):focus-visible) {
+    outline: var(--jsy-line-selected) solid var(--jsy-color-action);
+  }
+  :where(.jsy .jsy-strip__item[aria-current]:not([aria-current="false"]):focus-visible)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    outline: var(--jsy-focus-width) solid var(--jsy-color-focus);
+    outline-offset: calc(1px + var(--jsy-line-selected));
+    pointer-events: none;
+  }
+  :where(.jsy .jsy-strip--column) {
+    flex-direction: column;
+    inline-size: fit-content;
+    max-block-size: var(--jsy-strip-height, 30rem);
+    overflow: hidden auto;
+  }
+  /* On paper every picture has its place. */
+  @media print {
+    :where(.jsy .jsy-strip) {
+      flex-flow: row wrap;
+      max-block-size: none;
+      inline-size: auto;
+      overflow: visible;
+    }
+    :where(.jsy .jsy-strip > li) {
+      content-visibility: visible;
+      break-inside: avoid;
+    }
+  }
+  @media (forced-colors: active) {
+    :where(.jsy .jsy-strip__item[aria-current]:not([aria-current="false"])) {
+      outline-color: Highlight;
+    }
+  }
+}
+
+@layer jsy.joins {
+  :where(
+    :where(
+        .jsy .jsy-strip__item,
+        .jsy .jsy-strip__item > :is(picture, .jsy-media),
+        .jsy .jsy-strip__item > .jsy-media > picture
+      )
+      > :is(img, .jsy-media)
+  ) {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: var(--jsy-media-ratio, 4 / 3);
+    object-fit: cover;
+    border-radius: inherit;
+    background-color: var(--jsy-color-surface);
+  }
+}

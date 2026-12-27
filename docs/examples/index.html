@@ -1,0 +1,64 @@
+<div id="sample" class="jsy jsy-stack" data-jsy-appearance="light">
+  <div class="jsy-health jsy-health--warning">
+    <span class="jsy-health__sign"></span>
+    <div class="jsy-health__text">
+      <h3>One gauge needs you</h3>
+      <p>The wind gauge at Outer pier has not reported since 09:50.</p>
+    </div>
+    <a class="jsy-button jsy-button--primary" href="./plan.html">Check the gauge</a>
+  </div>
+  <ul class="jsy-overview jsy-overview--short" aria-label="The harbour this morning">
+    <li class="jsy-overview__item--positive"><a href="./records.html"><span class="jsy-overview__label"><small>Stations</small>6 online<small>Checked at 10:30</small></span></a></li>
+    <li class="jsy-overview__item--warning"><a href="./status.html"><span class="jsy-overview__label"><small>Wind</small>40 min old<small>West, light</small></span></a></li>
+    <li><a href="./trends.html"><span class="jsy-overview__label"><small>Water</small>1.6 m<small>Rising since 08:00</small></span></a></li>
+    <li><a href="./itinerary.html"><span class="jsy-overview__label"><small>Next round</small>12:00<small>Starts at North basin</small></span></a></li>
+  </ul>
+  <div class="jsy-grid" style="--jsy-column-min:17em">
+    <article class="jsy-card">
+      <div class="jsy-card__media"><img src="./images/north-basin.svg" width="1800" height="830" alt=""></div>
+      <div class="jsy-card__body">
+        <small>Story · 4 minutes</small>
+        <h3 class="jsy-card__title"><a class="jsy-link" href="./article.html">The lamp that counts ships</a></h3>
+        <p>Every night a light at North basin writes down who comes home late.</p>
+        <div class="jsy-person">
+          <span class="jsy-avatar jsy-avatar--small" data-jsy-tone="3" aria-hidden="true">IR</span>
+          <span class="jsy-person__text"><span class="jsy-person__name">Ines Roy</span><span class="jsy-person__detail">16 May</span></span>
+        </div>
+      </div>
+    </article>
+    <section class="jsy-box jsy-stack" aria-labelledby="on-duty">
+      <h3 id="on-duty">On duty today</h3>
+      <div class="jsy-person">
+        <span class="jsy-avatar" data-jsy-tone="1" aria-hidden="true">NB<span class="jsy-dot jsy-dot--positive"></span></span>
+        <span class="jsy-person__text"><span class="jsy-person__name">Nadia Berg</span><span class="jsy-person__detail">Harbour lead · Here now</span></span>
+      </div>
+      <div class="jsy-person">
+        <span class="jsy-avatar" data-jsy-tone="2" aria-hidden="true">TL<span class="jsy-dot jsy-dot--none"></span></span>
+        <span class="jsy-person__text"><span class="jsy-person__name">Tomas Lind</span><span class="jsy-person__detail">Instruments · Back at 11:00</span></span>
+      </div>
+      <hr class="jsy-separator">
+      <ol class="jsy-steps jsy-steps--list" aria-label="Morning round">
+        <li class="jsy-step--positive"><span>Read the gauges</span></li>
+        <li class="jsy-step--running" aria-current="step"><span>Compare with yesterday</span></li>
+        <li class="jsy-step--waiting"><span>Send the report</span></li>
+      </ol>
+    </section>
+    <form class="jsy-box jsy-stack" action="./subscriptions.html" aria-labelledby="high-water">
+      <h3 id="high-water">Tell me about high water</h3>
+      <label class="jsy-field"><span class="jsy-field__label">Email</span>
+        <input class="jsy-text-input" type="email" name="email" autocomplete="email" required>
+      </label>
+      <fieldset class="jsy-choices">
+        <legend>From</legend>
+        <div class="jsy-segmented">
+          <label><input type="radio" name="height" value="2" checked>2 m</label>
+          <label><input type="radio" name="height" value="2.5">2.5 m</label>
+          <label><input type="radio" name="height" value="3">3 m</label>
+        </div>
+      </fieldset>
+      <!-- biome-ignore lint/a11y/useAriaPropsForRole: Native checkbox switches expose their live checked state. A static aria-checked would become stale. -->
+      <label class="jsy-switch"><input type="checkbox" role="switch" name="night" checked> At night too</label>
+      <div><button class="jsy-button jsy-button--primary" type="submit">Tell me</button></div>
+    </form>
+  </div>
+</div>

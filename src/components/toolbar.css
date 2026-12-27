@@ -1,0 +1,73 @@
+@import "../layers.css";
+
+@layer jsy.components {
+  :where(.jsy .jsy-toolbar) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    min-inline-size: 0;
+    gap: var(--jsy-gap-inline) var(--jsy-gap);
+    padding-block: var(--jsy-row-padding);
+    border-block: 1px solid var(--jsy-color-border);
+  }
+  /* For fields with a label above them. */
+  :where(.jsy .jsy-toolbar--bottom) {
+    align-items: end;
+  }
+  /* In view while the results below it scroll. Name the height of a bar that stays above it. */
+  @media (min-width: 47rem) and (min-height: 30rem) {
+    :where(.jsy .jsy-toolbar--sticky) {
+      position: sticky;
+      inset-block-start: calc(var(--jsy-toolbar-offset, 0px) - var(--_jsy-free-start, 0px));
+      z-index: var(--jsy-layer-sticky);
+      background-color: var(--jsy-color-canvas);
+    }
+    /* Going back with Shift and Tab never ends below the bar. The base styles read this. */
+    :where(:is(.jsy, .jsy *):has(> .jsy-toolbar--sticky)) {
+      --_jsy-room-toolbar: calc(var(--jsy-toolbar-offset, 0px) + var(--jsy-toolbar-height, 6.5rem));
+    }
+    :where(.jsy .jsy-toolbar--sticky) {
+      --_jsy-room-toolbar: initial;
+    }
+  }
+  /* At the bottom of the window until the end of its form comes into view, for Save and Discard. */
+  :where(.jsy .jsy-toolbar--sticky-end) {
+    border-block-end: 0;
+    background-color: var(--jsy-color-canvas);
+    transition:
+      opacity var(--jsy-motion-duration-panel) var(--jsy-motion-enter),
+      translate var(--jsy-motion-duration-panel) var(--jsy-motion-enter);
+  }
+  @starting-style {
+    :where(.jsy .jsy-toolbar--sticky-end) {
+      opacity: 0;
+      translate: 0 var(--jsy-motion-distance);
+    }
+  }
+  @media (min-height: 30rem) {
+    :where(.jsy .jsy-toolbar--sticky-end) {
+      position: sticky;
+      inset-block-end: calc(-1 * var(--_jsy-free-end, 0px));
+      z-index: var(--jsy-layer-bar);
+      /* Clear of the home bar of a phone. */
+      padding-block-end: max(var(--jsy-row-padding), env(safe-area-inset-bottom, 0px));
+    }
+    /* One bar at a time holds the lower edge. The menu of a phone waits at the end of the page.
+       Only the menu learns of it. A value on the whole page would make the browser draw everything again. */
+    :where(
+      .jsy:has(.jsy-toolbar--sticky-end:not([hidden], [hidden] *, dialog *, [popover] *))
+        :is(.jsy-navigation--bottom, .jsy-shell__sidebar)
+    ) {
+      --_jsy-menu-position: relative;
+    }
+    :where(:is(.jsy, .jsy *):has(> .jsy-toolbar--sticky-end)) {
+      --_jsy-room-toolbar-end: var(--jsy-toolbar-height, 6.5rem);
+    }
+    :where(.jsy .jsy-toolbar--sticky-end) {
+      --_jsy-room-toolbar-end: initial;
+    }
+  }
+  :where(.jsy .jsy-toolbar__end) {
+    margin-inline-start: auto;
+  }
+}

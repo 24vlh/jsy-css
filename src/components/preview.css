@@ -1,0 +1,93 @@
+@import "../layers.css";
+
+@layer jsy.components {
+  /* A card that shows a few silent seconds or a second picture before someone opens it. */
+  :where(.jsy .jsy-preview) {
+    position: relative;
+  }
+  :where(.jsy .jsy-preview__frame) {
+    position: relative;
+    display: block;
+    overflow: clip;
+    aspect-ratio: var(--jsy-media-ratio, 16 / 9);
+    background-color: var(--jsy-color-surface);
+  }
+  /* One link opens the film from anywhere on the card. */
+  :where(.jsy .jsy-preview__open) {
+    color: var(--jsy-color-text);
+    text-decoration: none;
+  }
+  :where(.jsy .jsy-preview__open)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: var(--jsy-radius-panel);
+  }
+  :where(.jsy .jsy-preview__open:focus-visible) {
+    outline: none;
+  }
+  :where(.jsy .jsy-preview__open:focus-visible)::after {
+    outline: var(--jsy-focus-width) solid var(--jsy-color-focus);
+    outline-offset: var(--jsy-focus-offset);
+  }
+  @media (hover: hover) {
+    :where(.jsy .jsy-preview:hover .jsy-preview__open) {
+      color: var(--jsy-color-action-hover);
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+  }
+}
+
+@layer jsy.joins {
+  :where(.jsy .jsy-preview__frame > video),
+  :where(
+    :where(
+        .jsy .jsy-preview__frame,
+        .jsy .jsy-preview__frame > :is(picture, .jsy-media),
+        .jsy .jsy-preview__frame > .jsy-media > picture
+      )
+      > :is(img, .jsy-media)
+  ) {
+    position: absolute;
+    inset: 0;
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    object-position: var(--jsy-media-position, center);
+  }
+  /* The first picture stays below, so a slow or missing preview changes nothing. */
+  :where(.jsy .jsy-preview__clip) {
+    opacity: 0;
+    transition: opacity var(--jsy-motion-duration-panel) var(--jsy-motion-leave);
+  }
+  :where(.jsy .jsy-preview[data-jsy-state="shown"] :where(.jsy-preview__clip)) {
+    opacity: 1;
+    transition: opacity var(--jsy-motion-duration-page) var(--jsy-motion-enter);
+  }
+  /* A finger cannot hover, and with reduced motion nothing starts by itself. Both get a button. */
+  :where(.jsy .jsy-preview__button) {
+    position: absolute;
+    z-index: 1;
+    inset-block-end: 0.5rem;
+    inset-inline-start: 0.5rem;
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    :where(
+      .jsy:not([data-jsy-motion="reduce"], [data-jsy-motion="reduce"] *) .jsy-preview__button
+    ) {
+      display: none;
+    }
+  }
+  :where(.jsy .jsy-preview__button[aria-pressed="false"] :where([data-jsy-for="shown"])),
+  :where(.jsy .jsy-preview__button[aria-pressed="true"] :where([data-jsy-for="still"])) {
+    display: none;
+  }
+  @media print {
+    :where(.jsy .jsy-preview__clip),
+    :where(.jsy .jsy-preview__button) {
+      display: none;
+    }
+  }
+}

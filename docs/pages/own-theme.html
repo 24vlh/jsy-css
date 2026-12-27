@@ -1,0 +1,39 @@
+<div class="guide-intro">
+  <p>Use the colour of your brand for links, main buttons and chosen items. Two colours are enough, one for light pages and one for dark ones.</p>
+</div>
+<div class="jsy-manual__examples">
+  <template data-example="One region in its own colour" data-note="Set the pair on the region itself. Everything inside follows and the signs for errors and success keep their own colours." data-quick>
+    <div class="jsy jsy-cluster" data-jsy-theme="custom" style="--jsy-theme-action:light-dark(#0b6e4f, #7fd8b4);--jsy-theme-on-action:light-dark(#ffffff, #1d1e1c)">
+      <button type="button" class="jsy-button jsy-button--primary">Join the crew</button>
+      <a class="jsy-link" href="./actions.html">See the next round</a>
+    </div>
+  </template>
+  <template data-example="Find a pair that people can read" data-note="Pick a colour and read the four checks. A link needs 4.5 to 1 on the page and a label needs the same on the button. Suggest the dark one keeps the hue and makes it lighter." data-wide data-full>
+    <!-- example -->
+  </template>
+</div>
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>One region in its own colour.</strong> The first value of each pair is for light, the second for dark.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Find a pair that people can read.</strong> Copy the four lines from the example into your own stylesheet and set <code>data-jsy-theme="custom"</code> on the body.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>data-jsy-theme="custom"</code></td><td>Tell a surface to use your pair instead of one of the seven themes.</td></tr>
+      <tr><td><code>--jsy-theme-action</code></td><td>The colour of links, main buttons, ticks and the chosen item. Hover, pressed and soft versions follow from it.</td></tr>
+      <tr><td><code>--jsy-theme-on-action</code></td><td>The colour of a label on a filled button.</td></tr>
+    </tbody>
+  </table>
+  <h2>Good to know</h2>
+  <ul>
+    <li>A bright brand colour is often too light for text on white. Use a darker shade here and keep the original for your logo.</li>
+    <li>A main button can stay black or white beside your colour. Add <code>.jsy-button--neutral</code>, as the page about <a class="jsy-link" href="./buttons.html">buttons</a> explains.</li>
+    <li>High contrast always uses yellow. Forced colours always use the choice of the person.</li>
+    <li>Keep red for errors. A red theme makes a delete button look like any other.</li>
+  </ul>
+  <a href="./typography.html">Choose text sizes →</a>
+</article>

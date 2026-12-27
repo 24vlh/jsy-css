@@ -1,0 +1,158 @@
+@import "../layers.css";
+
+@layer jsy.components {
+  :where(.jsy dl.jsy-metric, .jsy dl.jsy-facts) {
+    min-inline-size: 0;
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+  }
+  :where(.jsy .jsy-metric) {
+    padding: var(--jsy-inset);
+    border-radius: var(--jsy-radius-panel);
+    background-color: var(--jsy-color-group);
+    --jsy-color-ground: var(--jsy-color-group);
+    border: 1px solid var(--jsy-color-frame);
+  }
+  :where(.jsy .jsy-metric > *) {
+    --jsy-color-group: var(--jsy-color-canvas);
+  }
+  @container style(--jsy-color-group: var(--jsy-color-canvas)) {
+    :where(.jsy .jsy-metric > *) {
+      --jsy-color-group: var(--jsy-color-surface-soft);
+    }
+  }
+  :where(.jsy .jsy-metric > dt) {
+    font-weight: 600;
+  }
+  :where(.jsy .jsy-metric > dd) {
+    margin: var(--jsy-gap-inline) 0 0;
+    color: var(--jsy-color-text-muted);
+    font-size: var(--jsy-type-small);
+    line-height: var(--jsy-line-height-small);
+  }
+  :where(.jsy .jsy-metric > dt + dd) {
+    font-size: var(--jsy-type-title);
+    font-weight: 600;
+    line-height: var(--jsy-line-height-title);
+    letter-spacing: var(--jsy-tracking-title);
+    color: var(--jsy-color-text);
+  }
+  :where(.jsy .jsy-metric--positive > dt + dd) {
+    color: var(--jsy-color-positive);
+  }
+  :where(.jsy .jsy-metric--warning > dt + dd) {
+    color: var(--jsy-color-warning);
+  }
+  :where(.jsy .jsy-metric--negative > dt + dd) {
+    color: var(--jsy-color-negative);
+  }
+  /* A value of nine digits or more gets smaller instead of breaking in two. */
+  :where(.jsy .jsy-metric--long) {
+    container: jsy-metric / inline-size;
+  }
+  :where(.jsy .jsy-metric--long > dt + dd) {
+    font-size: clamp(var(--jsy-type-small), 12cqi, var(--jsy-type-title));
+    overflow-wrap: break-word;
+  }
+
+  :where(.jsy .jsy-facts > div) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.125em var(--jsy-gap);
+    padding-block: var(--jsy-row-padding);
+    border-block-end: 1px solid var(--jsy-color-border);
+  }
+  :where(.jsy .jsy-facts > div > dt) {
+    flex: 1 1 9em;
+    color: var(--jsy-color-text-muted);
+  }
+  :where(.jsy .jsy-facts > div > dd) {
+    flex: 2 1 14em;
+    margin: 0;
+    font-weight: 600;
+  }
+  :where(.jsy .jsy-facts--grid) {
+    display: grid;
+    inline-size: 100%;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--jsy-fact-column, 10em)), 1fr));
+    column-gap: var(--jsy-gap);
+  }
+  /* Keep a value and its action together, including when a long value wraps. */
+  :where(.jsy .jsy-facts--actions) {
+    display: grid;
+    grid-template-columns: fit-content(45%) minmax(0, 1fr);
+    column-gap: var(--jsy-gap-inline);
+    container: jsy-facts / inline-size;
+  }
+  :where(.jsy .jsy-facts--actions > div) {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    column-gap: inherit;
+    align-items: center;
+    padding-block: calc(var(--jsy-row-padding) / 2);
+  }
+  :where(.jsy .jsy-facts--actions > div > :is(dt, dd)) {
+    min-inline-size: 0;
+  }
+  :where(.jsy .jsy-facts--actions > div > dd) {
+    display: flex;
+    align-items: center;
+    gap: var(--jsy-gap-inline);
+    flex-wrap: wrap;
+  }
+  :where(.jsy .jsy-facts__value, .jsy .jsy-facts--actions > div > dd > .jsy-copy) {
+    flex: 1 1 6em;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+  :where(.jsy .jsy-facts--actions > div:last-child) {
+    border-block-end: 0;
+  }
+  @container jsy-facts (inline-size < 23em) {
+    :where(
+      .jsy .jsy-facts--actions > div:has(> dd > :is(.jsy-facts__value, .jsy-copy, button, a))
+    ) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @container jsy-facts (inline-size < 11em) {
+    :where(.jsy .jsy-facts--actions > div) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  :where(.jsy :is(.jsy-facts--stacked, .jsy-facts--grid) > div) {
+    flex-direction: column;
+  }
+  :where(.jsy :is(.jsy-facts--stacked, .jsy-facts--grid) > div > :is(dt, dd)) {
+    flex: none;
+  }
+
+  /* The disclosure already draws a closing line beneath the last fact. */
+  :where(.jsy .jsy-disclosure > .jsy-facts:not(.jsy-facts--grid):last-child > div:last-child) {
+    border-block-end: 0;
+  }
+
+  /* The following disclosure supplies the closing line. Draw separators above
+     each row and clip the first one so auto-fit needs no column count. */
+  :where(.jsy .jsy-facts) {
+    --_jsy-fact-start: initial;
+    --_jsy-fact-end: initial;
+    --_jsy-fact-pull: initial;
+  }
+  :where(.jsy .jsy-facts:has(+ :is(.jsy-disclosure, .jsy-accordion):not([hidden]))) {
+    --_jsy-fact-start: 1px solid var(--jsy-color-border);
+    --_jsy-fact-end: 0;
+    --_jsy-fact-pull: -1px;
+    overflow: visible clip;
+    row-gap: 1px;
+  }
+}
+
+@layer jsy.joins {
+  :where(.jsy .jsy-facts > div) {
+    border-block-start: var(--_jsy-fact-start, revert-layer);
+    border-block-end: var(--_jsy-fact-end, revert-layer);
+    margin-block-start: var(--_jsy-fact-pull, revert-layer);
+  }
+}

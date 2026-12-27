@@ -1,0 +1,383 @@
+@import "../layers.css";
+
+@layer jsy.patterns {
+  /* A list with a panel for the chosen item or for a form. A narrow window shows one of the two. */
+  :where(.jsy .jsy-panel-layout) {
+    container: jsy-panel-layout / inline-size;
+    min-inline-size: 0;
+  }
+  :where(.jsy .jsy-panel-layout__panes) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* For a list inside a page. An application window needs no frame. */
+  :where(.jsy .jsy-panel-layout--framed) {
+    overflow: clip;
+    border: 1px solid var(--jsy-color-border);
+    border-radius: var(--jsy-radius-panel);
+  }
+  :where(.jsy .jsy-panel-layout__list) {
+    min-inline-size: 0;
+    padding: var(--jsy-inset);
+  }
+  /* The heading of the list at the start and its main action at the end. */
+  :where(.jsy .jsy-list-tools) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+  }
+  :where(.jsy .jsy-list-tools > *) {
+    margin-block: 0;
+  }
+  /* A link stands on the line of the title. Its target reaches beyond the row and leaves its height alone. */
+  :where(.jsy .jsy-list-tools:has(> .jsy-link)) {
+    align-items: baseline;
+  }
+  :where(.jsy .jsy-list-tools > .jsy-link) {
+    margin-block: -0.5rem;
+  }
+  :where(.jsy .jsy-side-panel) {
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+    --_jsy-free-start: 0px;
+    --_jsy-free-end: 0px;
+    background-color: var(--jsy-color-canvas);
+  }
+  :where(.jsy .jsy-side-panel__header) {
+    position: sticky;
+    z-index: 1;
+    inset-block-start: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    min-block-size: calc(var(--jsy-control-target) + 1.25rem);
+    padding-inline: 1.25rem;
+    background-color: inherit;
+  }
+  :where(.jsy .jsy-side-panel__title) {
+    flex: 1;
+    min-inline-size: 0;
+    margin: 0;
+    font-size: var(--jsy-type-heading);
+    line-height: var(--jsy-line-height-heading);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+  :where(.jsy .jsy-side-panel__header > .jsy-icon) {
+    --jsy-icon-size: calc(1.375rem * var(--jsy-scale));
+    flex: none;
+    margin-inline-end: 0.375rem;
+    color: var(--jsy-color-text-muted);
+  }
+  /* The words and the signs in the header share the edges of the panel. */
+  :where(.jsy .jsy-side-panel__close) {
+    margin-inline-end: -0.625rem;
+  }
+  :where(.jsy .jsy-side-panel__back) {
+    margin-inline-start: -0.625rem;
+  }
+  :where(.jsy .jsy-side-panel__body) {
+    flex: 1;
+    min-inline-size: 0;
+    padding: 0.25rem 1.25rem 1.25rem;
+  }
+  :where(.jsy .jsy-side-panel__actions) {
+    position: sticky;
+    z-index: 1;
+    inset-block-end: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    padding: 0.75rem 1.25rem;
+    border-block-start: 1px solid var(--jsy-color-border);
+    background-color: inherit;
+  }
+  :where(.jsy .jsy-side-panel__actions > p) {
+    margin: 0;
+  }
+  /* An element of an application that holds nothing but the panel leaves the layout to it. */
+  :where(
+    .jsy
+      .jsy-panel-layout__panes
+      > :not([class]):has(> :is(.jsy-side-panel, .jsy-panel-layout__detail):only-child)
+  ) {
+    display: contents;
+  }
+  /* For a page as high as its window. The list and the panel scroll on their own. */
+  :where(.jsy .jsy-panel-layout--fill) {
+    block-size: 100%;
+    min-block-size: 0;
+  }
+  :where(.jsy .jsy-panel-layout--fill > .jsy-panel-layout__panes) {
+    block-size: 100%;
+    grid-template-rows: minmax(0, 1fr);
+  }
+  :where(.jsy .jsy-panel-layout--fill .jsy-panel-layout__list) {
+    overflow: auto;
+    /* A bar that stays in view goes to the very edge of the area that scrolls. */
+    --_jsy-free-start: var(--jsy-inset);
+    --_jsy-free-end: var(--jsy-inset);
+  }
+  :where(.jsy .jsy-panel-layout--fill .jsy-side-panel__body) {
+    overflow: auto;
+    min-block-size: 0;
+  }
+  @container jsy-panel-layout (inline-size < 56.25em) {
+    :where(.jsy .jsy-side-panel__header, .jsy .jsy-side-panel__actions) {
+      padding-inline: 1rem;
+    }
+    :where(.jsy .jsy-panel-layout__list, .jsy .jsy-side-panel__body) {
+      padding-inline: 1rem;
+    }
+  }
+  @container jsy-panel-layout (inline-size >= 56.25em) {
+    :where(.jsy .jsy-panel-layout__panes:has(.jsy-side-panel:not([hidden]))) {
+      grid-template-columns: minmax(0, 1fr) calc(var(--jsy-panel-width) * var(--jsy-scale));
+    }
+    :where(.jsy .jsy-side-panel) {
+      border-inline-start: 1px solid var(--jsy-color-frame);
+      background-color: var(--jsy-color-surface-soft);
+      --jsy-color-ground: var(--jsy-color-surface-soft);
+    }
+    :where(.jsy .jsy-side-panel > *) {
+      --jsy-color-group: var(--jsy-color-canvas);
+    }
+  }
+  /* Beside a long list the panel stays in view and its content scrolls between title and actions. */
+  @media screen and (height >= 30rem) {
+    @container jsy-panel-layout (inline-size >= 56.25em) {
+      :where(.jsy .jsy-panel-layout:not(.jsy-panel-layout--fill) .jsy-side-panel) {
+        --_jsy-panel-space: calc(100dvh - var(--jsy-sticky-offset, 0px));
+        position: sticky;
+        inset-block-start: var(--jsy-sticky-offset, 0px);
+        align-self: start;
+        min-block-size: min(100%, var(--_jsy-panel-space));
+        max-block-size: var(--_jsy-panel-space);
+      }
+      :where(.jsy .jsy-side-panel__body) {
+        overflow: auto;
+        min-block-size: 0;
+      }
+    }
+  }
+  /* A list with its details always in view. In a narrow space the details follow the list. */
+  :where(.jsy .jsy-panel-layout--split > .jsy-panel-layout__panes) {
+    gap: var(--jsy-gap);
+    align-items: start;
+  }
+  :where(.jsy .jsy-panel-layout--split > .jsy-panel-layout__panes > .jsy-panel-layout__list) {
+    padding: 0;
+  }
+  :where(.jsy .jsy-panel-layout__detail) {
+    min-inline-size: 0;
+    border-block-start: 1px solid var(--jsy-color-border);
+    padding-block-start: var(--jsy-gap);
+    scroll-margin-block: var(--jsy-gap);
+  }
+  /* Between the two, for a reader who gives one of them more room. The line is where the details begin. */
+  :where(.jsy .jsy-panel-layout__divider) {
+    display: none;
+    justify-items: center;
+    align-self: stretch;
+    position: relative;
+    border-radius: var(--jsy-radius-default);
+    color: var(--jsy-color-border-strong);
+    cursor: col-resize;
+    /* A finger that moves up or down scrolls the page, as it does everywhere else. */
+    touch-action: pan-y pinch-zoom;
+  }
+  :where(.jsy .jsy-panel-layout__divider)::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inline-size: 1px;
+    background-color: var(--jsy-color-border);
+  }
+  /* The grip stays in view beside a long list. */
+  :where(.jsy .jsy-panel-layout__divider)::after {
+    content: "";
+    position: sticky;
+    inset-block: 2rem;
+    align-self: center;
+    inline-size: 0.375rem;
+    block-size: min(2.5rem, 100%);
+    border-radius: 0.1875rem;
+    background-color: currentColor;
+  }
+  :where(.jsy .jsy-panel-layout__divider:is(:hover, :focus-visible, :active)) {
+    color: var(--jsy-color-action);
+  }
+  /* The same width as a number, with a slider for one step at a time. For an application where the exact
+     share matters. It stands above both, so it stays where it is while the list grows. Nothing of it is
+     there while the details follow the list. */
+  :where(.jsy .jsy-panel-layout__share) {
+    display: none;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 0.75rem;
+    margin-block-end: var(--jsy-gap-inline);
+    font-size: var(--jsy-type-small);
+    line-height: var(--jsy-line-height-small);
+  }
+  :where(.jsy .jsy-panel-layout__share > .jsy-range) {
+    flex: 1 1 8em;
+    inline-size: auto;
+    min-inline-size: 0;
+    max-inline-size: 16em;
+  }
+  :where(.jsy .jsy-panel-layout__share > [data-share]) {
+    min-inline-size: 4ch;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    text-align: end;
+  }
+  @container jsy-panel-layout (inline-size >= 42em) {
+    :where(.jsy .jsy-panel-layout--split > .jsy-panel-layout__panes) {
+      grid-template-columns: minmax(0, 9fr) minmax(0, 16fr);
+    }
+    :where(
+      .jsy
+        .jsy-panel-layout--split
+        > .jsy-panel-layout__panes:has(> .jsy-panel-layout__divider:not([hidden]))
+    ) {
+      column-gap: 0;
+      grid-template-columns:
+        minmax(0, var(--jsy-list-width, 36%)) calc(2 * var(--jsy-gap))
+        minmax(0, 1fr);
+    }
+    :where(.jsy .jsy-panel-layout__divider) {
+      display: grid;
+    }
+    :where(.jsy .jsy-panel-layout__share:not([hidden])) {
+      display: flex;
+    }
+    :where(.jsy .jsy-panel-layout__detail) {
+      padding-block-start: 0;
+      border-block-start: 0;
+      border-inline-start: 1px solid var(--jsy-color-border);
+      padding-inline-start: var(--jsy-gap);
+    }
+    /* Also when an application puts an element of its own around the details. */
+    :where(
+      .jsy
+        .jsy-panel-layout__panes:has(> .jsy-panel-layout__divider:not([hidden]))
+        > .jsy-panel-layout__detail,
+      .jsy
+        .jsy-panel-layout__panes:has(> .jsy-panel-layout__divider:not([hidden]))
+        > :not([class])
+        > .jsy-panel-layout__detail
+    ) {
+      border-inline-start: 0;
+      padding-inline-start: 0;
+    }
+  }
+  /* Beside a longer list the details stay in view. Longer than the window, they scroll on their own.
+     In an area that scrolls by itself nobody knows its height, so there they move with the list.
+     An application may put an element of its own around them, here too. */
+  @media screen and (height >= 30rem) {
+    @container jsy-panel-layout (inline-size >= 42em) {
+      :where(
+        .jsy
+          .jsy-panel-layout--split:not(
+            .jsy-panel-layout--fill,
+            .jsy-shell--window *,
+            dialog *,
+            [popover] *
+          )
+          > .jsy-panel-layout__panes
+          > .jsy-panel-layout__detail,
+        .jsy
+          .jsy-panel-layout--split:not(
+            .jsy-panel-layout--fill,
+            .jsy-shell--window *,
+            dialog *,
+            [popover] *
+          )
+          > .jsy-panel-layout__panes
+          > :not([class])
+          > .jsy-panel-layout__detail
+      ) {
+        position: sticky;
+        inset-block-start: var(--jsy-sticky-offset, 0px);
+        max-block-size: calc(100dvh - var(--jsy-sticky-offset, 0px));
+        overflow: auto;
+        /* The line of the focus needs room inside an area that scrolls. */
+        margin-block: -0.25rem;
+        margin-inline-end: -0.25rem;
+        padding-block: 0.25rem;
+        padding-inline-end: 0.25rem;
+        --_jsy-free-start: 0.25rem;
+        --_jsy-free-end: 0.25rem;
+      }
+      :where(
+        .jsy
+          .jsy-panel-layout--split:not(
+            .jsy-panel-layout--fill,
+            .jsy-shell--window *,
+            dialog *,
+            [popover] *
+          )
+          > .jsy-panel-layout__panes:has(> .jsy-panel-layout__divider:not([hidden]))
+          > .jsy-panel-layout__detail,
+        .jsy
+          .jsy-panel-layout--split:not(
+            .jsy-panel-layout--fill,
+            .jsy-shell--window *,
+            dialog *,
+            [popover] *
+          )
+          > .jsy-panel-layout__panes:has(> .jsy-panel-layout__divider:not([hidden]))
+          > :not([class])
+          > .jsy-panel-layout__detail
+      ) {
+        margin-inline-start: -0.25rem;
+        padding-inline-start: 0.25rem;
+      }
+    }
+  }
+  @media (forced-colors: active) {
+    :where(.jsy .jsy-panel-layout__divider)::before,
+    :where(.jsy .jsy-panel-layout__divider)::after {
+      background-color: ButtonText;
+    }
+  }
+  @media print {
+    :where(.jsy .jsy-side-panel__header, .jsy .jsy-side-panel__actions) {
+      position: static;
+    }
+    :where(.jsy .jsy-panel-layout--fill) {
+      block-size: auto;
+    }
+    :where(.jsy .jsy-panel-layout--fill :is(.jsy-panel-layout__list, .jsy-side-panel__body)) {
+      overflow: visible;
+    }
+  }
+}
+
+@layer jsy.joins {
+  /* Keep a focused control clear of the header and the actions of the panel, and of a bar that lies above them. */
+  :where(.jsy .jsy-side-panel__body :is(a, button, input, select, textarea, summary, [tabindex])) {
+    scroll-margin-block-start: var(--_jsy-room-masthead, calc(var(--jsy-control-target) + 2rem));
+    scroll-margin-block-end: var(--_jsy-room-consent, calc(var(--jsy-control-target) + 2rem));
+  }
+  @container jsy-panel-layout (inline-size < 56.25em) {
+    /* The panel covers the list. The list keeps its place and what was typed in it. */
+    :where(
+      .jsy .jsy-panel-layout__panes:has(.jsy-side-panel:not([hidden])) > .jsy-panel-layout__list
+    ) {
+      display: none;
+    }
+    :where(.jsy .jsy-side-panel__close) {
+      display: none;
+    }
+  }
+  @container jsy-panel-layout (inline-size >= 56.25em) {
+    :where(.jsy .jsy-side-panel__back) {
+      display: none;
+    }
+  }
+}

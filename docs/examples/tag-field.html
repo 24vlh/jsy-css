@@ -1,0 +1,44 @@
+<div id="sample" class="jsy" data-jsy-appearance="light">
+  <form class="jsy-stack jsy-measure" id="film-details" aria-label="Film details">
+    <div class="jsy-field" data-tags data-limit="5" data-known="tide, spring tide, storm, harbour, lock, lights, pilots, morning, repair, history">
+      <label class="jsy-field__label" for="film-tags">Tags <small data-room>Up to 5</small></label>
+      <input class="jsy-text-input" id="film-tags" name="tags" value="tide, harbour" autocomplete="off" aria-describedby="film-tags-hint">
+      <div class="jsy-combobox" hidden>
+        <div class="jsy-tag-field">
+          <ul class="jsy-tag-field__tags" aria-label="Chosen tags"></ul>
+          <input class="jsy-tag-field__input" id="film-tags-entry" type="text" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="film-tags-list" aria-describedby="film-tags-hint film-tags-error" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done">
+        </div>
+        <div class="jsy-combobox__list" id="film-tags-list" role="listbox" aria-label="Known tags" hidden></div>
+      </div>
+      <small class="jsy-field__hint" id="film-tags-hint" data-hint="Press Enter or a comma after each tag. A pasted list works too.">Separate the tags with commas.</small>
+      <span class="jsy-field__error" id="film-tags-error"></span>
+      <output class="jsy-sr-only"></output>
+    </div>
+    <div class="jsy-field" data-tags>
+      <label class="jsy-field__label" for="film-stations">Stations in this film</label>
+      <select class="jsy-select" id="film-stations" name="stations" multiple size="6">
+        <option value="north-basin" selected>North basin</option>
+        <option value="harbour-entrance">Harbour entrance</option>
+        <option value="south-quay">South quay</option>
+        <option value="outer-pier">Outer pier</option>
+        <option value="western-inlet">Western inlet</option>
+        <option value="east-channel">East channel</option>
+      </select>
+      <div class="jsy-combobox" hidden>
+        <div class="jsy-tag-field">
+          <ul class="jsy-tag-field__tags" aria-label="Chosen stations"></ul>
+          <input class="jsy-tag-field__input" id="film-stations-entry" type="text" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="film-stations-list" aria-describedby="film-stations-hint film-stations-error" autocomplete="off" spellcheck="false" enterkeyhint="done">
+        </div>
+        <div class="jsy-combobox__list" id="film-stations-list" role="listbox" aria-label="Stations" hidden></div>
+      </div>
+      <small class="jsy-field__hint" id="film-stations-hint" data-hint="Type a few letters or press ↓.">Hold Ctrl to choose several.</small>
+      <span class="jsy-field__error" id="film-stations-error"></span>
+      <output class="jsy-sr-only"></output>
+    </div>
+    <div class="jsy-cluster">
+      <button type="submit" class="jsy-button jsy-button--primary">Save details</button>
+      <button type="reset" class="jsy-button">Start again</button>
+      <output data-saved></output>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,27 @@
+<div id="sample" class="jsy" data-jsy-appearance="light">
+  <form class="jsy-shell jsy-shell--framed" aria-label="Shell layout">
+    <header class="jsy-shell__header">
+      <strong class="jsy-cluster"><!-- glyph Report -->Harbour reports</strong>
+      <button hidden type="button" class="jsy-button jsy-button--quiet jsy-shell__rail" aria-pressed="false" data-rail><!-- glyph Sidebar -->Compact rail</button>
+    </header>
+    <div class="jsy-shell__body">
+      <details class="jsy-shell__sidebar" open>
+        <summary>Menu</summary>
+        <nav class="jsy-navigation" aria-label="Reports">
+          <a class="jsy-navigation__item" href="#report-summary" aria-current="location"><!-- glyph Grid -->Stations</a>
+          <a class="jsy-navigation__item" href="./gallery.html"><!-- glyph Trend -->Gallery</a>
+          <a class="jsy-navigation__item" href="./article.html"><!-- glyph File -->Article</a>
+        </nav>
+      </details>
+      <section class="jsy-shell__content jsy-stack" id="report-summary" tabindex="-1">
+        <h3>Station summary</h3>
+        <p>Four of six stations sent a reading in the last 15 minutes. Harbour entrance and East channel are delayed.</p>
+        <div><a class="jsy-button jsy-button--primary" href="./panel.html">Inspect stations</a></div>
+      </section>
+    </div>
+    <footer class="jsy-shell__footer">
+      <small>Report time 10:30</small>
+      <span class="jsy-status jsy-status--warning">2 delayed</span>
+    </footer>
+  </form>
+</div>

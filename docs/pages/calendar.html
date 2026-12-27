@@ -1,0 +1,191 @@
+<div class="guide-intro">
+  <p>A calendar shows which day of the week it is, what lies between two days and where something is planned. Whoever knows the date can type it.</p>
+</div>
+<div class="jsy-manual__examples">
+  <template data-example="Days with a report" data-note="A month as an archive. Days with something to read are links with a dot. This needs no script." data-quick>
+    <div class="jsy-calendar">
+      <div class="jsy-calendar__main">
+        <div class="jsy-calendar__header"><strong class="jsy-calendar__title" id="archive-month">March 2026</strong></div>
+        <table class="jsy-calendar__month" aria-labelledby="archive-month">
+          <thead><tr><th scope="col" aria-label="Monday">Mo</th><th scope="col" aria-label="Tuesday">Tu</th><th scope="col" aria-label="Wednesday">We</th><th scope="col" aria-label="Thursday">Th</th><th scope="col" aria-label="Friday">Fr</th><th scope="col" aria-label="Saturday">Sa</th><th scope="col" aria-label="Sunday">Su</th></tr></thead>
+          <tbody>
+            <tr>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td><span class="jsy-calendar__day">1</span></td>
+            </tr>
+            <tr>
+              <td><a class="jsy-calendar__day" href="./activity-reports.html" aria-label="2 March, 1 report">2<span class="jsy-calendar__mark"></span></a></td>
+              <td><a class="jsy-calendar__day" href="./activity-reports.html" aria-label="3 March, 2 reports">3<span class="jsy-calendar__mark"></span></a></td>
+              <td><span class="jsy-calendar__day">4</span></td>
+              <td><a class="jsy-calendar__day" href="./activity-reports.html" aria-label="5 March, 1 report">5<span class="jsy-calendar__mark"></span></a></td>
+              <td><span class="jsy-calendar__day">6</span></td>
+              <td><span class="jsy-calendar__day">7</span></td>
+              <td><span class="jsy-calendar__day">8</span></td>
+            </tr>
+            <tr>
+              <td><a class="jsy-calendar__day" href="./activity-reports.html" aria-label="9 March, 1 report">9<span class="jsy-calendar__mark"></span></a></td>
+              <td><a class="jsy-calendar__day" href="./activity-reports.html" aria-label="10 March, 1 report">10<span class="jsy-calendar__mark"></span></a></td>
+              <td><span class="jsy-calendar__day">11</span></td>
+              <td><a class="jsy-calendar__day" href="./activity-reports.html" aria-label="12 March, 3 reports">12<span class="jsy-calendar__mark"></span></a></td>
+              <td><span class="jsy-calendar__day">13</span></td>
+              <td><span class="jsy-calendar__day">14</span></td>
+              <td><span class="jsy-calendar__day">15</span></td>
+            </tr>
+            <tr>
+              <td><a class="jsy-calendar__day" href="./activity-reports.html" aria-current="date" aria-label="16 March, 1 report">16<span class="jsy-calendar__mark"></span></a></td>
+              <td><span class="jsy-calendar__day">17</span></td>
+              <td><span class="jsy-calendar__day">18</span></td>
+              <td><span class="jsy-calendar__day">19</span></td>
+              <td><span class="jsy-calendar__day">20</span></td>
+              <td><span class="jsy-calendar__day">21</span></td>
+              <td><span class="jsy-calendar__day">22</span></td>
+            </tr>
+            <tr>
+              <td><span class="jsy-calendar__day">23</span></td>
+              <td><span class="jsy-calendar__day">24</span></td>
+              <td><span class="jsy-calendar__day">25</span></td>
+              <td><span class="jsy-calendar__day">26</span></td>
+              <td><span class="jsy-calendar__day">27</span></td>
+              <td><span class="jsy-calendar__day">28</span></td>
+              <td><span class="jsy-calendar__day">29</span></td>
+            </tr>
+            <tr>
+              <td><span class="jsy-calendar__day">30</span></td>
+              <td><span class="jsy-calendar__day">31</span></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </template>
+  <template data-example="A chosen period" data-note="The band shows how long it is. The first and the last day are filled.">
+    <div class="jsy-calendar">
+      <div class="jsy-calendar__main">
+        <div class="jsy-calendar__header"><strong class="jsy-calendar__title" id="band-month">March 2026</strong></div>
+        <table class="jsy-calendar__month" aria-labelledby="band-month">
+          <thead><tr><th scope="col" aria-label="Monday">Mo</th><th scope="col" aria-label="Tuesday">Tu</th><th scope="col" aria-label="Wednesday">We</th><th scope="col" aria-label="Thursday">Th</th><th scope="col" aria-label="Friday">Fr</th><th scope="col" aria-label="Saturday">Sa</th><th scope="col" aria-label="Sunday">Su</th></tr></thead>
+          <tbody>
+            <tr>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td><span class="jsy-calendar__day">1</span></td>
+            </tr>
+            <tr>
+              <td><span class="jsy-calendar__day">2</span></td>
+              <td><span class="jsy-calendar__day">3</span></td>
+              <td><span class="jsy-calendar__day">4</span></td>
+              <td data-jsy-range="start"><span class="jsy-calendar__day">5</span></td>
+              <td data-jsy-range="middle"><span class="jsy-calendar__day">6</span></td>
+              <td data-jsy-range="middle"><span class="jsy-calendar__day">7</span></td>
+              <td data-jsy-range="middle"><span class="jsy-calendar__day">8</span></td>
+            </tr>
+            <tr>
+              <td data-jsy-range="middle"><span class="jsy-calendar__day">9</span></td>
+              <td data-jsy-range="middle"><span class="jsy-calendar__day">10</span></td>
+              <td data-jsy-range="middle"><span class="jsy-calendar__day">11</span></td>
+              <td data-jsy-range="end"><span class="jsy-calendar__day">12</span></td>
+              <td><span class="jsy-calendar__day">13</span></td>
+              <td><span class="jsy-calendar__day">14</span></td>
+              <td><span class="jsy-calendar__day">15</span></td>
+            </tr>
+            <tr>
+              <td><span class="jsy-calendar__day">16</span></td>
+              <td><span class="jsy-calendar__day">17</span></td>
+              <td><span class="jsy-calendar__day">18</span></td>
+              <td><span class="jsy-calendar__day">19</span></td>
+              <td><span class="jsy-calendar__day">20</span></td>
+              <td><span class="jsy-calendar__day">21</span></td>
+              <td><span class="jsy-calendar__day">22</span></td>
+            </tr>
+            <tr>
+              <td><span class="jsy-calendar__day">23</span></td>
+              <td><span class="jsy-calendar__day">24</span></td>
+              <td><span class="jsy-calendar__day">25</span></td>
+              <td><span class="jsy-calendar__day">26</span></td>
+              <td><span class="jsy-calendar__day">27</span></td>
+              <td><span class="jsy-calendar__day">28</span></td>
+              <td><span class="jsy-calendar__day">29</span></td>
+            </tr>
+            <tr>
+              <td><span class="jsy-calendar__day">30</span></td>
+              <td><span class="jsy-calendar__day">31</span></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </template>
+  <template data-example="A period and a publishing plan" data-note="Type two dates, choose them in the calendar or take a ready-made period. Below, turn the months and add an entry. On a phone the plan becomes a list of the days that count. Today is always 16 March 2026 here." data-wide data-full>
+    <!-- example -->
+  </template>
+</div>
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Days with a report.</strong> A month is a table with one column for each day of the week. Cells before the first and after the last day stay empty.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>A period and a publishing plan.</strong> The <a href="./date-time.html">native date field</a> stays, so typing always works and the browser checks the date. The button beside it opens the calendar in a <a href="./popovers.html">popover</a>.</p>
+  <!-- implementation -->
+  <h2>Keyboard</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Key</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td>Arrow keys</td><td>One day or one week</td></tr>
+      <tr><td>Home and End</td><td>First or last day of the week</td></tr>
+      <tr><td>Page Up and Page Down</td><td>One month, with Shift one year</td></tr>
+      <tr><td>Enter or Space</td><td>Choose the day</td></tr>
+      <tr><td>Escape</td><td>Close and return to the button</td></tr>
+    </tbody>
+  </table>
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-calendar</code></td><td>Hold a month, with ready-made periods if they help. Put it on the page or directly inside <code>.jsy-popover</code>.</td></tr>
+      <tr><td><code>.jsy-calendar__main</code></td><td>Hold the header, the month and the footer.</td></tr>
+      <tr><td><code>.jsy-calendar__presets</code></td><td>Hold buttons such as Last 30 days. They stand beside the month, or above it where there is little room. Set <code>aria-pressed</code> on the one that matches.</td></tr>
+      <tr><td><code>.jsy-calendar__header</code></td><td>Hold the name of the month and the buttons to turn it.</td></tr>
+      <tr><td><code>.jsy-calendar__title</code></td><td>Name the month and the year. With <code>aria-live="polite"</code> a new month is announced.</td></tr>
+      <tr><td><code>.jsy-calendar__footer</code></td><td>Say what is chosen in words and close the calendar.</td></tr>
+      <tr><td><code>.jsy-calendar__month</code></td><td>Use a table with one column for each day of the week. Set <code>data-jsy-turn</code> to <code>forward</code> or <code>back</code> on its body when the month changes.</td></tr>
+      <tr><td><code>.jsy-calendar__day</code></td><td>Use a button to choose, a link to open or a <code>span</code> to read. Set <code>aria-current="date"</code> on today, <code>aria-pressed="true"</code> on every chosen day and <code>disabled</code> outside the limits.</td></tr>
+      <tr><td><code>.jsy-calendar__mark</code></td><td>Mark a day with a dot. Say the reason in the name of the day.</td></tr>
+      <tr><td><code>data-jsy-range</code></td><td>Set it on the cell of each chosen day: <code>start</code>, <code>middle</code> or <code>end</code>, and <code>start end</code> for a single day. <code>preview</code> shows what the next choice would include.</td></tr>
+      <tr><td><code>.jsy-calendar--plan</code></td><td>Show entries in large cells. In a narrow space only days with entries remain, one below the other.</td></tr>
+      <tr><td><code>.jsy-calendar__date</code></td><td>Hold the date of a cell in a <code>time</code> element.</td></tr>
+      <tr><td><code>.jsy-calendar__weekday</code></td><td>Name the day of the week. It shows only in the list.</td></tr>
+      <tr><td><code>.jsy-calendar__entries</code></td><td>List the entries of one day.</td></tr>
+      <tr><td><code>.jsy-calendar__entry</code></td><td>Link to one entry. Set <code>data-jsy-state</code> to <code>published</code>, <code>planned</code> or <code>draft</code> and write the same word beside the time.</td></tr>
+    </tbody>
+  </table>
+  <h2>What your page does</h2>
+  <p>Save <a href="./example-calendar.js" download>example-calendar.js</a> beside the HTML for the calendars, the periods and the plan. Without it the native date fields and the plan of this month remain.</p>
+  <ul>
+    <li>Set the same limits on the field and in the calendar.</li>
+    <li>Make the month one stop for the Tab key: <code>tabindex="0"</code> on one day and <code>-1</code> on the others.</li>
+    <li>Move the focus to the chosen day when the calendar opens. The browser returns it to the button when the calendar closes.</li>
+    <li>Accept two days in any order. The earlier one is the start.</li>
+    <li>Name the time zone wherever a time decides when something appears.</li>
+    <li>Start the week on the day that is usual for the reader.</li>
+  </ul>
+  <a href="./date-time.html">Use the date field alone →</a>
+</article>

@@ -1,0 +1,52 @@
+<div class="guide-intro">
+  <p>Show who wrote, changed or owns something. A picture helps to recognise a person, the name says who it is.</p>
+</div>
+<div class="jsy-manual__examples">
+  <template data-example="Who and when" data-note="Use this row for the author of an article, a comment or a change." data-quick>
+    <div class="jsy-person">
+      <span class="jsy-avatar" data-jsy-tone="3" aria-hidden="true">IR</span>
+      <span class="jsy-person__text">
+        <span class="jsy-person__name">Ines Roy</span>
+        <span class="jsy-person__detail">Tide reader · <time datetime="2026-05-16T08:15">16 May, 08:15</time></span>
+      </span>
+    </div>
+  </template>
+  <template data-example="Sizes and shapes" data-note="Small in a dense list, large on a profile. A team or a machine has corners.">
+    <div class="jsy-cluster">
+      <span class="jsy-avatar jsy-avatar--small" data-jsy-tone="1" aria-hidden="true">NB</span>
+      <span class="jsy-avatar" data-jsy-tone="5" aria-hidden="true">PV</span>
+      <span class="jsy-avatar jsy-avatar--large" data-jsy-tone="6" aria-hidden="true">OK</span>
+      <span class="jsy-avatar jsy-avatar--large jsy-avatar--square" aria-hidden="true"><!-- glyph Laptop --></span>
+    </div>
+  </template>
+  <template data-example="A team and its people" data-note="The picture of Nadia Berg covers the initials. If the file is missing, the initials are already there. Three people and a number are enough for a stack." data-wide data-full>
+    <!-- example -->
+  </template>
+</div>
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Who and when.</strong> The avatar is decoration beside the name, so it is hidden from screen readers.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>A team and its people.</strong> No script is needed.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-avatar</code></td><td>Hold two initials or one icon. Put an <code>img</code> with <code>alt=""</code> after them. It covers the initials when it loads.</td></tr>
+      <tr><td><code>.jsy-avatar--small</code>, <code>.jsy-avatar--large</code></td><td>28px and 64px at the usual text size. The default is 40px.</td></tr>
+      <tr><td><code>.jsy-avatar--square</code></td><td>Show a team, a place or a machine.</td></tr>
+      <tr><td><code>.jsy-avatar--more</code></td><td>Say how many people are not shown.</td></tr>
+      <tr><td><code>data-jsy-tone</code></td><td>Give a person one of six tones, <code>1</code> to <code>6</code>. Work it out from the account number, so it never changes. Without it the avatar takes the theme colour.</td></tr>
+      <tr><td><code>.jsy-avatar-stack</code></td><td>A list of small avatars that overlap. Name the list and give each person a hidden name.</td></tr>
+      <tr><td><code>.jsy-dot</code></td><td>Inside an avatar it marks who is here. Say it in words too.</td></tr>
+      <tr><td><code>.jsy-person</code></td><td>One row with avatar, words and an optional end.</td></tr>
+      <tr><td><code>.jsy-person__text</code></td><td>Hold the name and the detail. Long names wrap.</td></tr>
+      <tr><td><code>.jsy-person__name</code></td><td>The name, as text or as a link to the profile.</td></tr>
+      <tr><td><code>.jsy-person__detail</code></td><td>One quiet line with role, place or time.</td></tr>
+      <tr><td><code>.jsy-person__end</code></td><td>One action or state at the end of the row.</td></tr>
+    </tbody>
+  </table>
+  <a href="./small-text.html">Add a count or a key →</a>
+</article>

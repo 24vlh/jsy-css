@@ -1,0 +1,38 @@
+<div id="sample" class="jsy jsy-stack" data-jsy-appearance="light" data-embeds>
+  <label class="jsy-field jsy-measure" hidden><span class="jsy-field__label">Preview a state</span>
+    <select class="jsy-select" name="state">
+      <option value="poster">Before the film</option>
+      <option value="loading">Loading</option>
+      <option value="playing">The film is ready</option>
+      <option value="blocked">Blocked by the browser or the network</option>
+      <option value="missing">No longer available</option>
+    </select>
+  </label>
+  <output class="jsy-sr-only"></output>
+  <figure class="jsy-embed" data-jsy-state="poster" data-player="./frame-player.html">
+    <div class="jsy-embed__frame">
+      <a class="jsy-poster" href="./frame-player.html">
+        <img src="./films/north-basin.png" alt="" width="960" height="540">
+        <span class="jsy-poster__play"><!-- glyph Play --><span class="jsy-spinner jsy-embed__wait" aria-hidden="true"></span></span>
+        <span class="jsy-sr-only">Play First light at North basin, 12 seconds, from Harbour Films</span>
+      </a>
+      <div class="jsy-state__message" data-jsy-for="blocked">
+        <span class="jsy-state__sign jsy-state__sign--warning"><!-- glyph Warning --></span>
+        <h4>The player did not start</h4>
+        <p>A filter in your browser or your network may block Harbour Films.</p>
+        <div class="jsy-state__actions"><button type="button" class="jsy-button" data-again>Try again</button><a class="jsy-link jsy-link--action" href="./frame-player.html">Watch it there</a></div>
+      </div>
+      <div class="jsy-state__message" data-jsy-for="missing">
+        <span class="jsy-state__sign"><!-- glyph Film --></span>
+        <h4>This film is no longer available</h4>
+        <p>Harbour Films removed it. Our own recording shows the same morning.</p>
+        <div class="jsy-state__actions"><a class="jsy-link jsy-link--action" href="./video.html">Open our recording</a></div>
+      </div>
+    </div>
+    <figcaption class="jsy-stack jsy-stack--tight">
+      <h3 class="jsy-embed__title">First light at North basin</h3>
+      <p class="jsy-embed__source">The film takes 12 seconds and plays from Harbour Films. That site learns your address as soon as you press Play, not before. <a class="jsy-link" href="./frame-player.html">Watch it on Harbour Films</a></p>
+      <label class="jsy-choice" data-always hidden><input class="jsy-checkbox" type="checkbox">Always load films from Harbour Films on this site</label>
+    </figcaption>
+  </figure>
+</div>

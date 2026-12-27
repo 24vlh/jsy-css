@@ -1,0 +1,50 @@
+<div class="guide-intro">
+  <p>Identify the selected record above its detail view. Show how each version differs and report where a recovered copy was saved.</p>
+</div>
+<div class="jsy-manual__examples">
+  <template data-example="First changed message" data-note="Keep the source name next to each value when a narrow inspector stacks the pair." data-quick>
+    <!-- demo record-pair -->
+  </template>
+  <template data-example="Recovery outcomes" data-note="These four sample outcomes distinguish what remains at the source, what was verified and which copy is active.">
+    <!-- demo recovery-receipt -->
+  </template>
+  <template data-example="Inspect and recover a record" data-note="Read a log without adding it to a recovery. Check both Basin logs, open Pier survey and filter by Pier. Compare the messages, then review which two logs will be copied." data-wide data-full>
+    <!-- example -->
+  </template>
+</div>
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>First changed message.</strong> Keep the source name next to each value when a narrow inspector stacks the pair.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Inspect and recover a record.</strong> Identify the selected record above its detail view. Show how each version differs and report where a recovered copy was saved.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-panel-layout</code></td><td>Scope a list and what is shown beside it.</td></tr>
+      <tr><td><code>.jsy-panel-layout--split</code></td><td>Add to <code>.jsy-panel-layout</code> to keep the details in view beside a longer list. Longer than the window, they scroll on their own. In a narrow space they follow the list.</td></tr>
+      <tr><td><code>.jsy-panel-layout__detail</code></td><td>Place the selected record’s content in the detail region.</td></tr>
+      <tr><td><code>.jsy-collection__row</code></td><td>Align the selection control and item action on the same row.</td></tr>
+      <tr><td><code>.jsy-collection__item</code></td><td>Make the entry a full-size destination within the row.</td></tr>
+      <tr><td><code>.jsy-panel-layout__divider</code></td><td>Place between the list and the details when the reader may change their widths. <a href="./list-details.html">List with details</a> explains it.</td></tr>
+      <tr><td><code>.jsy-panel-layout__list</code></td><td>Contain the selectable records.</td></tr>
+      <tr><td><code>.jsy-panel-layout__panes</code></td><td>Place the list and the details beside each other from 42em.</td></tr>
+      <tr><td><code>.jsy-comparison</code></td><td>Group rows that compare the same property across alternatives.</td></tr>
+      <tr><td><code>.jsy-comparison__field</code></td><td>Label the property being compared.</td></tr>
+      <tr><td><code>.jsy-comparison__row</code></td><td>Keep a single field and its values together when columns stack.</td></tr>
+      <tr><td><code>.jsy-comparison__values</code></td><td>Lay out the values for one property.</td></tr>
+      <tr><td><code>.jsy-comparison__values--pair</code></td><td>Use two value slots for the original and proposed values.</td></tr>
+      <tr><td><code>.jsy-status</code></td><td>Present a short state in text with an accompanying indicator.</td></tr>
+      <tr><td><code>.jsy-status--positive</code></td><td>Identify a successful or healthy state.</td></tr>
+      <tr><td><code>.jsy-status--warning</code></td><td>Identify a condition that needs attention.</td></tr>
+    </tbody>
+  </table>
+  <h2>Build a record inspector</h2>
+  <p>Load <code>all.css</code> or use the individual stylesheets in Code. Save <a href="./example-record-inspector.js" download>example-record-inspector.js</a> beside the copied HTML to enable the interactive example.</p>
+  <p>Use a checkbox for membership and a separate button with <code>aria-current</code> for inspection. Place the list and the details in <code>.jsy-panel-layout__panes</code>. On a narrow surface Return to list goes back to the record or to the search if it is hidden.</p>
+  <p>Find a message and move between matches. A preview uses the inspected archive alone. Review includes all checked archives, even hidden ones. Copy two to practise a partial transfer. Reopen the review to resume pending work and verify the destination. The tray lasts until reload.</p>
+  <p>Without scripts the two examples below the workspace still explain the comparison and receipt. The host supplies version identity, search rules, permissions, storage and verification.</p>
+  <a href="./transfers.html">Explore transfer recovery →</a>
+</article>

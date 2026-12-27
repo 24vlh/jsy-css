@@ -1,0 +1,94 @@
+@import "../layers.css";
+
+@layer jsy.patterns {
+  :where(.jsy .jsy-invitation) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    min-inline-size: 0;
+    container: jsy-invitation / inline-size;
+    border: 1px solid var(--jsy-color-frame);
+    border-radius: var(--jsy-radius-panel);
+    background-color: var(--jsy-color-group);
+    --jsy-color-ground: var(--jsy-color-group);
+    color: var(--jsy-color-text);
+    scroll-margin-block-start: var(--jsy-gap);
+  }
+  :where(.jsy .jsy-invitation--accent) {
+    background-color: var(--jsy-color-action-soft);
+    --jsy-color-ground: var(--jsy-color-action-soft);
+    box-shadow: inset 0 0 0 var(--jsy-line-state) var(--jsy-color-action);
+  }
+  :where(.jsy .jsy-invitation > *) {
+    --jsy-color-group: var(--jsy-color-canvas);
+  }
+  @container style(--jsy-color-group: var(--jsy-color-canvas)) {
+    :where(.jsy .jsy-invitation:not(.jsy-invitation--accent) > *) {
+      --jsy-color-group: var(--jsy-color-surface-soft);
+    }
+  }
+  :where(.jsy .jsy-invitation__layout) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--jsy-gap);
+    padding: var(--jsy-inset);
+  }
+  :where(.jsy .jsy-invitation__body) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--jsy-gap-inline);
+    min-inline-size: 0;
+  }
+  :where(.jsy .jsy-invitation__body > *) {
+    min-inline-size: 0;
+    margin: 0;
+  }
+  :where(.jsy .jsy-invitation__body > .jsy-actions:last-child) {
+    margin-block-start: auto;
+  }
+  :where(.jsy .jsy-invitation__aside) {
+    min-inline-size: 0;
+    align-self: center;
+  }
+  :where(.jsy .jsy-invitation__title) {
+    font-size: clamp(1.5em, 4.5cqi, 2.5em);
+    line-height: var(--jsy-line-height-display);
+    text-wrap: balance;
+  }
+  :where(.jsy .jsy-invitation__media) {
+    align-self: center;
+    min-inline-size: 0;
+    margin: 0;
+  }
+  :where(.jsy .jsy-invitation__strip) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 4.5rem), 1fr));
+    gap: 0.25em;
+  }
+  @container jsy-invitation (min-width: 44em) {
+    :where(.jsy .jsy-invitation__layout:has(> .jsy-invitation__media)) {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: center;
+      column-gap: var(--jsy-inset);
+    }
+    :where(.jsy .jsy-invitation__layout:has(> .jsy-invitation__aside)) {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 4fr);
+      column-gap: var(--jsy-inset);
+    }
+  }
+}
+
+@layer jsy.joins {
+  :where(
+    :where(
+        .jsy .jsy-invitation__strip,
+        .jsy .jsy-invitation__strip > :is(picture, .jsy-media),
+        .jsy .jsy-invitation__strip > .jsy-media > picture
+      )
+      > :is(img, .jsy-media)
+  ) {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    border-radius: var(--jsy-radius-default);
+  }
+}

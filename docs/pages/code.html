@@ -1,0 +1,90 @@
+<div class="guide-intro">
+  <p>Let readers inspect, compare and copy exact source text. Use inline code for short names and values.</p>
+</div>
+<div class="jsy-manual__examples">
+  <template data-example="One expression" data-note="Use inline code for short fragments that belong in a sentence. Reserve a code panel for material that needs its original layout." data-quick data-wide>
+    <div class="jsy-prose">
+      <p>Skip the reading when <code>height === null</code>. Zero is a valid height.</p>
+    </div>
+  </template>
+  <template data-example="A value to copy" data-note="Choose the button. It says Copied for a moment. If copying is not allowed, the value is selected for you." data-script="copy-value" data-wide>
+    <div class="jsy-copy">
+      <code class="jsy-copy__value">gauge read <span class="jsy-whole">--station</span> harbour</code>
+      <button class="jsy-button jsy-button--quiet" type="button" aria-label="Copy the command" hidden data-copy-value><!-- glyph Copy --><span class="jsy-sr-only"></span></button>
+    </div>
+  </template>
+  <template data-example="An address to copy" data-note="Make the window narrow. A line ends after a stroke or a dot, or before the port, and the port stays in one piece." data-script="copy-value" data-anchor="address" data-wide>
+    <div class="jsy-copy">
+      <code class="jsy-copy__value"><span class="jsy-whole">http://<wbr>192.<wbr>168.<wbr>1.<wbr>20<wbr>:8096/<wbr>readings</span></code>
+      <button class="jsy-button jsy-button--quiet" type="button" aria-label="Copy the address" hidden data-copy-value><!-- glyph Copy --><span class="jsy-sr-only"></span></button>
+    </div>
+  </template>
+  <template data-example="A long command" data-note="Make the window narrow. The lines break at spaces and every option stays in one piece." data-anchor="command" data-wide>
+    <figure class="jsy-code">
+      <figcaption class="jsy-code__filename">Copy the readings of one winter</figcaption>
+      <pre class="jsy-code__source"><code>gauge export <span class="jsy-whole">--station</span> harbour <span class="jsy-whole">--from</span> <span class="jsy-whole">1961-11-01</span> <span class="jsy-whole">--to</span> <span class="jsy-whole">1962-03-31</span> <span class="jsy-whole">--with-corrections</span> <span class="jsy-whole">--file</span> <span class="jsy-whole">/archive/harbour-winter-1962.csv</span></code></pre>
+    </figure>
+  </template>
+  <template data-example="Added, removed and marked lines" data-note="A sign, a bar and a quiet colour. Copy the lines: the signs and the numbers stay out." data-wide>
+    <figure class="jsy-code">
+      <figcaption class="jsy-code__filename">format-height.js</figcaption>
+      <pre class="jsy-code__source jsy-code__source--numbered"><code><span class="jsy-code__line">function formatHeight(metres) {</span>
+    <del class="jsy-code__line jsy-code__line--removed">  return metres.toFixed(1);</del>
+    <ins class="jsy-code__line jsy-code__line--added">  if (metres === null) return "No reading";</ins>
+    <ins class="jsy-code__line jsy-code__line--added">  return `${metres.toFixed(1)} m`;</ins>
+    <span class="jsy-code__line">}</span>
+    <mark class="jsy-code__line jsy-code__line--marked">formatHeight(readings.at(-1));</mark></code></pre>
+    </figure>
+  </template>
+  <template data-example="Inspect two source files" data-note="Compare the formatter with a two-file calculation. Select mean.js under Check the mean, then open Full preview. Turn off Wrap lines to inspect long lines at their original length." data-wide data-full>
+    <!-- example -->
+  </template>
+  <template data-example="Numbered lines and syntax colours" data-note="Select the two lines. The browser generates the line numbers separately, so only the comment and assignment belong to the source." data-wide>
+    <figure class="jsy-code">
+      <figcaption class="jsy-code__filename">missing-value.js</figcaption>
+      <pre class="jsy-code__source jsy-code__source--numbered" dir="ltr"><code><span class="jsy-code__line"><span class="jsy-code__comment">// A gap in the record</span></span>
+    <span class="jsy-code__line"><span class="jsy-code__keyword">const</span> missing = <span class="jsy-code__literal">"No reading"</span>;</span></code></pre>
+    </figure>
+  </template>
+</div>
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>One expression.</strong> Use inline code for short fragments that belong in a sentence. Reserve a code panel for material that needs its original layout.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Inspect two source files.</strong> Put literal text in a code element inside a preformatted block. Escape angle brackets and copy the original text so line numbers never become part of a file.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-code</code></td><td>Frame a source listing and its optional file controls.</td></tr>
+      <tr><td><code>.jsy-code__filename</code></td><td>Name a file when the listing has no toolbar.</td></tr>
+      <tr><td><code>.jsy-code__header</code></td><td>Place the filename and actions above the listing.</td></tr>
+      <tr><td><code>.jsy-code__source</code></td><td>Apply to the preformatted text. Long lines wrap by default.</td></tr>
+      <tr><td><code>.jsy-whole</code></td><td>Keep a word in one piece, such as an option, a path or a date. It moves to the next line and breaks only when it is longer than a line. Code in a sentence needs no class. Inside a longer one, such as an address, put <code>&lt;wbr&gt;</code> at the places where a line may end.</td></tr>
+      <tr><td><code>.jsy-code__tools</code></td><td>Keep actions such as Copy together beside the title.</td></tr>
+      <tr><td><code>.jsy-code__source--scroll</code></td><td>Keep lines intact and scroll horizontally inside the listing.</td></tr>
+      <tr><td><code>.jsy-code__source--numbered</code></td><td>Add to <code>pre.jsy-code__source</code> to number each <code>.jsy-code__line</code> in the listing.</td></tr>
+      <tr><td><code>.jsy-code__line</code></td><td>Wrap each logical line in a <code>span</code> inside <code>code</code>. With <code>.jsy-code__source--numbered</code> on the <code>pre</code>, a wrapped line keeps its number. Leave the line breaks in the source text.</td></tr>
+      <tr><td><code>.jsy-code__keyword</code></td><td>Wrap a language keyword such as <code>const</code> in a span for emphasis. You or a syntax highlighter must identify the token.</td></tr>
+      <tr><td><code>.jsy-code__literal</code></td><td>Wrap a value such as a quoted string. Keep its quotes, escapes and spaces inside the source.</td></tr>
+      <tr><td><code>.jsy-code__comment</code></td><td>Mark the comment including its delimiters. Comments use the muted text colour and remain part of the copied file.</td></tr>
+      <tr><td><code>.jsy-copy</code></td><td>Frame one value to copy, such as a command, an address or a key that is shown once.</td></tr>
+      <tr><td><code>.jsy-copy__value</code></td><td>Hold the exact value. It wraps and can be selected by hand.</td></tr>
+      <tr><td><code>.jsy-button--copied</code></td><td>Add to the button for a moment after copying. Show the word Copied beside its sign.</td></tr>
+      <tr><td><code>.jsy-code__line--added</code></td><td>Mark a new line. Use it on an <code>ins</code> element together with <code>.jsy-code__line</code>.</td></tr>
+      <tr><td><code>.jsy-code__line--removed</code></td><td>Mark a line that is gone. Use it on a <code>del</code> element. It takes no number, because the new file does not have it.</td></tr>
+      <tr><td><code>.jsy-code__line--marked</code></td><td>Point at the line that the text talks about. Use it on a <code>mark</code> element.</td></tr>
+    </tbody>
+  </table>
+  <h2>Copy the source</h2>
+  <p>Give the figure a filename or short description. Put the exact source inside <code>&lt;pre&gt;&lt;code&gt;</code> and escape any HTML. Display wrapping leaves indentation and line breaks intact.</p>
+  <h2>Keep an option in one piece</h2>
+  <p>A browser may end a line after a hyphen or a question mark, and no style can forbid it. A command such as <code>gauge read --station</code> would then show two hyphens at the end of one line and the word in the next. Put every word that holds one of the two in a <code>span</code> with <code>.jsy-whole</code>. The function <code>keepWordsWhole</code> in <a href="./example-code.js" download>example-code.js</a> does this for a complete listing. Copied text stays the same.</p>
+  <p>An address is one long word, so without help it breaks in the middle of a number. <code>…:80</code> at the end of one line and <code>96</code> in the next reads as another port. Put a <code>&lt;wbr&gt;</code> after each stroke and dot and before the colon of the port. It leaves nothing behind in the copied text.</p>
+  <p>Source always reads from left to right, also on a right-to-left page. The commands, paths and signs in it keep their order without a <code>dir</code> attribute.</p>
+  <p>Save <a href="./example-code.js" download>example-code.js</a> beside the HTML to enable wrapping controls and copying. If clipboard access fails, the example selects the source for manual copying. With scripts disabled, lines wrap and the text remains selectable.</p>
+  <p>The selector uses the filename above each source block. Without scripts both files are visible. The full-screen dialog uses the same figure, so file selection, wrapping and copying stay together. Close or Escape returns to the preview button. The example displays source as text and never runs it.</p>
+  <p>See how the <a href="./technical.html#check">technical guide</a> pairs the calculation with the measurements it uses.</p>
+</article>

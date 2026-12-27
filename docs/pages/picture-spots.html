@@ -1,0 +1,86 @@
+<div class="guide-intro">
+  <p>Point at places on a picture: number the parts of a screen, make its buttons work or show what changed. Each place is percent of the picture, so it stays right at every size.</p>
+</div>
+<div class="jsy-manual__examples">
+  <template data-example="Numbers on a screen" data-note="Each number belongs to a line of the list. The list says everything in words, so the numbers on the picture are decoration for a screen reader." data-quick data-wide>
+    <div class="jsy-spots">
+      <figure class="jsy-spots__view">
+        <div class="jsy-spots__picture" style="--jsy-picture-width:800;--jsy-picture-height:500">
+          <img src="./images/settings-now.svg" width="800" height="500" loading="lazy" alt="The settings of a station with a name, an interval and two buttons below.">
+          <span class="jsy-spot jsy-spot--number" style="--jsy-spot-x:20;--jsy-spot-y:33" aria-hidden="true">1</span>
+          <span class="jsy-spot jsy-spot--number" style="--jsy-spot-x:47;--jsy-spot-y:51.6" aria-hidden="true">2</span>
+          <span class="jsy-spot jsy-spot--number" style="--jsy-spot-x:44;--jsy-spot-y:90.4" aria-hidden="true">3</span>
+        </div>
+      </figure>
+      <ol>
+        <li>Open Settings on the left.</li>
+        <li>Enter how often the station sends a reading.</li>
+        <li>Save. Earlier readings stay as they are.</li>
+      </ol>
+    </div>
+  </template>
+  <template data-example="Buttons that work" data-note="Point at the picture or press Tab. The dashed line marks the next step of the path. Each place says where it leads.">
+    <div class="jsy-spots">
+      <div class="jsy-spots__picture" style="--jsy-picture-width:800;--jsy-picture-height:500">
+        <img src="./images/settings-now.svg" width="800" height="500" loading="lazy" alt="The settings of a station.">
+        <a class="jsy-spot" href="./records.html" style="--jsy-spot-x:1.25;--jsy-spot-y:13.6;--jsy-spot-width:20;--jsy-spot-height:6.8"><span class="jsy-sr-only">Readings, leads to the list</span></a>
+        <a class="jsy-spot" href="./desk.html" style="--jsy-spot-x:1.25;--jsy-spot-y:21.6;--jsy-spot-width:20;--jsy-spot-height:6.8"><span class="jsy-sr-only">Reports, leads to the report desk</span></a>
+        <a class="jsy-spot jsy-spot--next" href="./settings.html" style="--jsy-spot-x:26.25;--jsy-spot-y:86;--jsy-spot-width:17.5;--jsy-spot-height:8.8"><span class="jsy-sr-only">Save, the next step</span></a>
+      </div>
+    </div>
+  </template>
+  <template data-example="Before and now" data-note="The outlines mark what changed. In a narrow window the two pictures stand below each other." data-anchor="compare" data-wide>
+    <div class="jsy-spots">
+      <figure class="jsy-spots__view">
+        <figcaption>Before</figcaption>
+        <div class="jsy-spots__picture" style="--jsy-picture-width:800;--jsy-picture-height:500">
+          <img src="./images/settings-before.svg" width="800" height="500" loading="lazy" alt="Save stands at the top right.">
+          <span class="jsy-spot jsy-spot--change" style="--jsy-spot-x:81.25;--jsy-spot-y:13.2;--jsy-spot-width:13.75;--jsy-spot-height:8"></span>
+        </div>
+      </figure>
+      <figure class="jsy-spots__view">
+        <figcaption>Now</figcaption>
+        <div class="jsy-spots__picture" style="--jsy-picture-width:800;--jsy-picture-height:500">
+          <img src="./images/settings-now.svg" width="800" height="500" loading="lazy" alt="Save and Discard stand below the fields. A line says that earlier readings keep their interval.">
+          <span class="jsy-spot jsy-spot--change" style="--jsy-spot-x:25.5;--jsy-spot-y:57;--jsy-spot-width:40;--jsy-spot-height:6"></span>
+          <span class="jsy-spot jsy-spot--change" style="--jsy-spot-x:26.25;--jsy-spot-y:86;--jsy-spot-width:34.5;--jsy-spot-height:8.8"></span>
+        </div>
+      </figure>
+    </div>
+  </template>
+  <template data-example="A screen with notes" data-note="Open a number to read its note. Three and four belong to the same place, so the script moves the second beside the first. A hollow number is settled." data-wide data-full>
+    <!-- example -->
+  </template>
+</div>
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Numbers on a screen.</strong> Say the same in words beside the picture. Somebody who cannot see it still learns every step.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>A screen with notes.</strong> The whole picture stays in view, however low the pane is. Without the script the notes open too, only numbers at one place cover each other until you point at them.</p>
+  <!-- implementation -->
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-spots</code></td><td>Hold one picture or several. They stand beside each other where each is at least <code>--jsy-column-min</code> wide, 18em by default.</td></tr>
+      <tr><td><code>.jsy-spots--fit</code></td><td>Keep the whole picture in view in a pane with a height of its own, or give the pane one with <code>--jsy-spots-height</code>. Two pictures take the arrangement that shows them larger.</td></tr>
+      <tr><td><code>.jsy-spots--wide</code></td><td>Let a small picture grow to the full width. Without it a picture never gets larger than its file.</td></tr>
+      <tr><td><code>.jsy-spots__view</code></td><td>One picture with its caption, on a <code>figure</code>. Put a <code>figcaption</code> of one line first, such as Before.</td></tr>
+      <tr><td><code>.jsy-spots__picture</code></td><td>The picture and its places. Name the size of the file in pixels with <code>--jsy-picture-width</code> and <code>--jsy-picture-height</code>, without a unit.</td></tr>
+      <tr><td><code>.jsy-spots__picture--marking</code></td><td>Add while somebody may press on the picture to mark a place.</td></tr>
+      <tr><td><code>.jsy-spot</code></td><td>One place. <code>--jsy-spot-x</code> and <code>--jsy-spot-y</code> are its corner, <code>--jsy-spot-width</code> and <code>--jsy-spot-height</code> its size, all in percent of the picture without the sign. They count from the left in every language. Use a link or a button with a name for something to press, and a <code>span</code> for a mark.</td></tr>
+      <tr><td><code>.jsy-spot--next</code></td><td>Mark the place that leads to the next step.</td></tr>
+      <tr><td><code>.jsy-spot--change</code></td><td>Outline what changed.</td></tr>
+      <tr><td><code>.jsy-spot--area</code></td><td>Mark the area that a note is about.</td></tr>
+      <tr><td><code>.jsy-spot--number</code></td><td>A number with its middle at <code>--jsy-spot-x</code> and <code>--jsy-spot-y</code>. It never leaves the picture. <code>data-jsy-tone="positive"</code> makes it hollow, for something settled. Say that in its name too.</td></tr>
+      <tr><td><code>--jsy-spot-shift</code></td><td>Move a number by its own width to the right, or to the left below zero, when it would cover another.</td></tr>
+      <tr><td><code>.jsy-spots__whole</code></td><td>Keep numbers about the whole picture in its corner.</td></tr>
+    </tbody>
+  </table>
+  <h2>Numbers that meet</h2>
+  <p>Two numbers can touch. A light ring keeps them apart, and the one under the pointer or with the focus comes to the front. When two belong to the same place, move the second with <code>--jsy-spot-shift</code>. The function <code>apart</code> in <a href="./example-picture-spots.js" download>example-picture-spots.js</a> does this whenever the picture changes its size.</p>
+  <h2>Paper and high contrast</h2>
+  <p>Marks and numbers are printed. With the high contrast of Windows each mark keeps a line of its own: dashed for the next step, solid for a change and thick for an area.</p>
+  <a href="./figures.html">Show a picture with a caption →</a>
+</article>

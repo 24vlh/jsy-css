@@ -1,0 +1,77 @@
+<div class="guide-intro">
+  <p>Several values in one field. People type, choose, paste a list and take a value back without leaving the keyboard.</p>
+</div>
+<div class="jsy-manual__examples">
+  <template data-example="New words are welcome" data-note="Enter or a comma adds a tag. Known words appear while you type." data-quick data-script="tag-field">
+    <div class="jsy-field" data-tags data-known="calm, windy, fog, rain, snow">
+      <label class="jsy-field__label" for="weather">Weather</label>
+      <input class="jsy-text-input" id="weather" name="weather" value="calm" autocomplete="off" aria-describedby="weather-hint">
+      <div class="jsy-combobox" hidden>
+        <div class="jsy-tag-field">
+          <ul class="jsy-tag-field__tags" aria-label="Chosen weather"></ul>
+          <input class="jsy-tag-field__input" id="weather-entry" type="text" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="weather-list" aria-describedby="weather-hint weather-error" autocomplete="off" enterkeyhint="done">
+        </div>
+        <div class="jsy-combobox__list" id="weather-list" role="listbox" aria-label="Known weather" hidden></div>
+      </div>
+      <small class="jsy-field__hint" id="weather-hint">Separate several words with commas.</small>
+      <span class="jsy-field__error" id="weather-error"></span>
+      <output class="jsy-sr-only"></output>
+    </div>
+  </template>
+  <template data-example="What a tag looks like" data-note="The words and a button to remove them. A long tag wraps inside the field.">
+    <div class="jsy-tag-field">
+      <ul class="jsy-tag-field__tags" aria-label="Sample tags">
+        <li class="jsy-tag-field__tag"><span>storm</span><button type="button" class="jsy-tag-field__remove" aria-label="Remove storm"><!-- glyph Close --></button></li>
+        <li class="jsy-tag-field__tag"><span>the night when all lamps failed</span><button type="button" class="jsy-tag-field__remove" aria-label="Remove the night when all lamps failed"><!-- glyph Close --></button></li>
+      </ul>
+      <input class="jsy-tag-field__input" type="text" aria-label="Add a tag">
+    </div>
+  </template>
+  <template data-example="Describe a film" data-note="Paste fog, tide, gauge into the tags. Press Backspace twice to take the last one back. The second field accepts only the six stations." data-wide data-full>
+    <!-- example -->
+  </template>
+</div>
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>New words are welcome.</strong> The text field with commas is the fallback and stays the submitted value.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Describe a film.</strong> The first field accepts new words up to a limit. The second one is a native <code>select</code> with several options.</p>
+  <!-- implementation -->
+  <h2>The keys</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Key</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><kbd>Enter</kbd></td><td>Adds the typed words or the chosen suggestion. In an empty field it sends the form.</td></tr>
+      <tr><td><kbd>,</kbd> <kbd>;</kbd></td><td>Add the typed words</td></tr>
+      <tr><td><kbd>↓</kbd> <kbd>↑</kbd></td><td>Move through the suggestions</td></tr>
+      <tr><td><kbd>Backspace</kbd></td><td>In an empty field it goes to the last tag. The next press removes it.</td></tr>
+      <tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>Move between the tags and back into the field</td></tr>
+      <tr><td><kbd>Esc</kbd></td><td>Closes the suggestions</td></tr>
+    </tbody>
+  </table>
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-tag-field</code></td><td>The frame. It looks like a text field and grows with its tags. Put it inside <code>.jsy-combobox</code>, so the suggestions open below it.</td></tr>
+      <tr><td><code>.jsy-tag-field__tags</code></td><td>The list of chosen values. Give it an <code>aria-label</code>.</td></tr>
+      <tr><td><code>.jsy-tag-field__tag</code></td><td>One value with its words in a <code>span</code>.</td></tr>
+      <tr><td><code>.jsy-tag-field__tag--again</code></td><td>Show for a moment that a typed value is already there.</td></tr>
+      <tr><td><code>.jsy-tag-field__remove</code></td><td>The button that removes one value. Name the value in its <code>aria-label</code>.</td></tr>
+      <tr><td><code>.jsy-tag-field__input</code></td><td>The input for the next value. <code>aria-invalid="true"</code> marks the whole field.</td></tr>
+      <tr><td><code>.jsy-tag-field__new</code></td><td>The suggestion that adds a new word, below those that exist.</td></tr>
+    </tbody>
+  </table>
+  <h2>What your page does</h2>
+  <p>Save <a href="./example-tag-field.js" download>example-tag-field.js</a> beside the HTML. Without it people edit a list with commas or a native select.</p>
+  <ul>
+    <li>Keep the native field as the submitted value and update it with every tag.</li>
+    <li>Compare without capitals and accents, so <strong>Tide</strong> and <strong>tide</strong> do not both appear.</li>
+    <li>Split a pasted list at commas, semicolons and new lines. Say what did not fit and leave it in the field.</li>
+    <li>Set <code>tabindex="-1"</code> on the remove buttons. The arrow keys reach them, and Tab stays short.</li>
+    <li>Name a limit before people reach it. Say what to do when they do.</li>
+    <li>Add words that were typed but not confirmed when the focus leaves.</li>
+  </ul>
+  <a href="./filters.html">Use several choices as filters →</a>
+</article>

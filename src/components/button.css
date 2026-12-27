@@ -1,0 +1,516 @@
+@import "../layers.css";
+
+@layer jsy.components {
+  :where(.jsy) {
+    --_jsy-button-space: 0.875rem;
+  }
+  /* A destination can share the action's presentation without changing its native role. A strong line says
+     that something is typed or chosen. A button has bold words in the middle and at most a pale line. */
+  :where(.jsy :is(button, a).jsy-button) {
+    --jsy-icon-size: 1.125em;
+    --_jsy-fill: var(--_jsy-behind, var(--jsy-color-button));
+    --_jsy-ink: var(--jsy-color-text);
+    --_jsy-edge: var(--_jsy-behind-line, var(--jsy-color-button-line));
+    --_jsy-hover: var(--_jsy-behind-hover, var(--jsy-color-button-hover));
+    --_jsy-pressed: var(--_jsy-behind-pressed, var(--jsy-color-button-pressed));
+    --_jsy-off: var(--_jsy-behind-off, var(--jsy-color-button-off));
+    --_jsy-off-edge: var(--_jsy-behind-line-off, var(--jsy-color-frame-off));
+    --_jsy-off-ink: var(--jsy-color-disabled);
+    --_jsy-outline: var(--jsy-color-action);
+    --_jsy-quiet: var(--jsy-color-text);
+    --_jsy-rim: 0 0 transparent;
+    --_jsy-veil: var(--jsy-color-hover);
+    --_jsy-veil-pressed: var(--jsy-color-pressed);
+    /* Weight and colour are two choices. The colour of a main button stands here, and the weight takes it. */
+    --_jsy-main: var(--jsy-color-action);
+    --_jsy-main-ink: var(--jsy-color-on-action);
+    --_jsy-main-hover: var(--jsy-color-action-hover);
+    --_jsy-main-pressed: var(--jsy-color-action-pressed);
+    --_jsy-main-off: var(--_jsy-behind-off, var(--jsy-color-button-off));
+    --_jsy-main-off-ink: var(--jsy-color-disabled);
+    --_jsy-main-outline: var(--jsy-color-text);
+    --_jsy-main-rim: var(--_jsy-behind-rim, 0 0 transparent);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    max-inline-size: 100%;
+    min-inline-size: var(--jsy-control-target);
+    min-block-size: var(--jsy-control-target);
+    padding: 0.375em var(--_jsy-button-space);
+    border: 1px solid var(--_jsy-edge);
+    border-radius: var(--jsy-radius-default);
+    background-color: var(--_jsy-fill);
+    box-shadow: var(--_jsy-rim);
+    color: var(--_jsy-ink);
+    font-weight: 600;
+    line-height: 1.375;
+    text-align: center;
+    text-decoration: none;
+    white-space: normal;
+    transition: background-color var(--jsy-motion-duration) var(--jsy-motion-easing);
+  }
+  /* A quiet button gets its field under the pointer. Where there is no pointer it needs another cue: a sign,
+     or words in the colour that says "press here" everywhere. Under the finger it has its field too. */
+  @media (hover: none) {
+    :where(.jsy .jsy-button:not(.jsy-button--icon, :active, :has(svg, img))) {
+      --_jsy-quiet: var(--jsy-color-action);
+    }
+  }
+  /* One main action per page or dialog. */
+  :where(.jsy .jsy-button.jsy-button--primary) {
+    --_jsy-fill: var(--_jsy-main);
+    --_jsy-ink: var(--_jsy-main-ink);
+    --_jsy-edge: transparent;
+    --_jsy-hover: var(--_jsy-main-hover);
+    --_jsy-pressed: var(--_jsy-main-pressed);
+    --_jsy-off: var(--_jsy-main-off);
+    --_jsy-off-ink: var(--_jsy-main-off-ink);
+    --_jsy-outline: var(--_jsy-main-outline);
+    --_jsy-rim: var(--_jsy-main-rim);
+    print-color-adjust: exact;
+  }
+  /* Black in light and white in dark. Everything here comes from one pair of opposite colours, so the button
+     follows only the light or dark of the place where it stands. Black can't get darker, so under the pointer
+     it moves towards its words. The rim is the other colour of the pair. It shows only on a ground like the
+     button itself, such as a dark picture. */
+  :where(.jsy .jsy-button.jsy-button--neutral) {
+    --_jsy-main: var(--jsy-color-neutral);
+    --_jsy-main-ink: var(--jsy-color-on-neutral);
+    --_jsy-main-hover: color-mix(
+      in srgb,
+      var(--jsy-color-on-neutral) calc(2 * var(--jsy-state-hover)),
+      var(--jsy-color-neutral)
+    );
+    --_jsy-main-pressed: color-mix(
+      in srgb,
+      var(--jsy-color-on-neutral) calc(2 * var(--jsy-state-pressed)),
+      var(--jsy-color-neutral)
+    );
+    --_jsy-main-off: color-mix(
+      in srgb,
+      var(--jsy-color-neutral) var(--jsy-state-button-off),
+      var(--jsy-color-on-neutral)
+    );
+    /* As far from its field as secondary text is from the page. */
+    --_jsy-main-off-ink: color-mix(
+      in srgb,
+      var(--jsy-color-neutral) 74%,
+      var(--jsy-color-on-neutral)
+    );
+    --_jsy-main-outline: var(--jsy-color-on-neutral);
+    --_jsy-main-rim: 0 0 0 1px var(--jsy-color-on-neutral);
+  }
+  /* Filled, because it is meant for the step that can't be undone. */
+  :where(.jsy .jsy-button.jsy-button--negative) {
+    --_jsy-fill: var(--jsy-color-negative);
+    --_jsy-ink: var(--jsy-color-on-negative);
+    --_jsy-edge: transparent;
+    --_jsy-hover: color-mix(
+      in srgb,
+      light-dark(black, white) calc(2 * var(--jsy-state-hover)),
+      var(--jsy-color-negative)
+    );
+    --_jsy-pressed: color-mix(
+      in srgb,
+      light-dark(black, white) calc(2 * var(--jsy-state-pressed)),
+      var(--jsy-color-negative)
+    );
+    --_jsy-outline: var(--jsy-color-text);
+    --_jsy-rim: var(--_jsy-behind-rim, 0 0 transparent);
+    print-color-adjust: exact;
+  }
+  :where(.jsy .jsy-button.jsy-button--quiet) {
+    --_jsy-fill: transparent;
+    --_jsy-ink: var(--_jsy-quiet);
+    --_jsy-edge: transparent;
+    --_jsy-hover: var(--jsy-color-hover);
+    --_jsy-pressed: var(--jsy-color-pressed);
+    --_jsy-off: transparent;
+    --_jsy-off-edge: transparent;
+  }
+  /* Red words on a red or grey share of an unknown ground get hard to read in dark. Under the pointer
+     and while pressed they stand on the full red, which is the same on every ground. */
+  :where(.jsy .jsy-button.jsy-button--quiet.jsy-button--negative) {
+    --_jsy-ink: var(--jsy-color-negative);
+    --_jsy-rim: 0 0 transparent;
+    --_jsy-hover: var(--jsy-color-negative);
+    --_jsy-pressed: color-mix(
+      in srgb,
+      light-dark(black, white) calc(2 * var(--jsy-state-pressed)),
+      var(--jsy-color-negative)
+    );
+  }
+  /* A light ring, a dark one and a light one, so the focus shows on every ground. It stands
+     after the weights and colours, because each of them can have a rim of its own. */
+  @media (forced-colors: none) {
+    :where(.jsy .jsy-button:focus-visible) {
+      --_jsy-rim: var(--_jsy-behind-ring, 0 0 transparent);
+    }
+    :where(.jsy .jsy-button.jsy-button--primary.jsy-button--neutral:focus-visible) {
+      --_jsy-rim: 0 0 0 calc(var(--jsy-focus-offset) + 2 * var(--jsy-focus-width))
+        var(--jsy-color-on-neutral);
+      outline-color: var(--jsy-color-neutral);
+    }
+  }
+  /* For buttons in a column or a grid, where the words should line up. */
+  :where(.jsy .jsy-button.jsy-button--start) {
+    justify-content: start;
+    text-align: start;
+  }
+  /* The icon above the words, for a few large choices. */
+  :where(.jsy .jsy-button.jsy-button--stacked) {
+    flex-direction: column;
+    padding: var(--jsy-gap);
+  }
+  /* A sign alone is lower than a line of words. The button is as high as its neighbours, in large text too. */
+  :where(.jsy .jsy-button.jsy-button--icon) {
+    --_jsy-button-size: max(var(--jsy-control-target), 1lh + 0.75em + 2px);
+    min-inline-size: var(--_jsy-button-size);
+    min-block-size: var(--_jsy-button-size);
+    padding: 0.375em;
+    aspect-ratio: 1;
+    flex: none;
+  }
+  /* A finger leaves no pointer behind, so only a mouse gets a hover colour. */
+  @media (hover: hover) {
+    :where(.jsy .jsy-button:hover:not(:disabled, [aria-disabled="true"])) {
+      background-color: var(--_jsy-hover);
+      box-shadow:
+        inset 0 0 0 var(--jsy-line-state) var(--_jsy-outline),
+        var(--_jsy-rim);
+    }
+  }
+  @media (hover: hover) {
+    :where(
+      .jsy .jsy-button--quiet.jsy-button--negative:hover:not(:disabled, [aria-disabled="true"])
+    ) {
+      color: var(--jsy-color-on-negative);
+    }
+  }
+  :where(
+    .jsy .jsy-button--quiet.jsy-button--negative:active:not(:disabled, [aria-disabled="true"])
+  ) {
+    color: var(--jsy-color-on-negative);
+  }
+  :where(.jsy .jsy-button:active:not(:disabled, [aria-disabled="true"])) {
+    background-color: var(--_jsy-pressed);
+    box-shadow:
+      inset 0 0 0 var(--jsy-line-state) var(--_jsy-outline),
+      var(--_jsy-rim);
+  }
+  /* A toggle that is on. The thicker border keeps it clear without colour. */
+  :where(.jsy button.jsy-button[aria-pressed="true"]) {
+    --_jsy-on: var(--jsy-color-action);
+    background-color: var(--jsy-color-action-soft);
+    border-color: var(--_jsy-on);
+    box-shadow:
+      inset 0 0 0 1px var(--_jsy-on),
+      var(--_jsy-rim);
+    color: var(--jsy-color-text);
+  }
+  :where(.jsy button.jsy-button.jsy-button--primary.jsy-button--neutral[aria-pressed="true"]) {
+    --_jsy-on: var(--jsy-color-neutral);
+    --_jsy-veil: color-mix(in srgb, var(--jsy-color-neutral) var(--jsy-state-hover), transparent);
+    --_jsy-veil-pressed: color-mix(
+      in srgb,
+      var(--jsy-color-neutral) var(--jsy-state-pressed),
+      transparent
+    );
+    background-color: var(--jsy-color-on-neutral);
+    color: var(--jsy-color-neutral);
+  }
+  @media (hover: hover) {
+    :where(
+      .jsy button.jsy-button[aria-pressed="true"]:hover:not(:disabled, [aria-disabled="true"])
+    ) {
+      background-image: linear-gradient(var(--_jsy-veil) 0 0);
+      box-shadow:
+        inset 0 0 0 calc(1px + var(--jsy-line-state)) var(--_jsy-on),
+        var(--_jsy-rim);
+    }
+  }
+  :where(
+    .jsy button.jsy-button[aria-pressed="true"]:active:not(:disabled, [aria-disabled="true"])
+  ) {
+    background-image: linear-gradient(var(--_jsy-veil-pressed) 0 0);
+    box-shadow:
+      inset 0 0 0 calc(1px + var(--jsy-line-state)) var(--_jsy-on),
+      var(--_jsy-rim);
+  }
+  :where(.jsy .jsy-button:is(:disabled, [aria-disabled="true"])) {
+    background-color: var(--_jsy-off);
+    color: var(--_jsy-off-ink);
+    border-color: var(--_jsy-off-edge);
+    border-style: var(--jsy-line-disabled);
+    cursor: not-allowed;
+    box-shadow: var(--_jsy-rim);
+    text-decoration: none;
+  }
+  /* The spinner takes the place of the icon and the words stay. */
+  :where(.jsy button.jsy-button[aria-busy="true"]) {
+    cursor: progress;
+  }
+  :where(.jsy button.jsy-button[aria-busy="true"])::before {
+    content: "";
+    flex: none;
+    inline-size: 1.125em;
+    block-size: 1.125em;
+    border: 0.15625em solid color-mix(in srgb, currentColor 30%, transparent);
+    border-block-start-color: currentColor;
+    border-radius: 50%;
+    animation: jsy-button-wait 0.8s linear infinite;
+  }
+  @keyframes jsy-button-wait {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+  @media (forced-colors: active) {
+    /* A browser can paint a Canvas backplate behind text, even on a filled control. */
+    :where(.jsy .jsy-button) {
+      background-color: ButtonFace;
+      color: ButtonText;
+      border-color: ButtonText;
+    }
+    :where(.jsy a.jsy-button) {
+      background-color: Canvas;
+      color: LinkText;
+      border-color: LinkText;
+    }
+    :where(
+      .jsy .jsy-button:is(:hover, :active):not(:focus-visible, :disabled, [aria-disabled="true"])
+    ) {
+      outline: 1px solid Highlight;
+      outline-offset: 0;
+    }
+    :where(.jsy button.jsy-button[aria-pressed="true"]) {
+      border: 3px double ButtonText;
+    }
+    :where(.jsy .jsy-button:is(:disabled, [aria-disabled="true"])) {
+      color: GrayText;
+      border-color: GrayText;
+    }
+    /* With one colour for all four sides the ring would look closed and still. */
+    :where(.jsy button.jsy-button[aria-busy="true"])::before {
+      forced-color-adjust: none;
+      border-color: GrayText;
+      border-block-start-color: ButtonText;
+    }
+  }
+}
+
+@layer jsy.joins {
+  /* What lies behind the words is a choice of its own, beside weight and colour. The ordinary button is made
+     for a page. On a picture or a coloured section one of four classes says what lies behind it, on the
+     button itself or on the place around it. Main and red buttons keep their own ground, and a quiet one
+     has none until the pointer comes. A dialog or a popover opens above that place, so it begins
+     anew, and so does a part with a light or dark of its own. */
+  :where(
+    .jsy:not(.jsy *),
+    .jsy[data-jsy-appearance],
+    .jsy :is(dialog, [popover]:not(.jsy-masthead__menu)),
+    .jsy .jsy-scene--plate > .jsy-scene__content
+  ) {
+    --_jsy-behind: initial;
+    --_jsy-behind-hover: initial;
+    --_jsy-behind-pressed: initial;
+    --_jsy-behind-off: initial;
+    --_jsy-behind-line: initial;
+    --_jsy-behind-line-off: initial;
+    --_jsy-behind-first: initial;
+    --_jsy-behind-join: initial;
+    --_jsy-behind-rim: initial;
+    --_jsy-behind-ring: initial;
+  }
+  /* How much of a see-through ground is there. The rest is the picture. With 74% the words read 4.5 to 1 on a
+     white and on a black picture, also while pressed. The line has no page beside it, so it is stronger
+     than on one: at least 1.7 to 1 against the picture or the ground, whatever grey the picture has. */
+  :where(.jsy:not(.jsy *), .jsy[data-jsy-appearance]) {
+    --_jsy-glass: 74%;
+    --_jsy-line-over: light-dark(#878986, #9a9c98);
+  }
+  :where(.jsy[data-jsy-appearance="contrast"]) {
+    --_jsy-glass: 100%;
+    --_jsy-line-over: var(--jsy-color-button-line);
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    :where(.jsy:not(.jsy *), .jsy[data-jsy-appearance]) {
+      --_jsy-glass: 100%;
+    }
+  }
+  @media (prefers-contrast: more) {
+    :where(.jsy:not(.jsy *), .jsy[data-jsy-appearance]) {
+      --_jsy-glass: 100%;
+      --_jsy-line-over: var(--jsy-color-button-line);
+    }
+  }
+  /* A share of the text colour. The place keeps its own colour below it. These parts put a button on a
+     colour or on their own shade, so they take it by themselves. */
+  :where(
+    .jsy
+      :is(
+        .jsy-buttons-soft,
+        .jsy-scene:not(.jsy-scene--plate),
+        .jsy-invitation--accent,
+        .jsy-notice
+      )
+  ) {
+    --_jsy-behind: color-mix(in srgb, var(--jsy-color-text) var(--jsy-state-button), transparent);
+    --_jsy-behind-hover: color-mix(
+      in srgb,
+      var(--jsy-color-text) var(--jsy-state-button-hover),
+      transparent
+    );
+    --_jsy-behind-pressed: color-mix(
+      in srgb,
+      var(--jsy-color-text) var(--jsy-state-button-pressed),
+      transparent
+    );
+    --_jsy-behind-off: var(--jsy-color-button-off);
+    --_jsy-behind-line: var(--jsy-color-frame);
+    --_jsy-behind-line-off: var(--jsy-color-frame-off);
+    --_jsy-behind-first: transparent;
+    --_jsy-behind-join: currentColor;
+    --_jsy-behind-rim: initial;
+    --_jsy-behind-ring: initial;
+  }
+  /* Nothing lies behind the words, and the line has their colour. */
+  :where(.jsy .jsy-buttons-line) {
+    --_jsy-behind: transparent;
+    --_jsy-behind-hover: var(--jsy-color-hover);
+    --_jsy-behind-pressed: var(--jsy-color-pressed);
+    --_jsy-behind-off: transparent;
+    --_jsy-behind-line: currentColor;
+    --_jsy-behind-line-off: var(--jsy-color-disabled-border);
+    --_jsy-behind-first: transparent;
+    --_jsy-behind-join: currentColor;
+    --_jsy-behind-rim: initial;
+    --_jsy-behind-ring: initial;
+  }
+  /* On a picture nobody knows which colour comes next. These two bring their own ground and a line, and the
+     focus has a light and a dark ring. */
+  :where(.jsy :is(.jsy-buttons-solid, .jsy-buttons-glass)) {
+    --_jsy-behind-off: color-mix(
+      in srgb,
+      var(--jsy-color-text) var(--jsy-state-button-off),
+      var(--jsy-color-raised)
+    );
+    --_jsy-behind-line: var(--_jsy-line-over);
+    --_jsy-behind-line-off: var(--jsy-color-frame-off);
+    --_jsy-behind-first: transparent;
+    --_jsy-behind-join: var(--_jsy-line-over);
+    --_jsy-behind-rim: 0 0 0 1px var(--jsy-color-raised);
+    --_jsy-behind-ring: 0 0 0 calc(var(--jsy-focus-offset) + 2 * var(--jsy-focus-width))
+      var(--jsy-color-raised);
+  }
+  :where(.jsy .jsy-buttons-solid) {
+    --_jsy-behind: light-dark(
+      var(--jsy-color-button),
+      color-mix(in srgb, var(--jsy-color-text) var(--jsy-state-button), var(--jsy-color-raised))
+    );
+    --_jsy-behind-hover: light-dark(
+      var(--jsy-color-button-hover),
+      color-mix(
+        in srgb,
+        var(--jsy-color-text) var(--jsy-state-button-hover),
+        var(--jsy-color-raised)
+      )
+    );
+    --_jsy-behind-pressed: light-dark(
+      var(--jsy-color-button-pressed),
+      color-mix(
+        in srgb,
+        var(--jsy-color-text) var(--jsy-state-button-pressed),
+        var(--jsy-color-raised)
+      )
+    );
+  }
+  /* Under the pointer only the tint changes. The picture shows through as before, so the step is seen on a
+     light, a grey and a dark one. */
+  :where(.jsy .jsy-buttons-glass) {
+    --_jsy-behind: color-mix(in srgb, light-dark(white, black) var(--_jsy-glass), transparent);
+    --_jsy-behind-hover: color-mix(
+      in srgb,
+      color-mix(
+          in srgb,
+          var(--jsy-color-text) calc(2 * var(--jsy-state-hover)),
+          light-dark(white, black)
+        )
+        var(--_jsy-glass),
+      transparent
+    );
+    --_jsy-behind-pressed: color-mix(
+      in srgb,
+      color-mix(
+          in srgb,
+          var(--jsy-color-text) calc(2 * var(--jsy-state-pressed)),
+          light-dark(white, black)
+        )
+        var(--_jsy-glass),
+      transparent
+    );
+  }
+  /* A printer leaves grounds out, so on paper a line says what the button is. */
+  @media print {
+    :where(
+      .jsy
+        :is(
+          .jsy-buttons-soft,
+          .jsy-scene:not(.jsy-scene--plate),
+          .jsy-invitation--accent,
+          .jsy-notice
+        )
+    ) {
+      --_jsy-behind-line: var(--jsy-color-button-line);
+    }
+  }
+  /* A quiet button shows only its words. Where it begins a line of a row, they begin at the edge of the text
+     and the field reaches out. The part before it keeps that room free, so between two parts nothing moves.
+     A row with fields stays as it is: below a field the words stand where those in the field stand. So does
+     the header of a page, which has one line. */
+  :where(.jsy) {
+    --_jsy-reach: calc(var(--_jsy-button-space) + 1px);
+  }
+  :where(
+    :is(.jsy, .jsy *):is(
+        .jsy-cluster:not(.jsy-cluster--bottom, :is(.jsy-toolbar, .jsy-shell__header) > *),
+        .jsy-filter-bar__active,
+        .jsy-card__header,
+        .jsy-card__actions,
+        .jsy-comment__actions
+      )
+      > .jsy-button--quiet:not(.jsy-button--icon, .jsy-button--stacked)
+  ) {
+    margin-inline-start: calc(-1 * var(--_jsy-reach));
+    max-inline-size: calc(100% + var(--_jsy-reach));
+  }
+  :where(
+    :where(
+      :is(.jsy, .jsy *):is(
+          .jsy-cluster:not(.jsy-cluster--bottom, :is(.jsy-toolbar, .jsy-shell__header) > *),
+          .jsy-filter-bar__active,
+          .jsy-card__header,
+          .jsy-card__actions,
+          .jsy-comment__actions
+        )
+        > *
+    ):has(
+      + .jsy-button--quiet:not(.jsy-button--icon, .jsy-button--stacked, [hidden]),
+      + [hidden] + .jsy-button--quiet:not(.jsy-button--icon, .jsy-button--stacked),
+      + :is(.jsy-cluster:not(.jsy-cluster--bottom), .jsy-card__actions)
+        > .jsy-button--quiet:first-child:not(.jsy-button--icon, .jsy-button--stacked)
+    )
+  ) {
+    margin-inline-end: var(--_jsy-reach);
+  }
+  /* The colours of the system give it a frame, and a frame stands at the edge itself. */
+  @media (forced-colors: active) {
+    :where(.jsy) {
+      --_jsy-reach: 0px;
+    }
+  }
+  :where(.jsy .jsy-button[aria-busy="true"] > :where(svg:first-child)) {
+    display: none;
+  }
+}

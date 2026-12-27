@@ -1,0 +1,122 @@
+<div id="sample" class="jsy" data-jsy-appearance="light">
+  <section class="jsy-stack jsy-measure" aria-labelledby="activity-heading" data-activity style="--jsy-measure:52em">
+    <h3 id="activity-heading">What happened at the harbour</h3>
+    <form class="jsy-cluster" aria-label="Filter the entries" data-filter hidden>
+      <label class="jsy-field"><span class="jsy-field__label">Who</span>
+        <select class="jsy-select jsy-select--fit" name="who">
+          <option value="">Everybody</option>
+          <option>Nadia Berg</option>
+          <option>Tomas Lind</option>
+          <option>Ines Roy</option>
+          <option>Station watch</option>
+        </select>
+      </label>
+      <label class="jsy-field"><span class="jsy-field__label">What</span>
+        <select class="jsy-select jsy-select--fit" name="kind">
+          <option value="">Everything</option>
+          <option value="settings">Settings</option>
+          <option value="people">People</option>
+          <option value="articles">Articles</option>
+          <option value="stations">Stations</option>
+        </select>
+      </label>
+    </form>
+    <output class="jsy-sr-only"></output>
+    <div class="jsy-activity" id="activity-days">
+      <h4 class="jsy-activity__day" id="activity-today" data-day>Today, 16 May</h4>
+      <ol class="jsy-activity__list" aria-labelledby="activity-today">
+        <li class="jsy-activity__entry" data-who="Nadia Berg" data-kind="settings">
+          <span class="jsy-avatar jsy-avatar--small" data-jsy-tone="1" aria-hidden="true">NB</span>
+          <p class="jsy-activity__what"><strong>Nadia Berg</strong> changed the reporting interval of <a class="jsy-link" href="./south-quay.html">South quay</a></p>
+          <time class="jsy-activity__time" datetime="2026-05-16T10:42">10:42</time>
+          <dl class="jsy-change">
+            <div><dt>Reporting interval</dt><dd><del>15 min</del> <ins>10 min</ins></dd></div>
+          </dl>
+        </li>
+        <li class="jsy-activity__entry" data-who="Tomas Lind" data-kind="settings">
+          <span class="jsy-avatar jsy-avatar--small" data-jsy-tone="2" aria-hidden="true">TL</span>
+          <p class="jsy-activity__what"><strong>Tomas Lind</strong> changed three settings of <a class="jsy-link" href="./outer-pier.html">Outer pier</a></p>
+          <time class="jsy-activity__time" datetime="2026-05-16T10:15">10:15</time>
+          <details class="jsy-disclosure jsy-disclosure--quiet">
+            <summary>3 changes</summary>
+            <div class="jsy-disclosure__body">
+              <dl class="jsy-change">
+                <div><dt>Wind limit</dt><dd><del>10 m/s</del> <ins>8 m/s</ins></dd></div>
+                <div><dt>Warn after</dt><dd><del>2 missing readings</del> <ins>1 missing reading</ins></dd></div>
+                <div><dt>Contact</dt><dd><ins>Night watch</ins></dd></div>
+              </dl>
+            </div>
+          </details>
+        </li>
+        <li class="jsy-activity__entry" data-who="Station watch" data-kind="stations">
+          <span class="jsy-avatar jsy-avatar--small jsy-avatar--square" aria-hidden="true"><!-- glyph Activity --></span>
+          <p class="jsy-activity__what"><strong>Station watch</strong> marked <a class="jsy-link" href="./east-channel.html">East channel</a> as late</p>
+          <time class="jsy-activity__time" datetime="2026-05-16T09:58">09:58</time>
+        </li>
+      </ol>
+      <h4 class="jsy-activity__day" id="activity-yesterday" data-day>Yesterday, 15 May</h4>
+      <ol class="jsy-activity__list" aria-labelledby="activity-yesterday">
+        <li class="jsy-activity__entry" data-who="Ines Roy" data-kind="articles">
+          <span class="jsy-avatar jsy-avatar--small" data-jsy-tone="4" aria-hidden="true">IR</span>
+          <p class="jsy-activity__what"><strong>Ines Roy</strong> published <a class="jsy-link" href="./article.html">How North basin counts the tide</a></p>
+          <time class="jsy-activity__time" datetime="2026-05-15T17:20">17:20</time>
+        </li>
+        <li class="jsy-activity__entry" data-who="Nadia Berg" data-kind="people">
+          <span class="jsy-avatar jsy-avatar--small" data-jsy-tone="1" aria-hidden="true">NB</span>
+          <p class="jsy-activity__what"><strong>Nadia Berg</strong> changed the role of Sami Aho</p>
+          <time class="jsy-activity__time" datetime="2026-05-15T16:05">16:05</time>
+          <dl class="jsy-change">
+            <div><dt>Role</dt><dd><del>Reader</del> <ins>Editor</ins></dd></div>
+          </dl>
+        </li>
+        <li class="jsy-activity__entry" data-who="Tomas Lind" data-kind="stations">
+          <span class="jsy-avatar jsy-avatar--small" data-jsy-tone="2" aria-hidden="true">TL</span>
+          <p class="jsy-activity__what"><strong>Tomas Lind</strong> tried to restart <a class="jsy-link" href="./north-basin.html">North basin</a></p>
+          <time class="jsy-activity__time" datetime="2026-05-15T15:40">15:40</time>
+          <p class="jsy-status jsy-status--negative">Not done. The station did not answer.</p>
+          <details class="jsy-disclosure jsy-disclosure--quiet">
+            <summary>Details</summary>
+            <div class="jsy-disclosure__body">
+              <dl class="jsy-change">
+                <div><dt>Started from</dt><dd>Workshop computer</dd></div>
+                <div><dt>Waited</dt><dd>30 seconds, three times</dd></div>
+                <div><dt>Reference</dt><dd>A-2207</dd></div>
+              </dl>
+            </div>
+          </details>
+        </li>
+      </ol>
+      <h4 class="jsy-activity__day" id="activity-thursday" data-day>Thursday, 14 May</h4>
+      <ol class="jsy-activity__list" aria-labelledby="activity-thursday">
+        <li class="jsy-activity__entry" data-who="Nadia Berg" data-kind="people">
+          <span class="jsy-avatar jsy-avatar--small" data-jsy-tone="1" aria-hidden="true">NB</span>
+          <p class="jsy-activity__what"><strong>Nadia Berg</strong> took away a key of Oona Kask</p>
+          <time class="jsy-activity__time" datetime="2026-05-14T14:31">14:31</time>
+          <dl class="jsy-change">
+            <div><dt>Key</dt><dd><del>Old laptop</del> </dd></div>
+          </dl>
+        </li>
+        <li class="jsy-activity__entry" data-who="Ines Roy" data-kind="articles">
+          <span class="jsy-avatar jsy-avatar--small" data-jsy-tone="4" aria-hidden="true">IR</span>
+          <p class="jsy-activity__what"><strong>Ines Roy</strong> sent the May letter to 412 readers</p>
+          <time class="jsy-activity__time" datetime="2026-05-14T09:00">09:00</time>
+        </li>
+      </ol>
+      <h4 class="jsy-activity__day" id="activity-wednesday" data-day>Wednesday, 13 May</h4>
+      <ol class="jsy-activity__list" aria-labelledby="activity-wednesday">
+        <li class="jsy-activity__entry" data-who="Tomas Lind" data-kind="stations">
+          <span class="jsy-avatar jsy-avatar--small" data-jsy-tone="2" aria-hidden="true">TL</span>
+          <p class="jsy-activity__what"><strong>Tomas Lind</strong> cleaned the pipe of <a class="jsy-link" href="./north-basin.html">North basin</a></p>
+          <time class="jsy-activity__time" datetime="2026-05-13T08:10">08:10</time>
+        </li>
+      </ol>
+    </div>
+    <div class="jsy-state__message" data-none hidden>
+      <span class="jsy-state__sign"><!-- glyph Search --></span>
+      <h4>Nothing like this in the days shown</h4>
+      <p>Look at older days or show everything again.</p>
+      <div class="jsy-state__actions"><button type="button" class="jsy-button" data-clear>Show everything</button></div>
+    </div>
+    <div data-older hidden><button type="button" class="jsy-button" aria-controls="activity-days">Show an older day</button></div>
+  </section>
+</div>

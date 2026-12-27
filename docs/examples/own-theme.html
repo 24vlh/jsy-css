@@ -1,0 +1,44 @@
+<div id="sample" class="jsy jsy-stack" data-jsy-appearance="light">
+  <form class="jsy-stack" id="own-theme" aria-label="Own theme colour">
+    <div class="jsy-cluster jsy-cluster--bottom">
+      <label class="jsy-field"><span class="jsy-field__label">Colour on light</span>
+        <input type="color" name="light" value="#4b2576">
+      </label>
+      <label class="jsy-field"><span class="jsy-field__label">Colour on dark</span>
+        <input type="color" name="dark" value="#ddc2ff">
+      </label>
+      <button type="button" class="jsy-button" hidden>Suggest the dark one</button>
+    </div>
+    <div class="jsy-grid" id="own-theme-result" style="--jsy-theme-action:light-dark(#4b2576, #ddc2ff);--jsy-theme-on-action:light-dark(#ffffff, #1d1e1c)">
+      <section class="jsy jsy-box jsy-stack" data-jsy-appearance="light" data-jsy-theme="custom" aria-labelledby="own-light">
+        <h3 id="own-light">On light</h3>
+        <div class="jsy-cluster">
+          <button type="button" class="jsy-button jsy-button--primary">Save report</button>
+          <a class="jsy-link" href="#own-theme">Read the report</a>
+          <span class="jsy-count jsy-count--new">4</span>
+        </div>
+        <span class="jsy-status jsy-status--positive" data-check="link-light">Link on the page 11.5 to 1</span>
+        <span class="jsy-status jsy-status--positive" data-check="label-light">Label on the button 11.5 to 1</span>
+      </section>
+      <section class="jsy jsy-box jsy-stack" data-jsy-appearance="dark" data-jsy-theme="custom" aria-labelledby="own-dark">
+        <h3 id="own-dark">On dark</h3>
+        <div class="jsy-cluster">
+          <button type="button" class="jsy-button jsy-button--primary">Save report</button>
+          <a class="jsy-link" href="#own-theme">Read the report</a>
+          <span class="jsy-count jsy-count--new">4</span>
+        </div>
+        <span class="jsy-status jsy-status--positive" data-check="link-dark">Link on the page 10.5 to 1</span>
+        <span class="jsy-status jsy-status--positive" data-check="label-dark">Label on the button 10.5 to 1</span>
+      </section>
+    </div>
+    <output class="jsy-sr-only"></output>
+    <div class="jsy-code">
+      <div class="jsy-code__header"><strong>Your stylesheet</strong></div>
+      <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: A keyboard stop lets readers scroll the code with the arrow keys. -->
+      <pre class="jsy-code__source" tabindex="0"><code><span class="jsy-whole">.jsy[data-jsy-theme="custom"]</span> {
+  <span class="jsy-whole">--jsy-theme-action:</span> <span class="jsy-whole">light-dark(#4b2576,</span> #ddc2ff);
+  <span class="jsy-whole">--jsy-theme-on-action:</span> <span class="jsy-whole">light-dark(#ffffff,</span> #1d1e1c);
+}</code></pre>
+    </div>
+  </form>
+</div>

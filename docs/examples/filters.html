@@ -1,0 +1,165 @@
+<div id="sample" class="jsy jsy-stack" data-jsy-appearance="light">
+  <h3>Harbour library</h3>
+  <form class="jsy-filter-bar" aria-label="Filter the library">
+    <div class="jsy-filter-bar__row">
+      <div class="jsy-filter-bar__groups">
+        <div class="jsy-filter-bar__group">
+          <button type="button" class="jsy-button" popovertarget="filter-kind">Kind<span data-answer hidden></span><!-- glyph Chevron down compact --></button>
+          <div class="jsy-popover jsy-filter-bar__choices" popover id="filter-kind">
+            <fieldset class="jsy-choices"><legend>Kind</legend>
+              <label class="jsy-choice jsy-filter-bar__choice"><input class="jsy-checkbox" type="checkbox" name="kind" value="article"><span>Articles</span><small>5</small></label>
+              <label class="jsy-choice jsy-filter-bar__choice"><input class="jsy-checkbox" type="checkbox" name="kind" value="film"><span>Films</span><small>3</small></label>
+              <label class="jsy-choice jsy-filter-bar__choice"><input class="jsy-checkbox" type="checkbox" name="kind" value="report"><span>Reports</span><small>4</small></label>
+            </fieldset>
+          </div>
+        </div>
+        <div class="jsy-filter-bar__group">
+          <button type="button" class="jsy-button" popovertarget="filter-station">Station<span data-answer hidden></span><!-- glyph Chevron down compact --></button>
+          <div class="jsy-popover jsy-filter-bar__choices" popover id="filter-station">
+            <fieldset class="jsy-choices"><legend>Station</legend>
+              <label class="jsy-choice jsy-filter-bar__choice"><input class="jsy-checkbox" type="checkbox" name="station" value="north-basin"><span>North basin</span><small>3</small></label>
+              <label class="jsy-choice jsy-filter-bar__choice"><input class="jsy-checkbox" type="checkbox" name="station" value="harbour-entrance"><span>Harbour entrance</span><small>2</small></label>
+              <label class="jsy-choice jsy-filter-bar__choice"><input class="jsy-checkbox" type="checkbox" name="station" value="south-quay"><span>South quay</span><small>3</small></label>
+              <label class="jsy-choice jsy-filter-bar__choice"><input class="jsy-checkbox" type="checkbox" name="station" value="outer-pier"><span>Outer pier</span><small>2</small></label>
+              <label class="jsy-choice jsy-filter-bar__choice"><input class="jsy-checkbox" type="checkbox" name="station" value="western-inlet"><span>Western inlet</span><small>1</small></label>
+              <label class="jsy-choice jsy-filter-bar__choice"><input class="jsy-checkbox" type="checkbox" name="station" value="east-channel"><span>East channel</span><small>1</small></label>
+            </fieldset>
+          </div>
+        </div>
+        <div class="jsy-filter-bar__group">
+          <button type="button" class="jsy-button" popovertarget="filter-year">Year<span data-answer hidden></span><!-- glyph Chevron down compact --></button>
+          <div class="jsy-popover jsy-filter-bar__choices" popover id="filter-year">
+            <fieldset class="jsy-choices"><legend>Year</legend>
+              <label class="jsy-choice jsy-filter-bar__choice"><input class="jsy-radio" type="radio" name="year" value="" checked><span>Any year</span><small>12</small></label>
+              <label class="jsy-choice jsy-filter-bar__choice"><input class="jsy-radio" type="radio" name="year" value="2026"><span>2026</span><small>5</small></label>
+              <label class="jsy-choice jsy-filter-bar__choice"><input class="jsy-radio" type="radio" name="year" value="2025"><span>2025</span><small>5</small></label>
+              <label class="jsy-choice jsy-filter-bar__choice"><input class="jsy-radio" type="radio" name="year" value="2024"><span>2024</span><small>2</small></label>
+            </fieldset>
+          </div>
+        </div>
+      </div>
+      <button type="button" class="jsy-button jsy-filter-bar__open" aria-haspopup="dialog" hidden><!-- glyph Adjustments -->Filters<span class="jsy-count jsy-count--new" data-active hidden></span></button>
+      <button type="submit" class="jsy-button jsy-button--primary" data-apply>Show results</button>
+    </div>
+    <fieldset class="jsy-filter-bar__active" aria-label="Active filters" data-chips hidden>
+      <button type="button" class="jsy-button jsy-button--quiet" data-clear>Clear all</button>
+    </fieldset>
+    <div class="jsy-filter-bar__row">
+      <p class="jsy-filter-bar__count" id="library-count" tabindex="-1">12 entries</p>
+      <label class="jsy-filter-bar__sort">Order
+        <select class="jsy-select jsy-select--fit" name="order">
+          <option value="">Newest first</option>
+          <option value="old">Oldest first</option>
+          <option value="title">Title A to Z</option>
+        </select>
+      </label>
+    </div>
+    <output class="jsy-sr-only"></output>
+    <dialog class="jsy-dialog jsy-dialog--drawer jsy-dialog--scroll jsy-filter-bar__drawer" aria-labelledby="library-drawer">
+      <header class="jsy-dialog__header">
+        <h4 class="jsy-dialog__title" id="library-drawer">Filters</h4>
+        <button type="button" class="jsy-button jsy-button--quiet" data-close>Close</button>
+      </header>
+      <div class="jsy-dialog__body"></div>
+      <footer class="jsy-dialog__footer">
+        <button type="button" class="jsy-button" data-clear>Clear all</button>
+        <button type="submit" class="jsy-button jsy-button--primary" data-show>Show 12 entries</button>
+      </footer>
+    </dialog>
+  </form>
+  <ul class="jsy-directory__list" aria-label="Entries" style="--jsy-directory-column:14em" data-entries>
+    <li data-kind="report" data-station="north-basin" data-year="2026" data-date="2026-05-16"><article class="jsy-card">
+      <div class="jsy-card__media"><img src="./images/north-basin.svg" width="1800" height="830" loading="lazy" alt=""></div>
+      <div class="jsy-card__body">
+        <h4 class="jsy-card__title"><a class="jsy-link" href="./desk.html">Morning report, 16 May</a></h4>
+        <p class="jsy-card__meta"><span>Report · Six stations</span><time datetime="2026-05-16">16 May 2026</time></p>
+      </div>
+    </article></li>
+    <li data-kind="article" data-station="north-basin" data-year="2026" data-date="2026-05-12"><article class="jsy-card">
+      <div class="jsy-card__media"><img src="./images/north-basin.svg" width="1800" height="830" loading="lazy" alt=""></div>
+      <div class="jsy-card__body">
+        <h4 class="jsy-card__title"><a class="jsy-link" href="./article.html">How to read a tide chart</a></h4>
+        <p class="jsy-card__meta"><span>Article · 6 minutes</span><time datetime="2026-05-12">12 May 2026</time></p>
+      </div>
+    </article></li>
+    <li data-kind="film" data-station="south-quay" data-year="2026" data-date="2026-04-28"><article class="jsy-card">
+      <div class="jsy-card__media"><img src="./images/south-quay.svg" width="1800" height="830" loading="lazy" alt=""></div>
+      <div class="jsy-card__body">
+        <h4 class="jsy-card__title"><a class="jsy-link" href="./theatre.html">Spring tide at South quay</a></h4>
+        <p class="jsy-card__meta"><span>Film · 12 seconds</span><time datetime="2026-04-28">28 April 2026</time></p>
+      </div>
+    </article></li>
+    <li data-kind="report" data-station="outer-pier" data-year="2026" data-date="2026-04-09"><article class="jsy-card">
+      <div class="jsy-card__media"><img src="./images/outer-pier.svg" width="1800" height="830" loading="lazy" alt=""></div>
+      <div class="jsy-card__body">
+        <h4 class="jsy-card__title"><a class="jsy-link" href="./desk.html">Storm over Outer pier</a></h4>
+        <p class="jsy-card__meta"><span>Report · 4 pages</span><time datetime="2026-04-09">9 April 2026</time></p>
+      </div>
+    </article></li>
+    <li data-kind="article" data-station="western-inlet" data-year="2026" data-date="2026-02-11"><article class="jsy-card">
+      <div class="jsy-card__media"><img src="./images/western-inlet.svg" width="1800" height="830" loading="lazy" alt=""></div>
+      <div class="jsy-card__body">
+        <h4 class="jsy-card__title"><a class="jsy-link" href="./essay.html">How big is the bay?</a></h4>
+        <p class="jsy-card__meta"><span>Article · 9 minutes</span><time datetime="2026-02-11">11 February 2026</time></p>
+      </div>
+    </article></li>
+    <li data-kind="film" data-station="north-basin" data-year="2025" data-date="2025-11-20"><article class="jsy-card">
+      <div class="jsy-card__media"><img src="./images/north-basin.svg" width="1800" height="830" loading="lazy" alt=""></div>
+      <div class="jsy-card__body">
+        <h4 class="jsy-card__title"><a class="jsy-link" href="./video.html">The lock opens</a></h4>
+        <p class="jsy-card__meta"><span>Film · 12 seconds</span><time datetime="2025-11-20">20 November 2025</time></p>
+      </div>
+    </article></li>
+    <li data-kind="article" data-station="harbour-entrance" data-year="2025" data-date="2025-10-03"><article class="jsy-card">
+      <div class="jsy-card__media"><img src="./images/harbour-entrance.svg" width="1800" height="830" loading="lazy" alt=""></div>
+      <div class="jsy-card__body">
+        <h4 class="jsy-card__title"><a class="jsy-link" href="./article.html">Why the lights blink</a></h4>
+        <p class="jsy-card__meta"><span>Article · 5 minutes</span><time datetime="2025-10-03">3 October 2025</time></p>
+      </div>
+    </article></li>
+    <li data-kind="report" data-station="harbour-entrance" data-year="2025" data-date="2025-09-14"><article class="jsy-card">
+      <div class="jsy-card__media"><img src="./images/harbour-entrance.svg" width="1800" height="830" loading="lazy" alt=""></div>
+      <div class="jsy-card__body">
+        <h4 class="jsy-card__title"><a class="jsy-link" href="./desk.html">A gauge comes home</a></h4>
+        <p class="jsy-card__meta"><span>Report · 2 pages</span><time datetime="2025-09-14">14 September 2025</time></p>
+      </div>
+    </article></li>
+    <li data-kind="film" data-station="outer-pier" data-year="2025" data-date="2025-08-30"><article class="jsy-card">
+      <div class="jsy-card__media"><img src="./images/outer-pier.svg" width="1800" height="830" loading="lazy" alt=""></div>
+      <div class="jsy-card__body">
+        <h4 class="jsy-card__title"><a class="jsy-link" href="./theatre.html">Waves count to seven</a></h4>
+        <p class="jsy-card__meta"><span>Film · 12 seconds</span><time datetime="2025-08-30">30 August 2025</time></p>
+      </div>
+    </article></li>
+    <li data-kind="article" data-station="east-channel" data-year="2025" data-date="2025-06-18"><article class="jsy-card">
+      <div class="jsy-card__media"><img src="./images/east-channel.svg" width="1800" height="830" loading="lazy" alt=""></div>
+      <div class="jsy-card__body">
+        <h4 class="jsy-card__title"><a class="jsy-link" href="./article.html">A morning with the pilots</a></h4>
+        <p class="jsy-card__meta"><span>Article · 8 minutes</span><time datetime="2025-06-18">18 June 2025</time></p>
+      </div>
+    </article></li>
+    <li data-kind="report" data-station="south-quay" data-year="2024" data-date="2024-12-02"><article class="jsy-card">
+      <div class="jsy-card__media"><img src="./images/south-quay.svg" width="1800" height="830" loading="lazy" alt=""></div>
+      <div class="jsy-card__body">
+        <h4 class="jsy-card__title"><a class="jsy-link" href="./desk.html">The quay after the flood</a></h4>
+        <p class="jsy-card__meta"><span>Report · 7 pages</span><time datetime="2024-12-02">2 December 2024</time></p>
+      </div>
+    </article></li>
+    <li data-kind="article" data-station="south-quay" data-year="2024" data-date="2024-09-21"><article class="jsy-card">
+      <div class="jsy-card__media"><img src="./images/south-quay.svg" width="1800" height="830" loading="lazy" alt=""></div>
+      <div class="jsy-card__body">
+        <h4 class="jsy-card__title"><a class="jsy-link" href="./article.html">Reading the stone steps</a></h4>
+        <p class="jsy-card__meta"><span>Article · 4 minutes</span><time datetime="2024-09-21">21 September 2024</time></p>
+      </div>
+    </article></li>
+  </ul>
+  <div class="jsy-state__message" data-none hidden>
+    <span class="jsy-state__sign"><!-- glyph Search --></span>
+    <h4>No entry fits all these filters</h4>
+    <p>Take one away and there is something to see.</p>
+    <div class="jsy-state__actions">
+      <button type="button" class="jsy-button jsy-button--primary" data-loosen></button>
+      <button type="button" class="jsy-button" data-clear>Clear all</button>
+    </div>
+  </div>
+</div>

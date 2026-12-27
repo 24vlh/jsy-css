@@ -1,0 +1,50 @@
+<div class="guide-intro">
+  <p>Send each screen a picture of the right size, keep its place free and stay calm when it fails.</p>
+</div>
+<div class="jsy-manual__examples">
+  <template data-example="Reserve the place" data-note="Width and height are the size of the file. The browser works out the space before the picture arrives, so the text below never jumps." data-quick>
+    <div class="jsy-media">
+      <img src="./images/south-quay.svg" width="1800" height="830" loading="lazy" decoding="async" alt="A fishing boat sits off a row of red roofs.">
+    </div>
+  </template>
+  <template data-example="The picture is missing" data-note="The description takes the place of the browser’s broken sign. Set the state of the frame to failed when the image reports an error.">
+    <div class="jsy-media" data-jsy-state="failed" style="--jsy-media-ratio:16/9">
+      <p class="jsy-media__fallback"><!-- glyph Image --><span>A fishing boat sits off a row of red roofs.</span></p>
+    </div>
+  </template>
+  <template data-example="First, lazy and missing" data-note="Press Load again slowly to see the frames before the pictures arrive. The first one shows a soft preview of its colours. On a phone the second one is another picture." data-wide data-full>
+    <!-- example -->
+  </template>
+</div>
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Reserve the place.</strong> This needs no script and suits most pictures.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>First, lazy and missing.</strong> The script only sets <code>data-jsy-state</code> on the frame. Without it the pictures appear as usual.</p>
+  <!-- implementation -->
+  <h2>Choose the size</h2>
+  <p>Offer the same picture in three or four widths. The browser takes the smallest that is sharp enough.</p>
+  <pre class="jsy-code__source"><code>&lt;img src="boat-800.webp"
+     srcset="boat-400.webp 400w, boat-800.webp 800w, boat-1600.webp 1600w"
+     sizes="(width &lt; 40rem) 100vw, 33vw"
+     width="1600" height="900" alt="…"&gt;</code></pre>
+  <ul>
+    <li><code>sizes</code> says how wide the picture will be on the page. Without it the browser assumes the whole window and loads too much.</li>
+    <li>Only the first large picture gets <code>fetchpriority="high"</code>. All pictures below the first screen get <code>loading="lazy"</code>. Never set both on one picture.</li>
+    <li>Use <code>picture</code> with <code>source</code> when a phone needs another crop, not another size.</li>
+  </ul>
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-media</code></td><td>The frame around one image or <code>picture</code>. Set <code>--jsy-media-ratio</code> for a fixed shape.</td></tr>
+      <tr><td><code>data-jsy-state="loading"</code></td><td>Hide the image and show the soft background until it arrives.</td></tr>
+      <tr><td><code>data-jsy-state="ready"</code></td><td>Let the image appear.</td></tr>
+      <tr><td><code>data-jsy-state="failed"</code></td><td>Show the quiet frame with its description.</td></tr>
+      <tr><td><code>--jsy-media-preview</code></td><td>A tiny copy of the picture as <code>url()</code> or a gradient with its main colours. The default is a plain surface.</td></tr>
+      <tr><td><code>.jsy-media__fallback</code></td><td>The words for a picture that failed, inside the frame after the image. Repeat the <code>alt</code> text.</td></tr>
+    </tbody>
+  </table>
+  <a href="./figures.html">Add a caption and a crop →</a>
+</article>

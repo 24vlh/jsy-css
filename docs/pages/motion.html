@@ -1,0 +1,75 @@
+<div class="guide-intro">
+  <p>Small movements that say where something came from and where it went. They are short, and they rest when somebody asks for less motion.</p>
+</div>
+<div class="jsy-manual__examples">
+  <template data-example="Appear and leave" data-note="Open the note and close it again. It rises a little when it comes and leaves faster than it came. No script is needed." data-quick>
+    <div><button class="jsy-button" type="button" popovertarget="tide-note">What is slack water?</button></div>
+    <div class="jsy-popover jsy-motion" id="tide-note" popover>
+      <p>The short time between two tides when the water stands still.</p>
+      <button class="jsy-button" type="button" popovertarget="tide-note" popovertargetaction="hide">Close</button>
+    </div>
+  </template>
+  <template data-example="Results that arrive" data-note="The entries follow each other so quickly that nobody waits. After the eighth the rest comes together." data-script="motion">
+    <ol class="jsy-motion-list" id="motion-results">
+      <li>North basin, 1.6 m</li>
+      <li>South quay, 2.1 m</li>
+      <li>Outer pier, 1.2 m</li>
+      <li>East channel, 2.4 m</li>
+    </ol>
+    <div><button class="jsy-button" type="button" data-replay="motion-results" hidden>Search again</button></div>
+  </template>
+  <template data-example="From one page to the next" data-note="Two ordinary pages without a script. Choose a station and its picture grows into the next page. Older browsers simply open the page." data-wide>
+    <div class="jsy-cluster">
+      <a class="jsy-button" href="./frame-stations.html">Open the stations</a>
+    </div>
+  </template>
+  <template data-example="Try each movement" data-note="Take the note away, build the list again, open a station and step through the series. With reduced motion every change happens at once." data-wide data-full>
+    <!-- example -->
+  </template>
+</div>
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Appear and leave.</strong> Put <code>.jsy-motion</code> on anything that you show and hide with <code>hidden</code>, <code>popover</code> or <code>dialog</code>. New elements arrive the same way.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Try each movement.</strong> The styles do the moving. Your script only changes the page, inside <code>document.startViewTransition()</code> where a whole view changes.</p>
+  <!-- implementation -->
+  <h2>Let two pages move into each other</h2>
+  <p>Write this rule into the <code>&lt;head&gt;</code> of both pages. The browser asks for it when the content begins. In a file it can arrive too late, and the next page then opens without its movement.</p>
+  <!-- page movement -->
+  <p>Give the two pictures <code>.jsy-motion-grow</code> and the same <code>--jsy-motion-name</code>. If your page has a content security policy, allow this style by its hash.</p>
+  <h2>When to use which</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Movement</th><th>Use it when</th><th>How long</th></tr></thead>
+    <tbody>
+      <tr><td>Come and go</td><td>A message, a hint or a small panel appears beside what people do</td><td>180ms in, 120ms out</td></tr>
+      <tr><td>Build up a list</td><td>Results arrive for the first time. Leave it out when people filter or sort, because they compare</td><td>Up to 460ms for the whole list</td></tr>
+      <tr><td>Grow into the page</td><td>A card or a picture opens its own page and the same picture is there</td><td>280ms</td></tr>
+      <tr><td>Step through a series</td><td>Next and Previous in lessons, forms or galleries</td><td>280ms</td></tr>
+      <tr><td>No movement</td><td>People type, sort, scroll or press the same control again and again</td><td></td></tr>
+    </tbody>
+  </table>
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-motion</code></td><td>Fade in and rise a little, then fade out faster. To remove an element, set <code>hidden</code> first and take it out when its transition ends.</td></tr>
+      <tr><td><code>.jsy-motion--fade</code></td><td>Fade without a movement, for large areas.</td></tr>
+      <tr><td><code>.jsy-motion--side</code></td><td>Come from the end of the line, for a part at the edge of its area. Follows the direction of the text.</td></tr>
+      <tr><td><code>.jsy-motion-list</code></td><td>Put it on the list. Its entries arrive one after the other each time they are new.</td></tr>
+      <tr><td><code>.jsy-motion-view</code></td><td>Put it on each view that takes the place of another: the page of a router, or a step in a series. The new view fades in and already takes every press. Without the class the browser moves a picture of the whole page, and a press is lost until the movement ends.</td></tr>
+      <tr><td><code>.jsy-motion-grow</code></td><td>Put it on the picture in the card and on the picture in the page.</td></tr>
+      <tr><td><code>--jsy-motion-name</code></td><td>One name for both pictures, such as <code>south-quay</code>. A name may be visible only once at a time.</td></tr>
+      <tr><td><code>forward</code>, <code>back</code></td><td>Types of a view transition. With one of them the new view comes from the side.</td></tr>
+    </tbody>
+  </table>
+  <h2>What your page does</h2>
+  <p>Save <a href="./example-motion.js" download>example-motion.js</a> beside the HTML to try the movements. Without it everything is there and nothing moves.</p>
+  <ul>
+    <li>Change the page inside <code>document.startViewTransition()</code>. Where the browser has no such function, make the change directly. A second change ends the first movement early, so catch the promise <code>ready</code>. That is no error.</li>
+    <li>Move the focus in the same step: to the heading of the opened page, and back to the link when somebody returns.</li>
+    <li>Skip the transition when <code>prefers-reduced-motion</code> is set. The styles also stop every movement then, and with <code>data-jsy-motion="reduce"</code>.</li>
+    <li>Never delay an action until a movement ends.</li>
+  </ul>
+  <a href="./page-changes.html">Show that a page is on its way →</a>
+</article>

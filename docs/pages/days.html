@@ -1,0 +1,62 @@
+<div class="guide-intro">
+  <p>Show how the last two to four weeks went, in one line. A problem stands out, and a good run is visible without reading.</p>
+</div>
+<div class="jsy-manual__examples">
+  <template data-example="Two weeks of rounds" data-note="The sentence gives the answer and the strip shows when. Leave out the state on a day without a result. It becomes a hollow mark." data-quick data-script="days">
+    <p>11 of 12 rounds were complete.</p>
+    <ol class="jsy-days" aria-label="Rounds from 3 to 16 May" style="--jsy-days-count:14">
+      <li><span class="jsy-days__text"><time datetime="2026-05-03">3 May</time> No round on Sunday</span></li>
+      <li data-jsy-tone="positive"><span class="jsy-days__text"><time datetime="2026-05-04">4 May</time> All six stations read</span></li>
+      <li data-jsy-tone="positive"><span class="jsy-days__text"><time datetime="2026-05-05">5 May</time> All six stations read</span></li>
+      <li data-jsy-tone="positive"><span class="jsy-days__text"><time datetime="2026-05-06">6 May</time> All six stations read</span></li>
+      <li data-jsy-tone="positive"><span class="jsy-days__text"><time datetime="2026-05-07">7 May</time> All six stations read</span></li>
+      <li data-jsy-tone="warning"><span class="jsy-days__text"><time datetime="2026-05-08">8 May</time> Five of six stations read. Fog at Outer pier</span></li>
+      <li data-jsy-tone="positive"><span class="jsy-days__text"><time datetime="2026-05-09">9 May</time> All six stations read</span></li>
+      <li><span class="jsy-days__text"><time datetime="2026-05-10">10 May</time> No round on Sunday</span></li>
+      <li data-jsy-tone="positive"><span class="jsy-days__text"><time datetime="2026-05-11">11 May</time> All six stations read</span></li>
+      <li data-jsy-tone="positive"><span class="jsy-days__text"><time datetime="2026-05-12">12 May</time> All six stations read</span></li>
+      <li data-jsy-tone="positive"><span class="jsy-days__text"><time datetime="2026-05-13">13 May</time> All six stations read</span></li>
+      <li data-jsy-tone="positive"><span class="jsy-days__text"><time datetime="2026-05-14">14 May</time> All six stations read</span></li>
+      <li data-jsy-tone="positive"><span class="jsy-days__text"><time datetime="2026-05-15">15 May</time> All six stations read</span></li>
+      <li data-jsy-tone="positive"><span class="jsy-days__text"><time datetime="2026-05-16">16 May</time> All six stations read</span></li>
+    </ol>
+  </template>
+  <template data-example="Thirty nights" data-note="Move over a day, or press Tab once and then the arrow keys. The words appear below the strip, always in the same place. On a phone the days take two rows." data-wide data-full>
+    <!-- example -->
+  </template>
+</div>
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>Two weeks of rounds.</strong> Set the number of days once as <code>--jsy-days-count</code>. Give every day its date and its words, and its state in <code>data-jsy-tone</code>.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Thirty nights.</strong> The heading and the sentence come first. The list of problems below holds everything that matters, also without the script and on paper.</p>
+  <!-- implementation -->
+  <h2>The states</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>data-jsy-tone</th><th>When</th><th>Mark</th></tr></thead>
+    <tbody>
+      <tr><td><code>positive</code></td><td>The day went well</td><td>Low and filled</td></tr>
+      <tr><td><code>warning</code></td><td>It worked, but not as it should</td><td>Higher and filled</td></tr>
+      <tr><td><code>negative</code></td><td>It failed</td><td>As high as the strip</td></tr>
+      <tr><td>None</td><td>Nothing was planned or nothing is known</td><td>Low and hollow</td></tr>
+    </tbody>
+  </table>
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-days</code></td><td>Use an ordered list with the oldest day first. Set <code>--jsy-days-count</code> to the number of days, between 14 and 30. Give it a name.</td></tr>
+      <tr><td><code>.jsy-days__text</code></td><td>Hold the date in a <code>time</code> element and a few words. The day under the pointer or with the focus shows its words, otherwise the last day does. A screen reader finds the words of every day.</td></tr>
+    </tbody>
+  </table>
+  <h2>What your page does</h2>
+  <p>Save <a href="./example-days.js" download>example-days.js</a> beside the HTML for the keyboard. It makes the whole strip one stop for the Tab key.</p>
+  <ul>
+    <li>Say the result in one sentence above the strip. The strip alone does not answer anything.</li>
+    <li>Set <code>tabindex="0"</code> on one day and <code>-1</code> on the others. The arrow keys, Home and End move between them.</li>
+    <li>Keep the words short. There is room for one line, and for two on a phone.</li>
+    <li>List the days with a problem below, with the reason and what happened next.</li>
+  </ul>
+  <a href="./charts.html">Show amounts instead of states →</a>
+</article>

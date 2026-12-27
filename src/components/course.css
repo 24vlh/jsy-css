@@ -1,0 +1,134 @@
+@import "../layers.css";
+
+@layer jsy.components {
+  /* The parts of a course and where someone stands. The modules are ordinary disclosures. */
+  :where(.jsy .jsy-course) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--jsy-gap);
+    min-inline-size: 0;
+  }
+  :where(.jsy .jsy-course__header) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--jsy-gap-inline);
+    justify-items: start;
+  }
+  :where(.jsy .jsy-course__header > *) {
+    margin: 0;
+  }
+  /* The name of a module at the start, how much of it is done at the end. */
+  :where(.jsy .jsy-course__module) {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.125em var(--jsy-gap);
+    min-inline-size: 0;
+  }
+  :where(.jsy .jsy-course__module > small) {
+    color: var(--jsy-color-text-muted);
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+  }
+  :where(.jsy .jsy-course__lessons) {
+    margin: 0;
+    padding: 0;
+    list-style-type: "";
+  }
+  :where(.jsy .jsy-course__lessons > li) {
+    margin: 0;
+    container: jsy-course / inline-size;
+  }
+  :where(.jsy .jsy-course__lesson) {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0 var(--jsy-gap-inline);
+    min-block-size: var(--jsy-control-target);
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--jsy-radius-default);
+    color: var(--jsy-color-text);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  /* An empty ring, a tick or a lock. The words beside it say the same. */
+  :where(.jsy .jsy-course__lesson)::before {
+    content: "";
+    inline-size: calc(1.25rem * var(--jsy-scale));
+    block-size: calc(1.25rem * var(--jsy-scale));
+    border: 2px solid var(--jsy-color-border-strong);
+    border-radius: 50%;
+    print-color-adjust: exact;
+  }
+  :where(.jsy .jsy-course__lesson[data-jsy-state="done"]) {
+    --_jsy-lesson-sign: var(--jsy-sign-positive);
+    --_jsy-lesson-tone: var(--jsy-color-positive);
+  }
+  :where(.jsy .jsy-course__lesson[data-jsy-state="locked"]) {
+    --_jsy-lesson-sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23000' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round' d='M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4M12 15v2'/%3E%3C/svg%3E");
+    --_jsy-lesson-tone: var(--jsy-color-text-muted);
+    color: var(--jsy-color-text-muted);
+  }
+  :where(.jsy .jsy-course__lesson[data-jsy-state])::before {
+    border: 0;
+    border-radius: 0;
+    background-color: var(--_jsy-lesson-tone);
+    mask-image: var(--_jsy-lesson-sign);
+    mask-position: center;
+    mask-repeat: no-repeat;
+    mask-size: contain;
+  }
+  :where(.jsy .jsy-course__name) {
+    display: grid;
+    min-inline-size: 0;
+  }
+  /* With large text or little room the kind and the time stand below the name. */
+  @container jsy-course (inline-size < 17em) {
+    :where(.jsy .jsy-course__lesson) {
+      grid-template-columns: auto minmax(0, 1fr);
+    }
+    :where(:where(.jsy .jsy-course__lesson > *):is(.jsy-course__name ~ *)) {
+      grid-column: 2;
+    }
+  }
+  :where(.jsy .jsy-course__lesson small) {
+    color: var(--jsy-color-text-muted);
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+  }
+  @media (hover: hover) {
+    :where(.jsy a.jsy-course__lesson:hover) {
+      background-color: var(--jsy-color-hover);
+      box-shadow: inset 0 0 0 var(--jsy-line-state) var(--jsy-color-action);
+      color: var(--jsy-color-text);
+    }
+  }
+  :where(.jsy a.jsy-course__lesson:active) {
+    background-color: var(--jsy-color-pressed);
+  }
+  /* The lesson to continue with. */
+  :where(.jsy .jsy-course__lesson[aria-current]:not([aria-current="false"])) {
+    background-color: var(--jsy-color-chosen);
+    box-shadow: inset 0 0 0 var(--jsy-line-state) var(--jsy-color-action);
+    font-weight: 600;
+  }
+  :where(
+    .jsy .jsy-course__lesson[aria-current]:not([aria-current="false"], [data-jsy-state])
+  )::before {
+    border: calc(0.375rem * var(--jsy-scale)) solid var(--jsy-color-action);
+  }
+  @media (forced-colors: active) {
+    :where(.jsy .jsy-course__lesson[data-jsy-state])::before {
+      forced-color-adjust: none;
+      background-color: CanvasText;
+    }
+  }
+  @media print {
+    :where(.jsy .jsy-course__lessons > li) {
+      break-inside: avoid;
+    }
+  }
+}

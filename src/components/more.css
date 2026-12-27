@@ -1,0 +1,55 @@
+@import "../layers.css";
+
+@layer jsy.components {
+  /* The end of a list that has more: how much is here, and a button for the rest. */
+  :where(.jsy .jsy-more) {
+    display: grid;
+    justify-items: center;
+    gap: var(--jsy-gap-inline);
+    min-inline-size: 0;
+    padding-block: var(--jsy-gap);
+    text-align: center;
+  }
+  :where(.jsy .jsy-more > *) {
+    margin: 0;
+  }
+  :where(.jsy .jsy-more__count) {
+    color: var(--jsy-color-text-muted);
+    font-size: var(--jsy-type-small);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--jsy-line-height-small);
+  }
+  /* A new entry arrives with a short movement. It never waits for the one before it. */
+  :where(.jsy .jsy-more-entry) {
+    animation: jsy-more-arrive var(--jsy-motion-duration-page) var(--jsy-motion-enter);
+  }
+  @keyframes jsy-more-arrive {
+    from {
+      opacity: 0;
+      translate: 0 var(--jsy-motion-distance);
+    }
+  }
+  /* The browser draws a long section when it comes near the window. Until then it keeps a place
+     of the height that you name, and later the height it had. */
+  :where(.jsy .jsy-defer) {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto var(--jsy-defer-height, 30rem);
+    /* The section clips what leaves it. The focus of a control at its edge still shows. Chromium takes a
+       plain length here and reads a sum as nothing. */
+    overflow-clip-margin: 0.5rem;
+  }
+  @media print {
+    :where(.jsy .jsy-more) {
+      display: none;
+    }
+    :where(.jsy .jsy-defer) {
+      content-visibility: visible;
+    }
+  }
+}
+
+@layer jsy.joins {
+  :where(.jsy .jsy-more > :where(progress)) {
+    inline-size: min(12rem, 100%);
+  }
+}

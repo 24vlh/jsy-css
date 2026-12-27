@@ -1,0 +1,30 @@
+<div id="sample" class="jsy jsy-stack" data-jsy-appearance="light">
+  <div class="jsy-cluster jsy-cluster--between">
+    <div>
+      <h3>Daily water levels</h3>
+      <span class="jsy-status jsy-status--warning">2 of 6 stations delayed</span>
+    </div>
+    <div class="jsy-cluster">
+      <button type="button" class="jsy-button jsy-button--primary"
+              popovertarget="report">Preview report</button>
+      <button type="button" class="jsy-button" disabled
+              aria-describedby="reason">Publish</button>
+      <button type="button" class="jsy-button jsy-button--icon"
+              popovertarget="stations" aria-label="Show stations">
+        <!-- glyph Contents -->
+      </button>
+    </div>
+  </div>
+  <p id="reason">Publishing requires a reading from every station.</p>
+  <div id="report" class="jsy-popover" popover>
+    <strong>Daily water levels · Draft</strong>
+    <p>Four stations reported levels between 1.6 and 2.1 metres.
+       Harbour entrance and East channel are missing.</p>
+  </div>
+  <div id="stations" class="jsy-popover" popover>
+    <strong>Reporting stations</strong>
+    <p>North basin, South quay, Outer pier and Western inlet.</p>
+    <strong>Delayed</strong>
+    <p>Harbour entrance and East channel.</p>
+  </div>
+</div>

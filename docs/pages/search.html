@@ -1,0 +1,186 @@
+<!-- biome-ignore-all lint/a11y/useSemanticElements: The options are links and buttons in named groups. No native list has both. -->
+<div class="guide-intro">
+  <p>One field finds stations, articles, films and people. The same list in a dialog opens pages and runs commands from the keyboard.</p>
+</div>
+<div class="jsy-manual__examples">
+  <template data-example="A search field" data-note="A plain search form. Enter sends the words to your results page, with or without a script." data-quick>
+    <search><form class="jsy-search" action="./search-results.html">
+      <div class="jsy-search__field">
+        <!-- glyph Search -->
+        <label class="jsy-sr-only" for="quick-find">Search articles</label>
+        <input class="jsy-search__input" id="quick-find" name="q" type="text" inputmode="search" enterkeyhint="search" placeholder="Search articles">
+        <button type="submit" class="jsy-button">Search</button>
+      </div>
+    </form></search>
+  </template>
+  <template data-example="What an entry can show" data-note="A picture, a person or an icon first. Then the name with the match in bold, one quiet line and the keys that do the same.">
+    <div class="jsy-card">
+      <div class="jsy-search__list" role="listbox" aria-label="Sample entries">
+        <a class="jsy-search__option" role="option" aria-selected="true" tabindex="-1" href="./outer-pier.html">
+          <span class="jsy-search__picture"><img src="./images/outer-pier.svg" width="1800" height="830" alt=""></span>
+          <span class="jsy-search__words"><span class="jsy-search__title">Outer <mark>pier</mark></span><span class="jsy-search__detail">Online · 2.9 m at 10:30</span></span>
+        </a>
+        <a class="jsy-search__option" role="option" aria-selected="false" tabindex="-1" href="./people.html">
+          <span class="jsy-avatar jsy-avatar--small" data-jsy-tone="3" aria-hidden="true">IR</span>
+          <span class="jsy-search__words"><span class="jsy-search__title">Ines Roy</span><span class="jsy-search__detail">Tide reader</span></span>
+        </a>
+        <button type="button" class="jsy-search__option" role="option" aria-selected="false" tabindex="-1">
+          <!-- glyph Add -->
+          <span class="jsy-search__words"><span class="jsy-search__title">Start a new report</span></span>
+          <span class="jsy-search__end jsy-keys"><kbd class="jsy-key">Alt</kbd><kbd class="jsy-key">N</kbd></span>
+        </button>
+      </div>
+    </div>
+  </template>
+  <template data-example="Groups with a number" data-note="Every group says how many entries fit and shows the first three. The arrow keys pass through all groups and Show all as one list. Type station to see the numbers change." data-wide data-script="search">
+    <form class="jsy-search jsy-search--inline" action="./search-results.html" data-limit="3" style="--jsy-search-picture:4rem">
+      <div class="jsy-search__field">
+        <!-- glyph Search -->
+        <label class="jsy-sr-only" for="group-find">Search apps, screens and notes</label>
+        <input class="jsy-search__input" id="group-find" name="q" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" spellcheck="false" placeholder="Apps, screens and notes">
+        <button type="button" class="jsy-button jsy-button--quiet jsy-button--icon jsy-search__clear" aria-label="Clear the search" data-clear hidden><!-- glyph Close --></button>
+      </div>
+      <div class="jsy-search__panel">
+        <div class="jsy-state jsy-search__results" data-jsy-state="ready" tabindex="-1">
+          <div class="jsy-search__list" id="group-list" role="listbox" aria-label="Apps, screens and notes" data-jsy-for="ready">
+            <div role="group" aria-labelledby="group-apps" data-start>
+              <div class="jsy-search__heading" id="group-apps">Apps <span class="jsy-count">3</span></div>
+              <a class="jsy-search__option" role="option" aria-selected="false" tabindex="-1" href="./panel.html">
+                <span class="jsy-search__picture"><img src="./images/harbour-entrance.svg" width="1800" height="830" loading="lazy" alt=""></span>
+                <span class="jsy-search__words"><span class="jsy-search__title">Harbour panel</span><span class="jsy-search__detail">Control panel for six stations</span></span>
+              </a>
+              <a class="jsy-search__option" role="option" aria-selected="false" tabindex="-1" href="./desk.html">
+                <span class="jsy-search__picture"><img src="./images/north-basin.svg" width="1800" height="830" loading="lazy" alt=""></span>
+                <span class="jsy-search__words"><span class="jsy-search__title">Report desk</span><span class="jsy-search__detail">Morning and night reports</span></span>
+              </a>
+              <a class="jsy-search__option" role="option" aria-selected="false" tabindex="-1" href="./theatre.html">
+                <span class="jsy-search__picture"><img src="./images/outer-pier.svg" width="1800" height="830" loading="lazy" alt=""></span>
+                <span class="jsy-search__words"><span class="jsy-search__title">Film theatre</span><span class="jsy-search__detail">Films and their chapters</span></span>
+              </a>
+            </div>
+            <div role="group" aria-labelledby="group-screens" data-start>
+              <div class="jsy-search__heading" id="group-screens">Screens <span class="jsy-count">6</span></div>
+              <a class="jsy-search__option" role="option" aria-selected="false" tabindex="-1" href="./panel.html">
+                <span class="jsy-search__picture"><img src="./images/south-quay.svg" width="1800" height="830" loading="lazy" alt=""></span>
+                <span class="jsy-search__words"><span class="jsy-search__title">Station list</span><span class="jsy-search__detail">Harbour panel</span></span>
+              </a>
+              <a class="jsy-search__option" role="option" aria-selected="false" tabindex="-1" href="./panel.html">
+                <span class="jsy-search__picture"><img src="./images/outer-pier.svg" width="1800" height="830" loading="lazy" alt=""></span>
+                <span class="jsy-search__words"><span class="jsy-search__title">Station details</span><span class="jsy-search__detail">Harbour panel</span></span>
+              </a>
+              <a class="jsy-search__option" role="option" aria-selected="false" tabindex="-1" href="./desk.html">
+                <span class="jsy-search__picture"><img src="./images/western-inlet.svg" width="1800" height="830" loading="lazy" alt=""></span>
+                <span class="jsy-search__words"><span class="jsy-search__title">Prepare a report</span><span class="jsy-search__detail">Report desk</span></span>
+              </a>
+              <a class="jsy-search__option" role="option" aria-selected="false" tabindex="-1" href="./desk.html">
+                <span class="jsy-search__picture"><img src="./images/east-channel.svg" width="1800" height="830" loading="lazy" alt=""></span>
+                <span class="jsy-search__words"><span class="jsy-search__title">Report sent</span><span class="jsy-search__detail">Report desk</span></span>
+              </a>
+              <a class="jsy-search__option" role="option" aria-selected="false" tabindex="-1" href="./theatre.html">
+                <span class="jsy-search__picture"><img src="./images/north-basin.svg" width="1800" height="830" loading="lazy" alt=""></span>
+                <span class="jsy-search__words"><span class="jsy-search__title">Now showing</span><span class="jsy-search__detail">Film theatre</span></span>
+              </a>
+              <a class="jsy-search__option" role="option" aria-selected="false" tabindex="-1" href="./theatre.html">
+                <span class="jsy-search__picture"><img src="./images/south-quay.svg" width="1800" height="830" loading="lazy" alt=""></span>
+                <span class="jsy-search__words"><span class="jsy-search__title">Station chapters</span><span class="jsy-search__detail">Film theatre</span></span>
+              </a>
+              <button type="button" class="jsy-search__option jsy-search__all" role="option" aria-selected="false" tabindex="-1"><span class="jsy-search__title">Show all 6</span></button>
+            </div>
+            <div role="group" aria-labelledby="group-notes" data-start>
+              <div class="jsy-search__heading" id="group-notes">Notes <span class="jsy-count">5</span></div>
+              <a class="jsy-search__option" role="option" aria-selected="false" tabindex="-1" href="./panel.html">
+                <span class="jsy-search__picture"><!-- glyph Message --></span>
+                <span class="jsy-search__words"><span class="jsy-search__title">Station names need more room</span><span class="jsy-search__detail">Nadia Berg · Station list</span></span>
+              </a>
+              <a class="jsy-search__option" role="option" aria-selected="false" tabindex="-1" href="./panel.html">
+                <span class="jsy-search__picture"><!-- glyph Message --></span>
+                <span class="jsy-search__words"><span class="jsy-search__title">The late sign is easy to miss</span><span class="jsy-search__detail">Tomas Lind · Station list</span></span>
+              </a>
+              <a class="jsy-search__option" role="option" aria-selected="false" tabindex="-1" href="./desk.html">
+                <span class="jsy-search__picture"><!-- glyph Message --></span>
+                <span class="jsy-search__words"><span class="jsy-search__title">Say who gets the report</span><span class="jsy-search__detail">Ines Roy · Report sent</span></span>
+              </a>
+              <a class="jsy-search__option" role="option" aria-selected="false" tabindex="-1" href="./theatre.html">
+                <span class="jsy-search__picture"><!-- glyph Message --></span>
+                <span class="jsy-search__words"><span class="jsy-search__title">Bigger letters for the time</span><span class="jsy-search__detail">Ines Roy · Now showing</span></span>
+              </a>
+              <a class="jsy-search__option" role="option" aria-selected="false" tabindex="-1" href="./theatre.html">
+                <span class="jsy-search__picture"><!-- glyph Message --></span>
+                <span class="jsy-search__words"><span class="jsy-search__title">Good as it is</span><span class="jsy-search__detail">Nadia Berg · Station chapters</span></span>
+              </a>
+              <button type="button" class="jsy-search__option jsy-search__all" role="option" aria-selected="false" tabindex="-1"><span class="jsy-search__title">Show all 5</span></button>
+            </div>
+          </div>
+          <div class="jsy-state__message jsy-state__message--row" data-jsy-for="no-match">
+            <span class="jsy-state__sign"><!-- glyph Search --></span>
+            <strong>Nothing found for “<span data-said></span>”</strong>
+            <p>Try fewer letters.</p>
+          </div>
+        </div>
+      </div>
+      <output class="jsy-sr-only"></output>
+    </form>
+  </template>
+  <template data-example="Search and commands" data-note="Type sto or south and move with ↓. Press Ctrl+K for pages and commands, for example light. Choose a slow or a missing answer to see how the panel waits and fails. The entries are part of the page and nothing is sent." data-wide data-full>
+    <!-- example -->
+  </template>
+</div>
+<article class="jsy-manual__body">
+  <h2>Quick implementation</h2>
+  <p><strong>A search field.</strong> Start with this form. Suggestions are an addition, so the search also works while a script loads or when it fails.</p>
+  <!-- quick -->
+  <h2>Full implementation</h2>
+  <p><strong>Search and commands.</strong> The field stays a form. A panel below it holds the suggestions in groups. The dialog uses the same parts for pages and commands.</p>
+  <!-- implementation -->
+  <h2>The panel and the dialog</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Key</th><th>Field with suggestions</th><th>Dialog for pages and commands</th></tr></thead>
+    <tbody>
+      <tr><td>Typing</td><td>Shows suggestions. No entry is chosen yet.</td><td>Narrows the list and chooses the first entry.</td></tr>
+      <tr><td><kbd>↓</kbd> <kbd>↑</kbd></td><td>Move through the entries and back to the typed words</td><td>Move through the entries, from the last to the first</td></tr>
+      <tr><td><kbd>Enter</kbd></td><td>Opens the chosen entry. Without one it sends the form.</td><td>Opens or runs the chosen entry</td></tr>
+      <tr><td><kbd>Ctrl</kbd> <kbd>Enter</kbd></td><td>Opens the entry in a new tab</td><td>Opens the entry in a new tab</td></tr>
+      <tr><td><kbd>Esc</kbd></td><td>Closes the panel. A second press clears the field.</td><td>Closes the dialog and returns to the earlier place</td></tr>
+      <tr><td><kbd>Ctrl</kbd> <kbd>K</kbd></td><td></td><td>Opens it from every place on the page. On a Mac the key is ⌘.</td></tr>
+    </tbody>
+  </table>
+  <h2>Class reference</h2>
+  <table class="jsy-manual__table">
+    <thead><tr><th>Class or setting</th><th>Where and how to use it</th></tr></thead>
+    <tbody>
+      <tr><td><code>.jsy-search</code></td><td>The form. It keeps the panel at the place of the field.</td></tr>
+      <tr><td><code>.jsy-search--inline</code></td><td>Keep the list in the page below the field. Nothing opens or closes.</td></tr>
+      <tr><td><code>.jsy-search__field</code></td><td>The frame around the magnifier, the input and the buttons. On a <code>button</code> it gives a header an opener that looks like a field.</td></tr>
+      <tr><td><code>.jsy-search__input</code></td><td>The input. It needs a label and a <code>placeholder</code>, because an empty field is recognised by it.</td></tr>
+      <tr><td><code>.jsy-search__clear</code></td><td>A quiet icon button that clears the field. It shows only when there is something to clear. In the <a href="./shells.html">header of a narrow window</a> it also closes the search.</td></tr>
+      <tr><td><code>.jsy-search__shortcut</code></td><td>The keys on an opener. They show only where there is a mouse and a keyboard.</td></tr>
+      <tr><td><code>.jsy-search__panel</code></td><td>Hold the results and a last line. It lies above the page, and in the dialog it fills the space.</td></tr>
+      <tr><td><code>.jsy-search__results</code></td><td>The part that scrolls. Put it on <code>.jsy-state</code>, so loading, nothing found and failed have their place.</td></tr>
+      <tr><td><code>.jsy-search__list</code></td><td>The list with <code>role="listbox"</code>. Inside it a <code>role="group"</code> for each kind of entry.</td></tr>
+      <tr><td><code>.jsy-search__heading</code></td><td>The name of a group. A <code>.jsy-count</code> beside it says how many entries fit.</td></tr>
+      <tr><td><code>.jsy-search__option</code></td><td>One entry: a link that opens a page or a button that runs a command, with <code>role="option"</code>. <code>aria-selected="true"</code> marks the chosen one.</td></tr>
+      <tr><td><code>.jsy-search__picture</code></td><td>A frame of four to three around an <code>img</code> or an icon. It keeps its place while the picture loads and when it is missing. An entry without a picture leaves it out.</td></tr>
+      <tr><td><code>--jsy-search-picture</code></td><td>The width of the frames in a list, 3rem by default. Use 4rem where the picture helps to choose.</td></tr>
+      <tr><td><code>.jsy-search__all</code></td><td>The last entry of a group that has more. It is an option too, so the arrow keys reach it.</td></tr>
+      <tr><td><code>.jsy-search__words</code></td><td>Hold the title and the detail.</td></tr>
+      <tr><td><code>.jsy-search__title</code></td><td>The name. Put a <code>mark</code> around the letters that match.</td></tr>
+      <tr><td><code>.jsy-search__detail</code></td><td>One quiet line that tells two similar entries apart.</td></tr>
+      <tr><td><code>.jsy-search__end</code></td><td>A short word or the shortcut at the end of the row.</td></tr>
+      <tr><td><code>.jsy-search__footer</code></td><td>The last line. It stays while the list scrolls.</td></tr>
+      <tr><td><code>.jsy-search__keys</code></td><td>Say what the keys do. A phone does not show them.</td></tr>
+      <tr><td><code>.jsy-search-dialog</code></td><td>A dialog near the top of the window. It keeps its height and fills a phone.</td></tr>
+    </tbody>
+  </table>
+  <h2>What your page does</h2>
+  <p>Save <a href="./example-search.js" download>example-search.js</a> beside the HTML to try everything. Without the script the field is a search form.</p>
+  <ul>
+    <li>Give the input <code>role="combobox"</code>, <code>aria-expanded</code>, <code>aria-controls</code> and <code>aria-activedescendant</code> when the script runs. The focus stays in the field.</li>
+    <li>Wait a moment after each letter and ignore an answer to older words. Keep the old entries until the new ones are there.</li>
+    <li>Do nothing while someone composes a letter. The event says so in <code>isComposing</code>.</li>
+    <li>Say the number of entries in the <code>output</code>, not the entries themselves.</li>
+    <li>Show a shortcut only when it works, and name it in <code>aria-keyshortcuts</code>.</li>
+    <li>Store recent searches on the device of the reader and offer to clear them.</li>
+    <li>When nothing fits, offer one next step. A dead end sends people away.</li>
+  </ul>
+  <a href="./search-results.html">Build the page of results →</a>
+</article>

@@ -1,0 +1,146 @@
+@import "../layers.css";
+
+@layer jsy.components {
+  /* One mark for each day. The taller it is, the more was wrong, so it also reads without colour. */
+  :where(.jsy .jsy-days) {
+    container: jsy-days / inline-size;
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 3px;
+    max-inline-size: calc(var(--jsy-days-count, 30) * 2.25rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--jsy-type-small);
+    line-height: var(--jsy-line-height-small);
+  }
+  :where(.jsy .jsy-days > li) {
+    --_jsy-day: var(--jsy-color-border-strong);
+    --_jsy-day-height: 45%;
+    flex: 1 1 calc(100% / var(--jsy-days-count, 30) - 3px);
+    display: grid;
+    align-items: end;
+    block-size: 2.5rem;
+    margin: 0;
+    padding-block-end: 0.375rem;
+    border-radius: var(--jsy-radius-small);
+  }
+  :where(.jsy .jsy-days > li)::before {
+    content: "";
+    grid-area: 1 / 1;
+    block-size: var(--_jsy-day-height);
+    border: 1px dashed var(--_jsy-day);
+    border-radius: calc(var(--jsy-radius-small) / 2);
+    print-color-adjust: exact;
+  }
+  :where(.jsy .jsy-days > [data-jsy-tone])::before {
+    border-style: solid;
+    background-color: var(--_jsy-day);
+  }
+  :where(.jsy .jsy-days > [data-jsy-tone="positive"]) {
+    --_jsy-day: var(--jsy-color-positive);
+  }
+  :where(.jsy .jsy-days > [data-jsy-tone="warning"]) {
+    --_jsy-day: var(--jsy-color-warning);
+    --_jsy-day-height: 72%;
+  }
+  :where(.jsy .jsy-days > [data-jsy-tone="negative"]) {
+    --_jsy-day: var(--jsy-color-negative);
+    --_jsy-day-height: 100%;
+  }
+
+  /* The words of one day always have their place below, so nothing jumps. */
+  :where(.jsy .jsy-days)::after {
+    content: "";
+    flex: 0 0 100%;
+  }
+  :where(.jsy .jsy-days)::after,
+  :where(.jsy .jsy-days__text) {
+    block-size: calc(var(--_jsy-days-lines, 1) * var(--jsy-line-height-small) * 1em);
+  }
+  @container jsy-days (inline-size < 30em) {
+    :where(.jsy .jsy-days > li) {
+      --_jsy-days-lines: 2;
+      flex-basis: calc(200% / (var(--jsy-days-count, 30) + 1) - 3px);
+    }
+    :where(.jsy .jsy-days)::after {
+      --_jsy-days-lines: 2;
+    }
+  }
+  @container jsy-days (inline-size < 14em) {
+    :where(.jsy .jsy-days > li),
+    :where(.jsy .jsy-days)::after {
+      --_jsy-days-lines: 4;
+    }
+  }
+
+  /* One day at a time: the one under the pointer, else the one with the focus, else the last. */
+  :where(.jsy .jsy-days__text) {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    clip-path: inset(50%);
+    pointer-events: none;
+  }
+  :where(.jsy .jsy-days__text > time) {
+    font-weight: 600;
+  }
+  :where(.jsy .jsy-days) {
+    --_jsy-day-line: 0 2px 0 -0.5px var(--jsy-color-text);
+  }
+  :where(.jsy .jsy-days:has(> li:is(:hover, :focus))) {
+    --_jsy-last-words: inset(50%);
+    --_jsy-last-line: none;
+    --_jsy-last-edge: 0;
+  }
+  :where(.jsy .jsy-days:has(> li:hover)) {
+    --_jsy-focus-words: inset(50%);
+    --_jsy-focus-line: none;
+    --_jsy-focus-edge: 0;
+  }
+  :where(.jsy .jsy-days > li:last-child) {
+    box-shadow: var(--_jsy-last-line, var(--_jsy-day-line));
+  }
+  :where(.jsy .jsy-days > li:last-child > .jsy-days__text) {
+    clip-path: var(--_jsy-last-words, none);
+  }
+  :where(.jsy .jsy-days > li:focus) {
+    box-shadow: var(--_jsy-focus-line, var(--_jsy-day-line));
+  }
+  :where(.jsy .jsy-days > li:focus > .jsy-days__text) {
+    clip-path: var(--_jsy-focus-words, none);
+  }
+  :where(.jsy .jsy-days > li:hover) {
+    box-shadow: var(--_jsy-day-line);
+  }
+  :where(.jsy .jsy-days > li:hover > .jsy-days__text) {
+    clip-path: none;
+  }
+
+  @media (forced-colors: active) {
+    :where(.jsy .jsy-days > li)::before {
+      forced-color-adjust: none;
+      border-color: CanvasText;
+      background: Canvas;
+    }
+    :where(.jsy .jsy-days > [data-jsy-tone="positive"])::before {
+      background: CanvasText;
+    }
+    :where(.jsy .jsy-days > [data-jsy-tone="warning"])::before {
+      background: repeating-linear-gradient(45deg, CanvasText 0 2px, Canvas 2px 5px);
+    }
+    :where(.jsy .jsy-days > [data-jsy-tone="negative"])::before {
+      background: CanvasText;
+    }
+    :where(.jsy .jsy-days > li:last-child) {
+      border-block-end: var(--_jsy-last-edge, 2px solid CanvasText);
+    }
+    :where(.jsy .jsy-days > li:focus) {
+      border-block-end: var(--_jsy-focus-edge, 2px solid CanvasText);
+    }
+    :where(.jsy .jsy-days > li:hover) {
+      border-block-end: 2px solid CanvasText;
+    }
+  }
+}

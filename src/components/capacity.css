@@ -1,0 +1,138 @@
+@import "../layers.css";
+
+@layer jsy.components {
+  /* What fills a disk or a line: one bar, one part for each kind and the same kinds in words. */
+  :where(.jsy .jsy-capacity) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--jsy-gap-inline);
+    min-inline-size: 0;
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+  }
+  :where(.jsy .jsy-capacity__title) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.125em var(--jsy-gap-inline);
+  }
+  :where(.jsy .jsy-capacity__title > :first-child) {
+    font-weight: 600;
+  }
+  :where(.jsy .jsy-capacity__bar) {
+    display: flex;
+    gap: 2px;
+    block-size: calc(1.25rem * var(--jsy-scale));
+    overflow: hidden;
+    border-radius: var(--jsy-radius-small);
+  }
+  /* The number decides the width. A small kind still shows. */
+  :where(.jsy .jsy-capacity__bar > *) {
+    flex: var(--jsy-share, 1) 1 0;
+    min-inline-size: 3px;
+  }
+  :where(.jsy .jsy-capacity__legend) {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fill,
+        minmax(min(100%, var(--jsy-capacity-column, 13em)), 1fr)
+      );
+    gap: 0.25em var(--jsy-inset);
+    margin: 0;
+    padding: 0;
+    list-style-type: "";
+  }
+  :where(.jsy .jsy-capacity__legend > li) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+  :where(.jsy .jsy-capacity__legend > li > :last-child) {
+    color: var(--jsy-color-text-muted);
+    text-align: end;
+  }
+  :where(.jsy .jsy-capacity__legend > li)::before {
+    content: "";
+    inline-size: calc(0.875rem * var(--jsy-scale));
+    block-size: calc(0.875rem * var(--jsy-scale));
+    border-radius: var(--jsy-radius-small);
+  }
+  /* Bar and legend name the kinds in the same order, so both take the same colour by themselves.
+     Each kind has its own pattern too, for people who see no difference between two colours. */
+  :where(.jsy .jsy-capacity__bar > *),
+  :where(.jsy .jsy-capacity__legend > li)::before {
+    background: var(--_jsy-kind-pattern, none), var(--_jsy-kind);
+    print-color-adjust: exact;
+  }
+  :where(.jsy :is(.jsy-capacity__bar, .jsy-capacity__legend) > *) {
+    --_jsy-kind-line: color-mix(in srgb, var(--jsy-color-canvas) 60%, transparent);
+  }
+  :where(.jsy :is(.jsy-capacity__bar, .jsy-capacity__legend) > :nth-child(6n + 1)) {
+    --_jsy-kind: var(--jsy-color-data-1);
+  }
+  :where(.jsy :is(.jsy-capacity__bar, .jsy-capacity__legend) > :nth-child(6n + 2)) {
+    --_jsy-kind: var(--jsy-color-data-2);
+    --_jsy-kind-pattern: repeating-linear-gradient(
+      135deg,
+      var(--_jsy-kind-line) 0 2px,
+      transparent 2px 7px
+    );
+  }
+  :where(.jsy :is(.jsy-capacity__bar, .jsy-capacity__legend) > :nth-child(6n + 3)) {
+    --_jsy-kind: var(--jsy-color-data-3);
+    --_jsy-kind-pattern: repeating-linear-gradient(
+      90deg,
+      var(--_jsy-kind-line) 0 1px,
+      transparent 1px 5px
+    );
+  }
+  :where(.jsy :is(.jsy-capacity__bar, .jsy-capacity__legend) > :nth-child(6n + 4)) {
+    --_jsy-kind: var(--jsy-color-data-4);
+    --_jsy-kind-pattern: repeating-linear-gradient(
+      0deg,
+      var(--_jsy-kind-line) 0 1px,
+      transparent 1px 5px
+    );
+  }
+  :where(.jsy :is(.jsy-capacity__bar, .jsy-capacity__legend) > :nth-child(6n + 5)) {
+    --_jsy-kind: var(--jsy-color-data-5);
+    --_jsy-kind-pattern: repeating-linear-gradient(
+      45deg,
+      var(--_jsy-kind-line) 0 1px,
+      transparent 1px 5px
+    );
+  }
+  :where(.jsy :is(.jsy-capacity__bar, .jsy-capacity__legend) > :nth-child(6n)) {
+    --_jsy-kind: var(--jsy-color-data-6);
+    --_jsy-kind-pattern:
+      radial-gradient(var(--_jsy-kind-line) 1px, transparent 1.5px) 0 0 / 5px 5px;
+  }
+  /* What is left takes no colour. */
+  :where(.jsy :is(.jsy-capacity__bar, .jsy-capacity__legend) > .jsy-capacity__free) {
+    --_jsy-kind: var(--jsy-color-canvas);
+    --_jsy-kind-pattern: none;
+  }
+  :where(.jsy .jsy-capacity__bar > .jsy-capacity__free),
+  :where(.jsy .jsy-capacity__legend > .jsy-capacity__free)::before {
+    border: 1px solid var(--jsy-color-border-strong);
+  }
+  :where(.jsy .jsy-capacity__bar > .jsy-capacity__free:last-child) {
+    border-start-end-radius: inherit;
+    border-end-end-radius: inherit;
+  }
+  @media (forced-colors: active) {
+    :where(.jsy .jsy-capacity__bar > *),
+    :where(.jsy .jsy-capacity__legend > li)::before {
+      forced-color-adjust: none;
+      border: 1px solid CanvasText;
+    }
+    :where(.jsy :is(.jsy-capacity__bar, .jsy-capacity__legend) > :not(.jsy-capacity__free)) {
+      --_jsy-kind: CanvasText;
+      --_jsy-kind-line: Canvas;
+    }
+  }
+}
