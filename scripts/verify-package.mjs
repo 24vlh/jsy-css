@@ -4,7 +4,7 @@ import { createHash } from "node:crypto";
 import { readdirSync, readFileSync } from "node:fs";
 import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { basename, join, resolve } from "node:path";
 import { promisify } from "node:util";
 import postcss from "postcss";
 import { entries } from "tar";
@@ -18,6 +18,9 @@ import { register } from "./parts.mjs";
 import { assertPublicFile } from "./privacy.mjs";
 
 const run = promisify(execFile);
+// pnpm tells a script where it lies itself. On Windows its bare name is a command file, and Node starts only programs.
+const { npm_execpath: started = "" } = process.env;
+const pnpm = /^pnpm(?!.*\.[cm]?js$)/.test(basename(started)) ? started : "pnpm";
 const packageName = "@24vlh/jsy-css";
 const layers = postcss
   .parse(readFileSync("src/layers.css", "utf8"))
@@ -141,7 +144,7 @@ async function verifyConsumer(archive) {
     );
     await writeFile(join(cwd, "jsy-css.tgz"), archive);
     await run(
-      "pnpm",
+      pnpm,
       [
         "install",
         "--offline",
@@ -163,7 +166,7 @@ async function verifyConsumer(archive) {
 
 if (import.meta.main) {
   const filename = resolve("dist/jsy-css.tgz");
-  await run("pnpm", ["--dir", "dist/jsy-css", "pack", "--ignore-scripts", "--out", filename]);
+  await run(pnpm, ["--dir", "dist/jsy-css", "pack", "--ignore-scripts", "--out", filename]);
   const archive = await readFile(filename);
   await inspectArchive(archive);
   await verifyConsumer(archive);

@@ -13,7 +13,8 @@
   :where(.jsy .jsy-embed__frame) {
     position: relative;
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
+    /* Safari 17 gives a row the height of the frame only when it is told to. */
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
     min-inline-size: 0;
     aspect-ratio: var(--jsy-media-ratio, 16 / 9);
     border-radius: var(--jsy-radius-panel);

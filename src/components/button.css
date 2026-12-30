@@ -53,8 +53,12 @@
   /* A quiet button gets its field under the pointer. Where there is no pointer it needs another cue: a sign,
      or words in the colour that says "press here" everywhere. Under the finger it has its field too. */
   @media (hover: none) {
-    :where(.jsy .jsy-button:not(.jsy-button--icon, :active, :has(svg, img))) {
+    :where(.jsy .jsy-button:not(.jsy-button--icon, :active)) {
       --_jsy-quiet: var(--jsy-color-action);
+    }
+    /* As in toast.css, the rule asks for the sign and not for its absence. */
+    :where(.jsy .jsy-button:has(svg, img)) {
+      --_jsy-quiet: var(--jsy-color-text);
     }
   }
   /* One main action per page or dialog. */

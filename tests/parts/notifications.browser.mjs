@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { focused, held, hidden } from "../still.mjs";
+import { focused, held, hidden, until } from "../still.mjs";
 
 export default async function (page, origin, scripts) {
   await page.goto(`${origin}/notices.html`);
@@ -39,7 +39,8 @@ export default async function (page, origin, scripts) {
     await dialog.getByRole("button", { name: "Close" }).first().click();
     await dialog.waitFor({ state: "hidden" });
     await focused(page.locator('[commandfor="report-details"]'));
-    assert.equal(await region.evaluate((el) => el.closest("dialog")), null);
+    // It leaves the dialog when the browser tells the page that this one has closed.
+    await until(() => region.evaluate((el) => Boolean(el.closest("dialog"))), false);
     assert.ok(
       await region.locator("#saved").isVisible(),
       "The message stays after the dialog closes",

@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { focused, fonts } from "./still.mjs";
+import { focused, fonts, until } from "./still.mjs";
 
 async function shell(page, enhanced) {
   const sidebar = page.locator("#sample .jsy-shell__sidebar");
@@ -225,8 +225,11 @@ async function listPanel(page, enhanced) {
     await focused(menu.getByRole("menuitem").first());
     await page.keyboard.press("End");
     await page.keyboard.press("Enter");
-    await sample.getByRole("dialog").getByRole("button", { name: button }).click();
-    assert.equal(await sample.locator(".jsy-record").count(), left);
+    const question = sample.getByRole("dialog");
+    await question.getByRole("button", { name: button }).click();
+    await question.waitFor({ state: "hidden" });
+    // The browser tells the page in a task of its own that the question has closed.
+    await until(() => sample.locator(".jsy-record").count(), left);
   }
   await focused(row("Tide tables").locator(".jsy-record__open"));
   // A narrow space shows the list or the panel, never both, and nothing overflows.

@@ -6,7 +6,7 @@ import { iconSets } from "../scripts/icons.mjs";
 import { previewServer } from "../scripts/serve.mjs";
 import { verifyAdministration } from "./administration.browser.mjs";
 import { checkInApplication } from "./application.browser.mjs";
-import { permissions, phone, saysOfItself } from "./browser.mjs";
+import { isWebKit, permissions, phone, saysOfItself } from "./browser.mjs";
 import { verifyCards } from "./cards.browser.mjs";
 import { verifyCatalogue } from "./catalogue.browser.mjs";
 import { verifyData } from "./data.browser.mjs";
@@ -29,6 +29,7 @@ import { verifyJourneys } from "./journeys.browser.mjs";
 import { checkKeyboard } from "./keyboard.browser.mjs";
 import { checkLargeText } from "./large-text.browser.mjs";
 import { onPage, styledBy, unstyled } from "./last-look.mjs";
+import { lateAnswers, lateScroll } from "./late.mjs";
 import { lists, verifyLongList, verifyManyRows, verifyNested } from "./long-lists.browser.mjs";
 import { checkDirection, checkLooks, checkTouch } from "./looks.browser.mjs";
 import { verifyNavigation } from "./navigation.browser.mjs";
@@ -70,7 +71,9 @@ import {
   fonts,
   held,
   keepsNoPromise,
+  opensWhole,
   settled,
+  shows,
   until,
 } from "./still.mjs";
 import { verifyTheatre } from "./theatre.browser.mjs";
@@ -210,14 +213,14 @@ async function checkExample(page, origin, id, title) {
   const document = markup.startsWith("<!doctype html>")
     ? markup
     : `<!doctype html><html lang="en"><title>Consumer</title>${markup}</html>`;
-  await separate.setContent(document);
+  await shows(separate, document);
   samePresentation(await framed(), combined, `Copied HTML differs on ${id}`);
   if (entry === "developer" || markup.includes("./components/")) {
     const full = document
       .replace(`./${entry}.css`, "./all.css")
       .replaceAll(/<link rel="stylesheet" href="\.\/(?:components|patterns)\/[\w-]+\.css">/g, "");
     assert.doesNotMatch(full, /\.\/(?:components|patterns)\//);
-    await separate.setContent(full);
+    await shows(separate, full);
     samePresentation(await framed(), combined, `Complete stylesheet differs on ${id}`);
   }
   await separate.close();
@@ -359,6 +362,8 @@ async function checkControls(page, origin) {
   // The deferred preview script applies the selected density after the HTML is parsed.
   await page.waitForURL("**/spacing.html*", { waitUntil: "domcontentloaded" });
   assert.equal(await page.locator("#sample").getAttribute("data-jsy-density"), "compact");
+  // WebKit reads the page to its end without waiting for the styles.
+  await page.waitForLoadState();
   assert.deepEqual(
     await page
       .locator("#sample select")
@@ -495,6 +500,7 @@ async function checkComponentExamples(page, origin, javaScriptEnabled) {
   await page.locator('[commandfor="route-list"]').press("Enter");
   const drawer = page.locator("#route-list");
   await drawer.getByRole("link").last().focus();
+  await drawn(page);
   assert.ok(
     await drawer.evaluate(
       (el) => el.clientHeight === el.scrollHeight && el.querySelector("nav").scrollTop > 0,
@@ -704,6 +710,9 @@ export async function openGuide(browser, barred, packageDir) {
     // How fast a page loads is a check of its own. Beside others it only has to arrive.
     context.setDefaultNavigationTimeout(30_000);
     await context.addInitScript(plainClipboard);
+    if (late) await context.addInitScript(lateAnswers, late);
+    if (late && isWebKit) await context.addInitScript(lateScroll);
+    context.on("page", opensWhole);
     context.on("weberror", (e) => {
       const { message } = e.error();
       const url = e.page()?.url() ?? "";
@@ -824,8 +833,12 @@ export async function openGuide(browser, barred, packageDir) {
       scripts: true,
       run: (page) => verifyLongList(page, origin, name),
     });
-  steps.push({ name: "many rows", scripts: true, run: (page) => verifyManyRows(page, origin) });
-  steps.push({ name: "nested parts", scripts: true, run: (page) => verifyNested(page, origin) });
+  // Both compare times, so nothing runs beside them.
+  for (const [name, verify] of [
+    ["many rows", verifyManyRows],
+    ["nested parts", verifyNested],
+  ])
+    steps.push({ name, scripts: true, alone: true, run: (page) => verify(page, origin) });
   const general = {
     "long list": (page, at) => verifyLongList(page, at, "tiles"),
     "long list of a table": (page, at) => verifyLongList(page, at, "table"),

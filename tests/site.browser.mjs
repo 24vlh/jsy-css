@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { fonts, still } from "./still.mjs";
+import { drawn, fonts, still } from "./still.mjs";
 
 export async function verifySite(page, origin, scripts) {
   const wide = { width: 1280, height: 800 };
@@ -32,6 +32,7 @@ export async function verifySite(page, origin, scripts) {
   const position = (await header.boundingBox()).y;
   await page.keyboard.press("Tab");
   await page.locator("a.jsy-skip:focus").waitFor();
+  await drawn(page);
   assert.equal((await header.boundingBox()).y, position);
   await page.keyboard.press("Enter");
   await page.locator("main:focus").waitFor();

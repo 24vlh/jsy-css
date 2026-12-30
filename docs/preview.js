@@ -28,6 +28,16 @@ const options = {
   density: ["regular", "compact"],
   scale: ["100", "125", "150", "200"],
 };
+function readLook() {
+  if (alone) {
+    const { backgroundColor, colorScheme } = getComputedStyle(preview);
+    edge.replaceSync(
+      `@media screen { html { background: ${backgroundColor}; color-scheme: ${colorScheme}; } }`,
+    );
+  }
+  const size = document.getElementById("type-size");
+  if (size) size.textContent = `is ${getComputedStyle(preview).fontSize}`;
+}
 function renderPreview(params) {
   const search = new URLSearchParams();
   for (const [key, values] of Object.entries(options)) {
@@ -39,14 +49,7 @@ function renderPreview(params) {
       document.body.setAttribute(`data-jsy-${key}`, setting);
     }
   }
-  if (alone) {
-    const { backgroundColor, colorScheme } = getComputedStyle(preview);
-    edge.replaceSync(
-      `@media screen { html { background: ${backgroundColor}; color-scheme: ${colorScheme}; } }`,
-    );
-  }
-  const size = document.getElementById("type-size");
-  if (size) size.textContent = `is ${getComputedStyle(preview).fontSize}`;
+  readLook();
   const query = search.size ? `?${search}` : "";
   for (const { link, path, hash } of localLinks) link.setAttribute("href", path + query + hash);
   for (const { frame, path } of localFrames)
@@ -56,5 +59,7 @@ function loadPreview() {
   renderPreview(new URLSearchParams(location.search));
 }
 loadPreview();
+// Safari starts a script before the styles are there, so the look is read again when everything has arrived.
+addEventListener("load", readLook);
 systemDark.addEventListener("change", loadPreview);
 forced.addEventListener("change", loadPreview);

@@ -3,6 +3,9 @@
 @layer jsy.components {
   :where(.jsy details.jsy-disclosure, .jsy .jsy-accordion) {
     min-inline-size: 0;
+  }
+  /* A group with nothing to show has no empty lines. As in toast.css, the rule asks for the full one. */
+  :where(.jsy details.jsy-disclosure, .jsy .jsy-accordion:has(> :not([hidden]))) {
     border-block: 1px solid var(--jsy-color-border);
   }
   :where(.jsy .jsy-disclosure:has(+ .jsy-disclosure:not([hidden]))) {
@@ -61,10 +64,6 @@
   }
   :where(.jsy .jsy-disclosure--quiet > summary)::after {
     margin-inline: 0.125em;
-  }
-  /* Nothing to show yet, so no empty lines either. */
-  :where(.jsy .jsy-accordion:not(:has(> :not([hidden])))) {
-    border: 0;
   }
   :where(.jsy .jsy-accordion--contained) {
     border: 1px solid var(--jsy-color-frame);

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { profiles } from "../scripts/places.mjs";
 import { presentation, samePresentation } from "./guide-presentation.mjs";
-import { each, fits, fonts } from "./still.mjs";
+import { each, fits, shows } from "./still.mjs";
 
 async function checkRelationships(page) {
   const issues = await page.evaluate(() => {
@@ -47,6 +47,13 @@ async function checkDemos(page, consumer, scripts, count) {
       await toolbar.locator("output").filter({ hasText: "Copied" }).waitFor();
       assert.equal(await page.evaluate(() => navigator.clipboard.readText()), markup);
       assert.match(markup, /data-jsy-scale="125"/);
+      // The browser may say only now that the section has opened. The word about the copy stays.
+      await toolbar.evaluate((el) =>
+        el
+          .querySelector("details")
+          .dispatchEvent(new ToggleEvent("toggle", { oldState: "closed", newState: "open" })),
+      );
+      assert.equal(await toolbar.locator("output").textContent(), "Copied");
     }
     await page.keyboard.press("Escape");
     await code.waitFor({ state: "hidden" });
@@ -68,8 +75,7 @@ async function checkDemos(page, consumer, scripts, count) {
       .replaceAll(/<link rel="stylesheet" href="\.\/(?:components|patterns)\/[\w-]+\.css">/g, "");
     for (const html of [markup, full]) {
       await consumer.mouse.move(0, 0);
-      await consumer.setContent(html);
-      await fonts(consumer);
+      await shows(consumer, html);
       const root = consumer.locator("body > .jsy");
       await checkRelationships(consumer);
       samePresentation(

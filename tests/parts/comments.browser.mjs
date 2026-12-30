@@ -77,7 +77,11 @@ export default async function (page, origin, scripts) {
     " Hide for me",
     " Report",
   ]);
+  // The menu takes the focus a moment after it opens. A key before that still belongs to the button.
+  const entry = (name) => menu.getByRole("menuitem", { name });
+  await focused(entry("Copy the link"));
   await page.keyboard.press("ArrowDown");
+  await focused(entry("Hide for me"));
   await page.keyboard.press("Enter");
   await first.locator(".jsy-comment__text").waitFor({ state: "hidden" });
   await page.keyboard.press("Enter");

@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { focused, fonts, until } from "./still.mjs";
+import { drawn, focused, fonts, until } from "./still.mjs";
 
 async function cards(page, origin) {
   await page.goto(`${origin}/cards.html`);
@@ -93,6 +93,7 @@ async function tabThrough(page, track, dir) {
   await track.focus();
   for (let i = 0; i < 11; i++) {
     await page.keyboard.press(i < 6 ? "Tab" : "Shift+Tab");
+    await drawn(page);
     const index = i < 6 ? i : 10 - i;
     const visible = await track.evaluate((el, n) => {
       const link = el.children[n].querySelector("a");

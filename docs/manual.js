@@ -114,14 +114,17 @@ for (const demo of document.querySelectorAll(".guide-demo")) {
           : code.closest(".manual-document")
             ? text.replace(markup, () => current)
             : text;
+      // The word about a copy stays as long as the copied text does. A section that opens changes nothing.
+      if (code.textContent !== value) status.textContent = "";
       if (dialog.open && !code.closest("details:not([open])") && value.length < 64000)
         paint(code, value);
       else if (code.textContent !== value) code.textContent = value;
-      status.textContent = "";
     }
   }
   dialog.addEventListener("beforetoggle", (event) => {
-    if (event.newState === "open") dialog.querySelector(".jsy-dialog__body").scrollTop = 0;
+    if (event.newState !== "open") return;
+    dialog.querySelector(".jsy-dialog__body").scrollTop = 0;
+    for (const { status } of listings) status.textContent = "";
   });
   dialog.addEventListener("toggle", () => {
     if (dialog.open) update();

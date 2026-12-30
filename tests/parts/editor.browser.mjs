@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { isFirefox } from "../browser.mjs";
-import { focused, held } from "../still.mjs";
+import { focused, held, until } from "../still.mjs";
 
 export default async function (page, origin, scripts) {
   await page.goto(`${origin}/editor.html`);
@@ -58,14 +58,16 @@ export default async function (page, origin, scripts) {
   assert.equal(await link.getByLabel("Words").inputValue(), "guide");
   await link.getByLabel("Address").fill("./technical.html");
   await page.keyboard.press("Enter");
-  assert.equal(await value(), "Read the [guide](./technical.html)");
+  // The page writes when the browser tells it that the dialog has closed, in a task of its own.
+  await until(value, "Read the [guide](./technical.html)");
   await focused(text);
   await text.press("Control+End");
   await text.press("Enter");
   await bar.getByRole("button", { name: "Picture" }).click();
   await editor.locator('[data-ask="picture"] select').selectOption("South quay");
   await editor.locator('[data-ask="picture"]').getByRole("button", { name: "Insert" }).click();
-  assert.match(await value(), /!\[A fishing boat .*\]\(\.\/images\/south-quay\.svg\)$/);
+  const boat = /!\[A fishing boat .*\]\(\.\/images\/south-quay\.svg\)$/;
+  await until(value, (seen) => boat.test(seen));
 
   // Text stays text in the preview.
   await text.press("Control+End");
@@ -78,6 +80,8 @@ export default async function (page, origin, scripts) {
 
   // Saving follows the last change. A failure stays visible and can be repeated.
   const state = editor.locator("[data-state]");
+  // The words from before save themselves first. Their timer would go on while the clock stands still.
+  await until(() => state.textContent(), "Saved");
   await held(page, async () => {
     await text.press("Control+End");
     await text.press("Space");

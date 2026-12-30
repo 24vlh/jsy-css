@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { fits, focused, scroll, still, until } from "../still.mjs";
+import { drawn, fits, focused, scroll, still, until } from "../still.mjs";
 
 // The sign opens the search over the line. Its last sign empties it, closes it and leads back.
 async function checkSearch(page, place) {
@@ -71,6 +71,7 @@ async function checkFocus(page, address, chosen) {
   await link.focus();
   await narrow();
   await page.locator(".jsy-shell__menu:focus").waitFor();
+  await drawn(page);
   assert.equal(await page.evaluate(() => scrollY), 0, "The page stays where it is");
   await wide();
   await menu.locator("a:focus").waitFor();

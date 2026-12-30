@@ -44,25 +44,25 @@
     animation: jsy-motion-arrive var(--jsy-motion-duration-panel) var(--jsy-motion-enter)
       calc(var(--_jsy-turn, 0) * var(--jsy-motion-duration) / 3) backwards;
   }
-  :where(.jsy .jsy-motion-list > :nth-child(2)) {
+  :where(:where(.jsy .jsy-motion-list > *):nth-child(2)) {
     --_jsy-turn: 1;
   }
-  :where(.jsy .jsy-motion-list > :nth-child(3)) {
+  :where(:where(.jsy .jsy-motion-list > *):nth-child(3)) {
     --_jsy-turn: 2;
   }
-  :where(.jsy .jsy-motion-list > :nth-child(4)) {
+  :where(:where(.jsy .jsy-motion-list > *):nth-child(4)) {
     --_jsy-turn: 3;
   }
-  :where(.jsy .jsy-motion-list > :nth-child(5)) {
+  :where(:where(.jsy .jsy-motion-list > *):nth-child(5)) {
     --_jsy-turn: 4;
   }
-  :where(.jsy .jsy-motion-list > :nth-child(6)) {
+  :where(:where(.jsy .jsy-motion-list > *):nth-child(6)) {
     --_jsy-turn: 5;
   }
-  :where(.jsy .jsy-motion-list > :nth-child(7)) {
+  :where(:where(.jsy .jsy-motion-list > *):nth-child(7)) {
     --_jsy-turn: 6;
   }
-  :where(.jsy .jsy-motion-list > :nth-child(n + 8)) {
+  :where(:where(.jsy .jsy-motion-list > *):nth-child(n + 8)) {
     --_jsy-turn: 7;
   }
   @keyframes jsy-motion-arrive {

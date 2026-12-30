@@ -8,45 +8,27 @@ on:
       only:
         description: Only the checks with this word in their name. Empty means all of them
         type: string
+      late:
+        description: By how many milliseconds styles, menus and movements come late, such as 400. Empty means not at all
+        type: string
 
 permissions:
   contents: read
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.ref }}-${{ inputs.late && 'late' }}
   cancel-in-progress: true
 
 jobs:
   browser:
     name: ${{ matrix.browser }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix:
         browser: [firefox, webkit]
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version-file: .node-version
-          cache: pnpm
-      - name: Install the locked tools
-        run: pnpm install --frozen-lockfile --ignore-scripts
-      - name: Install the browser
-        env:
-          BROWSER: ${{ matrix.browser }}
-        run: pnpm exec playwright install --with-deps "$BROWSER"
-      - name: Check the package and the guide
-        env:
-          BROWSER: ${{ matrix.browser }}
-          ONLY: ${{ inputs.only }}
-          SHOTS: ${{ runner.temp }}/shots
-        run: |
-          mkdir -p "$SHOTS"
-          pnpm build
-          # Firefox shows its scroll bars only in a window, so it gets a screen that nobody sees.
-          xvfb-run --auto-servernum pnpm run verify:package
+    uses: ./.github/workflows/checks.yml
+    with:
+      browser: ${{ matrix.browser }}
+      parts: "[1, 2, 3, 4, 5, 6]"
+      only: ${{ inputs.only }}
+      late: ${{ inputs.late }}

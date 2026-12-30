@@ -47,8 +47,12 @@ function begin(find) {
   return { count: list.length, moving: [...new Set(moving)] };
 }
 
-/** Runs in the page after each press of Tab. Says what is wrong with the place that has the focus now. */
-function arrive() {
+/**
+ * Runs in the page after each press of Tab. Says what is wrong with the place that has the focus now. WebKit
+ * scrolls to it in a task of its own after the press, so the look comes once the browser has drawn.
+ */
+async function arrive() {
+  await new Promise((done) => requestAnimationFrame(() => setTimeout(done)));
   const el = document.activeElement;
   // A film and a field for a date have several places inside. The browser marks those by itself.
   const again = el === window.last;
@@ -68,7 +72,10 @@ function arrive() {
   const hit = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2);
   for (let over = hit; over && !over.contains(el); over = over.parentElement)
     if (/fixed|sticky/.test(getComputedStyle(over).position) && !el.contains(over)) {
-      faults.push(`below ${over.localName}.${over.className}: ${name}`);
+      const [top, edge] = [box, over.getBoundingClientRect()].map(({ y }) => Math.round(y));
+      faults.push(
+        `below ${over.localName}.${over.className}: ${name}, at ${top} with the bar at ${edge}, scrolled by ${Math.round(scrollY)}`,
+      );
       break;
     }
   return faults;

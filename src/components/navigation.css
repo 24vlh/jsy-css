@@ -267,11 +267,14 @@
     }
   }
   /* Whatever takes the focus stops above the bar, beside it or deeper in the page. The base styles
-     read this on a phone. */
+     read this on a phone. Each class stands here by itself: with ":is(…):only-child" Safari looks
+     through the page again for every row that leaves a table. */
   :where(
     :is(.jsy, .jsy *):has(
-      > :is(.jsy-navigation--bottom, .jsy-shell__sidebar),
-      > :not([class]) > :is(.jsy-navigation--bottom, .jsy-shell__sidebar):only-child
+      > .jsy-navigation--bottom,
+      > .jsy-shell__sidebar,
+      > :not([class]) > .jsy-navigation--bottom:only-child,
+      > :not([class]) > .jsy-shell__sidebar:only-child
     )
   ) {
     --_jsy-room-menu: calc(6em + env(safe-area-inset-bottom));

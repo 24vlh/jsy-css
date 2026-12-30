@@ -13,6 +13,8 @@
     }
   }
   name();
+  // Safari starts a script before the styles are there, so it reads them again when everything has arrived.
+  addEventListener("load", name);
   new MutationObserver(name).observe(sample, {
     attributeFilter: ["data-jsy-appearance", "data-jsy-theme"],
   });

@@ -49,6 +49,9 @@ export function keepsNoPromise(page) {
 /**
  * The browser has drawn everything that happened until now, and once more what followed from it: an
  * observer that measured, a container that changed its size, an animation that hangs on the scroll bar.
+ *
+ * Also needed before a look at the place of what has the focus, and before a check that nothing has moved.
+ * WebKit scrolls to it in a task of its own after the press, and a busy computer asks before that.
  */
 export async function drawn(page) {
   for (let n = 0; n < 2; n++)
@@ -76,6 +79,70 @@ export const fonts = (page) =>
     "The fonts never arrive",
   );
 
+const written = new WeakMap();
+/**
+ * Opens a document that a check has written, at an address of its own, as somebody opens a page that they copied.
+ * Its relative files come from the folder of `from`, or from nowhere when the page was empty before.
+ *
+ * `setContent` of Playwright writes into the page that is open instead. Firefox once did not finish that within
+ * 30 seconds on GitHub. Nobody could repeat it, so the cause is open.
+ */
+export async function shows(page, html, from = page.url()) {
+  if (!written.has(page)) {
+    const url = new URL("written.html", /^https?:/.test(from) ? from : "http://written.test").href;
+    const copy = { url, html };
+    written.set(page, copy);
+    await page.route(url, (route) =>
+      route.fulfill({ contentType: "text/html; charset=utf-8", body: copy.html }),
+    );
+  }
+  const copy = written.get(page);
+  copy.html = html;
+  await page.goto(copy.url);
+  await fonts(page);
+}
+
+/**
+ * A page that a check opens has its fonts. The browser can say "load" before the layout has asked for them, and
+ * then a check measures the font that stands in, which is wider on some computers.
+ */
+export function opensWhole(page) {
+  for (const name of ["goto", "reload", "waitForURL"]) {
+    const own = page[name].bind(page);
+    page[name] = async (...said) => {
+      const answer = await own(...said);
+      if ((said.at(-1)?.waitUntil ?? "load") === "load") await fonts(page);
+      return answer;
+    };
+  }
+  // In WebKit Back can be done while the page before is still open. The address alone does not show it, because a
+  // page can keep it for two of its states.
+  for (const name of ["goBack", "goForward"]) {
+    const own = page[name].bind(page);
+    page[name] = async (options) => {
+      const from = page.url();
+      await page.evaluate(() => {
+        window.left = false;
+        const leaves = () => {
+          window.left = true;
+        };
+        for (const type of ["popstate", "pagehide"]) addEventListener(type, leaves, { once: true });
+      });
+      const answer = await own(options);
+      // A page that goes away while it is asked gives no answer.
+      const stands = () => page.evaluate(() => window.left === false).catch(() => false);
+      await until(
+        async () => page.url() !== from || !(await stands()),
+        true,
+        `${name} never leaves`,
+      );
+      await page.waitForLoadState();
+      await fonts(page);
+      return answer;
+    };
+  }
+}
+
 /**
  * Proves that something does not happen later. `watch` takes over the clock of the page, before the page
  * starts a timer. `later` moves it on, so every timer up to then rings at once, however busy the computer is.
@@ -85,7 +152,8 @@ export const later = (page, time) => page.clock.runFor(time);
 
 /**
  * Looks at a state that ends by itself, such as "Loading". A busy computer may look after it has ended. So the
- * clock of the page stands still from before the press until `look` has seen the state, and then goes on.
+ * clock of the page stands still from before the press until `look` has seen the state, and then goes on. A timer that
+ * already runs is not held, so nothing may be under way before.
  */
 export async function held(page, look) {
   await page.clock.install();

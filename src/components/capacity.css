@@ -71,10 +71,10 @@
   :where(.jsy :is(.jsy-capacity__bar, .jsy-capacity__legend) > *) {
     --_jsy-kind-line: color-mix(in srgb, var(--jsy-color-canvas) 60%, transparent);
   }
-  :where(.jsy :is(.jsy-capacity__bar, .jsy-capacity__legend) > :nth-child(6n + 1)) {
+  :where(:where(.jsy :is(.jsy-capacity__bar, .jsy-capacity__legend) > *):nth-child(6n + 1)) {
     --_jsy-kind: var(--jsy-color-data-1);
   }
-  :where(.jsy :is(.jsy-capacity__bar, .jsy-capacity__legend) > :nth-child(6n + 2)) {
+  :where(:where(.jsy :is(.jsy-capacity__bar, .jsy-capacity__legend) > *):nth-child(6n + 2)) {
     --_jsy-kind: var(--jsy-color-data-2);
     --_jsy-kind-pattern: repeating-linear-gradient(
       135deg,
@@ -82,7 +82,7 @@
       transparent 2px 7px
     );
   }
-  :where(.jsy :is(.jsy-capacity__bar, .jsy-capacity__legend) > :nth-child(6n + 3)) {
+  :where(:where(.jsy :is(.jsy-capacity__bar, .jsy-capacity__legend) > *):nth-child(6n + 3)) {
     --_jsy-kind: var(--jsy-color-data-3);
     --_jsy-kind-pattern: repeating-linear-gradient(
       90deg,
@@ -90,7 +90,7 @@
       transparent 1px 5px
     );
   }
-  :where(.jsy :is(.jsy-capacity__bar, .jsy-capacity__legend) > :nth-child(6n + 4)) {
+  :where(:where(.jsy :is(.jsy-capacity__bar, .jsy-capacity__legend) > *):nth-child(6n + 4)) {
     --_jsy-kind: var(--jsy-color-data-4);
     --_jsy-kind-pattern: repeating-linear-gradient(
       0deg,
@@ -98,7 +98,7 @@
       transparent 1px 5px
     );
   }
-  :where(.jsy :is(.jsy-capacity__bar, .jsy-capacity__legend) > :nth-child(6n + 5)) {
+  :where(:where(.jsy :is(.jsy-capacity__bar, .jsy-capacity__legend) > *):nth-child(6n + 5)) {
     --_jsy-kind: var(--jsy-color-data-5);
     --_jsy-kind-pattern: repeating-linear-gradient(
       45deg,
@@ -106,7 +106,7 @@
       transparent 1px 5px
     );
   }
-  :where(.jsy :is(.jsy-capacity__bar, .jsy-capacity__legend) > :nth-child(6n)) {
+  :where(:where(.jsy :is(.jsy-capacity__bar, .jsy-capacity__legend) > *):nth-child(6n)) {
     --_jsy-kind: var(--jsy-color-data-6);
     --_jsy-kind-pattern:
       radial-gradient(var(--_jsy-kind-line) 1px, transparent 1.5px) 0 0 / 5px 5px;

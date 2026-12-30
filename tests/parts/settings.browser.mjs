@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { rewritten } from "../rewritten.mjs";
-import { fits, focused, held, until } from "../still.mjs";
+import { drawn, fits, focused, held, until } from "../still.mjs";
 
 export default async function (page, origin, scripts) {
   await page.goto(`${origin}/settings.html`);
@@ -121,6 +121,7 @@ export default async function (page, origin, scripts) {
   await form.getByLabel("Reporting interval").focus();
   for (let step = 0; step < 4; step++) {
     await page.keyboard.press("Tab");
+    await drawn(page);
     const clear = await page.evaluate(() => {
       const box = document.activeElement.getBoundingClientRect();
       const edge = document.querySelector("[data-save-bar]").getBoundingClientRect();

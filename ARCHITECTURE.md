@@ -99,7 +99,7 @@ The package holds every rule as it stands in the source, only without spaces and
 
 `pnpm check` looks for private content, formatting and selectors that leave the `jsy` area. It runs the offline tests, builds the package and installs it in an empty project. A browser then opens every guide page and example, with the complete stylesheet, with single parts and in reversed order. It checks contrast, keyboard, touch sizes, large text, forced colours and pages without scripts. `tests/looks.browser.mjs` opens every example again in each appearance, in four widths, from right to left, with text at 200 percent and as on paper. `tests/keyboard.browser.mjs` goes through each example with the Tab key, and `tests/stays.browser.mjs` scrolls everything that should stay in view. `tests/planted.browser.mjs` breaks pages on purpose, one fault for each of these checks, and fails when a check does not notice.
 
-The browser checks run side by side, each in a page of its own. Four settings help while you work on one part.
+The browser checks run side by side, each in a page of its own. These settings help while you work on one part.
 
 | Setting          | Effect                                                                        |
 | ---------------- | ----------------------------------------------------------------------------- |
@@ -107,6 +107,12 @@ The browser checks run side by side, each in a page of its own. Four settings he
 | `ONLY=selection` | Runs only the checks with that word in their name. Commas separate several    |
 | `WORKERS=2`      | Sets how many run at once, four by default                                    |
 | `SHOTS=folder`   | Saves a picture of each page that failed. Choose a folder outside the project |
+| `LATE=400`       | Lets styles, menus, the end of a dialog and movements come up to 400 ms late  |
+| `SPLIT=2/4`      | Runs the second of four parts, each on another computer                       |
+
+`LATE` makes a check fail every time when it reads a page too early. Without it such a check fails only on a busy computer. In WebKit it also keeps the page busy between the focus and the scroll to it.
+
+On GitHub `Verify` runs everything in Chromium on Linux and Windows, and once with `LATE`. `Other browsers` runs everything in Firefox and WebKit when somebody starts it, with `late` as an input. Each run is divided among several computers, and its last job says whether every check passed in exactly one part.
 
 A check that fails runs once more alone. When it passes then, it has given two answers for the same page. That counts as a failure of the check, and it has to be corrected before a release.
 

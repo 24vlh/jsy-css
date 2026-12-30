@@ -224,38 +224,102 @@ export async function verifyLongList(page, origin, name) {
  * made it 90 times in Firefox and 40 in WebKit, for rows of any kind and on a page without the part that the rule is
  * about. Only Chromium counts the elements, so this compares times: the shortest of four each, because another program
  * can only make one longer.
+ *
+ * The same page takes the rows of a table out one by one, and ticks one box among 2,000 pictures.
  */
 export async function verifyManyRows(page, origin) {
   await page.goto(`${origin}/example-days.html`);
-  const [few, many] = await page.evaluate(async () => {
-    const link = document.createElement("link");
-    link.rel = "stylesheet";
-    link.href = "./all.css";
-    const ready = new Promise((done) => link.addEventListener("load", done));
-    for (const old of document.querySelectorAll("link[rel=stylesheet], script")) old.remove();
-    document.head.append(link);
-    await ready;
-    const main = document.createElement("main");
-    document.body.className = "jsy";
-    document.body.replaceChildren(main);
-    const once = (rows) => {
-      const list = document.createElement("div");
-      main.append(list);
-      list.getBoundingClientRect();
-      const all = document.createDocumentFragment();
-      for (let at = 0; at < rows; at++) all.append(document.createElement("div"));
-      const start = performance.now();
-      list.append(all);
-      list.getBoundingClientRect();
-      const time = performance.now() - start;
-      list.remove();
-      return time;
-    };
-    return [1000, 8000].map((rows) => Math.min(...[1, 2, 3, 4].map(() => once(rows))));
-  });
+  const [[few, many], [fewLeave, manyLeave], [oneTick, allTiles]] = await page.evaluate(
+    async () => {
+      const link = document.createElement("link");
+      link.rel = "stylesheet";
+      link.href = "./all.css";
+      const ready = new Promise((done) => link.addEventListener("load", done));
+      for (const old of document.querySelectorAll("link[rel=stylesheet], script")) old.remove();
+      document.head.append(link);
+      await ready;
+      const main = document.createElement("main");
+      document.body.className = "jsy";
+      document.body.replaceChildren(main);
+      const once = (rows) => {
+        const list = document.createElement("div");
+        main.append(list);
+        list.getBoundingClientRect();
+        const all = document.createDocumentFragment();
+        for (let at = 0; at < rows; at++) all.append(document.createElement("div"));
+        const start = performance.now();
+        list.append(all);
+        list.getBoundingClientRect();
+        const time = performance.now() - start;
+        list.remove();
+        return time;
+      };
+      const leave = (rows) => {
+        const list = document.createElement("table");
+        list.className = "jsy-table";
+        const body = list.createTBody();
+        for (let at = 0; at < rows; at++)
+          body.insertRow().innerHTML =
+            '<td><input type="checkbox" class="jsy-choice__input" aria-label="Choose"></td><td>Pier</td>';
+        main.append(list);
+        list.getBoundingClientRect();
+        const start = performance.now();
+        while (body.lastElementChild) body.lastElementChild.remove();
+        list.getBoundingClientRect();
+        const time = performance.now() - start;
+        list.remove();
+        return time;
+      };
+      // One ticked box, and as a measure the whole list in another colour. Both on the same page and just as busy.
+      const tick = (rows) => {
+        const list = document.createElement("ul");
+        list.className = "jsy-tiles";
+        list.innerHTML = `<li class="jsy-tile">
+        <a class="jsy-tile__open" href="#a"><span class="jsy-tile__name">Pier</span></a>
+        <label class="jsy-tile__select"><input type="checkbox" class="jsy-checkbox" aria-label="Choose"></label>
+      </li>`.repeat(rows);
+        main.append(list);
+        const boxes = list.querySelectorAll("input");
+        const time = (work) => {
+          const times = [1, 2, 3, 4].map((at) => {
+            list.getBoundingClientRect();
+            const start = performance.now();
+            work(at);
+            list.getBoundingClientRect();
+            return performance.now() - start;
+          });
+          return Math.min(...times);
+        };
+        const one = time((at) => {
+          boxes[at * 9].checked = true;
+        });
+        const all = time((at) => {
+          list.style.color = at % 2 ? "blue" : "green";
+        });
+        list.remove();
+        return [one, all];
+      };
+      const shortest = (work, counts, times) =>
+        counts.map((rows) => Math.min(...Array.from({ length: times }, () => work(rows))));
+      return [shortest(once, [1000, 8000], 4), shortest(leave, [1000, 4000], 3), tick(2000)];
+    },
+  );
   const line = `1,000 rows ${Math.round(few)} ms, 8,000 rows ${Math.round(many)} ms`;
   console.log(`rows that come at once: ${line}`);
   assert.ok(many < 14 * few, `More rows take far more time for each: ${line}`);
+  // One rule had made Safari look through the page again for each row that left: twelve times as long for four times
+  // as many rows. Without such a rule it is four times in every browser.
+  const left = `1,000 rows ${Math.round(fewLeave)} ms, 4,000 rows ${Math.round(manyLeave)} ms`;
+  console.log(`rows that leave one by one: ${left}`);
+  assert.ok(
+    manyLeave < 8 * Math.max(fewLeave, 4),
+    `Rows that leave take far more time for each: ${left}`,
+  );
+  // A rule that counted the children of every list had made Firefox style all pictures again for each tick: twice as
+  // long as another colour for the whole list.
+  const ticked = `one ${Math.round(oneTick)} ms, all in another colour ${Math.round(allTiles)} ms`;
+  console.log(`a tick among 2,000 pictures: ${ticked}`);
+  assert.ok(oneTick < Math.max(allTiles / 2, 8), `One tick styles all pictures again: ${ticked}`);
 }
 
 /**

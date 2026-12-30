@@ -9,7 +9,7 @@
   }
   :where(.jsy .jsy-toast-region__stack) {
     container: jsy-toast-stack / inline-size;
-    display: grid;
+    display: none;
     gap: var(--jsy-gap-inline);
     grid-template-columns: minmax(0, 1fr);
     max-block-size: var(--jsy-toast-limit, 45dvb);
@@ -32,8 +32,10 @@
       max-inline-size: 15em;
     }
   }
-  :where(.jsy .jsy-toast-region__stack:not(:has(> :not([hidden])))) {
-    display: none;
+  /* Safari 17 and 18.0 miss the first part that arrives when a rule asks for an empty box. So such a rule
+     asks for the full one, here and wherever a box without content looks different. */
+  :where(.jsy .jsy-toast-region__stack:has(> :not([hidden]))) {
+    display: grid;
   }
   /* A new message fades in and settles. It never slides across the page. */
   :where(.jsy .jsy-toast-region__stack > *) {

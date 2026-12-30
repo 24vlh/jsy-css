@@ -3,7 +3,7 @@ import postcss from "postcss";
 import selectorParser from "postcss-selector-parser";
 import { topics } from "../scripts/catalogue.mjs";
 import { presentation, samePresentation } from "./guide-presentation.mjs";
-import { fonts } from "./still.mjs";
+import { shows } from "./still.mjs";
 
 // Read the exported HTML in inert documents. No guide or example script can
 // supply a missing dependency or element to a copied document.
@@ -172,19 +172,9 @@ export async function verifyReference(page, origin, files) {
 /** An empty page beside the guide, as in somebody's own application. `show` puts a document into it. */
 async function emptyPage(page, origin) {
   const consumer = await page.context().newPage();
-  const url = `${origin}/consumer.html`;
-  let html = "<!doctype html>";
-  await consumer.route(url, (route) => route.fulfill({ contentType: "text/html", body: html }));
-  await consumer.goto(url);
+  const show = (html) => shows(consumer, html, origin);
+  await show("<!doctype html>");
   await page.bringToFront();
-  async function show(source) {
-    // Give application scripts their own window. Static examples can reuse a blank page.
-    const reload = source.includes("<script") || html.includes("<script");
-    html = source;
-    if (reload) await consumer.goto(url);
-    else await consumer.setContent(source);
-    await fonts(consumer);
-  }
   return { consumer, show };
 }
 

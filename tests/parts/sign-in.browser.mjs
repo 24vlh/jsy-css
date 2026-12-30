@@ -56,6 +56,12 @@ export default async function (page, origin, scripts) {
   const code = root.locator("#sign-in-code");
   await code.waitFor();
   await focused(root.locator("[data-step=code] h3"));
+  // The styles say how long a code is, also when they arrive after the script has started.
+  await code.evaluate((el) => el.style.setProperty("--jsy-code-length", "4"));
+  await code.pressSequentially("1357");
+  await root.getByText("That is not the code").waitFor();
+  await code.evaluate((el) => el.style.removeProperty("--jsy-code-length"));
+  await focused(code);
   await code.pressSequentially("135790");
   await root.getByText("That is not the code").waitFor();
   await focused(code);

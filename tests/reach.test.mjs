@@ -21,7 +21,7 @@ test("a rule that asks and then styles anything else is found", () => {
     ":where(.jsy:has(.bar) *)",
     ":where(.jsy:has(.bar) :is(.name, button))",
     ":where(.jsy .row:has(> .button) > :not(.mark))",
-    ":where(.jsy .labels:has(> li:nth-child(10)) > :nth-child(even))",
+    ":where(.jsy .labels:has(> li:nth-child(10)) > li:nth-child(even))",
     ":where(.jsy :where(.group:has(.clear) > input))::before",
   ])
     assert.deepEqual(why(selector), ["page"], selector);
@@ -94,10 +94,26 @@ test("children that are counted inside of a question are found, and with a tag o
   assert.deepEqual(why(":where(.jsy .labels:has(> span:nth-child(10)))"), []);
 });
 
-test("a last child without a name or a tag before it is found", () => {
-  assert.deepEqual(why(":where(.jsy .table > tr > :nth-last-child(1 of :not([hidden])))::after"), [
-    "last",
+test("an only child is asked for by its own class", () => {
+  assert.deepEqual(why(":where(.jsy *:has(> :not([class]) > :is(.bar, .menu):only-child))"), [
+    "only",
   ]);
+  assert.deepEqual(
+    why(
+      ":where(.jsy *:has(> :not([class]) > .bar:only-child, > :not([class]) > .menu:only-child))",
+    ),
+    [],
+  );
+  assert.deepEqual(why(":where(.jsy :not([class]):has(> :is(.bar, .menu):only-child))"), []);
+});
+
+test("a counted child without a name or a tag before it is found", () => {
+  assert.deepEqual(why(":where(.jsy .table > tr > :nth-last-child(1 of :not([hidden])))::after"), [
+    "nth",
+  ]);
+  assert.deepEqual(why(":where(.jsy :is(.bar, .legend) > :nth-child(6n + 1))"), ["nth"]);
+  assert.deepEqual(why(":where(:where(.jsy :is(.bar, .legend) > *):nth-child(6n + 1))"), []);
+  assert.deepEqual(why(":where(.jsy .table tr:nth-child(even))"), []);
   assert.deepEqual(why(":where(.jsy .table > tr > td:nth-last-child(1 of :not([hidden])))"), []);
   assert.deepEqual(why(":where(.jsy .table > tr > :is(td, th):nth-last-child(2))"), []);
   assert.deepEqual(

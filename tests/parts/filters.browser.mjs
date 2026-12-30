@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { fits, focused } from "../still.mjs";
+import { fits, focused, still } from "../still.mjs";
 
 export default async function (page, origin, scripts) {
   await page.goto(`${origin}/example-filters.html`);
@@ -79,6 +79,8 @@ export default async function (page, origin, scripts) {
     await opener.click();
     const drawer = form.locator("dialog:modal");
     await drawer.waitFor();
+    // It fades in, so its answers show at the end of that.
+    await still(drawer);
     assert.ok(await drawer.evaluate((element) => element.scrollWidth <= element.clientWidth));
     for (const value of ["film", "north-basin", "2025"])
       assert.ok(

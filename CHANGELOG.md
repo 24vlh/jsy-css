@@ -1,5 +1,36 @@
 # Changelog
 
+## 1.0.0-rc.3
+
+30 December 2026. Corrections for Safari, above all for versions 17 and 18.0, and for long lists. No class, value or function changed, so a page that works with rc.2 needs no change.
+
+**What looks or works better**
+
+- In Safari 17 and 18.0 a page that added its first message, such as “Draft saved”, showed nothing. Messages appear now, and so do the buttons of a comment that arrive later. The columns of a list, the lines of a group, the sign of a state and the colour of a button that gets a sign follow at once as well.
+- In Safari 17 the picture before a film fills its frame. It had been a low strip at the top.
+- In Safari many rows of a table leave sooner when a page takes them out one by one. For 4,000 of them it needs about 0.1 seconds instead of 1.3.
+- In Firefox a tick in a long list of pictures, folders or chips shows at once. Among 2,000 pictures it had taken about 0.2 seconds, because six rules for the colours of a bar made the browser style the whole list again.
+- In the guide the word “Copied” beside a listing stays. It could vanish at once when somebody opened a section and copied its text without a pause.
+- In the guide an example that you open alone has its own colour up to the edge of the window, and the colour page names the right colours, also in Safari on a slow connection. There a script starts before the styles have arrived, and it had read them too early.
+
+**How it was tested**
+
+- On Linux, completely, in Chromium 161, Firefox 162 and WebKit 27, the engine of Safari. 2,710 checks passed in Chromium, 2,707 in Firefox and 2,703 in WebKit, and none failed. They open every example in each appearance, in four widths, from right to left, with text at 200 percent and as on paper, and go through each one with the keyboard. The numbers differ because some checks need what only one browser offers.
+- On Windows Server 2025, with the letters and scroll bars of Windows, 2,710 checks passed in Chromium, and none failed.
+- With styles, menus and movements that come 0.4 seconds late, 2,704 checks passed in Chromium. The six that measure time stayed out.
+- In WebKit 17.4 and 18.0, Firefox 125 and Chromium 125 a page was changed in 86 ways, at three widths. Afterwards every part looked as on a page that is new. An empty list of contents is the one exception, and nobody sees it.
+- Eight kinds of lists with 1,000 rows, side by side with rc.2. Nothing became slower in Chromium, Firefox or WebKit.
+- Built twice, with the same files both times.
+
+**What to know**
+
+- Not on Windows 11 yet: its desktop, its own high contrast and Edge. The first candidate ran there. This one follows, and what it shows goes into the next version.
+- In Firefox a tick in a table, a list of records or a list of choices with 2,000 rows still takes about 0.1 seconds, and in Safari ticking 2,000 pictures at once takes some seconds. The next version takes this up.
+- In Safari a wide table can keep the soft edge at its end after the window has grown and everything fits. It is gone when the page loads again.
+- On a computer whose only font is very wide, such as a bare Linux, two things can be a few pixels too large with text at 200 percent: “Change picture” in a row of people in a window of 320 pixels while our font is missing, and the length of a film beside its play sign. The next version takes this up.
+- Not tried yet: Safari itself on a Mac or an iPhone, a person who works with a screen reader, a real phone and printing on real paper.
+- Download the package from this repository. It is in no registry.
+
 ## 1.0.0-rc.2
 
 30 December 2026. Corrections for Firefox and Safari, and for long or deeply nested pages. No class, value or function changed, so a page that works with rc.1 needs no change.

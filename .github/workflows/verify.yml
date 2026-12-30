@@ -15,9 +15,9 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  verify:
+  source:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -31,7 +31,31 @@ jobs:
         run: node scripts/privacy.mjs
       - name: Install the locked tools
         run: pnpm install --frozen-lockfile --ignore-scripts
-      - name: Install Chromium
-        run: pnpm exec playwright install --only-shell chromium
-      - name: Check the source, the package and the guide
-        run: pnpm check
+      - name: Check the source
+        run: pnpm lint && pnpm boundaries && pnpm test
+
+  chromium:
+    needs: source
+    uses: ./.github/workflows/checks.yml
+    with:
+      browser: chromium
+      parts: "[1, 2, 3]"
+
+  # Windows draws letters, controls and scroll bars in its own way.
+  windows:
+    needs: source
+    uses: ./.github/workflows/checks.yml
+    with:
+      browser: chromium
+      system: windows-latest
+      parts: "[1, 2, 3, 4]"
+
+  # The same checks on a page whose styles, menus and movements come late. A check that asks too early passes on one
+  # computer and fails on the next. Here it fails every time.
+  late:
+    needs: source
+    uses: ./.github/workflows/checks.yml
+    with:
+      browser: chromium
+      parts: "[1, 2, 3, 4]"
+      late: "400"

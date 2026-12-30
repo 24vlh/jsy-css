@@ -186,7 +186,7 @@
     color: var(--_jsy-sign);
   }
   /* An empty sign shows the state of the whole. An icon or spinner of the page takes its place. */
-  :where(.jsy .jsy-health__sign:not(:has(*)))::before {
+  :where(.jsy .jsy-health__sign)::before {
     content: "";
     inline-size: var(--jsy-icon-size);
     block-size: var(--jsy-icon-size);
@@ -196,6 +196,9 @@
     mask-repeat: no-repeat;
     mask-size: contain;
     print-color-adjust: exact;
+  }
+  :where(.jsy .jsy-health__sign:has(*))::before {
+    content: none;
   }
   :where(.jsy .jsy-health__text) {
     flex: 1 1 calc(100% - 4rem * var(--jsy-scale));
@@ -250,7 +253,7 @@
     --_jsy-sign: var(--jsy-color-action);
     --_jsy-disc: var(--jsy-color-action-soft);
   }
-  :where(.jsy .jsy-health--running > .jsy-health__sign:not(:has(*)))::before {
+  :where(.jsy .jsy-health--running > .jsy-health__sign)::before {
     border: calc(var(--jsy-icon-size) * 0.14) solid var(--jsy-color-ring);
     border-block-start-color: var(--_jsy-sign);
     border-radius: 50%;

@@ -250,7 +250,12 @@ export default async function (page, origin, scripts) {
     await root.locator(".jsy-tile").last().scrollIntoViewIfNeeded();
     const last = root.locator(".jsy-tile img").last();
     await until(() => last.evaluate((el) => el.complete && el.naturalWidth > 0));
-    assert.ok(await last.evaluate((el) => el.checkVisibility({ contentVisibilityAuto: true })));
+    // The browser decides that with its next drawing.
+    await until(
+      () => last.evaluate((el) => el.checkVisibility({ contentVisibilityAuto: true })),
+      true,
+      "The last tile is never drawn",
+    );
     // Drawn, not only loaded: the same field without its picture is the measure.
     const field = async () => (await last.screenshot()).length;
     await last.evaluate((el) => el.style.setProperty("opacity", "0"));

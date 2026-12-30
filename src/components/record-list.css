@@ -7,10 +7,12 @@
     min-inline-size: 0;
   }
   :where(.jsy .jsy-record-list__layout) {
+    --_jsy-record-state: 0px;
+    --_jsy-record-actions: 0px;
     display: grid;
     grid-template-columns:
-      auto minmax(0, 5fr) minmax(0, 4fr) var(--jsy-record-state, 14.375em)
-      minmax(max-content, var(--jsy-record-actions, 12em));
+      auto minmax(0, 5fr) minmax(0, 4fr) var(--_jsy-record-state)
+      minmax(max-content, var(--_jsy-record-actions));
     column-gap: 0.75rem;
     font-variant-numeric: tabular-nums;
   }
@@ -27,7 +29,7 @@
   }
   /* The names of the columns come in the order of the columns. The fourth stands above the states, also
      when the third is hidden. */
-  :where(.jsy .jsy-record-list__header > :nth-child(4)) {
+  :where(:where(.jsy .jsy-record-list__header > *):nth-child(4)) {
     grid-column: 4;
   }
   :where(.jsy .jsy-record-list__rows) {
@@ -43,18 +45,19 @@
   :where(.jsy .jsy-record-list__layout > .jsy-record-list__group:first-child) {
     padding-block-start: 0;
   }
-  :where(.jsy .jsy-record-list__layout:not(:has(.jsy-record__state))) {
-    --jsy-record-state: 0px;
+  /* A column that no row fills has no width. As in toast.css, the rules ask for the filled one. */
+  :where(.jsy .jsy-record-list__layout:has(.jsy-record__state)) {
+    --_jsy-record-state: var(--jsy-record-state, 14.375em);
   }
   /* The states and the buttons have a width in letters and not a share, so all lists of a page line up,
      also when their buttons differ and other parts stand between them. */
-  :where(.jsy .jsy-record-list__layout:not(:has(.jsy-record__actions))) {
-    --jsy-record-actions: 0px;
+  :where(.jsy .jsy-record-list__layout:has(.jsy-record__actions)) {
+    --_jsy-record-actions: var(--jsy-record-actions, 12em);
   }
   /* A row asks what it holds and tells its own parts. A part that follows such a question is styled again in
      every row of the page whenever anything changes. */
   :where(.jsy .jsy-record) {
-    --_jsy-record-words: 2;
+    --_jsy-record-words: 2 / span 2;
     --_jsy-record-ink: var(--jsy-color-text-muted);
     --_jsy-record-quiet: initial;
     --_jsy-record-clear: initial;
@@ -93,9 +96,10 @@
     overflow-wrap: anywhere;
   }
   /* A row without a further fact gives its place to the name. The columns stay, so the states of two
-     lists below each other still line up. */
-  :where(.jsy .jsy-record:not(:has(> .jsy-record__detail:not(:empty)))) {
-    --_jsy-record-words: 2 / span 2;
+     lists below each other still line up. Safari 17 and 18.0 follow words that arrive with the first question
+     and parts that arrive with the second. */
+  :where(.jsy .jsy-record:has(.jsy-record__detail:not(:empty), .jsy-record__detail > *)) {
+    --_jsy-record-words: 2;
   }
   :where(.jsy .jsy-record__detail:empty) {
     display: none;
@@ -220,8 +224,14 @@
   @container jsy-record-list (inline-size < 55em) {
     :where(.jsy .jsy-record-list__layout) {
       grid-template-columns:
-        auto minmax(0, 1fr) minmax(0, max-content) var(--jsy-record-state, 11.875em)
-        minmax(max-content, var(--jsy-record-actions, 9em));
+        auto minmax(0, 1fr) minmax(0, max-content) var(--_jsy-record-state)
+        minmax(max-content, var(--_jsy-record-actions));
+    }
+    :where(.jsy .jsy-record-list__layout:has(.jsy-record__state)) {
+      --_jsy-record-state: var(--jsy-record-state, 11.875em);
+    }
+    :where(.jsy .jsy-record-list__layout:has(.jsy-record__actions)) {
+      --_jsy-record-actions: var(--jsy-record-actions, 9em);
     }
   }
   @container jsy-record-list (inline-size < 45em) {

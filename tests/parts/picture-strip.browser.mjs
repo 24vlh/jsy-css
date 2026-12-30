@@ -25,6 +25,7 @@ export default async function (page, origin, scripts) {
   for (let i = 0; i < 9; i++) await page.keyboard.press("ArrowRight");
   assert.equal(await sample.getByRole("status").textContent(), "10 of 18");
   assert.equal(await sample.locator("[data-large]").getAttribute("alt"), "Outer pier at 12:00");
+  await drawn(page);
   assert.ok(await seen());
   assert.equal(await page.evaluate(() => scrollY), place, "The page stays where it is");
   assert.equal(await strip.locator('[tabindex="0"]').count(), 1);

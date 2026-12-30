@@ -321,7 +321,7 @@ test("Words on every fill keep 4.5 to 1 in every state, on every ground and in e
       neutral,
     );
   // Words alone say with their colour that they can be pressed where there is no pointer.
-  const touched = ".jsy .jsy-button:not(.jsy-button--icon, :active, :has(svg, img))";
+  const touched = ".jsy .jsy-button:not(.jsy-button--icon, :active)";
   for (const [name, selector, states] of [
     ["quiet button", base, ["fill", "hover", "pressed"]],
     ["quiet button without a pointer", touched, ["fill"]],

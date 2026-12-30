@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { each, focused, fonts, scroll } from "./still.mjs";
+import { drawn, each, focused, fonts, scroll } from "./still.mjs";
 
 async function metrics(page) {
   const values = page.locator("#sample .jsy-metric > dt + dd");
@@ -53,6 +53,7 @@ async function tables(page) {
   assert.equal(await region.evaluate((el) => getComputedStyle(el).outlineStyle), "solid");
   for (const link of await each(region.locator("a"))) {
     await page.keyboard.press("Tab");
+    await drawn(page);
     assert.ok(
       await link.evaluate((el) => {
         const frame = el.closest("section").getBoundingClientRect();
@@ -85,6 +86,7 @@ async function tables(page) {
   await region.evaluate((el) => el.scrollTo(0, 0));
   await region.focus();
   await page.keyboard.press("Tab");
+  await drawn(page);
   assert.ok(
     await region.evaluate(
       (el) => el.scrollLeft > 0 && document.activeElement === el.querySelector("a"),

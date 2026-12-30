@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { forces } from "./browser.mjs";
-import { fits } from "./still.mjs";
+import { fits, shows } from "./still.mjs";
 
 const components = [
   "icon",
@@ -422,7 +422,7 @@ async function checkOrder(browser, files, entries, touch = false) {
     viewport: { width: 1180, height: 840 },
   });
   try {
-    await page.setContent(fixture);
+    await shows(page, fixture);
     const groups =
       "aside :is(.jsy-gallery, .jsy-playlist, .jsy-document, .site, .publication, .places, .journey, .jsy-invitation, .jsy-setup, .jsy-question, .jsy-page-directory)";
     const unscoped = `aside > *, ${groups}, ${groups} *`;
@@ -679,7 +679,7 @@ async function checkAlone(browser, files, { states = false, broken = "" } = {}) 
   // A stylesheet that arrives late fades the colours. Measure the result, not the way there.
   const page = await browser.newPage({ reducedMotion: "reduce" });
   try {
-    await page.setContent(fixture);
+    await shows(page, fixture);
     await page.addStyleTag({ path: files.get("/foundation.css") });
     const plain = await measured(page, "#form > *");
     await page.addStyleTag({ path: files.get("/components/button.css") });

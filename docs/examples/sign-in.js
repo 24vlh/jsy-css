@@ -3,9 +3,10 @@
 (() => {
   // One field for a code. It keeps the numbers and drops the spaces and lines of a pasted code.
   for (const field of document.querySelectorAll("[data-code]")) {
-    const place = getComputedStyle(field).getPropertyValue("--jsy-code-length");
-    const length = Number(place) || 6;
     field.addEventListener("input", () => {
+      // Asked here and not at the start, because Safari starts a script before the styles are there.
+      const place = getComputedStyle(field).getPropertyValue("--jsy-code-length");
+      const length = Number(place) || 6;
       const numbers = field.value.replaceAll(/\D/g, "").slice(0, length);
       if (numbers !== field.value) field.value = numbers;
       // The last number sends the form, so nobody has to look for the button.

@@ -62,13 +62,15 @@
 
 @layer jsy.joins {
   /* The row counts what is folded away and tells the button that opens it. */
-  :where(.jsy .jsy-actions:has(> .jsy-actions__rest):not(:has(> .jsy-actions__rest > * + * + *))) {
+  :where(.jsy .jsy-actions:has(> .jsy-actions__rest)) {
     --_jsy-more-one: none;
-  }
-  :where(
-    .jsy .jsy-actions:has(> .jsy-actions__rest):not(:has(> .jsy-actions__rest > * + * + * + *))
-  ) {
     --_jsy-more-two: none;
+  }
+  :where(.jsy .jsy-actions:has(> .jsy-actions__rest > * + * + *)) {
+    --_jsy-more-one: initial;
+  }
+  :where(.jsy .jsy-actions:has(> .jsy-actions__rest > * + * + * + *)) {
+    --_jsy-more-two: initial;
   }
   /* A popover needs no script. Where the row is wide enough, its buttons stand in the row,
      and what a closed popover has, no opacity and no pointer, is set back. */

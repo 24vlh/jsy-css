@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { rewritten } from "../rewritten.mjs";
-import { fits, focused } from "../still.mjs";
+import { drawn, fits, focused } from "../still.mjs";
 
 export default async function (page, origin, scripts) {
   await page.setViewportSize({ width: 360, height: 740 });
@@ -22,6 +22,7 @@ export default async function (page, origin, scripts) {
   const last = list.getByRole("tab", { name: "East channel" });
   await focused(last);
   assert.ok(await page.getByRole("tabpanel", { name: "East channel" }).isVisible());
+  await drawn(page);
   const inside = await last.evaluate((el) => {
     const box = el.getBoundingClientRect();
     const frame = el.parentElement.getBoundingClientRect();

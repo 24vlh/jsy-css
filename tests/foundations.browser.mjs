@@ -6,7 +6,7 @@ import fonts from "../scripts/fonts.json" with { type: "json" };
 import { browserType, isFirefox, launch } from "./browser.mjs";
 import { componentSteps } from "./components.browser.mjs";
 import { verifyGuide } from "./guide.browser.mjs";
-import { fits } from "./still.mjs";
+import { fits, shows } from "./still.mjs";
 
 // Run against the installed package, with no route to a working copy or external host.
 const origin = "http://foundation.test";
@@ -213,7 +213,7 @@ async function checkSurfaces(page) {
 
 async function checkTouch(browser, path) {
   const page = await browser.newPage({ hasTouch: true, viewport: { width: 390, height: 844 } });
-  await page.setContent(fixture);
+  await shows(page, fixture);
   await page.addStyleTag({ path });
   assert.equal(await page.evaluate(() => matchMedia("(any-pointer: coarse)").matches), true);
   assert.equal(await style(page, "primary", "min-block-size"), "44px");

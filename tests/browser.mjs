@@ -56,6 +56,9 @@ const ownWords = [
   // The guide has a button that breaks its film on purpose, with this one clip. Every other film that can't be
   // read still ends the check.
   /Media resource data:video\/webm;base64,AA== could not be decoded/,
+  // The checks go from page to page without a press of a button. On a slow computer Firefox takes their server for
+  // one that only passes readers on, and says so about its address. A reader who presses a link never gets there.
+  /“127\.0\.0\.1” has been classified as a bounce tracker/,
 ];
 // WebKit hands the address of a film to its player and calls that a failure. A file that is missing answers with its
 // number, and that still ends the check.

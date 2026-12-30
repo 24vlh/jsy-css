@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { drawn } from "../still.mjs";
 
 const near = (a, b, about, room = 1) =>
   assert.ok(Math.abs(a - b) <= room, `${about}: ${a.toFixed(1)} and ${b.toFixed(1)}`);
@@ -72,6 +73,7 @@ export default async function (page, origin, scripts = true) {
   await third.focus();
   await page.keyboard.press("Tab");
   await page.keyboard.press("Shift+Tab");
+  await drawn(page);
   assert.ok(
     await third.evaluate((el) => {
       const { x, y, width, height } = el.getBoundingClientRect();

@@ -23,6 +23,23 @@ test("framework selectors fail, including inside pseudo-classes", () => {
     assert.throws(() => checkCss(`${selector} {display:block}`), /selector|class/);
   }
 });
+test("a rule asks for the full box, because older versions of Safari miss the first part in an empty one", () => {
+  for (const selector of [
+    ":where(.jsy .jsy-toast-region__stack:not(:has(> :not([hidden]))))",
+    ":where(.jsy .jsy-button:not(.jsy-button--icon, :active, :has(svg, img)))",
+    ":where(.jsy .jsy-card > div:not(:has(*)))",
+  ])
+    assert.throws(
+      () => checkCss(`${selector} {display:none}`),
+      /asks for something empty/,
+      selector,
+    );
+  for (const fine of [
+    ":where(.jsy .jsy-toast-region__stack:has(> :not([hidden])))",
+    ":where(.jsy .jsy-calendar__month > tbody > tr > td:not(:has(.jsy-calendar__entry)))",
+  ])
+    checkCss(`${fine} {display:grid}`);
+});
 test("no selector outweighs another, because then the order of the layers would not decide", () => {
   for (const selector of [
     ":where(.jsy) .jsy-card",

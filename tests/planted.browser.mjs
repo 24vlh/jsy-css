@@ -985,6 +985,8 @@ export function plantedSteps(origin, checks, open) {
     scripts: check !== "scroll bars",
     touch: check === "touch",
     bars: check === "scroll bars",
+    // These two compare times.
+    alone: ["many rows", "nested parts"].includes(check),
     broken: true,
     async run(page) {
       await plant(page, name, change);

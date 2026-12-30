@@ -5,6 +5,33 @@ import selectors from "postcss-selector-parser";
 import { projectFiles } from "./privacy.mjs";
 import { weighsNothing } from "./weight.mjs";
 
+// Safari 17 and 18.0 do not look again at a rule that asks for something empty, ":not(:has(…))", when the first part
+// arrives or the last one goes. There a message that came in never appeared. So a rule asks for the full box, and
+// the empty one is what stands without it. In these places the form was measured in both, with parts that come and
+// go, and it follows. Measure a new place there before it is added here.
+const followed = new Set([
+  "html",
+  ".jsy-actions__rest",
+  ".jsy-calendar__month",
+  ".jsy-contents",
+  ".jsy-field--validate",
+  ".jsy-masthead--sticky",
+  ".jsy-on-picture",
+  ".jsy-record",
+  ".jsy-shell__sidebar",
+]);
+const asksForEmpty = (node) =>
+  node.value === ":not" &&
+  node.nodes.some((part) => part.nodes.some((step) => step.value === ":has"));
+/** What the question stands on: the last class or element before it. */
+function subject(node) {
+  let before = node.prev();
+  while (before && !["class", "tag"].includes(before.type)) before = before.prev();
+  if (before?.type === "tag" && before.value !== "html")
+    while (before && before.type !== "class") before = before.prev();
+  return String(before ?? "").trim();
+}
+
 export function checkCss(css, file = "src/index.css") {
   const root = postcss.parse(css, { from: file });
   root.walkAtRules(/^import$/i, (rule) => {
@@ -31,6 +58,10 @@ export function checkCss(css, file = "src/index.css") {
       });
       tree.walkPseudos((node) => {
         if (/^:(?:host|host-context|:ng-deep)$/i.test(node.value)) throw new Error("Host selector");
+        if (asksForEmpty(node) && !followed.has(subject(node)))
+          throw new Error(
+            `${file}: "${subject(node)}" asks for something empty with ":not(:has(…))". Safari 17 misses the first part that arrives. Ask for the full one with ":has(…)"`,
+          );
       });
       tree.walkClasses((node) => {
         if (/^ng-/.test(node.value)) throw new Error("Framework state class");

@@ -67,12 +67,14 @@ export default async function (page, origin, scripts) {
 
   // A name finds its line.
   await lines.locator(".jsy-legend > li").nth(1).hover();
-  await still(lines);
-  assert.deepEqual(
-    await lines
-      .locator(".jsy-trend__line")
-      .evaluateAll((all) => all.map((line) => getComputedStyle(line).opacity)),
+  // The others fade. A busy browser may start that after the pointer has arrived, so ask for the end itself.
+  await until(
+    () =>
+      lines
+        .locator(".jsy-trend__line")
+        .evaluateAll((all) => all.map((line) => getComputedStyle(line).opacity)),
     ["0.2", "1", "0.2", "0.2"],
+    "The name does not find its line",
   );
 
   await page.emulateMedia({ forcedColors: "active" });
