@@ -1,9 +1,9 @@
 // Token colours are an enhancement. Keep every character available to
 // selection, assistive technology and Copy, including indentation.
 const tokens =
-  /(<!--.*?-->|\/\/.*$)|("[^"]*"|'[^']*')|(<\/?[\w-]+|\b(?:const|let|function|return|if|else|for|of|true|false|null|new|import|from|class|export|async|await)\b)/g;
+  /(<!--.*?--!?>|\/\/.*$)|("[^"]*"|'[^']*')|(<\/?[\w-]+|\b(?:const|let|function|return|if|else|for|of|true|false|null|new|import|from|class|export|async|await)\b)/g;
 // Between the tags of a page stand words for people, and "for" or an apostrophe means nothing else there.
-const markup = /(<!--.*?-->)|("[^"]*")|(<\/?[\w-]+)/g;
+const markup = /(<!--.*?--!?>)|("[^"]*")|(<\/?[\w-]+)/g;
 // A browser may end a line after any hyphen. Each name stays in one piece instead.
 function whole(text) {
   return text.split(/(\S*[-?]\S+)/).map((part, index) => {

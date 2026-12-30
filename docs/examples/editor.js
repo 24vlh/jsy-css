@@ -7,27 +7,37 @@
     inline(made, words);
     return made;
   };
+  // Where a link or a picture may lead. An address on this site begins with a point, a stroke or #. Any other has to
+  // name its kind, and the browser reads it, so that none in disguise gets through.
+  const kinds = ["http:", "https:", "mailto:"];
+  function goal(address) {
+    const site = /^(?:\.{0,2}\/|#)/.test(address) ? document.baseURI : undefined;
+    if (!URL.canParse(address, site)) return "";
+    const url = new URL(address, site);
+    return site || kinds.includes(url.protocol) ? url.href : "";
+  }
   function inline(target, words) {
     const pattern =
       /`([^`]+)`|(!?)\[([^\]]*)\]\(([^)\s]+)\)|\*\*(.+?)\*\*|(?<!\w)[_*](\S.*?)[_*](?!\w)/g;
     let end = 0;
     for (const match of words.matchAll(pattern)) {
       const [all, code, picture, label, address, bold, italic] = match;
+      const leads = address && goal(address);
       target.append(words.slice(end, match.index));
       end = match.index + all.length;
       if (code) {
         const made = document.createElement("code");
         made.textContent = code;
         target.append(made);
-      } else if (address && !/^(https?:|mailto:|\.{0,2}\/|#)/.test(address)) target.append(all);
+      } else if (address && !leads) target.append(all);
       else if (picture) {
         const made = new Image();
-        made.src = address;
+        made.src = leads;
         made.alt = label;
         target.append(made);
       } else if (address) {
         const made = element("a", label);
-        made.href = address;
+        made.href = leads;
         target.append(made);
       } else target.append(bold ? element("strong", bold) : element("em", italic));
     }

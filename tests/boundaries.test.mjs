@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { checkCss, checkExample } from "../scripts/boundaries.mjs";
-import { checkStyles } from "../scripts/guide.mjs";
+import { checkStyles, withoutDemo } from "../scripts/guide.mjs";
 
 test("native tags, public classes, semantic attributes and local imports work", () => {
   checkCss(
@@ -73,6 +73,16 @@ test("an example sets JSY properties and brings no styling of its own", () => {
   ]) {
     assert.throws(() => checkExample(`<div style="${style}">`, file), /needs a JSY class/);
   }
+});
+test("a page takes in an example without the parts for its own page only", () => {
+  const part = '<label class="jsy-switch" data-demo hidden><input> Pretend</label>\n  ';
+  assert.equal(withoutDemo(`<p>One</p>${part}<p>Two</p>`), "<p>One</p><p>Two</p>");
+  assert.equal(withoutDemo(`${part}<p>One</p>${part}<p>Two</p>`), "<p>One</p><p>Two</p>");
+  assert.equal(withoutDemo("<label>data-demo</label>"), "<label>data-demo</label>");
+  // The first end belongs to the inner one, and the rest would stay on the page.
+  const inside = "<div data-demo><div>One</div><script>stays()</script></div>";
+  assert.throws(() => withoutDemo(inside), /holds another div/);
+  assert.throws(() => withoutDemo("<div data-demo>One"), /has no end/);
 });
 test("an example loads the stylesheet of every JSY class that it uses", () => {
   const files = new Map([

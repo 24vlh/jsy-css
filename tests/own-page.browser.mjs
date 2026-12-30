@@ -34,6 +34,18 @@ export async function verifyCodeWords(page, origin) {
     [],
     "An ordinary word has the colour of code",
   );
+  // A browser ends a comment with --> and with --!>. What follows is no comment.
+  for (const start of ["<p>", "const tide; "]) {
+    const [comments, whole] = await page.evaluate((text) => {
+      const code = document.createElement("code");
+      document.createElement("pre").append(code);
+      window.paint(code, text);
+      const found = Array.from(code.querySelectorAll(".jsy-code__comment"), (el) => el.textContent);
+      return [found, code.textContent === text];
+    }, `${start}<!-- low --!> tide <!-- high -->`);
+    assert.deepEqual(comments, ["<!-- low --!>", "<!-- high -->"], "A comment has another end");
+    assert.ok(whole, "A character of the listing is gone");
+  }
   // A script gets its colours once a reader opens it.
   await page.getByRole("button", { name: "Code for Follow a setup manual" }).click();
   const script = page.locator("#example-source .manual-script");

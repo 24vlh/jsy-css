@@ -32,6 +32,24 @@ async function read(file) {
 }
 const developerPages = new Set(["developer", "installation", "project", "tool-reference"]);
 
+/**
+ * An example without the parts that only its own page needs, such as the switch that pretends a failure. A part ends
+ * with the first end of its element, so it cannot hold a second one of the same kind.
+ */
+export function withoutDemo(html) {
+  const start = /<(\w+)\b[^>]*\bdata-demo\b[^>]*>/.exec(html);
+  if (!start) return html;
+  const [tag, name] = start;
+  const behind = html.slice(start.index + tag.length);
+  const end = behind.indexOf(`</${name}>`);
+  if (end < 0) throw new Error(`The part ${tag} has no end`);
+  if (new RegExp(`<${name}\\b`).test(behind.slice(0, end)))
+    throw new Error(`The part ${tag} holds another ${name}, so its end is not certain`);
+  return withoutDemo(
+    html.slice(0, start.index) + behind.slice(end + `</${name}>`.length).trimStart(),
+  );
+}
+
 // Only these fictional settings are editable. Generate the same plan in every view.
 function operation(template, { target, setting, current, choices, provider, effect }) {
   const values = {
@@ -249,9 +267,10 @@ export async function guideFiles(packageDir) {
       const [, classes, inner] = part.match(
         /^(?:<!--.*?-->\s*)?<div id="sample" class="jsy ?([^"]*)"[^>]*>(.*)<\/div>$/s,
       ) ?? ["", "", part];
-      const own = (classes ? `<div class="${classes}">${inner}</div>` : inner)
-        .replace(/<(\w+)\b[^>]*\bdata-demo\b[^>]*>.*?<\/\1>\s*/s, "")
-        .replace(/(<\/?)h3\b/g, (tag, start) => (heading ? `${start}${heading}` : tag));
+      const own = withoutDemo(classes ? `<div class="${classes}">${inner}</div>` : inner).replace(
+        /(<\/?)h3\b/g,
+        (tag, start) => (heading ? `${start}${heading}` : tag),
+      );
       source = source.replace(place, () => own.trim());
     }
     const html = source
@@ -648,12 +667,10 @@ export function checkStyles(files) {
   const known = styled(text("all.css"));
   for (const name of files.keys()) {
     if (!/\.html$/.test(name)) continue;
-    // The page itself, and what its code says once the colours of the code are taken away.
+    // The page itself, and what its code says: the words between the tags that give the code its colours.
     const code = text(name).match(/<pre\b.*?<\/pre>/gs) ?? [];
-    const plain = code
-      .join("\n")
-      .replaceAll(/<[^>]*>/g, "")
-      .replaceAll("&quot;", '"');
+    const words = Array.from(code.join("\n").matchAll(/(?:^|>)([^<>]*)/g), ([, text]) => text);
+    const plain = words.join("").replaceAll("&quot;", '"');
     const named = Array.from(`${text(name)}\n${plain}`.matchAll(/\sclass="([^"<>]*)"/g));
     const classes = new Set(named.flatMap(([, value]) => value.split(/\s+/)));
     const unknown = [...classes].filter((item) => item.startsWith("jsy-") && !known.has(item));

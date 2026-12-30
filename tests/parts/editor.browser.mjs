@@ -77,6 +77,39 @@ export default async function (page, origin, scripts) {
   assert.equal(await view.locator("img").count(), 1);
   assert.equal(await view.locator("a").count(), 1);
   assert.ok(await text.isVisible(), "Both have room side by side");
+  const stay = [
+    "javascript:alert(1",
+    "JaVaScRiPt:alert",
+    "\u0001javascript:alert",
+    "javascript&colon;alert",
+    "data:text/html,low",
+    "vbscript:low",
+    "blob:https://example.org/low",
+    "ftp://example.org/low",
+    "https://",
+  ];
+  const mail = `mailto:${["harbour", "example.invalid"].join("@")}`;
+  const lead = {
+    "https://example.org/tides?a=1#low": "https://example.org/tides?a=1#low",
+    [mail]: mail,
+    "./technical.html": `${origin}/technical.html`,
+    "/technical.html": `${origin}/technical.html`,
+    "#low": `${origin}/editor.html#low`,
+  };
+  const before = await value();
+  // As a saved text comes in, because Firefox drops a control character that somebody types.
+  await text.evaluate(
+    (el, saved) => {
+      el.value = saved;
+      el.dispatchEvent(new Event("input", { bubbles: true }));
+    },
+    [...stay, ...Object.keys(lead)].map((to) => `[tide](${to})`).join("\n\n"),
+  );
+  const links = () => view.locator("a").evaluateAll((all) => all.map((el) => el.href));
+  await until(async () => (await links()).join("\n"), Object.values(lead).join("\n"));
+  assert.equal(await view.locator("img, script").count(), 0);
+  for (const to of stay) assert.ok((await view.textContent()).includes(`[tide](${to})`), to);
+  await text.fill(before);
 
   // Saving follows the last change. A failure stays visible and can be repeated.
   const state = editor.locator("[data-state]");
