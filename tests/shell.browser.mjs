@@ -163,6 +163,13 @@ async function listPanel(page, enhanced) {
   await page.keyboard.press("Escape");
   await details.waitFor({ state: "hidden" });
   await focused(photos);
+  // The sign of its state belongs to the row as well.
+  const sign = await row("Station photos").locator(".jsy-status").boundingBox();
+  const target = await page.evaluate(
+    ([x, y]) => document.elementFromPoint(x, y).className,
+    [sign.x + 8, sign.y + sign.height / 2],
+  );
+  assert.match(target, /jsy-record__open/, "A press on the sign opens the row");
   assert.equal(await photos.getAttribute("aria-current"), null);
   // Only one button stops the copy: in the open panel, otherwise in the row.
   const stops = sample.getByRole("button", { name: "Stop copying" });

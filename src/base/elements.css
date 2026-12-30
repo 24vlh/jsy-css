@@ -111,7 +111,8 @@
   :where(.jsy :is(ul, ol)) {
     padding-inline-start: 1.35em;
   }
-  :where(.jsy li + li) {
+  /* Not `li + li`: because of it Firefox styles every later item again when one item asks what it holds. */
+  :where(.jsy li:not(:first-child)) {
     margin-block-start: 0.5em;
   }
   /* It only chooses the file. The frame around it reaches the picture itself. */

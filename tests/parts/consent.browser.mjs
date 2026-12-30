@@ -50,10 +50,13 @@ export default async function (page, origin, scripts) {
   await gate.locator("iframe").waitFor();
   await gate.locator(".jsy-state__message").waitFor({ state: "hidden" });
   assert.match(await root.locator("output").textContent(), /films/);
+  // The question keeps its room until it has faded. Then the page gets shorter and everything on it moves.
+  await notice.waitFor({ state: "hidden" });
   // Refusing later takes the film away again.
   await reopen.click();
   await notice.getByRole("button", { name: "Refuse all" }).click();
   assert.equal(await gate.locator("iframe").count(), 0);
+  await notice.waitFor({ state: "hidden" });
   await gate.getByRole("button", { name: "Allow films" }).click();
   await gate.locator("iframe").waitFor();
 

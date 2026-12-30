@@ -206,7 +206,7 @@
     :where(
       .jsy
         .jsy-shell__sidebar:not([popover], details:not([open])):not(
-          :has(> .jsy-navigation > :nth-child(6), > :not(summary, .jsy-navigation))
+          :has(> .jsy-navigation > * + * + * + * + * + *, > :not(summary, .jsy-navigation))
         )
         > .jsy-navigation
     ) {
@@ -218,7 +218,7 @@
         :is(
           .jsy-navigation--bottom,
           .jsy-shell__sidebar:not([popover], details:not([open])):not(
-              :has(> .jsy-navigation > :nth-child(6), > :not(summary, .jsy-navigation))
+              :has(> .jsy-navigation > * + * + * + * + * + *, > :not(summary, .jsy-navigation))
             )
             > .jsy-navigation
         )
@@ -252,7 +252,7 @@
         :is(
           .jsy-navigation--bottom,
           .jsy-shell__sidebar:not([popover], details:not([open])):not(
-              :has(> .jsy-navigation > :nth-child(6), > :not(summary, .jsy-navigation))
+              :has(> .jsy-navigation > * + * + * + * + * + *, > :not(summary, .jsy-navigation))
             )
             > .jsy-navigation
         )
@@ -278,6 +278,48 @@
   }
   :where(.jsy :is(.jsy-navigation--bottom, .jsy-shell__sidebar)) {
     --_jsy-room-menu: initial;
+  }
+  /* Safari shows the line of a field that Tab reaches and forgets this space, so there the page keeps it. */
+  @supports not (overflow-clip-margin: 0.5rem) {
+    @media (width < 44rem) {
+      :where(html:has(.jsy .jsy-navigation--bottom:not([hidden], [hidden] *, dialog *))),
+      :where(
+        html:has(
+          .jsy
+            .jsy-shell__sidebar:not(
+              [popover],
+              details:not([open]),
+              [hidden],
+              [hidden] *,
+              dialog *,
+              .jsy-shell--framed *
+            )
+            > .jsy-navigation
+            > *
+        ):not(
+          :has(
+            .jsy
+              .jsy-shell__sidebar:not(
+                [popover],
+                details:not([open]),
+                [hidden],
+                [hidden] *,
+                dialog *,
+                .jsy-shell--framed *
+              )
+              > .jsy-navigation
+              > *
+              + *
+              + *
+              + *
+              + *
+              + *
+          )
+        )
+      ) {
+        scroll-padding-block-end: calc(6em + env(safe-area-inset-bottom));
+      }
+    }
   }
   :where(.jsy .jsy-breadcrumbs > ol) {
     display: flex;

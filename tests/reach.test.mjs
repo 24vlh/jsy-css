@@ -21,7 +21,7 @@ test("a rule that asks and then styles anything else is found", () => {
     ":where(.jsy:has(.bar) *)",
     ":where(.jsy:has(.bar) :is(.name, button))",
     ":where(.jsy .row:has(> .button) > :not(.mark))",
-    ":where(.jsy .labels:has(> :nth-child(10)) > :nth-child(even))",
+    ":where(.jsy .labels:has(> li:nth-child(10)) > :nth-child(even))",
     ":where(.jsy :where(.group:has(.clear) > input))::before",
   ])
     assert.deepEqual(why(selector), ["page"], selector);
@@ -74,4 +74,34 @@ test("the same rules with a name in front, or with a value that the others read,
     ":where(.jsy .bar ~ .name)",
   ])
     assert.deepEqual(why(selector), [], selector);
+});
+
+test("a question that Firefox and Safari ask again for everything that comes is found", () => {
+  const plain = [
+    ":where(.jsy .bar:has(~ * .panel))",
+    ":where(.jsy :where(.labels > *):is(:nth-child(n + 7), :has(~ :not([hidden]))))",
+    ":where(.jsy .page:has(> .bar ~ * .panel) > .bar)",
+  ];
+  for (const selector of plain) assert.ok(why(selector).includes("along"), selector);
+  assert.deepEqual(why(":where(.jsy .page:has(> * .panel) > .jsy-shell__header)"), []);
+});
+
+test("children that are counted inside of a question are found, and with a tag or by neighbours it is free", () => {
+  assert.deepEqual(why(":where(.jsy .rest:not(:has(> :nth-child(4))))"), ["count"]);
+  assert.deepEqual(why(":where(.jsy .rest:has(> :first-child:nth-last-child(-n + 5)))"), ["count"]);
+  assert.deepEqual(why(":where(.jsy .labels:has(~ :nth-child(10)))"), ["along", "count", "later"]);
+  assert.deepEqual(why(":where(.jsy .rest:not(:has(> * + * + * + *)))"), []);
+  assert.deepEqual(why(":where(.jsy .labels:has(> span:nth-child(10)))"), []);
+});
+
+test("a last child without a name or a tag before it is found", () => {
+  assert.deepEqual(why(":where(.jsy .table > tr > :nth-last-child(1 of :not([hidden])))::after"), [
+    "last",
+  ]);
+  assert.deepEqual(why(":where(.jsy .table > tr > td:nth-last-child(1 of :not([hidden])))"), []);
+  assert.deepEqual(why(":where(.jsy .table > tr > :is(td, th):nth-last-child(2))"), []);
+  assert.deepEqual(
+    why(":where(.jsy .list > .entry:not(:nth-last-child(1 of :not([hidden]))))"),
+    [],
+  );
 });

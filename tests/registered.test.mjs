@@ -19,6 +19,28 @@ function shared(files) {
   return { names: home.size, faults: [...faults] };
 }
 
+// Firefox takes revert and revert-layer in a value of its own kind for no value at all, also where they only stand
+// for a missing one. The part then has neither the new value nor the one from before.
+const goesBack = (css) => {
+  const found = [];
+  postcss.parse(css).walkDecls(/^--/, ({ prop, value }) => {
+    if (/(?<![\w-])revert(-layer)?(?![\w-])/.test(value)) found.push(prop);
+  });
+  return found;
+};
+
+test("no value of its own kind goes back to the one before", async () => {
+  for (const name of await readdir("src", { recursive: true }))
+    if (name.endsWith(".css"))
+      assert.deepEqual(goesBack(await readFile(`src/${name}`, "utf8")), [], name);
+  assert.deepEqual(
+    goesBack(
+      "a { --_fill: var(--_clear, revert-layer); --_ink: revert; --_edge: var(--_revert-edge); color: var(--_ink, revert-layer) }",
+    ),
+    ["--_fill", "--_ink"],
+  );
+});
+
 test("a registered name is used only in the file that registers it", async () => {
   const files = {};
   for (const name of await readdir("src", { recursive: true }))

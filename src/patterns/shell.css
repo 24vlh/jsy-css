@@ -511,7 +511,7 @@
     :where(
       .jsy
         .jsy-shell__sidebar:not([popover], details:not([open])):has(> .jsy-navigation):not(
-          :has(> .jsy-navigation > :nth-child(6), > :not(summary, .jsy-navigation))
+          :has(> .jsy-navigation > * + * + * + * + * + *, > :not(summary, .jsy-navigation))
         )
     ) {
       position: var(--_jsy-menu-position, sticky);
@@ -617,7 +617,7 @@
     :where(
       .jsy
         details.jsy-shell__sidebar[open]:has(> .jsy-navigation):not(
-          :has(> .jsy-navigation > :nth-child(6), > :not(summary, .jsy-navigation))
+          :has(> .jsy-navigation > * + * + * + * + * + *, > :not(summary, .jsy-navigation))
         )
     ) {
       --_jsy-sidebar-word: none;
@@ -652,14 +652,12 @@
     }
     /* An open side panel is the whole page. Its Back button leads to the list. A banner stays. */
     :where(
-      .jsy
-        :is(.jsy-shell__header, .jsy-navigation--top, .jsy-navigation--bottom):has(
-          ~ * .jsy-panel-layout .jsy-side-panel:not([hidden])
-        )
+      :is(.jsy, .jsy *):has(> * .jsy-panel-layout .jsy-side-panel:not([hidden]))
+        > :is(.jsy-shell__header, .jsy-navigation--top, .jsy-navigation--bottom)
     ),
     :where(
-      .jsy
-        :not([class]):has(~ * .jsy-panel-layout .jsy-side-panel:not([hidden]))
+      :is(.jsy, .jsy *):has(> * .jsy-panel-layout .jsy-side-panel:not([hidden]))
+        > :not([class])
         > :is(.jsy-shell__header, .jsy-navigation--top, .jsy-navigation--bottom):only-child
     ),
     :where(

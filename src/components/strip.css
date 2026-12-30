@@ -33,6 +33,13 @@
       );
     overflow-clip-margin: 0.375rem;
   }
+  /* Safari knows no such margin. There the part that holds the focus stops clipping, and keeps its layout. */
+  @supports not (overflow-clip-margin: 0.5rem) {
+    :where(.jsy .jsy-strip > li:focus-within) {
+      content-visibility: visible;
+      contain: layout style;
+    }
+  }
   :where(.jsy .jsy-strip__item) {
     position: relative;
     display: grid;

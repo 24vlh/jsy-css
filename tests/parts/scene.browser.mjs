@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { forces } from "../browser.mjs";
 import { completeOnly } from "../complete.mjs";
 import { away, drawn, focused, until } from "../still.mjs";
 
@@ -150,7 +151,7 @@ async function readsOnEveryPicture(page) {
       }
   // Somebody who has chosen the colours for everything gets them here too.
   await page.emulateMedia({ forcedColors: "active" });
-  for (const colour of ["#fff", "#000"]) {
+  for (const colour of forces("words on a picture") ? ["#fff", "#000"] : []) {
     await show(page, "light", scene("", colour));
     await readable(page, page.locator(".jsy-scene__content"), `forced colours on ${colour}`, 9);
   }

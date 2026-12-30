@@ -29,7 +29,7 @@ import { verifyJourneys } from "./journeys.browser.mjs";
 import { checkKeyboard } from "./keyboard.browser.mjs";
 import { checkLargeText } from "./large-text.browser.mjs";
 import { onPage, styledBy, unstyled } from "./last-look.mjs";
-import { lists, verifyLongList } from "./long-lists.browser.mjs";
+import { lists, verifyLongList, verifyManyRows, verifyNested } from "./long-lists.browser.mjs";
 import { checkDirection, checkLooks, checkTouch } from "./looks.browser.mjs";
 import { verifyNavigation } from "./navigation.browser.mjs";
 import { verifyNeutral } from "./neutral.browser.mjs";
@@ -62,7 +62,17 @@ import { verifyShell } from "./shell.browser.mjs";
 import { verifySite } from "./site.browser.mjs";
 import { checkStays } from "./stays.browser.mjs";
 import { runSteps } from "./steps.mjs";
-import { each, fits, focused, fonts, held, keepsNoPromise, until } from "./still.mjs";
+import {
+  drawn,
+  each,
+  fits,
+  focused,
+  fonts,
+  held,
+  keepsNoPromise,
+  settled,
+  until,
+} from "./still.mjs";
 import { verifyTheatre } from "./theatre.browser.mjs";
 import { verifyVideo } from "./video.browser.mjs";
 
@@ -168,6 +178,7 @@ async function checkExample(page, origin, id, title) {
   );
   const target = await page.locator(".source a").evaluate((el) => el.href);
   const width = await page.locator("#sample").evaluate((el) => getComputedStyle(el).inlineSize);
+  await settled(page);
   const combined = await presentation(page);
   // The guide shows the question about consent at the end of the example, not at the edge of the window.
   const framed = async () => {
@@ -176,6 +187,8 @@ async function checkExample(page, origin, id, title) {
       await separate.addStyleTag({
         content: ".jsy-consent { position: static !important; max-block-size: none !important }",
       });
+    // Styles that arrive after the first drawing start every change of colour.
+    await settled(separate);
     return presentation(separate, width, undefined, combined);
   };
   await checkPage(separate, target, title);
@@ -574,8 +587,11 @@ async function checkNarrow(page, origin, id, title) {
   await page.setViewportSize({ width: 320, height: 740 });
   await checkPage(page, `${origin}/${id}.html?scale=200&appearance=contrast`, title);
   if (!(id in pages)) return;
+  // Parts that load late take their size while the page moves to the button. A person presses after that.
+  await page.locator('[commandfor="example-source"]').scrollIntoViewIfNeeded();
+  await drawn(page);
   await page.locator('[commandfor="example-source"]').click();
-  assert.ok(await page.locator("#example-source .manual-markup").isVisible());
+  await page.locator("#example-source .manual-markup").waitFor();
   await page.locator(".source summary").click();
   await fits(page);
 }
@@ -808,8 +824,13 @@ export async function openGuide(browser, barred, packageDir) {
       scripts: true,
       run: (page) => verifyLongList(page, origin, name),
     });
+  steps.push({ name: "many rows", scripts: true, run: (page) => verifyManyRows(page, origin) });
+  steps.push({ name: "nested parts", scripts: true, run: (page) => verifyNested(page, origin) });
   const general = {
     "long list": (page, at) => verifyLongList(page, at, "tiles"),
+    "long list of a table": (page, at) => verifyLongList(page, at, "table"),
+    "many rows": verifyManyRows,
+    "nested parts": verifyNested,
     looks: checkLooks,
     touch: checkTouch,
     "large text": checkLargeText,

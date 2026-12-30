@@ -186,6 +186,12 @@
         flip-inline, --jsy-prose-peek-below, flip-block, --jsy-prose-peek-above;
     }
   }
+  /* As in popover.css: closed it has one place in Safari, or the page can hang. */
+  @supports not (overflow-clip-margin: 0.5rem) {
+    :where(.jsy .jsy-prose__peek[popover]:not(:popover-open)) {
+      position-try-fallbacks: none;
+    }
+  }
   @media print {
     :where(.jsy .jsy-prose__peek[popover]) {
       display: block;

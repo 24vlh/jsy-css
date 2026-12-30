@@ -42,6 +42,13 @@
     contain-intrinsic-block-size: auto 2.25rem;
     overflow-clip-margin: 0.5rem;
   }
+  /* Safari knows no such margin. There the part that holds the focus stops clipping, and keeps its layout. */
+  @supports not (overflow-clip-margin: 0.5rem) {
+    :where(.jsy .jsy-log__entry:nth-last-child(n + 101):focus-within) {
+      content-visibility: visible;
+      contain: layout style;
+    }
+  }
   /* The bar and the colour help to find it. The words of the line say what is wrong. */
   :where(.jsy .jsy-log__entry--warning) {
     --_jsy-log-tone: var(--jsy-color-warning);

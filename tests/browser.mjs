@@ -19,6 +19,15 @@ export const launch = (options) =>
   });
 export const isFirefox = browserType === firefox;
 export const isChromium = browserType === chromium;
+export const isWebKit = browserType === webkit;
+/**
+ * Safari has no colours of the system for a whole page. Playwright only lets the question for them answer yes there, and
+ * the page keeps its own. So what these colours have to look like is asked in Chromium and Firefox.
+ */
+export function forces(what) {
+  if (isWebKit) console.log(`left out: ${what}, in the colours of the system`);
+  return !isWebKit;
+}
 /** A page under a finger. Playwright shows Firefox as a small window that can be touched, not as a phone. */
 export const phone = isFirefox ? { hasTouch: true } : { hasTouch: true, isMobile: true };
 /** Only Chromium asks before a page writes to the clipboard. The others ask nobody, and Playwright knows no permission. */
@@ -48,7 +57,11 @@ const ownWords = [
   // read still ends the check.
   /Media resource data:video\/webm;base64,AA== could not be decoded/,
 ];
-export const saysOfItself = (words) => isFirefox && ownWords.some((own) => own.test(words));
+// WebKit hands the address of a film to its player and calls that a failure. A file that is missing answers with its
+// number, and that still ends the check.
+const handedOver = "Failed to load resource: Plug-in handled load";
+export const saysOfItself = (words) =>
+  (isFirefox && ownWords.some((own) => own.test(words))) || (isWebKit && words === handedOver);
 
 /** A finger that rests, moves or is called back can be played in Chromium only. Elsewhere the run says what it left out. */
 export function plays(what) {

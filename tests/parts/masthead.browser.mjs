@@ -97,7 +97,14 @@ async function phone(page, origin, scripts) {
     );
   const german = menu.locator('a[hreflang="de"]');
   assert.ok(await seen(german), "The languages can be seen");
-  await german.click({ trial: true });
+  // Nothing lies over it. A trial press would do as well, but without scripts it really presses in WebKit.
+  assert.ok(
+    await german.evaluate((el) => {
+      const { left, top, width, height } = el.getBoundingClientRect();
+      return el.contains(document.elementFromPoint(left + width / 2, top + height / 2));
+    }),
+    "The languages can be pressed",
+  );
   assert.ok(await seen(menu.getByRole("link", { name: "Join the reading room" })));
   await menu.locator("details").last().locator("summary").click();
   assert.ok(await menu.getByRole("link", { name: "Outer pier", exact: true }).isVisible());

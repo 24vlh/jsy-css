@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { isWebKit } from "./browser.mjs";
 import { fonts } from "./still.mjs";
 
 // Runs in the page. `opens` also opens everything that stands above the page.
@@ -87,7 +88,11 @@ export async function checkScrollBars(page, origin, id, scripts) {
     await page.setViewportSize({ width, height });
     await page.goto(`${origin}/example-${id}.html`);
     await fonts(page);
-    faults.push(...(await page.evaluate(inspect, !scripts)).map((fault) => `${width}: ${fault}`));
+    for (const fault of await page.evaluate(inspect, !scripts)) {
+      if (isWebKit && /^This browser hides/.test(fault))
+        console.log(`left out: what a scroll bar moves at ${width}, because it takes no room here`);
+      else faults.push(`${width}: ${fault}`);
+    }
   }
   assert.equal(faults.length, 0, `${faults.length} faults\n${faults.slice(0, 12).join("\n")}`);
 }

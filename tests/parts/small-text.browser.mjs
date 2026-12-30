@@ -7,7 +7,12 @@ export default async function (page, origin) {
   const clipped = page.locator("#sample .jsy-clip--lines");
   const lines = await clipped.evaluate((el) => {
     const height = Number.parseFloat(getComputedStyle(el).lineHeight);
-    return { shown: Math.round(el.clientHeight / height), cut: el.scrollHeight > el.clientHeight };
+    const shown = el.clientHeight;
+    // Safari doesn't count the lines that it leaves out, so the text says itself how high it is without the limit.
+    el.style.setProperty("-webkit-line-clamp", "none");
+    const cut = el.clientHeight > shown;
+    el.style.removeProperty("-webkit-line-clamp");
+    return { shown: Math.round(shown / height), cut };
   });
   assert.deepEqual(lines, { shown: 2, cut: true });
   // A count keeps its shape beside large and small text.

@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { isWebKit } from "./browser.mjs";
 import { drawn, fonts } from "./still.mjs";
 
 // What a person can operate without a pointer. A group of round buttons is one stop for all of them.
@@ -99,10 +100,14 @@ export async function checkKeyboard(page, origin, id) {
       for (const fault of await page.evaluate(arrive)) faults.add(`${width}: ${fault}`);
       if (!(await page.evaluate(() => window.waiting.size))) break;
     }
-    const missed = await page.evaluate(() =>
-      [...window.waiting].map(
-        (el) => `${el.localName}.${el.className} "${el.textContent.trim().slice(0, 40)}"`,
-      ),
+    // Tab passes the native choice of a colour in WebKit on Linux, on a bare page too.
+    const passed = isWebKit ? 'input[type="color"]' : ":not(*)";
+    const missed = await page.evaluate(
+      (passed) =>
+        [...window.waiting]
+          .filter((el) => !el.matches(passed))
+          .map((el) => `${el.localName}.${el.className} "${el.textContent.trim().slice(0, 40)}"`),
+      passed,
     );
     for (const name of missed) faults.add(`${width}: Tab never comes to ${name}`);
   }

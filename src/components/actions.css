@@ -62,13 +62,11 @@
 
 @layer jsy.joins {
   /* The row counts what is folded away and tells the button that opens it. */
-  :where(
-    .jsy .jsy-actions:has(> .jsy-actions__rest):not(:has(> .jsy-actions__rest > :nth-child(3)))
-  ) {
+  :where(.jsy .jsy-actions:has(> .jsy-actions__rest):not(:has(> .jsy-actions__rest > * + * + *))) {
     --_jsy-more-one: none;
   }
   :where(
-    .jsy .jsy-actions:has(> .jsy-actions__rest):not(:has(> .jsy-actions__rest > :nth-child(4)))
+    .jsy .jsy-actions:has(> .jsy-actions__rest):not(:has(> .jsy-actions__rest > * + * + * + *))
   ) {
     --_jsy-more-two: none;
   }
@@ -92,8 +90,14 @@
         --jsy-actions-above;
     }
   }
+  /* As in popover.css: closed it has one place in Safari, or the page can hang. */
+  @supports not (overflow-clip-margin: 0.5rem) {
+    :where(.jsy .jsy-actions__rest[popover]:not(:popover-open)) {
+      position-try-fallbacks: none;
+    }
+  }
   @container jsy-actions (width >= 32em) {
-    :where(.jsy .jsy-actions__rest:not(:popover-open, :has(> :nth-child(3)))) {
+    :where(.jsy .jsy-actions__rest:not(:popover-open, :has(> * + * + *))) {
       display: contents;
       opacity: 1;
       pointer-events: auto;
@@ -103,7 +107,7 @@
     }
   }
   @container jsy-actions (width >= 44em) {
-    :where(.jsy .jsy-actions__rest:not(:popover-open, :has(> :nth-child(4)))) {
+    :where(.jsy .jsy-actions__rest:not(:popover-open, :has(> * + * + * + *))) {
       display: contents;
       opacity: 1;
       pointer-events: auto;

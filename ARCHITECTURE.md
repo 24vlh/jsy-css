@@ -76,13 +76,14 @@ Each file of the package has a limit for its size in `scripts/build.mjs`, compre
 
 A list can hold thousands of rows, so a rule must not cost more on a long page. After every change a browser asks which elements the rules with `:has()` could reach, and it takes the answer for all of them together. `scripts/reach.mjs` names a rule that makes this expensive, and `pnpm test` refuses it.
 
-- **One element asks and others follow.** Let the one that asks set an internal value, and let the others read it in the layer `jsy.joins`, such as `display: var(--_jsy-word, revert-layer)`. A rule such as `.jsy-list:has(> li:nth-child(20)) > li` makes the browser style every row after each change. `.jsy-row:has(:checked) .jsy-row__name` does the same with the name of every row, because the browser remembers which names follow a question and not where they stand.
+- **One element asks and others follow.** Let the one that asks set an internal value, and let the others read it in the layer `jsy.joins`, such as `display: var(--_jsy-word, revert-layer)`. A rule such as `.jsy-list:has(> li:nth-child(20)) > li` makes the browser style every row after each change. `.jsy-row:has(:checked) .jsy-row__name` does the same with the name of every row, because the browser remembers which names follow a question and not where they stand. `revert-layer` works like this only in an ordinary property. In a value of its own, such as `--_jsy-fill`, Firefox takes it for no value at all, so write the ordinary value there. `pnpm test` refuses the other.
 - **A row asks about the rows after it.** Name the last one instead: `li:nth-last-child(1 of li:not([hidden]))`. With `:has(~ li)` a change in one row styles all rows before it. In a short group the question may stay, with the name of the part before it.
 - **An element without a name stands before others,** as in `:has(.panel) ~ .jsy-shell__footer`. Everything that comes or goes then styles all its later neighbours. Let the parent ask: `:has(.panel) > .jsy-shell__footer`.
 - **A neighbour can be anything,** as in `.jsy-text > * + *` or `.jsy-switch + *`. The browser then watches the neighbours in every list and styles all rows when one goes. Write `:not(:first-child)`, or put the parent first: `:where(.jsy-text > *):is(.jsy-word + *)`.
+- **The whole page asks about one part,** as in `html:has(.jsy-selection__bar) { --_jsy-bars: 4.5rem }`. Everything on the page inherits the value, so the browser styles all of it when the bar comes. Give the value to the part that reads it: `html:has(.jsy-selection__bar) .jsy-toast-region--viewport`.
 - **Room for a bar that stays in view.** The element around the bar sets one of the `--_jsy-room-` values and `src/base/elements.css` reads it for every control.
 
-`tests/long-lists.browser.mjs` changes a word and chooses a row among 2,000, and counts how many elements the browser styles again.
+`tests/long-lists.browser.mjs` changes a word and chooses a row among 2,000, and counts how many elements the browser styles again. It does the same when a bar comes to the lower edge.
 
 An application puts elements of its own between the parts, such as `<app-root>` around the whole page, a component for the menu or `<picture>` around an image. A part has to work with them.
 

@@ -19,13 +19,18 @@ import selectors from "postcss-selector-parser";
 // beside `* + *` or `.name + *` makes the browser watch the neighbours in every list. A row that goes then styles all
 //        rows. Write `:not(:first-child)`, or put the parent first: `:where(.list > *):is(.name + *)`. Only a class
 //        may stand before the plus. After `section + *` even the parent does not help.
+// along  `:has(~ *)` with anything after it. Firefox and Safari look along all neighbours of everything that comes into
+//        the page, so twice as many rows take four times as long. Let the parent ask: `.bar:has(> * .panel) > .name`.
+// count  `:nth-child(4)` without a tag inside :has() makes Safari do the same. Count with `> * + * + * + *` or name the tag.
+// last   `:nth-last-child()` before any name or tag is asked of every element, and the browser remembers it for every
+//        list. One more row then styles all rows again. Write the tag first: `tr > td:nth-last-child(1 of …)`.
 const strength = { any: 0, tag: 1, name: 2 };
 const weakest = (kinds) => kinds.reduce((a, b) => (strength[b] < strength[a] ? b : a), "name");
 const strongest = (kinds) => kinds.reduce((a, b) => (strength[b] > strength[a] ? b : a), "any");
 const groups = new Set([":is", ":where"]);
 // Parts that a page holds once or a few times. They may follow a question, because there is no row of them.
 const seldom =
-  /\.jsy-(shell|navigation|masthead|document|panel-layout|filter-bar|chart|trend|steps|spots|quantity|field__(error|clear))|data-jsy-period|"date"/;
+  /\.jsy-(shell|navigation|masthead|document|panel-layout|filter-bar|chart|trend|steps|spots|quantity|toast-region|field__(error|clear))|data-jsy-period|"date"/;
 
 function compounds(selector) {
   const parts = [{ before: "", nodes: [] }];
@@ -55,6 +60,7 @@ function kind(node, whole) {
   );
 }
 
+const counts = /^:nth-/;
 const nameless = (part) => strongest(part.nodes.map((node) => kind(node, false))) === "any";
 const classed = (part) => strongest(part.nodes.map((node) => kind(node, false))) === "name";
 
@@ -67,18 +73,32 @@ function subjects(nodes) {
     .flatMap((node) => node.nodes.flatMap((inner) => subjects(compounds(inner).at(-1).nodes)));
 }
 
-function read(selector, report, { end, names, named = false, subject = true }) {
+// What a question looks at: the parts inside of :has().
+function ask(selector, report) {
+  for (const part of compounds(selector)) {
+    if (!part.nodes.length || !nameless(part)) continue;
+    if (part.before === "~") report("along");
+    if (part.nodes.some((node) => counts.test(node.value))) report("count");
+  }
+}
+
+function read(selector, report, { end, names, named = false, subject = true, known = false }) {
   const parts = compounds(selector);
   for (const [index, part] of [...parts.entries()].reverse()) {
     const styled = subject && index === parts.length - 1;
+    let first = known && index === parts.length - 1;
     for (const node of part.nodes) {
+      if (/^:nth-last-/.test(node.value) && !first) report("last");
+      first ||= kind(node, true) !== "any";
       if (node.value === ":has") {
         const neighbours = node.nodes.some((inner) => ["~", "+"].includes(inner.first?.value));
         if (neighbours && !named) report("asked");
+        for (const inner of node.nodes) ask(inner, report);
         if (!styled && end !== "name") report("page");
         else if (!styled && !names.every((name) => seldom.test(name))) report("each");
       } else if (groups.has(node.value) || node.value === ":not")
-        for (const inner of node.nodes) read(inner, report, { end, names, named, subject: styled });
+        for (const inner of node.nodes)
+          read(inner, report, { end, names, named, subject: styled, known: first });
       named ||= kind(node, true) === "name";
     }
     if (part.before === "~" && !named) report("walk");
@@ -91,7 +111,7 @@ function read(selector, report, { end, names, named = false, subject = true }) {
 export function reach(css, from) {
   const found = [];
   postcss.parse(css, { from }).walkRules((rule) => {
-    if (!/:has\(|[~+]/.test(rule.selector)) return;
+    if (!/:has\(|:nth-last-|[~+]/.test(rule.selector)) return;
     const open = (selector) => {
       const nodes = selector.nodes.filter((node) => !selectors.isPseudoElement(node));
       if (nodes.length === 1 && groups.has(nodes[0].value)) return nodes[0].nodes.forEach(open);

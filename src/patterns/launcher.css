@@ -57,6 +57,8 @@
     position: absolute;
     inset-block-start: 0.5em;
     inset-inline-end: 0.5em;
+    /* Without a width of its own the button stays too narrow for large text in Safari, and its sign is squeezed. */
+    inline-size: max-content;
     color: var(--jsy-color-text-muted);
   }
   :where(.jsy .jsy-launcher__pin[aria-pressed="true"]) {

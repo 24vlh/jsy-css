@@ -42,7 +42,9 @@
   :where(.jsy .jsy-qr__code > :is(svg, img, canvas)) {
     display: block;
     inline-size: 100%;
-    block-size: 100%;
+    /* The code is square by itself and gives the field its height. Safari counts the edge twice in 100%. */
+    block-size: auto;
+    aspect-ratio: 1;
     fill: currentColor;
     image-rendering: pixelated;
     shape-rendering: crispEdges;

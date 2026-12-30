@@ -41,7 +41,8 @@ export default async function (page, origin) {
         el.closest(".jsy").append(place);
         const { columnGap, rowGap } = getComputedStyle(part);
         place.remove();
-        return [columnGap, rowGap];
+        // One browser writes 76.8px and another one 76.800003px, so a thousandth of a pixel counts and no less.
+        return [columnGap, rowGap].map((gap) => `${Number(Number.parseFloat(gap).toFixed(3))}px`);
       },
       [`jsy-${kind} jsy-${kind}--${word}`, density],
     );

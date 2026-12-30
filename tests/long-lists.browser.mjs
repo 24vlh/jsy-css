@@ -45,7 +45,7 @@ const lists = {
   activity: ["example-activity-log", ".jsy-activity__list"],
 };
 
-async function compose(page, origin, name) {
+async function compose(page, origin, name, neighbours = around) {
   await page.goto(`${origin}/example-days.html`);
   await page.evaluate(
     async ({ around, from, list, rows }) => {
@@ -90,7 +90,7 @@ async function compose(page, origin, name) {
       document.body.replaceChildren(...every(), main, ...every());
       main.scrollIntoView();
     },
-    { around, from: lists[name][0], list: lists[name][1], rows },
+    { around: neighbours, from: lists[name][0], list: lists[name][1], rows },
   );
 }
 
@@ -140,11 +140,48 @@ export async function restyled(browser, page, change, more = []) {
 
 /**
  * The limits are elements that the browser styles again. The pages of this check have 78,000 to 130,000. A word or a
- * choice needs about 400. A row that comes or goes also needs its list, because the last row looks different.
+ * choice needs about 400. A row that comes or goes also needs its list, because the last row looks different. A row
+ * that comes to a table needs only itself and the row before it.
  */
 const limits = { word: 1000, choice: 1000, hidden: 15000, added: 15000, removed: 20000 };
+const narrower = { table: { added: 1000 } };
 
 export { compose, lists };
+
+/**
+ * A bar at the lower edge comes when somebody chooses the first row, and the messages make room for it. Nothing else may
+ * change. The other pages of this check always have a question about consent, whose height hides this. A question of
+ * that kind itself comes once in a visit and gives every control its room, so it is not asked here.
+ */
+const bars = [
+  "jsy-selection__bar",
+  "jsy-toolbar jsy-toolbar--sticky-end",
+  "jsy-navigation--bottom",
+];
+
+async function arrivals(browser, page, origin) {
+  await compose(page, origin, "tiles", []);
+  await page.evaluate((bars) => {
+    const region = '<section class="jsy-toast-region jsy-toast-region--viewport"></section>';
+    const all = bars.map((bar) => `<div class="${bar}" data-bar hidden>Two chosen</div>`);
+    document.body.insertAdjacentHTML("beforeend", region + all.join(""));
+  }, bars);
+  const found = {};
+  for (const [at, bar] of bars.entries()) {
+    const room = () =>
+      page.evaluate(() =>
+        Number.parseFloat(getComputedStyle(document.querySelector(".jsy-toast-region")).bottom),
+      );
+    const before = await room();
+    const show = `() => { document.querySelectorAll("[data-bar]")[${at}].hidden = false; }`;
+    found[bar] = (await restyled(browser, page, show)).elements;
+    assert.ok((await room()) >= before + 60, `The messages make room for ${bar}`);
+    await page.evaluate(() => {
+      for (const el of document.querySelectorAll("[data-bar]")) el.hidden = true;
+    });
+  }
+  return found;
+}
 
 export async function verifyLongList(page, origin, name) {
   if (!plays("how many elements a change styles again, which only Chromium says")) return;
@@ -166,9 +203,85 @@ export async function verifyLongList(page, origin, name) {
       found[what] = await restyled(browser, long, change);
     const line = Object.entries(found).map(([what, { elements }]) => `${what} ${elements}`);
     console.log(`${name}, ${rows} rows, elements styled again: ${line.join(", ")}`);
-    const over = Object.keys(limits).filter((what) => found[what].elements > limits[what]);
+    const most = { ...limits, ...narrower[name] };
+    const over = Object.keys(most).filter((what) => found[what].elements > most[what]);
     assert.deepEqual(over, [], `${name}: a change styles too much again: ${line.join(", ")}`);
+    if (name !== "tiles") return;
+    // All of these bars stand at the lower edge of a phone.
+    await long.setViewportSize({ width: 390, height: 900 });
+    const came = Object.entries(await arrivals(browser, long, origin));
+    const bar = came.map(([what, elements]) => `${what} ${elements}`).join(", ");
+    console.log(`${name}, ${rows} rows, elements styled again when a bar comes: ${bar}`);
+    for (const [what, elements] of came)
+      assert.ok(elements <= limits.word, `${what} styles too much again: ${bar}`);
   } finally {
     await browser.close();
   }
+}
+
+/**
+ * Eight times as many rows may take about eight times as long, in every browser. A rule that looks along all neighbours
+ * made it 90 times in Firefox and 40 in WebKit, for rows of any kind and on a page without the part that the rule is
+ * about. Only Chromium counts the elements, so this compares times: the shortest of four each, because another program
+ * can only make one longer.
+ */
+export async function verifyManyRows(page, origin) {
+  await page.goto(`${origin}/example-days.html`);
+  const [few, many] = await page.evaluate(async () => {
+    const link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = "./all.css";
+    const ready = new Promise((done) => link.addEventListener("load", done));
+    for (const old of document.querySelectorAll("link[rel=stylesheet], script")) old.remove();
+    document.head.append(link);
+    await ready;
+    const main = document.createElement("main");
+    document.body.className = "jsy";
+    document.body.replaceChildren(main);
+    const once = (rows) => {
+      const list = document.createElement("div");
+      main.append(list);
+      list.getBoundingClientRect();
+      const all = document.createDocumentFragment();
+      for (let at = 0; at < rows; at++) all.append(document.createElement("div"));
+      const start = performance.now();
+      list.append(all);
+      list.getBoundingClientRect();
+      const time = performance.now() - start;
+      list.remove();
+      return time;
+    };
+    return [1000, 8000].map((rows) => Math.min(...[1, 2, 3, 4].map(() => once(rows))));
+  });
+  const line = `1,000 rows ${Math.round(few)} ms, 8,000 rows ${Math.round(many)} ms`;
+  console.log(`rows that come at once: ${line}`);
+  assert.ok(many < 14 * few, `More rows take far more time for each: ${line}`);
+}
+
+/**
+ * A stack in a stack in a stack costs a browser nothing worth naming. With a template for its one column, WebKit took
+ * about eight times as long for each level: a second for six of them, and three for an example with 217 elements.
+ */
+export async function verifyNested(page, origin) {
+  await page.goto(`${origin}/example-desk.html`);
+  const [nested, whole] = await page.evaluate(() => {
+    const best = (part) =>
+      Math.min(
+        ...[1, 2, 3].map((at) => {
+          part.style.paddingInlineEnd = `${at}px`;
+          const start = performance.now();
+          part.getBoundingClientRect();
+          return performance.now() - start;
+        }),
+      );
+    const whole = best(document.body);
+    const main = document.createElement("main");
+    main.innerHTML = `${'<div class="jsy-stack">'.repeat(6)}<p>Some words</p>${"</div>".repeat(6)}`;
+    document.body.replaceChildren(main);
+    main.getBoundingClientRect();
+    return [best(main), whole];
+  });
+  const line = `six stacks ${Math.round(nested)} ms, the report desk ${Math.round(whole)} ms`;
+  console.log(`layout of nested parts: ${line}`);
+  assert.ok(nested < 100 && whole < 400, `Nested parts stand still: ${line}`);
 }

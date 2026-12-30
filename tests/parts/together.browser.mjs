@@ -13,7 +13,7 @@ export default async function (page, origin, scripts) {
   const show = (html, look = "light") =>
     page.evaluate(
       ([text, appearance]) => {
-        document.documentElement.style.scrollPadding = "0";
+        document.documentElement.style.scrollPaddingTop = "0";
         document.body.className = "jsy";
         document.body.dataset.jsyAppearance = appearance;
         document.body.innerHTML = text;
@@ -581,19 +581,23 @@ export default async function (page, origin, scripts) {
     await part.evaluate((el) => el.closest("tr").removeAttribute("style"));
     return !before.equals(after);
   };
+  // The last cell draws the frame. It can be hidden, and when all the others are, the name of the row draws it.
+  const seen = "<td>Harbour</td><td hidden>Not shown</td>";
+  const unseen = "<td hidden>Harbour</td><td hidden>Not shown</td>";
   for (const look of ["light", "contrast"])
-    for (const [ticked, is] of [
-      [true, false],
-      [false, true],
-      [true, true],
+    for (const [ticked, is, rest, count] of [
+      [true, false, seen, 3],
+      [false, true, seen, 3],
+      [true, true, seen, 3],
+      [true, true, unseen, 2],
     ]) {
       await show(
-        `<div class="jsy-table-scroll" role="region" aria-label="Films" tabindex="0"><table class="jsy-table jsy-table--pinned"><tbody><tr${open(is)}><td class="jsy-selection__cell">${tick(ticked)}</td><th scope="row">Films</th><td>Harbour</td></tr></tbody></table></div>`,
+        `<div class="jsy-table-scroll" role="region" aria-label="Films" tabindex="0"><table class="jsy-table jsy-table--pinned"><thead><tr><th class="jsy-selection__cell"></th><th scope="col">Title</th></tr></thead><tbody><tr${open(is)}><td class="jsy-selection__cell">${tick(ticked)}</td><th scope="row">Films</th>${rest}</tr></tbody></table></div>`,
         look,
       );
-      const cells = page.locator("tbody tr > *");
-      assert.equal(await cells.count(), 3);
-      const at = `${look}, ticked ${ticked}, open ${is}`;
+      const cells = page.locator("tbody tr > :not([hidden])");
+      assert.equal(await cells.count(), count);
+      const at = `${look}, ticked ${ticked}, open ${is}, ${count} cells`;
       assert.equal(await shows(cells.first(), "--jsy-line-selected"), is, `${at}: the bar`);
       for (const cell of await cells.all())
         assert.equal(
@@ -665,11 +669,18 @@ export default async function (page, origin, scripts) {
           const link = document.querySelector("a");
           if (value === "none") link.removeAttribute("aria-current");
           else link.setAttribute("aria-current", value);
-          return getComputedStyle(document.querySelector(part), sign).content;
+          // Safari always has the layer of a record. It counts when it has a size and a colour.
+          const layer = getComputedStyle(document.querySelector(part), sign);
+          return (
+            layer.content !== "none" &&
+            Number.parseFloat(layer.inlineSize) > 0 &&
+            Number.parseFloat(layer.blockSize) > 0 &&
+            layer.backgroundColor !== "rgba(0, 0, 0, 0)"
+          );
         },
         [word, fill],
       );
-    assert.deepEqual(seen, { none: "none", page: '""', true: '""', false: "none" }, name);
+    assert.deepEqual(seen, { none: false, page: true, true: true, false: false }, name);
   }
 
   // Settings on a phone. A short name keeps its field beside it, so every name stands in the middle

@@ -121,7 +121,7 @@ async function checkNarrow(page) {
     });
   const show = (html) =>
     page.evaluate((text) => {
-      document.documentElement.style.scrollPadding = "0";
+      document.documentElement.style.scrollPaddingTop = "0";
       document.body.className = "jsy";
       document.body.innerHTML = text;
       scrollTo(0, 0);
@@ -219,7 +219,7 @@ export default async function (page, origin, scripts) {
   await page.setViewportSize({ width: 390, height: 800 });
   await page.goto(`${origin}/shells.html`);
   await page.evaluate(() => {
-    document.documentElement.style.scrollPadding = "0";
+    document.documentElement.style.scrollPaddingTop = "0";
     document.body.className = "jsy";
     document.body.innerHTML = `<header>Harbour</header>
       <nav class="jsy-navigation jsy-navigation--bottom" aria-label="Pages"><a class="jsy-navigation__item" href="#a" aria-current="page">Today</a><a class="jsy-navigation__item" href="#b">Readings</a></nav>
@@ -235,7 +235,12 @@ export default async function (page, origin, scripts) {
   await page.locator("input").first().focus();
   for (let i = 0; i < 29; i++) {
     await page.keyboard.press("Tab");
-    assert.ok((await free()).gap >= 0, `Field ${i + 1} lies behind the bar`);
+    // Safari scrolls a moment after the key.
+    await until(
+      async () => (await free()).gap,
+      (gap) => gap >= 0,
+      `Field ${i + 1} lies behind the bar`,
+    );
   }
   await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
   assert.ok((await free("#end")).gap >= 0, "The end of the page lies behind the bar");

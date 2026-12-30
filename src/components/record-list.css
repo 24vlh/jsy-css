@@ -168,6 +168,15 @@
     /* As far from the end of the row as from its other edges, so no button touches its frame. */
     padding-inline-end: 0.25rem;
   }
+  /* A row that gets a layer loses the columns of its list in Safari, and its parts jump. So there it always has both
+     layers, and they only get their colour. */
+  @supports not (overflow-clip-margin: 0.5rem) {
+    :where(.jsy .jsy-record)::before,
+    :where(.jsy .jsy-record)::after {
+      content: "";
+      position: absolute;
+    }
+  }
   /* The colour lies below the content and keeps the row's lines straight. */
   :where(.jsy .jsy-record:has(.jsy-record__open):hover)::after {
     content: "";
@@ -303,19 +312,28 @@
       :is(a, button).jsy-button:not(
         .jsy-button--primary,
         .jsy-button--negative,
+        .jsy-button--quiet,
         .jsy-record__actions :is([popover], dialog) *
       )
   ) {
+    /* Without the words of the row each value is the one of an ordinary button in button.css. It is written out,
+       because Firefox takes revert-layer in a value of its own kind for no value at all. */
     --_jsy-record-words-ink: var(--_jsy-record-quiet) var(--_jsy-quiet);
     --_jsy-record-hover: var(--_jsy-record-quiet) var(--jsy-color-hover);
     --_jsy-record-pressed: var(--_jsy-record-quiet) var(--jsy-color-pressed);
-    --_jsy-fill: var(--_jsy-record-clear, revert-layer);
-    --_jsy-ink: var(--_jsy-record-words-ink, revert-layer);
-    --_jsy-edge: var(--_jsy-record-clear, revert-layer);
-    --_jsy-hover: var(--_jsy-record-hover, revert-layer);
-    --_jsy-pressed: var(--_jsy-record-pressed, revert-layer);
-    --_jsy-off: var(--_jsy-record-clear, revert-layer);
-    --_jsy-off-edge: var(--_jsy-record-clear, revert-layer);
+    --_jsy-fill: var(--_jsy-record-clear, var(--_jsy-behind, var(--jsy-color-button)));
+    --_jsy-ink: var(--_jsy-record-words-ink, var(--jsy-color-text));
+    --_jsy-edge: var(--_jsy-record-clear, var(--_jsy-behind-line, var(--jsy-color-button-line)));
+    --_jsy-hover: var(--_jsy-record-hover, var(--_jsy-behind-hover, var(--jsy-color-button-hover)));
+    --_jsy-pressed: var(
+      --_jsy-record-pressed,
+      var(--_jsy-behind-pressed, var(--jsy-color-button-pressed))
+    );
+    --_jsy-off: var(--_jsy-record-clear, var(--_jsy-behind-off, var(--jsy-color-button-off)));
+    --_jsy-off-edge: var(
+      --_jsy-record-clear,
+      var(--_jsy-behind-line-off, var(--jsy-color-frame-off))
+    );
   }
   /* Every row uses the columns of the list, so the parts line up. */
   :where(.jsy :is(.jsy-record-list__header, .jsy-record-list__rows, .jsy-record)) {

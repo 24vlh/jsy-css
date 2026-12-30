@@ -94,6 +94,13 @@
   :where(.jsy :is(.jsy-consent, dialog, [popover])) {
     --_jsy-room-consent: initial;
   }
+  /* Safari shows the line of a field that Tab reaches and forgets this space, so there the page keeps it. */
+  @supports not (overflow-clip-margin: 0.5rem) {
+    :where(html:has(.jsy .jsy-consent:not([hidden], [hidden] *, dialog *))) {
+      --_jsy-room-page: min(18rem, 45dvh);
+      scroll-padding-block-end: var(--_jsy-room-page);
+    }
+  }
 
   /* Content that waits for one purpose. It says why and asks in place. */
   :where(.jsy .jsy-gate) {

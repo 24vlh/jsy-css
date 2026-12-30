@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { isWebKit } from "./browser.mjs";
 import { fits, focused, fonts, until } from "./still.mjs";
 
 async function submitted(page) {
@@ -82,7 +83,8 @@ async function segmented(page) {
   await focused(page.locator('#sample [value="list"]'));
   await page.keyboard.press("ArrowRight");
   assert.ok(await page.locator('#sample [value="table"]').isChecked());
-  await page.keyboard.press("ArrowRight");
+  // From the last one the key leads to the first one again. Safari stays at the end, and the way back is the other key.
+  await page.keyboard.press(isWebKit ? "ArrowLeft" : "ArrowRight");
   assert.ok(await page.locator('#sample [value="list"]').isChecked());
   assert.ok(await page.locator("#online").isChecked());
   await page.getByRole("button", { name: "Restore defaults" }).click();
@@ -90,12 +92,13 @@ async function segmented(page) {
   await page.emulateMedia({ forcedColors: "active" });
   await all.press("ArrowRight");
   const label = page.locator(".jsy-segmented label:has(#online)");
+  // After an arrow key WebKit gives a radio button no :focus-visible. There the mark of the choice shows where it is.
   assert.deepEqual(
     await label.evaluate((node) => {
       const styles = getComputedStyle(node);
       return [styles.textDecorationStyle, styles.outlineStyle];
     }),
-    ["double", "solid"],
+    ["double", isWebKit ? "none" : "solid"],
   );
   await page.emulateMedia({ forcedColors: "none" });
 }

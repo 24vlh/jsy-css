@@ -42,10 +42,12 @@
     flex-wrap: wrap;
     gap: var(--jsy-gap-inline);
   }
+  /* One column needs no template. With one, Safari takes about eight times as long for each stack inside another, and
+     a page with six of them stands still for seconds. */
   :where(.jsy, .jsy *):where(.jsy-stack, .jsy-grid) {
     display: grid;
     gap: var(--jsy-gap);
-    grid-template-columns: minmax(0, 1fr);
+    grid-auto-columns: minmax(0, 1fr);
     align-content: start;
   }
   /* Three words for the distance between parts, the same for every arrangement. In a cluster it also
@@ -111,6 +113,7 @@
   :where(.jsy .jsy-grid, .jsy.jsy-grid) {
     /* A column should still hold the same amount of text after a local scale change. */
     grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--jsy-column-min, 18em)), 1fr));
+    grid-auto-columns: auto;
   }
   /* For short fields and values. Two of them fit beside each other in a side panel. */
   :where(.jsy .jsy-grid--short, .jsy.jsy-grid--short) {

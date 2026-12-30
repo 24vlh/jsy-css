@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { drawn, still } from "../still.mjs";
+import { drawn, still, until } from "../still.mjs";
 
 export default async function (page, origin) {
   // The surface opens at its button on every screen.
@@ -15,7 +15,8 @@ export default async function (page, origin) {
     await trigger.scrollIntoViewIfNeeded();
     await trigger.click();
     await still(surface);
-    assert.equal(await surface.evaluate((el) => getComputedStyle(el).opacity), "1");
+    // WebKit ends the movement one drawing later than it says.
+    await until(() => surface.evaluate((el) => getComputedStyle(el).opacity), "1");
     const box = await surface.boundingBox();
     const button = await trigger.boundingBox();
     const gap = Math.max(box.y - button.y - button.height, button.y - box.y - box.height);

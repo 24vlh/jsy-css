@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { isFirefox } from "./browser.mjs";
+import { isChromium, isFirefox, isWebKit } from "./browser.mjs";
 import { drawn, held, until } from "./still.mjs";
 
 // A check that never fails says nothing. Here somebody broke a page on purpose, and the check of every page
@@ -285,13 +285,16 @@ const faults = [
     "late drawing",
     `${name} clips it`,
     "all.css",
-    (text) => `${text} .jsy .${part} { overflow-clip-margin: 0px }`,
+    // In Safari the part with the focus stops clipping, so there the fault has to bring the clipping back as well.
+    (text) =>
+      `${text} .jsy .${part} { overflow-clip-margin: 0px${isWebKit ? "; content-visibility: auto; contain: layout style paint" : ""} }`,
     new RegExp(`${name}: the focus can't be seen`),
   ]),
 
   // A name whose accents are characters of their own.
-  // In Firefox the check leaves these languages out, so the fault would pass there.
-  ...(isFirefox
+  // In Firefox the check leaves these languages out. WebKit joins a letter and its accent before it looks for a
+  // font, so nobody sees the fault there.
+  ...(isFirefox || isWebKit
     ? []
     : [
         [
@@ -307,7 +310,8 @@ const faults = [
     "complete fonts that name the files in parts",
     "fonts-complete.css",
     (text) => text.replaceAll(/sans-(\d+)\.woff2/g, "sans-$1-latin.woff2"),
-    /fonts-complete\.css, Romanian, 400: a letter comes from another font/,
+    // WebKit already misses a letter in Polish, which comes before Romanian.
+    /fonts-complete\.css, (Romanian|Polish), 400: a letter comes from another font/,
   ],
 
   // A width counted in letters, when the font arrives late.
@@ -384,6 +388,42 @@ const faults = [
     "all.css",
     (text) => `${text} .jsy :has(~ .jsy-notice) { outline-offset: 0 }`,
     /tiles: a change styles too much again/,
+  ],
+  [
+    "long list of a table",
+    "a rule that asks every row whether it is the last",
+    "all.css",
+    (text) =>
+      `${text} :where(.jsy .jsy-table > tbody > tr > :nth-last-child(1 of :not([hidden])))::after { outline-offset: 0 }`,
+    /table: a change styles too much again: .*added \d{4}/,
+  ],
+  [
+    "many rows",
+    "rules that look along all neighbours",
+    "all.css",
+    (text) =>
+      text +
+      ["header", "footer", "sidebar", "aside", "banner", "content"]
+        .map(
+          (part) =>
+            `:where(.jsy .jsy-shell__${part}:has(~ * .jsy-panel-layout .jsy-side-panel:not([hidden]))) { outline-offset: 0 }`,
+        )
+        .join(" ") +
+      [10, 7]
+        .map(
+          (at) =>
+            `:where(:where(.jsy .jsy-chart__labels > *):nth-child(even):is(:nth-child(n + ${at}), :has(~ :nth-child(${at})))) { outline-offset: 0 }`,
+        )
+        .join(" "),
+    /More rows take far more time for each/,
+  ],
+  [
+    "nested parts",
+    "a template for the one column of a stack",
+    "foundation.css",
+    (text) =>
+      `${text} .jsy :is(.jsy-stack, .jsy-grid) { grid-template-columns: minmax(0, 1fr) !important }`,
+    /Nested parts stand still/,
   ],
 
   // The width of a list as a number.
@@ -475,7 +515,8 @@ const faults = [
     "code that tears",
     example,
     add(
-      ".planted { display: block; inline-size: 9em; font-family: monospace }",
+      // Counted in letters, because the letters of some fonts are only half as wide.
+      ".planted { display: block; inline-size: 15ch; font-family: monospace }",
       '<code class="planted">read --with-inputs</code>',
     ),
     /torn code "--with-inputs"/,
@@ -913,6 +954,15 @@ const reports = [
   ["a call to another place", 'fetch("https://planted.example/").catch(() => {})', /external/],
 ];
 
+// A check that leaves something out in one browser finds no fault of that kind there. Only Chromium says how many
+// elements it styles, only the two others look along all neighbours, only WebKit is slow with nested parts, and it draws
+// its scroll bars over the page, so they take no room.
+const asked = ([check, what]) =>
+  (isChromium || !check.startsWith("long list")) &&
+  (!isChromium || check !== "many rows") &&
+  (isWebKit || check !== "nested parts") &&
+  (!isWebKit || check !== "scroll bars" || what === "a page that is too wide");
+
 // In every page of this context, because a check can open a second one.
 async function plant(page, name, change) {
   await page.context().route(
@@ -929,7 +979,7 @@ async function plant(page, name, change) {
 
 /** The steps for `runSteps`. `checks` has the general checks by name, `open` a page with its errors. */
 export function plantedSteps(origin, checks, open) {
-  const steps = faults.map(([check, what, name, change, reason]) => ({
+  const steps = faults.filter(asked).map(([check, what, name, change, reason]) => ({
     name: `planted ${check}: ${what}`,
     // Dialogs open without scripts there.
     scripts: check !== "scroll bars",

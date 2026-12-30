@@ -37,6 +37,13 @@
     overflow-clip-margin: 0.5rem;
     container: jsy-tile / inline-size;
   }
+  /* Safari knows no such margin. There the part that holds the focus stops clipping, and keeps its layout. */
+  @supports not (overflow-clip-margin: 0.5rem) {
+    :where(.jsy .jsy-tile:focus-within) {
+      content-visibility: visible;
+      contain: layout style;
+    }
+  }
   :where(.jsy .jsy-tile:has(> .jsy-tile__select:not([hidden]))) {
     --_jsy-tile-line: max(var(--jsy-control-target), 1.25em + 2 * var(--_jsy-tile-edge));
     --_jsy-tile-box: "";

@@ -50,27 +50,25 @@
     --_jsy-day-height: 100%;
   }
 
-  /* The words of one day always have their place below, so nothing jumps. */
-  :where(.jsy .jsy-days)::after {
-    content: "";
-    flex: 0 0 100%;
+  /* The words of one day always have their place below, so nothing jumps. The last day keeps it free, because
+     Safari forgets the lines of a part drawn by ::after when an element goes around the days. */
+  :where(.jsy .jsy-days > li) {
+    --_jsy-days-words: calc(var(--_jsy-days-lines, 1) * var(--jsy-line-height-small) * 1em);
   }
-  :where(.jsy .jsy-days)::after,
+  :where(.jsy .jsy-days > li:last-child) {
+    margin-block-end: calc(0.5rem + var(--_jsy-days-words));
+  }
   :where(.jsy .jsy-days__text) {
-    block-size: calc(var(--_jsy-days-lines, 1) * var(--jsy-line-height-small) * 1em);
+    block-size: var(--_jsy-days-words);
   }
   @container jsy-days (inline-size < 30em) {
     :where(.jsy .jsy-days > li) {
       --_jsy-days-lines: 2;
       flex-basis: calc(200% / (var(--jsy-days-count, 30) + 1) - 3px);
     }
-    :where(.jsy .jsy-days)::after {
-      --_jsy-days-lines: 2;
-    }
   }
   @container jsy-days (inline-size < 14em) {
-    :where(.jsy .jsy-days > li),
-    :where(.jsy .jsy-days)::after {
+    :where(.jsy .jsy-days > li) {
       --_jsy-days-lines: 4;
     }
   }

@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { isWebKit } from "../browser.mjs";
 import { focused, hidden, until } from "../still.mjs";
 
 // The width of a list as a number, for an application where the exact share matters. Slider, line and number
@@ -102,7 +103,8 @@ export default async function (page, origin, scripts) {
   await page.evaluate(() => {
     document.documentElement.dir = "rtl";
   });
-  await slider.press("ArrowLeft");
+  // Safari turns the slider for the pointer and not for the arrow keys.
+  await slider.press(isWebKit ? "ArrowRight" : "ArrowLeft");
   await until(() => says(layout), all(37), "From right to left");
   await page.evaluate(() => {
     document.documentElement.dir = "ltr";

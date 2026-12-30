@@ -60,6 +60,13 @@
       }
     }
   }
+  /* A page in Safari can hang while it loads when a closed popover has a second place. So there it gets the others
+     when it opens. */
+  @supports not (overflow-clip-margin: 0.5rem) {
+    :where(.jsy .jsy-popover[popover]:not(:popover-open)) {
+      position-try-fallbacks: none;
+    }
+  }
   /* It fades in and out. An older browser shows it at once. A part that shows the content of a
      closed popover in place sets its opacity and its pointer events back. */
   :where(.jsy .jsy-popover[popover]) {

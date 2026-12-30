@@ -33,6 +33,13 @@
       position-visibility: anchor-visible;
     }
   }
+  /* A page in Safari can hang while it loads when a closed hint has a second place. So there the hint gets it when
+     it opens. */
+  @supports not (overflow-clip-margin: 0.5rem) {
+    :where(.jsy .jsy-tooltip[popover]:not(:popover-open)) {
+      position-try-fallbacks: none;
+    }
+  }
   /* Some browsers know only the former name. Others warn as soon as they read it, so it stands apart. */
   @supports not (position-visibility: anchor-visible) {
     :where(.jsy .jsy-tooltip[popover]) {

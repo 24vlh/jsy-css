@@ -5,7 +5,7 @@ body:
     id: version
     attributes:
       label: Version of JSY CSS, browser and system
-      placeholder: 1.0.0-rc.1.build.207, Firefox 150, Windows 11
+      placeholder: 1.0.0-rc.2.build.214, Firefox 150, Windows 11
     validations:
       required: true
   - type: textarea

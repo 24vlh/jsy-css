@@ -66,6 +66,12 @@
     :where(.jsy .jsy-toolbar--sticky-end) {
       --_jsy-room-toolbar-end: initial;
     }
+    /* Safari shows the line of a field that Tab reaches and forgets this space, so there the page keeps it. */
+    @supports not (overflow-clip-margin: 0.5rem) {
+      :where(html:has(.jsy .jsy-toolbar--sticky-end:not([hidden], [hidden] *, dialog *))) {
+        scroll-padding-block-end: var(--jsy-toolbar-height, 6.5rem);
+      }
+    }
   }
   :where(.jsy .jsy-toolbar__end) {
     margin-inline-start: auto;

@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { forces } from "./browser.mjs";
 import { each, fonts, still } from "./still.mjs";
 
 async function checkCards(page) {
@@ -132,13 +133,14 @@ async function checkCardGuide(page, origin, scripts) {
     assert.match(await card.ariaSnapshot(), /Tidal range/);
     assert.equal(await card.evaluate((el) => el.getAnimations({ subtree: true }).length), 0);
     // Both faces must use the same system ink as the button in forced colours.
-    assert.ok(
-      await turn.evaluate((el) =>
-        [...el.children].every(
-          (face) => getComputedStyle(face).color === getComputedStyle(el.parentElement).color,
+    if (forces("both sides of a card"))
+      assert.ok(
+        await turn.evaluate((el) =>
+          [...el.children].every(
+            (face) => getComputedStyle(face).color === getComputedStyle(el.parentElement).color,
+          ),
         ),
-      ),
-    );
+      );
     const diagram = tide.locator("svg");
     assert.ok(
       await diagram.evaluate(

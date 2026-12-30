@@ -1,7 +1,20 @@
 import assert from "node:assert/strict";
+import { isWebKit } from "./browser.mjs";
 import { each, until } from "./still.mjs";
 
-async function playback(page, id) {
+/**
+ * Starts a film or stops it, as the space bar does. WebKit on Linux knows no space bar here, so there a press of the
+ * pointer does it. Its controls are a script of its own and rest while scripts are off. Both on a bare page too.
+ */
+export async function toggle(video, scripts = true) {
+  if (!isWebKit) return video.press("Space");
+  if (scripts) await video.click();
+  else await video.evaluate((v) => (v.paused ? v.play() : v.pause()));
+  // A press takes the focus away there, and the space bar would leave it on the film.
+  await video.focus();
+}
+
+async function playback(page, id, scripts = true) {
   const video = page.locator(`#${id}`);
   // Firefox has no property for playsinline, so the attribute is asked.
   assert.ok(
@@ -9,7 +22,12 @@ async function playback(page, id) {
       (v) => v.controls && v.hasAttribute("playsinline") && v.paused && !v.autoplay,
     ),
   );
-  await video.press("Space");
+  await toggle(video, scripts);
+  // It shows captions only to somebody who has asked the system for them, whatever the page prefers. So ask for them.
+  if (isWebKit)
+    await video.evaluate((v) => {
+      v.textTracks[0].mode = "showing";
+    });
   await until(
     () =>
       video.evaluate((v) => ({
@@ -19,7 +37,7 @@ async function playback(page, id) {
     { plays: true, captions: true },
     `Playback with captions for ${id}`,
   );
-  await video.press("Space");
+  await toggle(video, scripts);
   assert.ok(await video.evaluate((v) => v.paused));
 }
 
@@ -73,7 +91,7 @@ async function switchPlayers(page) {
       return state;
     });
     try {
-      await player.press("Space");
+      await toggle(player);
       await until(() =>
         page.evaluate(
           ({ video, from, started }) => started && !video.paused && video.currentTime > from + 0.1,
@@ -99,7 +117,7 @@ async function switchPlayers(page) {
   assert.ok(await native.evaluate((v) => v.paused));
 
   // Both starts are queued before either play event fires. The last request wins.
-  await lesson.press("Space");
+  await toggle(lesson);
   await page.evaluate(async () => {
     const first = document.getElementById("film-south-quay");
     const last = document.getElementById("film-north-basin");
@@ -142,7 +160,7 @@ export async function verifyVideo(page, origin, enhanced) {
   if (!enhanced) {
     await links.nth(1).click();
     assert.equal(await page.locator(":target").getAttribute("id"), "film-south-quay");
-    await playback(page, "film-south-quay");
+    await playback(page, "film-south-quay", false);
     await lessons.nth(1).locator("summary").click();
     assert.equal(await lessons.nth(1).locator("time[data-at]:visible").count(), 5);
     return;
@@ -167,7 +185,7 @@ export async function verifyVideo(page, origin, enhanced) {
   await last.evaluate((v) => {
     v.currentTime = v.duration - 0.35;
   });
-  await last.press("Space");
+  await toggle(last);
   await until(() => page.evaluate(() => document.getElementById("film-outer-pier").ended));
   await page.locator(".jsy-video__state:visible").filter({ hasText: "Finished" }).waitFor();
   await lessons.last().getByRole("button", { name: "Seek to 0:04" }).click();
@@ -176,7 +194,7 @@ export async function verifyVideo(page, origin, enhanced) {
   await page.locator("[data-back]").click();
   const second = lessons.nth(1).locator("video");
   assert.ok(await second.evaluate((v) => v.paused && v.currentTime === 13));
-  await second.press("Space");
+  await toggle(second);
   await until(() => page.evaluate(() => !document.getElementById("film-south-quay").paused));
   await links.first().click();
   assert.ok(await second.evaluate((v) => v.paused));
@@ -199,7 +217,7 @@ export async function verifyVideo(page, origin, enhanced) {
   assert.equal(await links.last().getAttribute("aria-current"), "true");
 
   // Ordinary page navigation must leave the viewer's choice and playhead alone.
-  await last.press("Space");
+  await toggle(last);
   await until(() =>
     page.evaluate(() => document.getElementById("film-outer-pier").currentTime > 0),
   );

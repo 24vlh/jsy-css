@@ -44,7 +44,8 @@ export const look = (part) =>
       // How light the field is, so two states can be compared.
       light: light(field) + 0.05,
       solid: paint(own.backgroundColor)[3] === 255,
-      size: [width, height].map((side) => side.toFixed(1)).join(" by "),
+      // Firefox gives equal widths some millionths of a pixel apart. A tenth can part them at its edge, a hundredth can't.
+      size: [width, height].map((side) => side.toFixed(2)).join(" by "),
       paint: [own.backgroundColor, own.borderTopColor, own.fontWeight].join(", "),
     };
   });

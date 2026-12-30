@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { focused, until } from "./still.mjs";
+import { toggle } from "./video.browser.mjs";
 
 export async function verifyTheatre(page, origin, scripts) {
   const size = page.viewportSize();
@@ -164,7 +165,7 @@ export async function verifyTheatre(page, origin, scripts) {
   await caption.press("Enter");
   await ready(13, true);
   assert.match(await el("#cinema .jsy-video__state").innerText(), /Use Play/);
-  await video.press("Space");
+  await toggle(video);
   await ready(13);
   await video.evaluate((v) => v.querySelector("track").dispatchEvent(new Event("error")));
   assert.ok(await el("#cinema [data-caption-error]").isVisible());

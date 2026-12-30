@@ -70,21 +70,33 @@
     overflow: auto;
     border-radius: var(--jsy-radius-default);
   }
-  /* The page says how high its bars reach. Without a script each kind counts with its usual height. */
-  :where(html:has(.jsy .jsy-selection__bar:not([hidden], [hidden] *, dialog *))) {
+  /* The page says how high its bars reach. Without a script each kind counts with its usual height.
+     Only the messages learn of it. A value on the whole page would make the browser draw everything again. */
+  :where(
+    html:has(.jsy .jsy-selection__bar:not([hidden], [hidden] *, dialog *))
+      .jsy-toast-region--viewport
+  ) {
     --_jsy-bars: 4.5rem;
   }
   @media (min-height: 30rem) {
-    :where(html:has(.jsy .jsy-toolbar--sticky-end:not([hidden], [hidden] *, dialog *))) {
+    :where(
+      html:has(.jsy .jsy-toolbar--sticky-end:not([hidden], [hidden] *, dialog *))
+        .jsy-toast-region--viewport
+    ) {
       --_jsy-bars: 4.5rem;
     }
   }
   @media (width < 44rem) {
-    :where(html:has(.jsy .jsy-navigation--bottom:not([hidden], [hidden] *, dialog *))) {
+    :where(
+      html:has(.jsy .jsy-navigation--bottom:not([hidden], [hidden] *, dialog *))
+        .jsy-toast-region--viewport
+    ) {
       --_jsy-bars: 4.5rem;
     }
   }
-  :where(html:has(.jsy .jsy-consent:not([hidden], [hidden] *, dialog *))) {
+  :where(
+    html:has(.jsy .jsy-consent:not([hidden], [hidden] *, dialog *)) .jsy-toast-region--viewport
+  ) {
     --_jsy-bars: 11rem;
   }
   :where(.jsy .jsy-toast-region--top) {

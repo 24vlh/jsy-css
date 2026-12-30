@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { forces } from "./browser.mjs";
 import { completeOnly } from "./complete.mjs";
 import { outwards, picture, seen } from "./ring.mjs";
 import { away, focused, until } from "./still.mjs";
@@ -246,7 +247,7 @@ async function worksWithoutColours(page) {
   // In forced colours it is a button like every other one. The mouse would mark the one that it lies on.
   await away(page);
   await page.emulateMedia({ forcedColors: "active" });
-  for (const kind of Object.keys(kinds)) {
+  for (const kind of forces("a neutral button") ? Object.keys(kinds) : []) {
     await show(page, places.light, button(kind) + button(kind, "app"));
     const [own, app] = [page.locator(".jsy-button--neutral"), page.locator('[data-colour="app"]')];
     assert.deepEqual(await colours(own), await colours(app), `forced colours: "${kind}"`);

@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { isWebKit } from "./browser.mjs";
 import { fonts } from "./still.mjs";
 
 // Pieces that an application often makes a component of its own.
@@ -95,6 +96,8 @@ function places() {
 /** An application puts elements of its own around the parts of a page. Everything keeps its place. */
 export async function checkInApplication(page, origin, id) {
   const faults = [];
+  // A bare number in a strip has no element of its own. When it moves, WebKit gives it an old line height.
+  const room = isWebKit && id === "picture-strip" ? 2 : 1;
   // The browser takes a picture up again when an element goes around it. It has its size after that.
   const settle = () =>
     page.evaluate(async () => {
@@ -108,6 +111,14 @@ export async function checkInApplication(page, origin, id) {
     await page.goto(`${origin}/example-${id}.html`);
     // An application with a picture component loads the styles of a picture everywhere.
     await page.addStyleTag({ url: `${origin}/components/figure.css` });
+    // A part far from the window keeps only about its height until it is drawn. WebKit draws fewer of them, and
+    // others once an element goes around them. So there all are drawn from the start.
+    if (isWebKit)
+      await page.evaluate(() => {
+        for (const el of document.querySelectorAll("#sample *"))
+          if (getComputedStyle(el).contentVisibility === "auto")
+            el.style.contentVisibility = "visible";
+      });
     await fonts(page);
     if (id === "gallery") {
       await page.locator("#sample .jsy-media__expand").first().click();
@@ -132,7 +143,7 @@ export async function checkInApplication(page, origin, id) {
         const now = after[i] ?? {};
         if (was.seen !== now.seen) return [`${was.name}: ${now.seen ? "appeared" : "disappeared"}`];
         const changes = ["x", "y", "width", "height", "middle"].filter(
-          (key) => was.seen && Math.abs(was[key] - now[key]) > 1,
+          (key) => was.seen && Math.abs(was[key] - now[key]) > room,
         );
         if (was.margin !== now.margin) changes.push("margin");
         const say = (key) =>

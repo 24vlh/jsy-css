@@ -51,21 +51,34 @@ export async function presentation(page, width, root = page.locator("#sample"), 
     0,
     "A picture never arrives",
   );
-  await root.evaluate((el) => {
-    for (const move of el.getAnimations({ subtree: true })) {
-      if (!(move.timeline instanceof DocumentTimeline)) continue;
-      if (Number.isFinite(move.effect.getComputedTiming().endTime)) move.finish();
-      else {
-        move.pause();
-        move.currentTime = 0;
-      }
-    }
-  });
-  // A script answers to the end of a movement in the next drawing: a message makes room for a bar that arrived.
-  if (scripts)
-    await root.evaluate(
-      () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))),
-    );
+  // A script answers in a later drawing: the contents of a document opens for the new width, a message makes room
+  // for a bar that arrived. That begins the next movement, so end them until a drawing brings no new one.
+  await until(
+    async () => {
+      if (scripts)
+        await root.evaluate(
+          () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))),
+        );
+      return root.evaluate((el) => {
+        let ended = 0;
+        for (const move of el.getAnimations({ subtree: true })) {
+          if (!(move.timeline instanceof DocumentTimeline)) continue;
+          if (Number.isFinite(move.effect.getComputedTiming().endTime)) {
+            if (move.playState === "finished") continue;
+            move.finish();
+          } else {
+            if (move.playState === "paused" && move.currentTime === 0) continue;
+            move.pause();
+            move.currentTime = 0;
+          }
+          ended++;
+        }
+        return ended;
+      });
+    },
+    0,
+    "Something never rests",
+  );
   // What a script showed may bring a character from a font file that nobody needed before, such as an arrow.
   await fonts(root.page());
   // Everything that the browser computes, for each element and for what is drawn before and after it.

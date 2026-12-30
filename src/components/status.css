@@ -24,13 +24,15 @@
     color: var(--jsy-color-text);
     font-weight: 400;
   }
-  /* A sign has no letters to line up. It reaches as far below the first line as an icon in a text. */
+  /* A sign has no letters to line up. It reaches as far below the first line as an icon in a text.
+     Moved like this it lies over the button of a whole row, so it lets every press through. */
   :where(
     .jsy :is(.jsy-status, .jsy-badge) > :is(.jsy-icon, .jsy-spinner, svg):not(.jsy-icon--compact)
   ) {
     position: relative;
     inset-block-start: 0.25em;
     margin-block-start: -0.25em;
+    pointer-events: none;
   }
   :where(.jsy .jsy-status > :is(.jsy-icon, .jsy-spinner)) {
     flex: none;
@@ -54,6 +56,7 @@
     position: relative;
     inset-block-start: 0.25em;
     margin-block-start: -0.25em;
+    pointer-events: none;
     inline-size: var(--jsy-icon-size);
     block-size: var(--jsy-icon-size);
     background-color: var(--_jsy-sign);

@@ -147,6 +147,27 @@ export const still = (part) =>
   );
 
 /**
+ * No colour or size that can be seen is on its way to another. A sign that turns for ever may go on. In a closed part
+ * Firefox holds a movement back until somebody opens it, so that one does not count.
+ */
+export const settled = (page) =>
+  until(
+    () =>
+      page.evaluate(() =>
+        document
+          .getAnimations()
+          .every(
+            (move) =>
+              !(move instanceof CSSTransition) ||
+              (!move.pending && move.playState !== "running") ||
+              !move.effect.target.checkVisibility(),
+          ),
+      ),
+    true,
+    "The page never settles",
+  );
+
+/**
  * Scrolls a part with a key or the wheel and waits until it has come to rest. The browser moves softly
  * then, and a jump before the end would only shift the rest of the way.
  */

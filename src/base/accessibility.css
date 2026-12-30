@@ -1,6 +1,18 @@
 /* biome-ignore-all lint/complexity/noImportantStyles: Hidden content and reduced motion take precedence over presentation rules. */
 @layer jsy.base {
-  :where(.jsy:focus-visible, .jsy *:focus-visible) {
+  /* In Safari a day, month or hour inside a date or time field takes the focus, and the field says only that it is within. */
+  :where(
+    .jsy:focus-visible,
+    .jsy *:focus-visible,
+    .jsy
+      input:is(
+        [type="date"],
+        [type="time"],
+        [type="datetime-local"],
+        [type="month"],
+        [type="week"]
+      ):focus-within
+  ) {
     outline: var(--jsy-focus-width) solid var(--jsy-color-focus);
     outline-offset: var(--jsy-focus-offset);
   }

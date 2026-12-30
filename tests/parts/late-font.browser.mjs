@@ -36,6 +36,19 @@ function both() {
   return { moving: moving.length, counted: counted.length, wrong };
 }
 
+// Runs in the page. How wide the element has to be, counted with the letters that the page shows now.
+function measured(el) {
+  const measure = getComputedStyle(el).getPropertyValue("--jsy-content-measure").trim();
+  if (!/^\d+ch$/.test(measure)) throw new Error(`The measure is ${measure}`);
+  const zeros = document.createElement("span");
+  zeros.textContent = "0".repeat(20);
+  zeros.style.position = "absolute";
+  el.after(zeros);
+  const letter = zeros.getBoundingClientRect().width / 20;
+  zeros.remove();
+  return letter * Number.parseInt(measure, 10);
+}
+
 // The font arrives after the page was drawn, as over a slow connection. A width counted in letters then
 // follows the new letters. Chromium often keeps the old width of an element that itself moves for ever.
 // On a busy computer it does so in most visits but not in all, so the first question is about the cause and has
@@ -59,7 +72,28 @@ export default async function (page, origin) {
   const names = found.wrong.join(", ");
   assert.equal(names, "", `A width counted in letters on an element that moves for ever: ${names}`);
 
+  // Until our font arrives the page uses one of the computer, and its letters can be exactly as wide as ours. Then
+  // nothing would change. This one is ours again with letters that are a fifth narrower. Its address ends in a
+  // question, so it is not held back.
+  await page.evaluate((address) => {
+    const style = document.createElement("style");
+    style.textContent = `@font-face { font-family: "Stand-in"; size-adjust: 80%; src: url("${address}") }
+      .jsy { --jsy-font-body: "JSY Plex", "Stand-in" }`;
+    document.head.append(style);
+    // A browser asks for a font further down the list only when it needs one.
+    document.fonts.load('1rem "Stand-in"');
+  }, `${origin}/assets/fonts/ibm-plex-sans-400-latin.woff2?stand-in`);
+  await until(
+    () => page.evaluate(() => document.fonts.check('1rem "Stand-in"')),
+    true,
+    "The stand-in never came",
+  );
   const width = (el) => getComputedStyle(el).maxInlineSize;
+  const fits = async (part) => {
+    const wanted = await part.evaluate(measured);
+    return Math.abs(Number.parseFloat(await part.evaluate(width)) - wanted) < 1;
+  };
+  await until(() => fits(parts.first()), true, "The page does not use the stand-in");
   const before = await parts.first().evaluate(width);
   release();
   await until(() => page.evaluate(() => document.fonts.status), "loaded", "The font never arrives");
@@ -68,17 +102,7 @@ export default async function (page, origin) {
     // Read it before anything is added to the page. An addition makes the browser compute it again.
     const has = await part.evaluate(width);
     assert.notEqual(has, before, `The width stayed ${has} after the font had arrived`);
-    const wanted = await part.evaluate((el) => {
-      const measure = getComputedStyle(el).getPropertyValue("--jsy-content-measure").trim();
-      if (!/^\d+ch$/.test(measure)) throw new Error(`The measure is ${measure}`);
-      const zeros = document.createElement("span");
-      zeros.textContent = "0".repeat(20);
-      zeros.style.position = "absolute";
-      el.after(zeros);
-      const letter = zeros.getBoundingClientRect().width / 20;
-      zeros.remove();
-      return letter * Number.parseInt(measure, 10);
-    });
+    const wanted = await part.evaluate(measured);
     assert.ok(Math.abs(Number.parseFloat(has) - wanted) < 1, `${has} wide and not ${wanted}`);
   }
 }

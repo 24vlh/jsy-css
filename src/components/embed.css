@@ -46,6 +46,17 @@
     .jsy .jsy-embed:is([data-jsy-state="blocked"], [data-jsy-state="missing"]) > .jsy-embed__frame
   ) {
     border: 1px solid var(--jsy-color-border);
+    aspect-ratio: auto;
+  }
+  /* A long message makes the frame higher. Safari keeps the height of a box with a proportion, and the message would
+     lie over the words below it. So an empty box beneath the message has the proportion. */
+  :where(
+    .jsy .jsy-embed:is([data-jsy-state="blocked"], [data-jsy-state="missing"]) > .jsy-embed__frame
+  )::before {
+    content: "";
+    grid-area: 1 / 1;
+    aspect-ratio: var(--jsy-media-ratio, 16 / 9);
+    margin: -1px;
   }
   :where(.jsy .jsy-embed__title) {
     margin: 0;

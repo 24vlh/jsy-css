@@ -74,11 +74,12 @@
     :where(.jsy .jsy-table-scroll)::after {
       animation: jsy-table-edge linear both;
       animation-timeline: scroll(nearest inline);
-      animation-range: 0 3rem;
+      /* One pixel more is rounding and no column. A few already count, so the edge is complete early. */
+      animation-range: 1px 1rem;
     }
     :where(.jsy .jsy-table-scroll)::after {
       animation-direction: reverse;
-      animation-range: calc(100% - 3rem) 100%;
+      animation-range: calc(100% - 1rem) calc(100% - 1px);
     }
   }
   @keyframes jsy-table-edge {
@@ -87,6 +88,8 @@
     }
   }
   :where(.jsy table.jsy-table) {
+    /* A chosen or open row gives this a value. Its last cell reads it, and a table inside a cell begins anew. */
+    --_jsy-table-frame: none;
     inline-size: 100%;
     min-inline-size: var(--jsy-table-min, auto);
     border-collapse: separate;
@@ -147,6 +150,7 @@
       > tbody
       > tr:is(:has(> .jsy-selection__cell :checked), [aria-current]:not([aria-current="false"]))
   ) {
+    --_jsy-table-frame: "";
     background: var(--jsy-color-action-soft);
     /* The place of the bar and of the frame. */
     position: relative;
@@ -158,14 +162,12 @@
       var(--jsy-color-action-soft)
     );
   }
-  /* The frame lies above the cells, because a cell that stays in view would cover its part of it. */
-  :where(
-    .jsy
-      .jsy-table
-      > tbody
-      > tr:is(:has(> .jsy-selection__cell :checked), [aria-current]:not([aria-current="false"]))
-  )::after {
-    content: "";
+  /* The frame lies above the cells, because a cell that stays in view would cover its part of it. The last cell
+     draws it around the whole row. Drawn by the row itself it would be a cell more, and columns of a fixed width
+     would make room for it. The kind of cell stands first in the selector. Otherwise every row is asked whether it
+     is the last one, and one more row makes the browser style all of them again. */
+  :where(.jsy .jsy-table > tbody > tr > :is(td, th):nth-last-child(1 of :not([hidden])))::after {
+    content: var(--_jsy-table-frame);
     position: absolute;
     inset: 0;
     z-index: 1;
@@ -271,6 +273,16 @@
       z-index: 1;
       border-inline-end: 1px solid var(--jsy-color-border-strong);
     }
+    /* When every other column is hidden, this cell draws the frame of the row and begins it at the tick box. */
+    :where(
+      .jsy
+        .jsy-table--pinned
+        > tbody
+        > tr
+        > th:nth-child(1 of :not(.jsy-selection__cell)):nth-last-child(1 of :not([hidden]))
+    )::after {
+      inset-inline-start: calc(-1 * var(--_jsy-table-ticks, 0px));
+    }
     :where(
       .jsy
         .jsy-table--pinned
@@ -327,12 +339,7 @@
     }
   }
   @media (forced-colors: active) {
-    :where(
-      .jsy
-        .jsy-table
-        > tbody
-        > tr:is(:has(> .jsy-selection__cell :checked), [aria-current]:not([aria-current="false"]))
-    )::after {
+    :where(.jsy .jsy-table > tbody > tr > :is(td, th):nth-last-child(1 of :not([hidden])))::after {
       border: 2px solid Highlight;
     }
     :where(

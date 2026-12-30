@@ -252,7 +252,20 @@
       border-color: var(--jsy-color-text-muted);
     }
   }
-  :where(.jsy .jsy-field__group:has(> .jsy-text-input:focus-visible)) {
+  /* A day or an hour inside a date or time field can take the focus. Then only the field around it knows. */
+  :where(
+    .jsy .jsy-field__group:has(> .jsy-text-input:focus-visible),
+    .jsy
+      .jsy-field__group:has(
+        > input:is(
+            [type="date"],
+            [type="time"],
+            [type="datetime-local"],
+            [type="month"],
+            [type="week"]
+          ):focus-within
+      )
+  ) {
     border-color: var(--jsy-color-text-muted);
     outline: var(--jsy-focus-width) solid var(--jsy-color-focus);
     outline-offset: var(--jsy-focus-offset);

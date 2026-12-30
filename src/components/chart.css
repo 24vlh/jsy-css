@@ -145,12 +145,26 @@
     display: flex;
     justify-content: center;
     inline-size: 0;
+    visibility: var(--_jsy-label, inherit);
+    overflow: var(--_jsy-label, visible);
   }
   :where(.jsy .jsy-chart__labels > :first-child) {
     justify-content: start;
   }
   :where(.jsy .jsy-chart__labels > :last-child) {
     justify-content: end;
+  }
+  :where(.jsy .jsy-chart__labels > span:nth-child(even)) {
+    --_jsy-label: var(--_jsy-label-even);
+  }
+  :where(.jsy .jsy-chart__labels > span:is(:nth-child(12n + 3), :nth-child(12n + 11))) {
+    --_jsy-label: var(--_jsy-label-third);
+  }
+  :where(.jsy .jsy-chart__labels > span:is(:nth-child(12n + 5), :nth-child(12n + 9))) {
+    --_jsy-label: var(--_jsy-label-fifth);
+  }
+  :where(.jsy .jsy-chart__labels > span:nth-child(12n + 7)) {
+    --_jsy-label: var(--_jsy-label-seventh);
   }
   :where(.jsy .jsy-chart__columns ~ .jsy-chart__labels > span) {
     flex: 1 1 0;
@@ -380,15 +394,11 @@
     border-end-end-radius: var(--jsy-radius-small);
   }
 
+  /* The row knows how many labels it has and tells them which ones go. If each label looked for later ones itself,
+     Firefox would look along all neighbours of everything that comes into the page. */
   @container jsy-chart (inline-size < 40em) {
-    :where(
-      :where(.jsy .jsy-chart__labels > *):nth-child(even):is(
-        :nth-child(n + 10),
-        :has(~ :nth-child(10))
-      )
-    ) {
-      visibility: hidden;
-      overflow: clip;
+    :where(.jsy .jsy-chart__labels:has(> span:nth-child(10))) {
+      --_jsy-label-even: hidden;
     }
   }
   @container jsy-chart (inline-size < 30em) {
@@ -404,30 +414,20 @@
     }
   }
   @container jsy-chart (inline-size < 22em) {
-    :where(
-      :where(.jsy .jsy-chart__labels > *):nth-child(even):is(
-        :nth-child(n + 7),
-        :has(~ :nth-child(7))
-      )
-    ) {
-      visibility: hidden;
-      overflow: clip;
+    :where(.jsy .jsy-chart__labels:has(> span:nth-child(7))) {
+      --_jsy-label-even: hidden;
     }
   }
   /* Three of five to nine labels remain, and two of a whole year. */
   @container jsy-chart (inline-size < 15em) {
-    :where(
-      :where(.jsy .jsy-chart__labels > *):not(:nth-child(4n + 1)):is(
-        :nth-child(n + 5),
-        :has(~ :nth-child(5))
-      ):not(:nth-child(n + 10), :has(~ :nth-child(10))),
-      :where(.jsy .jsy-chart__labels > *):not(:nth-child(6n + 1)):is(
-        :nth-child(n + 10),
-        :has(~ :nth-child(10))
-      )
-    ) {
-      visibility: hidden;
-      overflow: clip;
+    :where(.jsy .jsy-chart__labels:has(> span:nth-child(5))) {
+      --_jsy-label-even: hidden;
+      --_jsy-label-third: hidden;
+      --_jsy-label-seventh: hidden;
+    }
+    :where(.jsy .jsy-chart__labels:has(> span:nth-child(10))) {
+      --_jsy-label-fifth: hidden;
+      --_jsy-label-seventh: initial;
     }
   }
 

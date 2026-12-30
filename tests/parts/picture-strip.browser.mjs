@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { drawn, focused, until } from "../still.mjs";
+import { drawn, focused, scroll, until } from "../still.mjs";
 
 export default async function (page, origin, scripts) {
   await page.goto(`${origin}/picture-strip.html`);
@@ -19,7 +19,8 @@ export default async function (page, origin, scripts) {
       const frame = el.closest(".jsy-strip").getBoundingClientRect();
       return box.left >= frame.left && box.right <= frame.right;
     });
-  await current.focus();
+  // The page moves softly to the picture that gets the focus. Its place counts once it rests.
+  await scroll(page.locator("html"), () => current.focus());
   const place = await page.evaluate(() => scrollY);
   for (let i = 0; i < 9; i++) await page.keyboard.press("ArrowRight");
   assert.equal(await sample.getByRole("status").textContent(), "10 of 18");

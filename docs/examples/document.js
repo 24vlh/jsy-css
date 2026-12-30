@@ -133,7 +133,9 @@ for (const layout of document.querySelectorAll(".jsy-document__layout")) {
     markSection();
   }
   resize();
-  const observer = new ResizeObserver(resize);
+  // The new size opens or closes the contents, which changes the size of the page. In the same drawing the browser
+  // would report that as a loop, so it happens in the next one.
+  const observer = new ResizeObserver(() => requestAnimationFrame(resize));
   observer.observe(layout);
   observer.observe(body);
   window.addEventListener("scroll", markSection, { passive: true });
