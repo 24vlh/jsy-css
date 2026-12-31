@@ -290,6 +290,120 @@ const faults = [
       `${text} .jsy .${part} { overflow-clip-margin: 0px${isWebKit ? "; content-visibility: auto; contain: layout style paint" : ""} }`,
     new RegExp(`${name}: the focus can't be seen`),
   ]),
+  [
+    "late drawing",
+    "a filled button draws its focus on its own colour",
+    "all.css",
+    (text) => `${text} .jsy .jsy-tile .jsy-button:focus-visible { outline-offset: -2px }`,
+    /a filled button in a library: the focus can't be seen/,
+  ],
+  [
+    "late drawing",
+    "a tile stops clipping for the focus",
+    "all.css",
+    (text) =>
+      `${text} .jsy .jsy-tile:focus-within { content-visibility: visible; contain: layout style }`,
+    /the focus of the link changes how the tile is drawn[\s\S]*the focus of the box changes how the tile is drawn/,
+  ],
+  // Only Firefox drags a picture away that says it is not to be dragged.
+  ...(isFirefox
+    ? [
+        [
+          "picture spots",
+          "the picture takes the press of a stroke",
+          "components/spots.css",
+          (text) => `${text} .jsy .jsy-spots__picture--marking img { pointer-events: auto }`,
+          /A stroke over img is cut off/,
+        ],
+      ]
+    : []),
+  [
+    "cards",
+    "a pressed quiet button reaches over the edge of its card",
+    "all.css",
+    (text) =>
+      `${text} .jsy .jsy-cluster > .jsy-button--quiet { margin-inline-start: -15px; padding-inline: 14px }`,
+    /compact: a pressed button stands -\d/,
+  ],
+  [
+    "document",
+    "a marked entry stands on the words above it",
+    "components/contents.css",
+    (text) => `${text} .jsy .jsy-contents > ul { margin-block-start: 0 }`,
+    /pixels between strong and the first entry/,
+  ],
+  // Only there these parts have to stand ready before a tick.
+  ...(isFirefox
+    ? [
+        [
+          "ticks",
+          "the sign of a box comes with the tick",
+          "all.css",
+          (text) => `${text} .jsy .jsy-checkbox:not(:checked)::before { content: none }`,
+          /A tick adds or moves a part[\s\S]*table: jsy-checkbox::before none/,
+        ],
+        [
+          "ticks",
+          "a row becomes the anchor of its frame with the tick",
+          "all.css",
+          (text) => `${text} .jsy .jsy-table tr:not(:has(:checked)) { position: static }`,
+          /A tick adds or moves a part[\s\S]*table: tr +static/,
+        ],
+      ]
+    : []),
+  ...(isFirefox || isWebKit
+    ? [
+        [
+          "ticks",
+          "the colour of a record comes with the tick",
+          "all.css",
+          (text) => `${text} .jsy .jsy-record:not(:has(:checked))::after { content: none }`,
+          /A tick adds or moves a part[\s\S]*record: jsy-record::after none/,
+        ],
+      ]
+    : []),
+  // Only Safari keeps the share of a row from before.
+  ...(isWebKit
+    ? [
+        [
+          "shorter pages",
+          "a menu has a share of its row",
+          "all.css",
+          (text) =>
+            `${text} .jsy .jsy-shell--page .jsy-shell__sidebar { align-self: start; min-block-size: min(100%, 100dvh) }`,
+          /The menu keeps the page \d+ pixels high instead of \d+/,
+        ],
+        [
+          "shorter pages",
+          "a side panel has a share of its row",
+          "all.css",
+          (text) =>
+            `${text} .jsy .jsy-side-panel { align-self: start; min-block-size: min(100%, 100dvh) }`,
+          /The side panel keeps the page \d+ pixels high instead of \d+/,
+        ],
+      ]
+    : []),
+  [
+    "shorter pages",
+    "a menu ends before the page",
+    "all.css",
+    (text) => `${text} .jsy .jsy-shell--page .jsy-shell__sidebar { align-self: start }`,
+    /Beside a long page the menu is as high as the window/,
+  ],
+  [
+    "people",
+    "a long button leaves the page",
+    "components/person.css",
+    (text) => `${text} .jsy .jsy-person__end { max-inline-size: none }`,
+    /A long button ends at \d/,
+  ],
+  [
+    "words on a picture",
+    "a length lies on the play sign",
+    "all.css",
+    (text) => `${text} .jsy .jsy-poster__play { inline-size: 2.8em }`,
+    /The length and the play sign are -?[\d.]+ pixels apart/,
+  ],
 
   // A name whose accents are characters of their own.
   // In Firefox the check leaves these languages out. WebKit joins a letter and its accent before it looks for a

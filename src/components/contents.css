@@ -9,6 +9,10 @@
     padding: 0;
     margin: 0 0 var(--jsy-gap-inline);
   }
+  /* A marked first entry keeps clear of the words above the list, also when these are no heading. */
+  :where(.jsy .jsy-contents:not(details) > ul:not(:first-child)) {
+    margin-block-start: 0.5rem;
+  }
   :where(.jsy .jsy-contents li) {
     margin: 0;
   }

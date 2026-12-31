@@ -8,7 +8,7 @@ JSY CSS gives plain HTML a complete, consistent look: buttons, forms, tables, di
 - **Made for everyone.** Built on native HTML for keyboard, touch and screen readers. It follows large text, reduced motion and forced colours.
 - **Safe to add.** Everything stays inside elements with the class `jsy`, so the rest of a page keeps its own look.
 
-> **This is 1.0.0-rc.3, a release candidate.** Everything planned for 1.0.0 is in it. Its files carry the number of the build that was tested, `1.0.0-rc.3.build.217`. How it was tested and what nobody has tried yet stands in the [changelog](CHANGELOG.md).
+> **This is 1.0.0-rc.4, a release candidate.** Everything planned for 1.0.0 is in it. Its files carry the number of the build that was tested, `1.0.0-rc.4.build.219`. How it was tested and what nobody has tried yet stands in the [changelog](CHANGELOG.md).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/pictures/guide-dark.png">
@@ -17,15 +17,15 @@ JSY CSS gives plain HTML a complete, consistent look: buttons, forms, tables, di
 
 ## Look at it first
 
-Download [jsy-css-guide-1.0.0-rc.3.build.217.zip](https://github.com/24vlh/jsy-css/releases/download/v1.0.0-rc.3/jsy-css-guide-1.0.0-rc.3.build.217.zip), extract it and open `index.html`. The guide shows each part with working examples and code to copy. It needs no server and no internet.
+Download [jsy-css-guide-1.0.0-rc.4.build.219.zip](https://github.com/24vlh/jsy-css/releases/download/v1.0.0-rc.4/jsy-css-guide-1.0.0-rc.4.build.219.zip), extract it and open `index.html`. The guide shows each part with working examples and code to copy. It needs no server and no internet.
 
 ## Install
 
-Download the [package](https://github.com/24vlh/jsy-css/releases/download/v1.0.0-rc.3/jsy-css-1.0.0-rc.3.build.217.tgz) and [SHA256SUMS.txt](https://github.com/24vlh/jsy-css/releases/download/v1.0.0-rc.3/SHA256SUMS.txt) into your project folder. The first command says whether the download is complete and unchanged. The second one installs it. With npm it is `npm install` and the same file.
+Download the [package](https://github.com/24vlh/jsy-css/releases/download/v1.0.0-rc.4/jsy-css-1.0.0-rc.4.build.219.tgz) and [SHA256SUMS.txt](https://github.com/24vlh/jsy-css/releases/download/v1.0.0-rc.4/SHA256SUMS.txt) into your project folder. The first command says whether the download is complete and unchanged. The second one installs it. With npm it is `npm install` and the same file.
 
 ```sh
 sha256sum --check --ignore-missing SHA256SUMS.txt
-pnpm add ./jsy-css-1.0.0-rc.3.build.217.tgz
+pnpm add ./jsy-css-1.0.0-rc.4.build.219.tgz
 ```
 
 Import it once in your global stylesheet.

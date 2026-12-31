@@ -22,7 +22,8 @@
     position: relative;
     display: grid;
     place-items: center;
-    inline-size: 2.8em;
+    /* In a small picture with large text it leaves room for a length in the corner. */
+    inline-size: clamp(1.75em, 20%, 2.8em);
     aspect-ratio: 1;
     border-radius: 50%;
     background: var(--jsy-color-canvas);

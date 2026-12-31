@@ -27,6 +27,10 @@ import selectors from "postcss-selector-parser";
 // nth    `:nth-child()` or `:nth-last-child()` before any name or tag is asked of every element, and the browser
 //        remembers it for every list. One more row, and in Firefox one ticked box, then styles all rows again. Write
 //        the tag first, `tr > td:nth-last-child(1 of …)`, or the parent: `:where(.list > *):nth-child(6n)`.
+// rows   `.table tr:nth-child(even)` asks every row of every table on the page, because the browser reads the end first.
+//        One ticked row then makes Firefox lay out a whole long table. Put the table first: `:where(.table tr):nth-child(even)`.
+// stack  `:where(.jsy-stack > *):is(.name + *)` watches the neighbours in every stack, and a long list can stand in one.
+//        Let the named part itself have the space: `.jsy-stack > .name:not(:nth-last-child(1 of …))`.
 const strength = { any: 0, tag: 1, name: 2 };
 const weakest = (kinds) => kinds.reduce((a, b) => (strength[b] < strength[a] ? b : a), "name");
 const strongest = (kinds) => kinds.reduce((a, b) => (strength[b] > strength[a] ? b : a), "any");
@@ -129,6 +133,9 @@ export function reach(css, from) {
       );
       const names = subjects(compounds(selector).at(-1).nodes);
       read(selector, (word) => why.add(word), { end, names });
+      if (/(^|[\s>])tr:nth-/.test(String(selector))) why.add("rows");
+      if (/\.jsy-(stack|grid|cluster) > \*\):is\([^)]*\+ \*/.test(String(selector)))
+        why.add("stack");
       if (/:has\(\s*~/.test(String(selector)) && !seldom.test(String(selector))) why.add("later");
       if (why.size)
         found.push({

@@ -37,13 +37,6 @@
     overflow-clip-margin: 0.5rem;
     container: jsy-tile / inline-size;
   }
-  /* Safari knows no such margin. There the part that holds the focus stops clipping, and keeps its layout. */
-  @supports not (overflow-clip-margin: 0.5rem) {
-    :where(.jsy .jsy-tile:focus-within) {
-      content-visibility: visible;
-      contain: layout style;
-    }
-  }
   :where(.jsy .jsy-tile:has(> .jsy-tile__select:not([hidden]))) {
     --_jsy-tile-line: max(var(--jsy-control-target), 1.25em + 2 * var(--_jsy-tile-edge));
     --_jsy-tile-box: "";
@@ -69,6 +62,15 @@
     color: var(--jsy-color-text);
     text-decoration: none;
     transition: background-color var(--jsy-motion-duration) var(--jsy-motion-easing);
+  }
+  /* Safari knows no such margin. A control at the edge of a tile would lose the frame of its focus there, so its tile
+     stops clipping. The link draws its frame inside and the box to tick has room around it. For them nothing
+     changes, because Safari then lays out every tile of the list again. */
+  @supports not (overflow-clip-margin: 0.5rem) {
+    :where(.jsy .jsy-tile:has(:focus-visible:not(.jsy-tile__open, .jsy-tile__select *))) {
+      content-visibility: visible;
+      contain: layout style;
+    }
   }
   /* Nothing of a tile may stick out of it, so the focus stays inside as well. */
   :where(.jsy .jsy-tile__open:focus-visible) {

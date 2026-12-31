@@ -172,13 +172,17 @@
     /* As far from the end of the row as from its other edges, so no button touches its frame. */
     padding-inline-end: 0.25rem;
   }
-  /* A row that gets a layer loses the columns of its list in Safari, and its parts jump. So there it always has both
-     layers, and they only get their colour. */
-  @supports not (overflow-clip-margin: 0.5rem) {
+  /* A row that gets a layer loses the columns of its list in Safari, and its parts jump. Firefox lays out the whole
+     list again. So in both it always has both layers, and they only get their colour. Chrome needs longer to draw them. */
+  @supports (not (overflow-clip-margin: 0.5rem)) or selector(::-moz-range-thumb) {
     :where(.jsy .jsy-record)::before,
     :where(.jsy .jsy-record)::after {
       content: "";
       position: absolute;
+    }
+    :where(.jsy .jsy-record)::after {
+      z-index: -1;
+      inset: 0;
     }
   }
   /* The colour lies below the content and keeps the row's lines straight. */

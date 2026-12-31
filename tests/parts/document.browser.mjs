@@ -27,4 +27,19 @@ export default async function (page, origin) {
   await page.emulateMedia({ media: "print" });
   await line.waitFor({ state: "hidden" });
   await page.emulateMedia({ media: "screen" });
+
+  // A marked first entry keeps clear of the words above the list, whatever element they are.
+  const contents = page.getByRole("navigation", { name: "Short article" });
+  for (const name of ["strong", "p", "h2"]) {
+    const free = await contents.evaluate((el, name) => {
+      const words = document.createElement(name);
+      words.textContent = "On this page";
+      el.prepend(words);
+      const space =
+        el.querySelector("a").getBoundingClientRect().top - words.getBoundingClientRect().bottom;
+      words.remove();
+      return space;
+    }, name);
+    assert.ok(free >= 8, `${free} pixels between ${name} and the first entry`);
+  }
 }

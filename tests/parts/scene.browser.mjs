@@ -269,6 +269,36 @@ const frames = {
   event: (inner) => `<div class="jsy-live__picture">${inner}</div>`,
 };
 
+/** With large text and a wide font a length still leaves the round play sign of a small picture free. */
+async function leavesThePlaySignFree(page) {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await show(
+    page,
+    "light",
+    `<div style="inline-size:345px">${frames.poster(`${image("#fff")}<span class="jsy-poster__play">▶</span><span class="jsy-on-picture" style="font-family:monospace">11:01:05</span>`)}</div>`,
+  );
+  const root = page.locator("html");
+  for (const size of ["100%", "200%"]) {
+    await root.evaluate((el, value) => {
+      el.style.fontSize = value;
+    }, size);
+    const [sign, label] = [
+      await box(page.locator(".jsy-poster__play")),
+      await box(page.locator(".jsy-on-picture")),
+    ];
+    const [x, y] = [(sign.left + sign.right) / 2, (sign.top + sign.bottom) / 2];
+    const across = Math.max(label.left - x, 0, x - label.right);
+    const down = Math.max(label.top - y, 0, y - label.bottom);
+    const free = Math.hypot(across, down) - sign.width / 2;
+    assert.ok(
+      free >= 2,
+      `The length and the play sign are ${free.toFixed(1)} pixels apart at ${size}`,
+    );
+    assert.ok(sign.width >= 28, `The play sign is ${sign.width} pixels wide`);
+  }
+  await root.evaluate((el) => el.style.removeProperty("font-size"));
+}
+
 async function marksACorner(page) {
   await page.setViewportSize({ width: 900, height: 900 });
   const label = page.locator(".jsy-on-picture");
@@ -411,6 +441,7 @@ export default async function (page, origin, scripts) {
   await completeOnly(page, origin, "example-scene.html");
   await readsOnEveryPicture(page);
   await growsWithItsWords(page);
+  await leavesThePlaySignFree(page);
   await marksACorner(page);
   await takesTheShadow(page);
   await playsItsFilm(page, origin);

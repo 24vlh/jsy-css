@@ -109,6 +109,7 @@
   /* A button or a state after the words. */
   :where(.jsy .jsy-person__end) {
     flex: none;
+    max-inline-size: 100%;
     margin-inline-start: auto;
   }
 

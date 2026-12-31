@@ -113,11 +113,21 @@ test("a counted child without a name or a tag before it is found", () => {
   ]);
   assert.deepEqual(why(":where(.jsy :is(.bar, .legend) > :nth-child(6n + 1))"), ["nth"]);
   assert.deepEqual(why(":where(:where(.jsy :is(.bar, .legend) > *):nth-child(6n + 1))"), []);
-  assert.deepEqual(why(":where(.jsy .table tr:nth-child(even))"), []);
   assert.deepEqual(why(":where(.jsy .table > tr > td:nth-last-child(1 of :not([hidden])))"), []);
   assert.deepEqual(why(":where(.jsy .table > tr > :is(td, th):nth-last-child(2))"), []);
   assert.deepEqual(
     why(":where(.jsy .list > .entry:not(:nth-last-child(1 of :not([hidden]))))"),
     [],
   );
+});
+
+test("rows that are counted in every table are found, and with their table in front they are free", () => {
+  assert.deepEqual(why(":where(.jsy .jsy-manual__table tr:nth-child(even))"), ["rows"]);
+  assert.deepEqual(why(":where(:where(.jsy .jsy-manual__table tr):nth-child(even))"), []);
+});
+
+test("what follows a part in any stack is found, and the part itself is free", () => {
+  assert.deepEqual(why(":where(:where(.jsy .jsy-stack > *):is(.jsy-steps--list + *))"), ["stack"]);
+  const part = ".jsy-steps--list:not(:nth-last-child(1 of :not([hidden])))";
+  assert.deepEqual(why(`:where(.jsy .jsy-stack > ${part})`), []);
 });

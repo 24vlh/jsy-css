@@ -24,6 +24,13 @@ const parts = {
     (i) => `<li>${i === 1 ? control : "Picture"}</li>`,
   )}</ul>`,
   "a picture in a library": `<ul class="jsy-tiles"><li class="jsy-tile">${control}</li></ul>`,
+  "a filled button in a library": `<ul class="jsy-tiles"><li class="jsy-tile">${control.replace("jsy-button", "jsy-button jsy-button--primary")}</li></ul>`,
+  "a box in a library":
+    '<ul class="jsy-tiles"><li class="jsy-tile"><a class="jsy-tile__open" href="#place"><span class="jsy-tile__frame"><span class="jsy-media"></span><span class="jsy-tile__name">Pier</span></span></a><label class="jsy-tile__select"><input type="checkbox" class="jsy-checkbox" aria-label="Choose Pier" data-edge></label></li></ul>',
+};
+const drawing = (el) => {
+  const { contain, contentVisibility } = getComputedStyle(el.closest(".jsy-tile"));
+  return `${contentVisibility}, ${contain}`;
 };
 
 export default async function verifyLateDrawing(page, origin, scripts) {
@@ -49,10 +56,22 @@ export default async function verifyLateDrawing(page, origin, scripts) {
     await part.evaluate((el) => el.scrollIntoView({ block: "center", inline: "center" }));
     await drawn(page);
     const rest = await picture(page, part);
+    // The link and the box of a tile. Safari lays out every tile of a list again when one of them is drawn in another way.
+    const link = page.locator("#place .jsy-tile__open");
+    const own = (await link.count()) > 0;
+    const before = own && (await part.evaluate(drawing));
+    if (own) {
+      await link.evaluate((el) => el.focus({ focusVisible: true, preventScroll: true }));
+      await until(() => link.evaluate((el) => el.matches(":focus-visible")));
+      if ((await link.evaluate(drawing)) !== before)
+        cut.push(`${name}: the focus of the link changes how the tile is drawn`);
+    }
     await part.evaluate((el) => el.focus({ focusVisible: true, preventScroll: true }));
     await focused(part);
     await until(() => part.evaluate((el) => el.matches(":focus-visible")));
     await drawn(page);
+    if (own && (await part.evaluate(drawing)) !== before)
+      cut.push(`${name}: the focus of the box changes how the tile is drawn`);
     const sides = await outwards(page, await picture(page, part), rest);
     if (Object.values(sides).some((count) => count < 2))
       cut.push(`${name}: the focus can't be seen, ${JSON.stringify(sides)}`);

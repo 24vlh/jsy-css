@@ -84,6 +84,18 @@
   :where(.jsy .jsy-checkbox:indeterminate)::before {
     clip-path: inset(43% 14%);
   }
+  /* A sign that comes with the tick makes Firefox lay out a whole long list. So there it always has its place and only
+     becomes visible. The others would only need longer to draw the list. */
+  @supports selector(::-moz-range-thumb) {
+    :where(.jsy .jsy-checkbox)::before {
+      content: "";
+      inline-size: 0.875em;
+      block-size: 0.875em;
+    }
+    :where(.jsy .jsy-checkbox:not(:checked, :indeterminate))::before {
+      visibility: hidden;
+    }
+  }
   :where(.jsy .jsy-radio:checked) {
     border: 0.375em solid var(--jsy-color-action);
   }
@@ -146,7 +158,7 @@
       appearance: auto;
       accent-color: auto;
     }
-    :where(.jsy .jsy-checkbox:is(:checked, :indeterminate))::before {
+    :where(.jsy .jsy-checkbox)::before {
       content: none;
     }
     :where(.jsy .jsy-choice:has(input:disabled)) {

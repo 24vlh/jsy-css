@@ -241,6 +241,13 @@
   :where(.jsy .jsy-spots__picture--marking :is(img, a)) {
     -webkit-user-drag: none;
   }
+  /* Firefox drags a picture away all the same, so there the press goes to what stands around it. */
+  :where(
+    .jsy .jsy-spots__picture--marking > img,
+    .jsy .jsy-spots__picture--marking > :is(picture, .jsy-media) img
+  ) {
+    pointer-events: none;
+  }
   :where(.jsy .jsy-spots__picture [popover]) {
     cursor: auto;
     user-select: text;

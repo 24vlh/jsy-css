@@ -1,5 +1,42 @@
 # Changelog
 
+## 1.0.0-rc.4
+
+31 December 2026. Quicker lists in Firefox and Safari, and small corrections of the look. No class, value or function went or got another name, so a page that works with rc.3 needs no change, except as “What to know” says.
+
+**What looks or works better**
+
+- In Safari the arrow keys move faster through a long list of pictures. Among 1,000 pictures a step takes about 0.02 seconds instead of 0.15, because the browser no longer lays out the whole list each time.
+- In Firefox a tick in a long table, list of records or list of choices shows at once. Among 2,000 rows it had taken about 0.1 to 0.4 seconds, because the browser laid out or styled the whole list again. Ticking all of them at once is about twice as fast in a table and a list of records.
+- In Firefox somebody can draw an area on a picture that is being marked. The browser had dragged the picture away instead. While `.jsy-spots__picture--marking` is there the picture itself takes no press, so listen on that element.
+- With compact density a pressed quiet button stays inside its card. Its frame had stood 2 pixels over the edge.
+- In a table of contents a marked first entry keeps clear of the words above the list, also when these are no heading.
+- A long button after a name wraps its words before it leaves a narrow window.
+- The play sign of a film is smaller in a small picture, so a length in the corner stays beside it with text at 200 percent and a wide font, in pictures from 320 pixels on.
+- In Safari a page gets lower at once when the content beside its menu or its side panel gets shorter. A menu or panel had stayed as high as the window, so a page could be scrolled for no reason, and the buttons of a side panel stayed at the lower edge.
+- The writing example of the guide lets the browser read an address before it becomes a link.
+
+**How it was tested**
+
+- On Linux, completely, in Chromium 161, Firefox 162 and WebKit 27, the engine of Safari. 2,719 checks passed in Chromium, 2,720 in Firefox and 2,715 in WebKit, and none failed. They open every example in each appearance, in four widths, from right to left, with text at 200 percent and as on paper, and go through each one with the keyboard. The numbers differ because some checks need what only one browser offers.
+- On Windows Server 2025, with the letters and scroll bars of Windows, 2,719 checks passed in Chromium, and none failed.
+- With styles, menus and movements that come 0.4 seconds late, 2,713 checks passed in Chromium. The six that measure time stayed out.
+- In WebKit 17.4 and 18.0, Firefox 125 and Chromium 125 a page was changed in 86 ways, at three widths. Afterwards every part looked as on a page that is new. An empty list of contents is the one exception, and nobody sees it.
+- Long lists with 1,000 rows, side by side with rc.3. Nothing became slower in Chromium or WebKit. For Firefox see below.
+- Built twice, with the same files both times.
+
+**What to know**
+
+- Every row in the body of a `.jsy-table` is now the anchor for what stands in it with `position: absolute`. Before, only a ticked or open row was.
+- The larger space after a `.jsy-steps--list` in a stack now belongs to the list itself and no longer to what follows it.
+- In Firefox 1,000 rows with a box need up to 0.04 seconds longer to appear, and 1,000 records need 0.15 seconds longer to leave one by one, because each row has its sign and its colour ready. In return a tick shows at once.
+- In Safari ticking all rows of a list at once still takes about 0.001 seconds for each, so 2,000 pictures take 2 to 5 seconds. The next version takes this up.
+- In a picture narrower than 320 pixels, with text at 200 percent and a wide font, the length of a film still reaches over its play sign. The next version takes this up.
+- Not on Windows 11 yet: its desktop, its own high contrast and Edge. The first candidate ran there. What it shows goes into the next version.
+- In Safari a wide table can keep the soft edge at its end after the window has grown and everything fits. It is gone when the page loads again.
+- Not tried yet: Safari itself on a Mac or an iPhone, a person who works with a screen reader, a real phone and printing on real paper.
+- Download the package from this repository. It is in no registry.
+
 ## 1.0.0-rc.3
 
 30 December 2026. Corrections for Safari, above all for versions 17 and 18.0, and for long lists. No class, value or function changed, so a page that works with rc.2 needs no change.

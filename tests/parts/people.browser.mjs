@@ -28,6 +28,18 @@ export default async function (page, origin) {
     assert.equal(button.y >= words.y + words.height - 1, below, `${width} at ${scale} percent`);
     assert.ok(words.width >= 80 && button.x >= 0 && button.x + button.width <= width);
   }
+  // Longer words, another language or a wider font: the words of the button take a second line.
+  await page
+    .locator(".jsy-person__end .jsy-button")
+    .first()
+    .evaluate((el) => {
+      el.textContent = "Change the picture of the station";
+    });
+  const long = await place("end");
+  assert.ok(
+    long.x >= 0 && long.x + long.width <= 320,
+    `A long button ends at ${long.x + long.width}`,
+  );
   for (const [scale, size] of [
     [100, 40],
     [200, 80],

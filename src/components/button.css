@@ -472,9 +472,11 @@
   /* A quiet button shows only its words. Where it begins a line of a row, they begin at the edge of the text
      and the field reaches out. The part before it keeps that room free, so between two parts nothing moves.
      A row with fields stays as it is: below a field the words stand where those in the field stand. So does
-     the header of a page, which has one line. */
+     the header of a page, which has one line. The field reaches no further than the edge of a card, so it is
+     narrower where the density leaves less room. */
   :where(.jsy) {
-    --_jsy-reach: calc(var(--_jsy-button-space) + 1px);
+    --_jsy-quiet-space: clamp(0.5rem, var(--jsy-gap) - 0.125rem, var(--_jsy-button-space));
+    --_jsy-reach: calc(var(--_jsy-quiet-space) + 1px);
   }
   :where(
     :is(.jsy, .jsy *):is(
@@ -488,6 +490,7 @@
   ) {
     margin-inline-start: calc(-1 * var(--_jsy-reach));
     max-inline-size: calc(100% + var(--_jsy-reach));
+    padding-inline: var(--_jsy-quiet-space);
   }
   :where(
     :where(

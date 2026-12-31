@@ -68,7 +68,7 @@
       <tr><td><code>.jsy-spots--wide</code></td><td>Let a small picture grow to the full width. Without it a picture never gets larger than its file.</td></tr>
       <tr><td><code>.jsy-spots__view</code></td><td>One picture with its caption, on a <code>figure</code>. Put a <code>figcaption</code> of one line first, such as Before.</td></tr>
       <tr><td><code>.jsy-spots__picture</code></td><td>The picture and its places. Name the size of the file in pixels with <code>--jsy-picture-width</code> and <code>--jsy-picture-height</code>, without a unit.</td></tr>
-      <tr><td><code>.jsy-spots__picture--marking</code></td><td>Add while somebody may press on the picture to mark a place.</td></tr>
+      <tr><td><code>.jsy-spots__picture--marking</code></td><td>Add while somebody may press on the picture to mark a place. Listen on this element, because the picture itself takes no press then. If a place is a link, call <code>preventDefault()</code> on <code>dragstart</code>, or Firefox drags the link.</td></tr>
       <tr><td><code>.jsy-spot</code></td><td>One place. <code>--jsy-spot-x</code> and <code>--jsy-spot-y</code> are its corner, <code>--jsy-spot-width</code> and <code>--jsy-spot-height</code> its size, all in percent of the picture without the sign. They count from the left in every language. Use a link or a button with a name for something to press, and a <code>span</code> for a mark.</td></tr>
       <tr><td><code>.jsy-spot--next</code></td><td>Mark the place that leads to the next step.</td></tr>
       <tr><td><code>.jsy-spot--change</code></td><td>Outline what changed.</td></tr>

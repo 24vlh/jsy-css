@@ -42,11 +42,16 @@ import verifyAccents from "./parts/accents.browser.mjs";
 import verifyButtonGround from "./parts/button-ground.browser.mjs";
 import verifyButtonPlaces from "./parts/button-places.browser.mjs";
 import verifyCardParts from "./parts/cards.browser.mjs";
+import verifyDocument from "./parts/document.browser.mjs";
 import verifyShare from "./parts/exact-share.browser.mjs";
 import verifyLateDrawing from "./parts/late-drawing.browser.mjs";
 import verifyLateFont from "./parts/late-font.browser.mjs";
+import verifyPeople from "./parts/people.browser.mjs";
+import verifySpots from "./parts/picture-spots.browser.mjs";
 import verifyScene from "./parts/scene.browser.mjs";
 import verifySecondButton from "./parts/second-button.browser.mjs";
+import verifyShorter from "./parts/shorter-pages.browser.mjs";
+import verifyTicks from "./parts/table-selection.browser.mjs";
 import { verifyPlaces } from "./places.browser.mjs";
 import { verifyPlans } from "./plans.browser.mjs";
 import { plantedSteps } from "./planted.browser.mjs";
@@ -866,6 +871,11 @@ export async function openGuide(browser, barred, packageDir) {
     "exact share": verifyShare,
     "late font": verifyLateFont,
     "late drawing": verifyLateDrawing,
+    "picture spots": verifySpots,
+    document: verifyDocument,
+    people: verifyPeople,
+    "shorter pages": verifyShorter,
+    ticks: verifyTicks,
     "second button": verifySecondButton,
     "button ground": verifyButtonGround,
     "button places": verifyButtonPlaces,

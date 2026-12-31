@@ -120,7 +120,8 @@
     text-align: start;
     overflow-wrap: anywhere;
   }
-  :where(.jsy .jsy-manual__table tr:nth-child(even), .jsy .jsy-manual__table thead) {
+  /* The table stands first, or Firefox counts the rows of every table on the page. */
+  :where(:where(.jsy .jsy-manual__table tr):nth-child(even), .jsy .jsy-manual__table thead) {
     background: var(--jsy-color-surface-soft);
   }
   /* A heading is short and keeps its words whole. The cells below it share what is left. */

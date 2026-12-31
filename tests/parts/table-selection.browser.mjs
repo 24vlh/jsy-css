@@ -1,5 +1,48 @@
 import assert from "node:assert/strict";
+import { isFirefox, isWebKit } from "../browser.mjs";
+import { completeOnly } from "../complete.mjs";
 import { each, fits, focused, still, until } from "../still.mjs";
+
+/**
+ * A tick only shows what is there already. A part that comes with it makes Firefox lay out a whole long list again, and
+ * the parts of a record jump in Safari. Elsewhere such a part is made at the tick, because it makes a list appear later.
+ */
+async function addsNothingWithATick(page, origin) {
+  await completeOnly(page, origin, "example-table-selection.html");
+  if (!isFirefox && !isWebKit) return;
+  const ready = isFirefox ? ["table", "record", "choice", "entry"] : ["record"];
+  // In Safari only the row itself jumps, not the box in it.
+  const parts = isFirefox ? "*" : ".jsy-record";
+  const changed = await page.locator("#sample").evaluate(
+    (root, [ready, parts]) => {
+      const box = '<input type="checkbox" class="jsy-checkbox" aria-label="Choose">';
+      const lists = {
+        table: `<table class="jsy-table"><tbody><tr><td class="jsy-selection__cell"><label>${box}</label></td><td>Pier</td></tr></tbody></table>`,
+        record: `<ul class="jsy-record-list__rows"><li class="jsy-record"><label class="jsy-record__mark">${box}</label><div class="jsy-record__main"><a class="jsy-record__open" href="#a">Pier</a></div></li></ul>`,
+        choice: `<label class="jsy-choice jsy-choice--card">${box}<span>Pier</span></label>`,
+        entry: `<ul class="jsy-collection"><li class="jsy-collection__row"><label class="jsy-collection__mark">${box}</label><a class="jsy-collection__item" href="#a">Pier</a></li></ul>`,
+      };
+      const built = () =>
+        [...root.querySelectorAll(parts)].flatMap((el) =>
+          ["", "::before", "::after"].map((part) => {
+            const { content, position, display } = getComputedStyle(el, part || null);
+            return `${el.className || el.localName}${part} ${part && content} ${position} ${display}`;
+          }),
+        );
+      return ready.flatMap((name) => {
+        root.className = "jsy";
+        root.innerHTML = lists[name];
+        const before = built();
+        root.querySelector("input").checked = true;
+        return built().flatMap((now, at) =>
+          now === before[at] ? [] : [`${name}: ${before[at]} became ${now}`],
+        );
+      });
+    },
+    [ready, parts],
+  );
+  assert.deepEqual(changed, [], "A tick adds or moves a part");
+}
 
 async function tray(page, origin) {
   await page.goto(`${origin}/table-selection.html`);
@@ -32,6 +75,8 @@ export default async function (page, origin, scripts) {
     await page.waitForURL(/\?report=r-02&action=check$/);
     return;
   }
+  await addsNothingWithATick(page, origin);
+  await page.goto(`${origin}/example-table-selection.html`);
   const count = bar.locator("[data-count]");
   const all = form.locator("[data-page]");
   assert.equal(await rows.count(), 6);

@@ -420,15 +420,15 @@
       border-start-end-radius: var(--jsy-radius-panel);
     }
   }
-  /* In a page that scrolls as a whole the menu stays in view. */
+  /* In a page that scrolls as a whole the menu stays in view. It is stretched, because Safari keeps a share of the
+     row, such as 100%, from before the page got shorter, and then the page stays too high. */
   @media screen and (height >= 30rem) {
     @container jsy-shell (inline-size >= 44em) {
       :where(.jsy .jsy-shell--page .jsy-shell__sidebar, .jsy.jsy-shell--page .jsy-shell__sidebar) {
         --_jsy-menu-space: calc(100dvh - var(--jsy-sticky-offset, 0px));
         position: sticky;
         inset-block-start: var(--jsy-sticky-offset, 0px);
-        align-self: start;
-        min-block-size: min(100%, var(--_jsy-menu-space));
+        align-self: stretch;
         max-block-size: var(--_jsy-menu-space);
         overflow: auto;
       }

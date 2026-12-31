@@ -1,6 +1,26 @@
 import assert from "node:assert/strict";
 import { completeOnly } from "../complete.mjs";
 
+/** The words of a quiet button begin at the edge of the text, and its field stays inside the card in every density. */
+async function keepsAPressedButtonInside(page, origin) {
+  await completeOnly(page, origin, "example-cards.html");
+  for (const density of ["regular", "compact"]) {
+    const { room, words } = await page.locator("#sample").evaluate((root, density) => {
+      root.className = "jsy";
+      root.dataset.jsyDensity = density;
+      root.innerHTML =
+        '<article class="jsy-card"><div class="jsy-card__body"><p><span>Tide</span></p><div class="jsy-cluster"><button type="button" class="jsy-button jsy-button--quiet" aria-pressed="true"><span>Follow</span></button></div></div></article>';
+      const left = (part) => root.querySelector(part).getBoundingClientRect().left;
+      return {
+        room: left("button") - left(".jsy-card"),
+        words: left("button span") - left("p span"),
+      };
+    }, density);
+    assert.ok(room >= 1, `${density}: a pressed button stands ${room} pixels inside its card`);
+    assert.ok(Math.abs(words) < 0.6, `${density}: its words stand ${words} pixels beside the text`);
+  }
+}
+
 /** A second surface that an application chooses. The usual card stays as it is, and what stands in a card keeps its ground. */
 async function hasTwoSurfaces(page, origin) {
   await completeOnly(page, origin, "example-cards.html");
@@ -58,6 +78,8 @@ async function hasTwoSurfaces(page, origin) {
 }
 
 export default async function (page, origin, scripts = true) {
+  // The styles alone decide this, so it says nothing new about a page without scripts.
+  if (scripts) await keepsAPressedButtonInside(page, origin);
   // A press at this place, whatever lies on top.
   const press = async (locator) => {
     await locator.scrollIntoViewIfNeeded();

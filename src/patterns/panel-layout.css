@@ -147,15 +147,15 @@
       --jsy-color-group: var(--jsy-color-canvas);
     }
   }
-  /* Beside a long list the panel stays in view and its content scrolls between title and actions. */
+  /* Beside a long list the panel stays in view and its content scrolls between title and actions. It is stretched for
+     the same reason as the menu of a page. */
   @media screen and (height >= 30rem) {
     @container jsy-panel-layout (inline-size >= 56.25em) {
       :where(.jsy .jsy-panel-layout:not(.jsy-panel-layout--fill) .jsy-side-panel) {
         --_jsy-panel-space: calc(100dvh - var(--jsy-sticky-offset, 0px));
         position: sticky;
         inset-block-start: var(--jsy-sticky-offset, 0px);
-        align-self: start;
-        min-block-size: min(100%, var(--_jsy-panel-space));
+        align-self: stretch;
         max-block-size: var(--_jsy-panel-space);
       }
       :where(.jsy .jsy-side-panel__body) {

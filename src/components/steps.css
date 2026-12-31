@@ -64,8 +64,10 @@
     font-weight: 400;
   }
   /* What follows belongs to all steps, so it stands further away than the next step. */
-  :where(:where(.jsy .jsy-stack > *):is(.jsy-steps--list + *)) {
-    margin-block-start: calc(var(--jsy-gap-section) - var(--jsy-gap));
+  :where(
+    .jsy .jsy-stack > .jsy-steps--list:not(:nth-last-child(1 of :not([hidden], [popover], dialog)))
+  ) {
+    margin-block-end: calc(var(--jsy-gap-section) - var(--jsy-gap));
   }
   :where(.jsy .jsy-steps--list > li) {
     --jsy-icon-size: calc(1.25rem * var(--jsy-scale));

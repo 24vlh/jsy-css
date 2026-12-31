@@ -89,7 +89,7 @@
   }
   :where(.jsy table.jsy-table) {
     /* A chosen or open row gives this a value. Its last cell reads it, and a table inside a cell begins anew. */
-    --_jsy-table-frame: none;
+    --_jsy-table-frame: hidden;
     inline-size: 100%;
     min-inline-size: var(--jsy-table-min, auto);
     border-collapse: separate;
@@ -143,6 +143,11 @@
       var(--jsy-color-ground)
     );
   }
+  /* The place of the bar and of the frame. Every row has it from the start, and the frame only becomes visible.
+     Otherwise one ticked row makes Firefox lay out the whole table again. */
+  :where(.jsy .jsy-table > tbody > tr) {
+    position: relative;
+  }
   /* A ticked row and the open one have the colour, and in high contrast a frame. The open row also has the bar. */
   :where(
     .jsy
@@ -150,10 +155,8 @@
       > tbody
       > tr:is(:has(> .jsy-selection__cell :checked), [aria-current]:not([aria-current="false"]))
   ) {
-    --_jsy-table-frame: "";
+    --_jsy-table-frame: visible;
     background: var(--jsy-color-action-soft);
-    /* The place of the bar and of the frame. */
-    position: relative;
   }
   :where(.jsy .jsy-table > tbody > tr:has(> .jsy-selection__cell :checked):hover) {
     background: color-mix(
@@ -167,7 +170,8 @@
      would make room for it. The kind of cell stands first in the selector. Otherwise every row is asked whether it
      is the last one, and one more row makes the browser style all of them again. */
   :where(.jsy .jsy-table > tbody > tr > :is(td, th):nth-last-child(1 of :not([hidden])))::after {
-    content: var(--_jsy-table-frame);
+    content: "";
+    visibility: var(--_jsy-table-frame);
     position: absolute;
     inset: 0;
     z-index: 1;

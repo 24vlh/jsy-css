@@ -85,6 +85,39 @@ export default async function (page, origin, scripts = true) {
   await page.getByText("Both buttons are in reach").waitFor();
   await page.keyboard.press("Escape");
 
+  if (scripts) {
+    // While somebody marks a place, a stroke with the mouse arrives whole, however the picture is put in. A number on
+    // it still takes a press. Only a script can listen for it.
+    const paths = await picture.evaluate((el) => {
+      el.classList.add("jsy-spots__picture--marking");
+      window.strokes = [];
+      for (const type of ["pointerdown", "pointerup", "pointercancel", "dragstart"])
+        el.addEventListener(type, () => window.strokes.push(type));
+      return ["img", "picture", "media"];
+    });
+    for (const path of paths) {
+      await picture.evaluate((el, path) => {
+        const image = el.querySelector("img");
+        if (path === "img") return;
+        const frame = document.createElement(path === "media" ? "span" : "picture");
+        if (path === "media") frame.className = "jsy-media";
+        (image.parentElement === el ? image : image.parentElement).replaceWith(frame);
+        frame.append(image);
+      }, path);
+      await drawn(page);
+      const box = await picture.boundingBox();
+      await page.mouse.move(box.x + box.width * 0.6, box.y + box.height * 0.2);
+      await page.mouse.down();
+      await page.mouse.move(box.x + box.width * 0.9, box.y + box.height * 0.7, { steps: 5 });
+      await page.mouse.up();
+      const strokes = await page.evaluate(() => window.strokes.splice(0).join());
+      assert.equal(strokes, "pointerdown,pointerup", `A stroke over ${path} is cut off`);
+    }
+    await second.click();
+    await page.getByText("Offer five minutes too").waitFor();
+    await page.keyboard.press("Escape");
+  }
+
   // Marks differ by their line and not only by their colour, and a print shows them.
   await page.goto(`${origin}/picture-spots.html`);
   await page.emulateMedia({ forcedColors: "active" });
