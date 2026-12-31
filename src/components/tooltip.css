@@ -23,6 +23,11 @@
     background: var(--jsy-color-raised);
     color: var(--jsy-color-text);
     box-shadow: var(--jsy-shadow-overlay);
+    /* It fades in and out. An older browser shows it at once. */
+    transition:
+      opacity var(--jsy-motion-duration) var(--jsy-motion-easing),
+      display var(--jsy-motion-duration) allow-discrete,
+      overlay var(--jsy-motion-duration) allow-discrete;
   }
   /* The browser puts the hint above its control, or below it where there is no room. */
   @supports (position-area: block-start) and (position-try-fallbacks: flip-block) {
@@ -33,25 +38,11 @@
       position-visibility: anchor-visible;
     }
   }
-  /* A page in Safari can hang while it loads when a closed hint has a second place. So there the hint gets it when
-     it opens. */
-  @supports not (overflow-clip-margin: 0.5rem) {
-    :where(.jsy .jsy-tooltip[popover]:not(:popover-open)) {
-      position-try-fallbacks: none;
-    }
-  }
   /* Some browsers know only the former name. Others warn as soon as they read it, so it stands apart. */
   @supports not (position-visibility: anchor-visible) {
     :where(.jsy .jsy-tooltip[popover]) {
       position-visibility: anchors-visible;
     }
-  }
-  /* It fades in and out. An older browser shows it at once. */
-  :where(.jsy .jsy-tooltip[popover]) {
-    transition:
-      opacity var(--jsy-motion-duration) var(--jsy-motion-easing),
-      display var(--jsy-motion-duration) allow-discrete,
-      overlay var(--jsy-motion-duration) allow-discrete;
   }
   :where(.jsy .jsy-tooltip[popover]:not(:popover-open)) {
     opacity: 0;

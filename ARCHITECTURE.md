@@ -95,7 +95,7 @@ An application puts elements of its own between the parts, such as `<app-root>` 
 
 ## Checks and releases
 
-The package holds every rule as it stands in the source, only without spaces and comments. Each build compares both, declaration by declaration, and stops at a difference. It also stops at a value that an application would break by minifying the styles once more.
+The package holds every rule of the source without spaces and comments. `scripts/compact.mjs` also writes `:where(.jsy :is(.a, .b))` as `:where(.jsy .a), :where(.jsy .b)`, because a browser compares a rule that ends in no single class with every element of a page. Both forms choose the same elements with the same weight. Each build compares source and package, declaration by declaration, and stops at a difference. It also stops at a value that an application would break by minifying the styles once more.
 
 `pnpm check` looks for private content, formatting and selectors that leave the `jsy` area. It runs the offline tests, builds the package and installs it in an empty project. A browser then opens every guide page and example, with the complete stylesheet, with single parts and in reversed order. It checks contrast, keyboard, touch sizes, large text, forced colours and pages without scripts. `tests/looks.browser.mjs` opens every example again in each appearance, in four widths, from right to left, with text at 200 percent and as on paper. `tests/keyboard.browser.mjs` goes through each example with the Tab key, and `tests/stays.browser.mjs` scrolls everything that should stay in view. `tests/planted.browser.mjs` breaks pages on purpose, one fault for each of these checks, and fails when a check does not notice.
 

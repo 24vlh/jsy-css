@@ -305,6 +305,35 @@ const faults = [
       `${text} .jsy .jsy-tile:focus-within { content-visibility: visible; contain: layout style }`,
     /the focus of the link changes how the tile is drawn[\s\S]*the focus of the box changes how the tile is drawn/,
   ],
+  [
+    "picture spots",
+    "the card of a note opens at its number",
+    "components/spots.css",
+    (text) =>
+      `${text} .jsy .jsy-spot--area + .jsy-spot--number + .jsy-popover { position-anchor: auto; position-area: block-end span-inline-end }`,
+    /the card covers its area/,
+  ],
+  [
+    "picture spots",
+    "the card of a note slides to the edge of the window",
+    "components/spots.css",
+    (text) =>
+      `${text} .jsy .jsy-spot--area + .jsy-spot--number + .jsy-popover { position-area: right; align-self: end }`,
+    /the card has left its area/,
+  ],
+  // Only Chromium keeps a closed card while it fades.
+  ...(isFirefox || isWebKit
+    ? []
+    : [
+        [
+          "picture spots",
+          "the card of a note fades away over another",
+          "components/spots.css",
+          (text) =>
+            `${text} .jsy .jsy-spot--area + .jsy-spot--number + .jsy-popover { transition: display 1s allow-discrete }`,
+          /It lingers/,
+        ],
+      ]),
   // Only Firefox drags a picture away that says it is not to be dragged.
   ...(isFirefox
     ? [
@@ -403,6 +432,20 @@ const faults = [
     "all.css",
     (text) => `${text} .jsy .jsy-poster__play { inline-size: 2.8em }`,
     /The length and the play sign are -?[\d.]+ pixels apart/,
+  ],
+  [
+    "words on a picture",
+    "the play sign of a small picture stays in the middle",
+    "all.css",
+    (text) => `${text} .jsy .jsy-poster__play { margin-block-end: 0 }`,
+    /The length touches the play sign/,
+  ],
+  [
+    "words on a picture",
+    "the triangle of a small play sign slips out of its circle",
+    "all.css",
+    (text) => `${text} .jsy .jsy-poster__play { grid-template: none }`,
+    /The triangle has left its circle/,
   ],
 
   // A name whose accents are characters of their own.

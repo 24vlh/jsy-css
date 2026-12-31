@@ -92,12 +92,6 @@
         --jsy-actions-above;
     }
   }
-  /* As in popover.css: closed it has one place in Safari, or the page can hang. */
-  @supports not (overflow-clip-margin: 0.5rem) {
-    :where(.jsy .jsy-actions__rest[popover]:not(:popover-open)) {
-      position-try-fallbacks: none;
-    }
-  }
   @container jsy-actions (width >= 32em) {
     :where(.jsy .jsy-actions__rest:not(:popover-open, :has(> * + * + *))) {
       display: contents;

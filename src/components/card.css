@@ -77,6 +77,8 @@
   :where(.jsy .jsy-card:has(.jsy-card__open)) {
     position: relative;
     isolation: isolate;
+    --_jsy-card-place: relative;
+    --_jsy-card-level: 1;
   }
   :where(.jsy .jsy-card__open) {
     color: inherit;
@@ -91,10 +93,6 @@
   :where(.jsy .jsy-card__open:focus-visible)::after {
     outline: var(--jsy-focus-width) solid var(--jsy-color-focus);
     outline-offset: var(--jsy-focus-offset);
-  }
-  :where(.jsy .jsy-card:has(.jsy-card__open)) {
-    --_jsy-card-place: relative;
-    --_jsy-card-level: 1;
   }
   @media (hover: hover) {
     :where(.jsy .jsy-card__open:hover)::after {

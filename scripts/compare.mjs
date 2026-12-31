@@ -24,7 +24,73 @@ const plain = (text) =>
     .join("")
     .trim();
 
-const plainSelector = (text) => plain(text).replace(/ ?\+ ?/g, "+");
+// In a selector a space can mean "inside of", so ".a :hover" and ".a:hover" stay two things.
+const plainSelector = (text) =>
+  text
+    .split(/("(?:[^"\\]|\\.)*")/)
+    .map((part, index) =>
+      index % 2
+        ? plain(part)
+        : part
+            .replace(/\/\*[\s\S]*?\*\//g, " ")
+            .replace(/\s+/g, " ")
+            .replace(/ ?([,>~+=]) ?/g, "$1")
+            // In :nth-child(1 of :not(.b)) the word separates them already.
+            .replace(/ of :/g, " of:")
+            .replace(/([([]) /g, "$1")
+            .replace(/ ([)\]])/g, "$1"),
+    )
+    .join("")
+    .trim();
+
+// In a value the spaces around a product say nothing either.
+const plainValue = (text) =>
+  plain(text)
+    .split(/("[^"]*")/)
+    .map((part, index) => (index % 2 ? part : part.replace(/ ?\* ?/g, "*")))
+    .join("");
+
+/**
+ * Every element that a selector names, one by one. The package may write :where(.jsy :is(.a, .b)) as two selectors.
+ * This reads letter by letter and shares nothing with the tool that wrote them, so it finds a mistake of that tool.
+ */
+function spread(selector) {
+  // Opens the brackets of the outer :where() and of an :is() that ends one of its parts.
+  const all = [];
+  const walk = (text) => {
+    let depth = 0;
+    let quoted = false;
+    let part = "";
+    for (const letter of `${text},`) {
+      if (letter === '"') quoted = !quoted;
+      if (!quoted && (letter === "(" || letter === "[")) depth++;
+      if (!quoted && (letter === ")" || letter === "]")) depth--;
+      if (letter !== "," || depth || quoted) {
+        part += letter;
+        continue;
+      }
+      const [, open, tail] =
+        /^:where\(((?:"[^"]*"|\((?:"[^"]*"|\((?:[^()]|\([^()]*\))*\)|[^()"])*\)|[^()"])*)\)(::.*)?$/.exec(
+          part,
+        ) ?? [];
+      const choice = /^(|.*[ >+~]):is\(((?:"[^"]*"|\((?:[^()]|\([^()]*\))*\)|[^()"])*)\)$/.exec(
+        part,
+      );
+      if (open !== undefined) {
+        const from = all.length;
+        walk(open);
+        for (let i = from; i < all.length; i++) all[i] += tail ?? "";
+      } else if (choice && !/[ >+~]/.test(choice[2])) {
+        const from = all.length;
+        walk(choice[2]);
+        for (let i = from; i < all.length; i++) all[i] = choice[1] + all[i];
+      } else all.push(part);
+      part = "";
+    }
+  };
+  walk(selector);
+  return all.join(",");
+}
 
 /** Every declaration of a stylesheet in its order, with the rules around it. */
 export function declarations(css, from = "") {
@@ -43,10 +109,12 @@ export function declarations(css, from = "") {
     const around = [];
     for (let rule = node.parent; rule.type !== "root"; rule = rule.parent)
       around.unshift(
-        rule.selector ? plainSelector(rule.selector) : plain(`@${rule.name} ${rule.params}`),
+        rule.selector
+          ? spread(plainSelector(rule.selector))
+          : plain(`@${rule.name} ${rule.params}`),
       );
     list.push(
-      `${around.join(" { ")} { ${node.prop}: ${plain(home(node.value))}${node.important ? " !important" : ""}`,
+      `${around.join(" { ")} { ${node.prop}: ${plainValue(home(node.value))}${node.important ? " !important" : ""}`,
     );
   });
   return list;

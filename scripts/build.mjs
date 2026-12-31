@@ -2,6 +2,7 @@ import { copyFile, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { gzipSync } from "node:zlib";
 import { build } from "esbuild";
 import workspace from "../package.json" with { type: "json" };
+import { compact } from "./compact.mjs";
 import { differences, fragile } from "./compare.mjs";
 import { iconFiles } from "./icons.mjs";
 import { parts, register } from "./parts.mjs";
@@ -70,6 +71,10 @@ export async function buildPackage() {
     minifyWhitespace: true,
     logOverride: { "css-syntax-error": "error" },
   });
+  for (const name of stylesheets) {
+    const file = `${outdir}/${name}`;
+    await writeFile(file, compact(await readFile(file, "utf8")));
+  }
   await copyFile("assets/fonts/OFL.txt", `${outdir}/assets/fonts/OFL.txt`);
   await copyFile("LICENSE", `${outdir}/LICENSE`);
   await mkdir(`${outdir}/icons`, { recursive: true });

@@ -27,6 +27,13 @@ test("a rule, a declaration or a value that the package lost is found", () => {
   }
 });
 
+test("a space that means “inside of” is part of a selector", () => {
+  const read = (selector) => declarations(`${selector} { color: red }`)[0];
+  assert.notEqual(read(":where(.jsy .a :hover)"), read(":where(.jsy .a:hover)"));
+  assert.notEqual(read(":where(.jsy .a [hidden])"), read(":where(.jsy .a[hidden])"));
+  assert.equal(read(":where( .jsy .a  >  .b , .c )"), read(":where(.jsy .a>.b,.c)"));
+});
+
 test("the declarations are read in their order, inside every rule around them", () => {
   assert.deepEqual(declarations("@layer a { @media print { .b , .c { color : red } } }"), [
     "@layer a { @media print { .b,.c { color: red",

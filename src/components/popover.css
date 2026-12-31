@@ -21,6 +21,11 @@
     box-shadow: var(--jsy-shadow-overlay);
     --_jsy-free-start: var(--jsy-inset);
     --_jsy-free-end: var(--jsy-inset);
+    /* It fades in and out. An older browser shows it at once. */
+    transition:
+      opacity var(--jsy-motion-duration) var(--jsy-motion-easing),
+      display var(--jsy-motion-duration) allow-discrete,
+      overlay var(--jsy-motion-duration) allow-discrete;
   }
   /* It is a sheet of its own, also when it stands in a card. */
   :where(.jsy .jsy-popover[popover] > *) {
@@ -29,12 +34,6 @@
   /* The button that opens it is its anchor, on every screen. Without room above and below the
      button it opens in the middle. A browser tries only the first few places, so each list is short. */
   @supports (position-area: block-end) and (position-try-fallbacks: flip-block) {
-    @position-try --jsy-popover-below {
-      position-area: block-end;
-    }
-    @position-try --jsy-popover-above {
-      position-area: block-start;
-    }
     /* The middle of the window is an area too. Without an area, Firefox moves the box by the height that
        the page has scrolled as soon as its content changes. */
     @position-try --jsy-popover-centred {
@@ -47,7 +46,7 @@
       inset: auto;
       margin: 0.5rem;
       position-area: block-end span-inline-end;
-      position-try-fallbacks: --jsy-popover-below, --jsy-popover-above, --jsy-popover-centred;
+      position-try-fallbacks: block-end, block-start, --jsy-popover-centred;
     }
     /* With more room it stays in line with one end of its button. */
     @media (width > 48rem) {
@@ -60,21 +59,7 @@
       }
     }
   }
-  /* A page in Safari can hang while it loads when a closed popover has a second place. So there it gets the others
-     when it opens. */
-  @supports not (overflow-clip-margin: 0.5rem) {
-    :where(.jsy .jsy-popover[popover]:not(:popover-open)) {
-      position-try-fallbacks: none;
-    }
-  }
-  /* It fades in and out. An older browser shows it at once. A part that shows the content of a
-     closed popover in place sets its opacity and its pointer events back. */
-  :where(.jsy .jsy-popover[popover]) {
-    transition:
-      opacity var(--jsy-motion-duration) var(--jsy-motion-easing),
-      display var(--jsy-motion-duration) allow-discrete,
-      overlay var(--jsy-motion-duration) allow-discrete;
-  }
+  /* A part that shows the content of a closed popover in place sets its opacity and its pointer events back. */
   :where(.jsy .jsy-popover[popover]:not(:popover-open)) {
     opacity: 0;
     pointer-events: none;

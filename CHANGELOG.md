@@ -1,5 +1,36 @@
 # Changelog
 
+## 1.0.0-rc.5
+
+31 December 2026. A note opens beside the area it is about, and long lists get their colour sooner. No class, value or function went or got another name.
+
+**What looks or works better**
+
+- The card of a note on a picture opens beside the marked area, on the right or else on the left, and below it on a phone. It had covered the area. Only when no side has room does it still lie over it. Write the area, the number and the card directly after each other for this, as the example does. With any other order, and in a browser without anchor positioning, the card opens at its number as before.
+- The play sign of a film stands a little higher in a small picture with large text, and is smaller in the smallest, so the length in the corner stays free of it in pictures from 160 pixels on, also with a wide font. Before, this was so from about 320 pixels. With large text the length stands a few pixels nearer to the side of a picture under 300 pixels, so it keeps to one line.
+- Ticking all rows of a list at once takes a quarter to a third less time in Chromium and a sixth to a quarter less in the engine of Safari. A browser had to compare several hundred rules with every element of a page, and the package now writes them so that it need not.
+
+**How it was tested**
+
+- On Linux, completely, in Chromium 161, Firefox 162 and WebKit 27, the engine of Safari. 2,724 checks passed in Chromium, 2,724 in Firefox and 2,719 in WebKit, and none failed. They open every example in each appearance, in four widths, from right to left, with text at 200 percent and as on paper, and go through each one with the keyboard. The numbers differ because some checks need what only one browser offers.
+- On Windows Server 2025, with the letters and scroll bars of Windows, 2,724 checks passed in Chromium, and none failed.
+- With styles, menus and movements that come 0.4 seconds late, 2,718 checks passed in Chromium. The six that measure time stayed out.
+- In WebKit 17.4 and 18.0, Firefox 125 and Chromium 125 a page was changed in 86 ways, at three widths. Afterwards every part looked as on a page that is new. An empty list of contents is the one exception, and nobody sees it.
+- Long lists with 1,000 rows, side by side with rc.4. Nothing became slower in Chromium, Firefox or WebKit.
+- The README was followed in empty projects with pnpm, npm, Vite and Angular.
+- Built twice, with the same files both times.
+
+**What to know**
+
+- The card of a note closes at once instead of fading out. While it faded, it had lain over the next card.
+- The files of the package write `:where(.jsy :is(.a, .b))` as `:where(.jsy .a), :where(.jsy .b)`. Both choose the same elements with the same weight. A tool that searches these files for the text of a selector may have to look for the new form.
+- In a picture under about 145 pixels with text at 200 percent, a length with hours can take two lines and cover the play sign.
+- In Safari ticking all rows still takes about half a millisecond for each picture, so 2,000 pictures take a second or more.
+- In Safari a wide table can keep the soft edge at its end after the window has grown and everything fits. It is gone when the page loads again.
+- Not on Windows 11 yet: its desktop, its own high contrast and Edge. The first candidate ran there. What it shows goes into the next version.
+- Not tried yet: Safari itself on a Mac or an iPhone, a person who works with a screen reader, a real phone and printing on real paper.
+- Download the package from this repository. It is in no registry.
+
 ## 1.0.0-rc.4
 
 31 December 2026. Quicker lists in Firefox and Safari, and small corrections of the look. No class, value or function went or got another name, so a page that works with rc.3 needs no change, except as “What to know” says.

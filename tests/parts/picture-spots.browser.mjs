@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { drawn } from "../still.mjs";
+import { drawn, still, until } from "../still.mjs";
 
 const near = (a, b, about, room = 1) =>
   assert.ok(Math.abs(a - b) <= room, `${about}: ${a.toFixed(1)} and ${b.toFixed(1)}`);
@@ -40,7 +40,7 @@ export default async function (page, origin, scripts = true) {
     const at = middle(await number("Note 2").boundingBox());
     near(at.x, box.x + box.width * 0.4625, `From the left in ${direction}`);
     near(at.y, box.y + box.height * 0.516, `From the top in ${direction}`);
-    const area = await page.locator(".jsy-spot--area").boundingBox();
+    const area = await page.locator(".jsy-spot--area").first().boundingBox();
     near(area.x, box.x + box.width * 0.2625, `An area in ${direction}`);
     near(area.width, box.width * 0.345, "Its width");
   }
@@ -118,6 +118,8 @@ export default async function (page, origin, scripts = true) {
     await page.keyboard.press("Escape");
   }
 
+  await cards(page, origin);
+
   // Marks differ by their line and not only by their colour, and a print shows them.
   await page.goto(`${origin}/picture-spots.html`);
   await page.emulateMedia({ forcedColors: "active" });
@@ -163,4 +165,96 @@ export default async function (page, origin, scripts = true) {
     Number.parseFloat(getComputedStyle(el, "::after").height),
   );
   assert.ok(size >= 24, `Room to press: ${size}`);
+}
+
+// The card of a note stands beside its area, wherever that is, and stays with it.
+async function cards(page, origin) {
+  const trigger = page.getByRole("button", { name: "Note 3", exact: true });
+  const card = page.locator("#note-3");
+  const area = page.locator(".jsy-spot--area:has(+ [popovertarget='note-3'])");
+  const boxes = () => Promise.all([card, area, trigger].map((one) => one.boundingBox()));
+  const meet = (a, b) =>
+    a.x < b.x + b.width - 1 &&
+    b.x < a.x + a.width - 1 &&
+    a.y < b.y + b.height - 1 &&
+    b.y < a.y + a.height - 1;
+  const level = (a, b) => a.y < b.y + b.height && b.y < a.y + a.height;
+  const open = async () => {
+    await trigger.focus();
+    await page.keyboard.press("Enter");
+    await still(card);
+  };
+  const close = async () => {
+    await page.keyboard.press("Escape");
+    await card.waitFor({ state: "hidden" });
+  };
+  for (const [width, scale, direction, where, side] of [
+    [1280, "100", "ltr", [2, 10, 30, 20], "right"],
+    [1280, "100", "rtl", [2, 10, 30, 20], "right"],
+    [1280, "200", "ltr", [2, 84, 30, 14], "right"],
+    [1280, "100", "ltr", [68, 10, 30, 20], "left"],
+    [1280, "200", "rtl", [68, 84, 30, 14], "left"],
+    [390, "100", "ltr", [10, 22, 70, 30], "below"],
+    [1000, "100", "ltr", [2, 2, 96, 96], "over"],
+  ]) {
+    const words = `${side} at ${width}, ${scale}% and ${direction}`;
+    await page.setViewportSize({ width, height: 760 });
+    await page.goto(`${origin}/example-picture-spots.html?scale=${scale}`);
+    // Only what the page has scrolled before the first opening shows whether the card takes it into account.
+    await page.evaluate((dir) => {
+      document.documentElement.dir = dir;
+      document.body.style.paddingBlock = "600px 1500px";
+      document.querySelector(".jsy-spots").scrollIntoView({ block: "center" });
+    }, direction);
+    await area.evaluate((el, [x, y, w, h]) => {
+      const place = { x, y, width: w, height: h };
+      for (const [name, value] of Object.entries(place)) {
+        el.style.setProperty(`--jsy-spot-${name}`, value);
+        if (name.length === 1) el.nextElementSibling.style.setProperty(`--jsy-spot-${name}`, value);
+      }
+    }, where);
+    await drawn(page);
+    await open();
+    let [note, place, number] = await boxes();
+    assert.ok(note.x >= 0 && note.x + note.width <= width, `${words}: inside the window`);
+    assert.ok(note.y >= 0 && note.y + note.height <= 760, `${words}: inside the window`);
+    if (side === "over") {
+      assert.ok(!meet(note, number), `${words}: the card covers its number`);
+      await close();
+      continue;
+    }
+    assert.ok(!meet(note, place), `${words}: the card covers its area`);
+    const gap = {
+      right: note.x - place.x - place.width,
+      left: place.x - note.x - note.width,
+      below: note.y - place.y - place.height,
+    }[side];
+    assert.ok(gap >= 0 && gap <= 28, `${words}: the card stands ${gap}px away`);
+    if (side === "below") continue;
+    assert.ok(level(note, place), `${words}: the card has left its area`);
+    // It goes along with the page, and stands there again when somebody has scrolled between two readings.
+    await page.evaluate(() => scrollBy(0, 90));
+    await until(
+      async () => {
+        [note, place] = await boxes();
+        return level(note, place) && !meet(note, place);
+      },
+      true,
+      `${words}: the card has left its area after scrolling`,
+    );
+    await close();
+    await page.evaluate(() => scrollBy(0, 60));
+    await open();
+    [note, place] = await boxes();
+    assert.ok(level(note, place) && !meet(note, place), `${words}: opened again it left its area`);
+    await close();
+  }
+  // Of two notes about one area only the open one is there, so none crosses the picture while it fades.
+  await open();
+  const left = await page.getByRole("button", { name: "Note 4", exact: true }).evaluate((el) => {
+    el.click();
+    return getComputedStyle(document.querySelector("#note-3")).display;
+  });
+  assert.equal(left, "none", "It lingers");
+  await page.keyboard.press("Escape");
 }

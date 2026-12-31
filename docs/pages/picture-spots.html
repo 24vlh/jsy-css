@@ -72,7 +72,7 @@
       <tr><td><code>.jsy-spot</code></td><td>One place. <code>--jsy-spot-x</code> and <code>--jsy-spot-y</code> are its corner, <code>--jsy-spot-width</code> and <code>--jsy-spot-height</code> its size, all in percent of the picture without the sign. They count from the left in every language. Use a link or a button with a name for something to press, and a <code>span</code> for a mark.</td></tr>
       <tr><td><code>.jsy-spot--next</code></td><td>Mark the place that leads to the next step.</td></tr>
       <tr><td><code>.jsy-spot--change</code></td><td>Outline what changed.</td></tr>
-      <tr><td><code>.jsy-spot--area</code></td><td>Mark the area that a note is about.</td></tr>
+      <tr><td><code>.jsy-spot--area</code></td><td>Mark the area that a note is about. Put it directly before the number of the note, and the card directly behind the number. Then the card opens beside the area.</td></tr>
       <tr><td><code>.jsy-spot--number</code></td><td>A number with its middle at <code>--jsy-spot-x</code> and <code>--jsy-spot-y</code>. It never leaves the picture. <code>data-jsy-tone="positive"</code> makes it hollow, for something settled. Say that in its name too.</td></tr>
       <tr><td><code>--jsy-spot-shift</code></td><td>Move a number by its own width to the right, or to the left below zero, when it would cover another.</td></tr>
       <tr><td><code>.jsy-spots__whole</code></td><td>Keep numbers about the whole picture in its corner.</td></tr>
@@ -80,6 +80,8 @@
   </table>
   <h2>Numbers that meet</h2>
   <p>Two numbers can touch. A light ring keeps them apart, and the one under the pointer or with the focus comes to the front. When two belong to the same place, move the second with <code>--jsy-spot-shift</code>. The function <code>apart</code> in <a href="./example-picture-spots.js" download>example-picture-spots.js</a> does this whenever the picture changes its size.</p>
+  <h2>Read a note and see its area</h2>
+  <p>Write three elements after each other: the area, its number and the <code>.jsy-popover</code> with the note. The card opens to the right of the area, else to the left, below or above it. It lies over the area only where no side has room, and then away from the number. Two notes about the same area each get an area of their own. A note without an area opens at its number, and so does every note in a browser that knows no places beside an element.</p>
   <h2>Paper and high contrast</h2>
   <p>Marks and numbers are printed. With the high contrast of Windows each mark keeps a line of its own: dashed for the next step, solid for a change and thick for an area.</p>
   <a href="./figures.html">Show a picture with a caption →</a>

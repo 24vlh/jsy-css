@@ -3,6 +3,7 @@
 @layer jsy.components {
   /* One mark for each day. The taller it is, the more was wrong, so it also reads without colour. */
   :where(.jsy .jsy-days) {
+    --_jsy-day-line: 0 2px 0 -0.5px var(--jsy-color-text);
     container: jsy-days / inline-size;
     position: relative;
     display: flex;
@@ -18,6 +19,7 @@
   :where(.jsy .jsy-days > li) {
     --_jsy-day: var(--jsy-color-border-strong);
     --_jsy-day-height: 45%;
+    --_jsy-days-words: calc(var(--_jsy-days-lines, 1) * var(--jsy-line-height-small) * 1em);
     flex: 1 1 calc(100% / var(--jsy-days-count, 30) - 3px);
     display: grid;
     align-items: end;
@@ -52,14 +54,8 @@
 
   /* The words of one day always have their place below, so nothing jumps. The last day keeps it free, because
      Safari forgets the lines of a part drawn by ::after when an element goes around the days. */
-  :where(.jsy .jsy-days > li) {
-    --_jsy-days-words: calc(var(--_jsy-days-lines, 1) * var(--jsy-line-height-small) * 1em);
-  }
   :where(.jsy .jsy-days > li:last-child) {
     margin-block-end: calc(0.5rem + var(--_jsy-days-words));
-  }
-  :where(.jsy .jsy-days__text) {
-    block-size: var(--_jsy-days-words);
   }
   @container jsy-days (inline-size < 30em) {
     :where(.jsy .jsy-days > li) {
@@ -76,6 +72,7 @@
   /* One day at a time: the one under the pointer, else the one with the focus, else the last. */
   :where(.jsy .jsy-days__text) {
     position: absolute;
+    block-size: var(--_jsy-days-words);
     inset-inline: 0;
     inset-block-end: 0;
     clip-path: inset(50%);
@@ -83,9 +80,6 @@
   }
   :where(.jsy .jsy-days__text > time) {
     font-weight: 600;
-  }
-  :where(.jsy .jsy-days) {
-    --_jsy-day-line: 0 2px 0 -0.5px var(--jsy-color-text);
   }
   :where(.jsy .jsy-days:has(> li:is(:hover, :focus))) {
     --_jsy-last-words: inset(50%);

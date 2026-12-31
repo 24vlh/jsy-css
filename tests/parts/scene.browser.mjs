@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { glyph } from "../../scripts/icons.mjs";
 import { forces } from "../browser.mjs";
 import { completeOnly } from "../complete.mjs";
 import { away, drawn, focused, until } from "../still.mjs";
@@ -299,6 +300,69 @@ async function leavesThePlaySignFree(page) {
   await root.evaluate((el) => el.style.removeProperty("font-size"));
 }
 
+/** In a small picture the play sign makes room for the length below it. Without a length there it stands in the middle. */
+async function movesThePlaySignUp(page) {
+  await page.setViewportSize({ width: 360, height: 800 });
+  const sign = `<span class="jsy-poster__play">${glyph("Play")}</span>`;
+  const length = (more = "") => `<span class="jsy-on-picture${more}">1:01:05</span>`;
+  const label = { below: length(), above: length(" jsy-on-picture--top"), none: "" };
+  await show(
+    page,
+    "light",
+    `<div id="small">${Object.entries(label)
+      .map(
+        ([name, text]) =>
+          `<div data-label="${name}">${frames.poster(`${image("#fff")}${sign}${text}`)}</div>`,
+      )
+      .join("")}</div>`,
+  );
+  const found = await page.evaluate(() => {
+    const [root, small] = [document.documentElement, document.getElementById("small")];
+    const wrong = [];
+    for (const dir of ["ltr", "rtl"])
+      for (const size of [100, 150, 200])
+        for (const width of [160, 180, 200, 220, 240, 260, 280, 300, 318]) {
+          small.dir = dir;
+          root.style.fontSize = `${size}%`;
+          small.style.inlineSize = `${width}px`;
+          for (const part of small.children) {
+            const at = (name) => part.querySelector(name).getBoundingClientRect();
+            const [frame, sign] = [at(".jsy-poster"), at(".jsy-poster__play")];
+            const [x, y] = [sign.left + sign.width / 2, sign.top + sign.height / 2];
+            const where = `${part.dataset.label}, ${dir}, ${width} pixels at ${size}%`;
+            if (sign.top < frame.top - 0.1 || sign.width < 22)
+              wrong.push(`The play sign has no room (${where})`);
+            if (Math.abs(sign.width - sign.height) > 0.5)
+              wrong.push(`The play sign is not round (${where})`);
+            const icon = at(".jsy-poster__play svg");
+            const drawn = Math.min(icon.width, icon.height);
+            const aside = Math.hypot(
+              icon.left + icon.width / 2 - x,
+              icon.top + icon.height / 2 - y,
+            );
+            if (drawn > sign.width || aside > 1)
+              wrong.push(`The triangle has left its circle (${where})`);
+            if (Math.abs(frame.height - (frame.width * 9) / 16) > 1)
+              wrong.push(`The picture has another shape (${where})`);
+            if (part.dataset.label !== "below") {
+              if (Math.abs(y - (frame.top + frame.bottom) / 2) > 1)
+                wrong.push(`The play sign has left the middle (${where})`);
+              continue;
+            }
+            const text = at(".jsy-on-picture");
+            const across = Math.max(text.left - x, 0, x - text.right);
+            const down = Math.max(text.top - y, 0, y - text.bottom);
+            const free = Math.hypot(across, down) - sign.width / 2;
+            if (free < 1)
+              wrong.push(`The length touches the play sign by ${free.toFixed(1)} (${where})`);
+          }
+        }
+    root.style.removeProperty("font-size");
+    return wrong;
+  });
+  assert.deepEqual(found, []);
+}
+
 async function marksACorner(page) {
   await page.setViewportSize({ width: 900, height: 900 });
   const label = page.locator(".jsy-on-picture");
@@ -442,6 +506,7 @@ export default async function (page, origin, scripts) {
   await readsOnEveryPicture(page);
   await growsWithItsWords(page);
   await leavesThePlaySignFree(page);
+  await movesThePlaySignUp(page);
   await marksACorner(page);
   await takesTheShadow(page);
   await playsItsFilm(page, origin);

@@ -18,12 +18,21 @@
     text-decoration: none;
     cursor: pointer;
   }
+  :where(.jsy .jsy-poster:has(> .jsy-on-picture:not(.jsy-on-picture--top))) {
+    --_jsy-line: 1.9em;
+  }
   :where(.jsy .jsy-poster__play) {
     position: relative;
     display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
     place-items: center;
-    /* In a small picture with large text it leaves room for a length in the corner. */
-    inline-size: clamp(1.75em, 20%, 2.8em);
+    /* A length below needs the height of a line. In a small picture with large text the middle leaves less, so there
+       the sign stands as much higher, and in the smallest it takes the height that is left. */
+    --_jsy-high: calc(100% / (var(--jsy-media-ratio, 16 / 9)));
+    inline-size: clamp(0.5em, var(--_jsy-high) - var(--_jsy-line, 0px), clamp(1.75em, 20%, 2.8em));
+    margin-block-end: clamp(0px, 6em - var(--_jsy-high), var(--_jsy-line, 0px));
+    /* It stays round around its triangle when it is smaller than an icon, and the picture keeps its shape. */
+    min-block-size: 0;
     aspect-ratio: 1;
     border-radius: 50%;
     background: var(--jsy-color-canvas);

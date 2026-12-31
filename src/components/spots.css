@@ -132,13 +132,7 @@
   }
   /* Each mark has a line of its own and a light edge, so it stands out on any picture. */
   :where(.jsy :is(.jsy-spot--next, .jsy-spot--change, .jsy-spot--area)) {
-    box-shadow: 0 0 0 calc(var(--_jsy-spot-line) + 2px) var(--jsy-color-canvas);
-  }
-  :where(.jsy .jsy-spot--next) {
-    --_jsy-spot-line: 2px;
-  }
-  :where(.jsy .jsy-spot--change) {
-    --_jsy-spot-line: 2px;
+    box-shadow: 0 0 0 calc(var(--_jsy-spot-line, 2px) + 2px) var(--jsy-color-canvas);
   }
   :where(.jsy .jsy-spot--area) {
     --_jsy-spot-line: 3px;
@@ -283,6 +277,47 @@
       --_jsy-beside: 100cqi;
       --_jsy-below: 100cqi;
       inline-size: min(100cqi, var(--_jsy-natural));
+    }
+  }
+}
+
+@layer jsy.joins {
+  /* The card of a note stands beside its area, so somebody sees both. It belongs to the area directly before its
+     number: area, number, card. To the right comes first, in every language, because the number stands at the left.
+     A card that reaches below the window slides up along its side before it takes another one. Without room on any
+     side it lies over the area, away from the number. Chromium tries five places and no more. */
+  @supports (position-area: block-end) and (position-try-fallbacks: flip-block) {
+    /* Only the area of the open card has the name, so the notes of a page never mix. */
+    :where(
+      .jsy
+        .jsy-spot--area:not(button):has(
+          + .jsy-spot--number + .jsy-popover:not([popover="manual"]):popover-open
+        )
+    ) {
+      anchor-name: --jsy-spots-area;
+    }
+    :where(
+      .jsy .jsy-spot--area:not(button) + .jsy-spot--number + .jsy-popover:not([popover="manual"])
+    ) {
+      margin: 0.75rem;
+      position-anchor: --jsy-spots-area;
+      position-area: right span-bottom;
+      position-try-fallbacks:
+        right,
+        left span-bottom,
+        left,
+        bottom,
+        top;
+    }
+    /* It goes at once. While it faded out, it would stand at the area of the next note. A second name for that time,
+       held by an animation, made Chromium open the card at the edge of the window. */
+    :where(
+      .jsy
+        .jsy-spot--area:not(button)
+        + .jsy-spot--number
+        + .jsy-popover:not([popover="manual"], :popover-open)
+    ) {
+      transition: none;
     }
   }
 }

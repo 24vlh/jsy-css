@@ -71,6 +71,8 @@
   :where(.jsy .jsy-story:has(.jsy-story__open)) {
     position: relative;
     isolation: isolate;
+    --_jsy-story-place: relative;
+    --_jsy-story-level: 1;
   }
   :where(.jsy .jsy-story__open)::after {
     content: "";
@@ -80,10 +82,6 @@
   }
   :where(.jsy .jsy-story__open:focus-visible)::after {
     outline: var(--jsy-focus-width) solid var(--jsy-color-focus);
-  }
-  :where(.jsy .jsy-story:has(.jsy-story__open)) {
-    --_jsy-story-place: relative;
-    --_jsy-story-level: 1;
   }
   @media (hover: hover) {
     :where(.jsy .jsy-story__open:hover)::after {

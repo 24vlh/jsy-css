@@ -207,3 +207,13 @@
     }
   }
 }
+
+@layer jsy.utilities {
+  /* A page in Safari can hang while it loads when a closed panel has a second place. So there every panel gets the
+     others when it opens. Only Safari does not know this property. */
+  @supports not (overflow-clip-margin: 0.5rem) {
+    :where(.jsy [popover]:not(:popover-open)) {
+      position-try-fallbacks: none;
+    }
+  }
+}

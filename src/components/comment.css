@@ -14,11 +14,6 @@
     padding: 0;
     list-style-type: "";
   }
-  :where(.jsy .jsy-comments__list > li) {
-    margin: 0;
-    padding-block: var(--jsy-gap);
-    border-block-start: 1px solid var(--jsy-color-border);
-  }
   /* In a long list the browser draws only the comments near the window. Search in the page and
      links to a comment still work. */
   :where(.jsy .jsy-comments__list) {
@@ -28,6 +23,9 @@
     --_jsy-comment-drawing: auto;
   }
   :where(.jsy .jsy-comments__list > li) {
+    margin: 0;
+    padding-block: var(--jsy-gap);
+    border-block-start: 1px solid var(--jsy-color-border);
     content-visibility: var(--_jsy-comment-drawing);
     contain-intrinsic-block-size: auto 10rem;
     overflow-clip-margin: 1rem;

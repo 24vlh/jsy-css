@@ -50,13 +50,17 @@ jobs:
           cache: pnpm
       - name: Install the locked tools
         run: pnpm install --frozen-lockfile --ignore-scripts
-      # It takes one minute. A server for the libraries of the system can stop answering, and then the part starts again.
+      # It takes one minute, and ten when the server for the libraries of the system is slow. What stands still for
+      # 30 seconds is fetched again.
       - name: Install the browser
-        timeout-minutes: 6
+        timeout-minutes: 15
         run: |
           # Chromium runs on the bare computer, with the few fonts that it has. The others need libraries of the system.
           if [ "$BROWSER" = chromium ]; then pnpm exec playwright install --only-shell chromium
-          else pnpm exec playwright install --with-deps "$BROWSER"; fi
+          else
+            printf 'Acquire::Retries "5";\nAcquire::http::Timeout "30";\nAcquire::https::Timeout "30";\n' | sudo tee /etc/apt/apt.conf.d/99-patience > /dev/null
+            pnpm exec playwright install --with-deps "$BROWSER"
+          fi
       - name: Check the package and the guide
         env:
           LATE: ${{ inputs.late }}
